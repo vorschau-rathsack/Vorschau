@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Art-Uhr – Atelier für Pendeluhren (Entwurf «Aufziehen»)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --elfenbein:#f8f2e4;--papier:#fffaf0;--creme:#efe4cc;
+  --bordeaux:#6d1f2b;--bordeaux-d:#4c121c;--messing:#b4893b;--messing-h:#dcbd72;--messing-d:#7d5a1f;
+  --tinte:#2b1f1a;--leise:#67574c;--linie:#e3d6bb;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--elfenbein);color:var(--tinte);font-family:"Work Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:"Lora",Georgia,serif;hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:normal;margin:0}
+a{color:var(--bordeaux)}
+.demo{background:var(--tinte);color:#f3e6c9;font-size:12.5px;line-height:1.4;text-align:center;padding:7px 14px;letter-spacing:.01em}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+
+/* Kopf */
+.kopf{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px}
+.marke{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tinte)}
+.marke b{font-family:"Lora",serif;font-style:italic;font-weight:600;font-size:25px;letter-spacing:.01em;color:var(--bordeaux)}
+.marke small{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--leise);margin-top:-3px}
+.kopf-tel{flex:none;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--bordeaux);color:#fff}
+
+/* Hero */
+.hero{padding:22px 0 8px}
+.ueberzeile{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--messing-d);margin:0 0 12px}
+.hero h1{font-size:clamp(2.2rem,10.4vw,3.3rem);line-height:1.04;font-weight:600;letter-spacing:-.012em;color:var(--bordeaux-d)}
+.hero h1 em{font-weight:400;color:var(--messing-d)}
+.hero p.lead{font-size:17.5px;margin:16px 0 22px;color:#3d2f27}
+.knoepfe{display:grid;gap:10px}
+.knopf{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:12px 18px;border-radius:12px;font-weight:600;font-size:17px;text-decoration:none;border:2px solid transparent;text-align:center;line-height:1.25}
+.knopf svg{flex:none}
+.knopf.voll{background:var(--bordeaux);color:#fff;box-shadow:0 3px 0 var(--bordeaux-d)}
+.knopf.rand{border-color:var(--bordeaux);color:var(--bordeaux);background:var(--papier)}
+.knopf:focus-visible,.schluessel-knopf:focus-visible,button:focus-visible{outline:3px solid var(--messing);outline-offset:3px}
+.hinweis-anruf{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;padding:12px 14px;background:var(--creme);border-left:4px solid var(--messing);border-radius:0 10px 10px 0;font-size:15px;line-height:1.45}
+
+/* Aufziehen */
+.aufziehen{margin:40px 0 0;padding:34px 0 30px;background:var(--papier);border-top:1px solid var(--linie);border-bottom:1px solid var(--linie)}
+.aufziehen h2{font-size:clamp(1.75rem,7.6vw,2.4rem);line-height:1.1;font-weight:600;color:var(--bordeaux-d)}
+.aufziehen .unter{margin:10px 0 0;color:var(--leise);font-size:15.5px}
+.buehne{position:relative;margin:18px auto 0;max-width:360px}
+.buehne svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.buehne svg:active{cursor:grabbing}
+.schluessel-knopf{position:absolute;left:61%;top:41%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:transparent;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fingerzeig{position:absolute;right:-2px;top:20%;font-size:12.5px;font-weight:600;color:var(--bordeaux);background:var(--papier);border:1.5px solid var(--bordeaux);border-radius:999px;padding:4px 10px;pointer-events:none;transition:opacity .4s}
+.fingerzeig.weg{opacity:0}
+#pendel{transform-origin:160px 352px}
+.laeuft #pendel{animation:schwingen 2s ease-in-out infinite alternate}
+@keyframes schwingen{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.feder{margin:16px 0 0}
+.feder-kopf{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;color:var(--leise);letter-spacing:.04em}
+.feder-balken{position:relative;height:16px;margin-top:6px;border-radius:9px;background:#ece1c8;border:1px solid #d9c79f;overflow:hidden}
+.feder-fuellung{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(180deg,var(--messing-h),var(--messing) 60%,#9a7230);transition:width .25s}
+.feder-balken::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),rgba(77,18,28,.35) calc(20% - 1px) 20%)}
+.ablauf{list-style:none;margin:20px 0 0;padding:0;counter-reset:s}
+.ablauf li{position:relative;padding:0 0 0 52px;margin:0;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s ease,opacity .5s ease,margin .5s}
+.ablauf li.da{max-height:220px;opacity:1;margin:0 0 16px}
+.ablauf li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--bordeaux);color:#fff;font-family:"Lora",serif;font-weight:600;display:grid;place-items:center;font-size:17px}
+.ablauf li:last-child::before{content:"✓";background:var(--messing-d)}
+.ablauf h3{font-size:19px;font-weight:600;line-height:1.3;color:var(--bordeaux-d);padding-top:5px}
+.ablauf p{margin:3px 0 0;font-size:15.5px;color:#4a3a30}
+.platzhalter{background:#f6e7b6;border:1px dashed #b48a2c;border-radius:5px;padding:0 5px;font-size:.92em;color:#5a4211;white-space:normal}
+.fertig{display:none;margin:6px 0 0;padding:18px;border-radius:14px;background:var(--bordeaux);color:#fff}
+.fertig.da{display:block;animation:auf .6s ease both}
+@keyframes auf{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.fertig h3{font-size:22px;color:#fff;line-height:1.25}
+.fertig p{margin:6px 0 14px;font-size:15.5px;color:#f5e3d6}
+.fertig .knopf.voll{background:var(--messing-h);color:var(--bordeaux-d);box-shadow:0 3px 0 #8b6728}
+.fertig .knopf.rand{background:transparent;border-color:#f0d9a8;color:#fff}
+.klein-knoepfe{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+.textknopf{background:none;border:0;padding:6px 0;font:inherit;font-size:14.5px;font-weight:600;color:var(--bordeaux);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.fertig .textknopf{color:#f0d9a8}
+
+/* Abschnitte */
+.abschnitt{padding:44px 0 6px}
+.abschnitt h2{font-size:clamp(1.7rem,7.4vw,2.3rem);line-height:1.12;font-weight:600;color:var(--bordeaux-d);margin-bottom:8px}
+.abschnitt .ueberzeile{margin-bottom:8px}
+.leistungen{display:grid;gap:12px;margin-top:18px}
+.leistung{display:grid;grid-template-columns:58px 1fr;gap:14px;align-items:start;padding:16px;background:var(--papier);border:1px solid var(--linie);border-radius:14px}
+.leistung svg{width:58px;height:58px}
+.leistung h3{font-size:18.5px;line-height:1.3;color:var(--bordeaux-d)}
+.leistung p{margin:4px 0 0;font-size:15.5px;color:#4a3a30}
+.portrait{display:grid;gap:18px;margin-top:16px}
+.portrait figure{margin:0;background:var(--creme);border-radius:16px;padding:16px 16px 10px}
+.portrait figcaption{font-size:12.5px;color:var(--leise);text-align:center;margin-top:4px}
+.zitatlos p{margin:0 0 12px}
+.fakten{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:16px 0 0;padding:16px;border:1px solid var(--linie);border-radius:12px;background:var(--papier);font-size:15px}
+.fakten dt{font-family:"Lora",serif;font-weight:600;color:var(--bordeaux)}
+.fakten dd{margin:0}
+.spiezgugger{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center;margin-top:16px;padding:18px;border-radius:16px;background:linear-gradient(160deg,#fffaf0,#f1e5c9);border:1px solid var(--linie)}
+.spiezgugger h3{font-size:22px;font-style:italic;color:var(--bordeaux-d)}
+.spiezgugger p{margin:6px 0 0;font-size:15px}
+
+/* Kontakt */
+.kontakt{margin-top:44px;padding:36px 0 34px;background:var(--bordeaux-d);color:#f7e9d8}
+.kontakt h2{color:#fff;font-size:clamp(1.7rem,7.4vw,2.3rem);line-height:1.12;font-weight:600}
+.kontakt .ueberzeile{color:var(--messing-h)}
+.kontakt p{margin:10px 0 0}
+.kontakt .knoepfe{margin-top:20px}
+.kontakt .knopf.voll{background:var(--messing-h);color:var(--bordeaux-d);box-shadow:0 3px 0 #8b6728}
+.kontakt .knopf.rand{background:transparent;border-color:#e9cf98;color:#fff}
+.kontakt-liste{display:grid;gap:14px;margin:24px 0 0;padding:18px 0 0;border-top:1px solid rgba(233,207,152,.35)}
+.kontakt-liste h3{font-size:16px;font-family:"Work Sans",sans-serif;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--messing-h)}
+.kontakt-liste p{margin:3px 0 0}
+.kontakt-liste a{color:#fff}
+.kontakt .platzhalter{background:#f3dc9a;color:#4c3608}
+.fuss{padding:22px 20px 30px;font-size:13.5px;color:var(--leise);line-height:1.55}
+.fuss p{margin:0 0 6px}
+
+.einblenden{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.einblenden.sichtbar{opacity:1;transform:none}
+html.pdf .einblenden{opacity:1;transform:none;transition:none}
+html.pdf .fingerzeig{display:none}
+html.pdf .ablauf li{transition:none}
+html.pdf .fertig{animation:none}
+@media (min-width:700px){.knoepfe{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.laeuft #pendel{animation:none}.einblenden{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo">Entwurf / Demo von Max Rathsack – keine offizielle Webseite von Art-Uhr</div>
+
+<div class="wrap">
+  <header class="kopf">
+    <a class="marke" href="#top" aria-label="Art-Uhr Startseite">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fffaf0" stroke="#6d1f2b" stroke-width="2"/><circle cx="20" cy="20" r="14.5" fill="none" stroke="#b4893b" stroke-width="1"/><path d="M20 20 L20 9" stroke="#6d1f2b" stroke-width="2.2" stroke-linecap="round"/><path d="M20 20 L27 23" stroke="#6d1f2b" stroke-width="2.2" stroke-linecap="round"/><circle cx="20" cy="20" r="2" fill="#b4893b"/></svg>
+      <span><b>Art-Uhr</b><small>Atelier für Pendeluhren</small></span>
+    </a>
+    <a class="kopf-tel" href="tel:+41336546053" aria-label="Anrufen: 033 654 60 53">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>
+    </a>
+  </header>
+
+  <section class="hero" id="top">
+    <p class="ueberzeile">Reparatur &amp; Restaurierung</p>
+    <h1>Ihre Pendeluhr soll wieder <em>schlagen.</em></h1>
+    <p class="lead">Art-Uhr ist das Atelier für Pendeluhren von Martina Englert, gelernte Uhrmacherin. Sie repariert und restauriert vor allem antike Schweizer, französische und Schwarzwälder Uhren.</p>
+    <div class="knoepfe">
+      <a class="knopf voll" href="tel:+41336546053"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>033 654 60 53 anrufen</a>
+      <a class="knopf rand" href="mailto:info@art-uhr.ch?subject=Anfrage%20Pendeluhr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>E-Mail schreiben</a>
+    </div>
+    <p class="hinweis-anruf"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7d5a1f" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><strong>Rufen Sie an, bevor Sie vorbeikommen.</strong> Reparaturen nehmen wir nur nach telefonischer Absprache an.</span></p>
+  </section>
+</div>
+
+<section class="aufziehen" aria-labelledby="t-auf">
+  <div class="wrap">
+    <p class="ueberzeile">Probieren Sie es aus</p>
+    <h2 id="t-auf">Ziehen Sie die Uhr auf.</h2>
+    <p class="unter">Drehen Sie den Schlüssel im Uhrzeigersinn – mit dem Finger oder der Maus. Oder tippen Sie ihn an: jedes Antippen ist eine Viertelumdrehung. Jede halbe Umdrehung zeigt den nächsten Schritt einer Reparatur.</p>
+
+    <div class="buehne" id="buehne">
+      <svg id="uhr" viewBox="0 0 320 420" role="img" aria-label="Gezeichnete Pendeluhr mit Uhrschlüssel im Aufzugsloch">
+        <defs>
+          <radialGradient id="zb" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#f0e4c6"/></radialGradient>
+          <linearGradient id="holz" x1="0" x2="1"><stop offset="0" stop-color="#5a1822"/><stop offset=".5" stop-color="#7a2633"/><stop offset="1" stop-color="#521520"/></linearGradient>
+          <linearGradient id="ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6c983"/><stop offset=".55" stop-color="#b4893b"/><stop offset="1" stop-color="#8a6326"/></linearGradient>
+        </defs>
+        <!-- Gehäuse -->
+        <path d="M30 168 C30 70 90 16 160 16 C230 16 290 70 290 168 L290 404 Q290 414 280 414 L40 414 Q30 414 30 404 Z" fill="url(#holz)"/>
+        <path d="M44 168 C44 80 98 30 160 30 C222 30 276 80 276 168" fill="none" stroke="#b4893b" stroke-width="1.5" opacity=".7"/>
+        <rect x="70" y="300" width="180" height="100" rx="10" fill="#2e0d13"/>
+        <rect x="70" y="300" width="180" height="100" rx="10" fill="none" stroke="url(#ms)" stroke-width="3"/>
+        <!-- Pendel (Deko) -->
+        <g id="pendel">
+          <line x1="160" y1="296" x2="160" y2="372" stroke="#c9a456" stroke-width="2.5"/>
+          <circle cx="160" cy="378" r="15" fill="url(#ms)" stroke="#7d5a1f" stroke-width="1"/>
+          <circle cx="155" cy="373" r="4" fill="#f3e2b0" opacity=".7"/>
+        </g>
+        <!-- Lünette & Zifferblatt -->
+        <circle cx="160" cy="168" r="128" fill="url(#ms)"/>
+        <circle cx="160" cy="168" r="120" fill="url(#zb)" stroke="#8a6326" stroke-width="1.2"/>
+        <circle cx="160" cy="168" r="106" fill="none" stroke="#6d1f2b" stroke-width=".8"/>
+        <circle cx="160" cy="168" r="96" fill="none" stroke="#6d1f2b" stroke-width=".8"/>
+        <g id="striche" stroke="#6d1f2b" stroke-width="1"></g>
+        <g id="ziffern" font-family="Lora, Georgia, serif" font-size="17" fill="#3b1a14" text-anchor="middle"></g>
+        <!-- Aufzugslöcher -->
+        <circle cx="105" cy="200" r="7" fill="#3b2a1a" stroke="url(#ms)" stroke-width="2.5"/>
+        <circle cx="215" cy="200" r="7" fill="#3b2a1a" stroke="url(#ms)" stroke-width="2.5"/>
+        <!-- Zeiger -->
+        <g id="std" transform="rotate(250 160 168)">
+          <path d="M160 176 L157 150 C150 142 152 130 160 126 C168 130 170 142 163 150 Z" fill="#2b1a14"/>
+          <circle cx="160" cy="137" r="4" fill="#fffaf0"/>
+        </g>
+        <g id="min" transform="rotate(120 160 168)">
+          <path d="M160 180 L157.6 120 L160 76 L162.4 120 Z" fill="#2b1a14"/>
+          <circle cx="160" cy="112" r="3.2" fill="none" stroke="#2b1a14" stroke-width="1.6"/>
+        </g>
+        <circle cx="160" cy="168" r="6" fill="url(#ms)" stroke="#5d4217" stroke-width="1"/>
+        <!-- Uhrschlüssel -->
+        <g id="schluessel" transform="translate(215 200) scale(.84) rotate(0)">
+          <circle r="44" fill="#000" opacity="0"/>
+          <path d="M-8 -9 C-16 -30 -40 -34 -50 -18 C-56 -6 -56 6 -50 18 C-40 34 -16 30 -8 9 Z" fill="url(#ms)" stroke="#6b4b18" stroke-width="1.4"/>
+          <path d="M8 -9 C16 -30 40 -34 50 -18 C56 -6 56 6 50 18 C40 34 16 30 8 9 Z" fill="url(#ms)" stroke="#6b4b18" stroke-width="1.4"/>
+          <ellipse cx="-33" cy="0" rx="9" ry="7.5" fill="#f3e8cc" stroke="#6b4b18" stroke-width="1.2"/>
+          <ellipse cx="33" cy="0" rx="9" ry="7.5" fill="#f3e8cc" stroke="#6b4b18" stroke-width="1.2"/>
+          <path d="M-44 -14 C-36 -24 -22 -24 -14 -14" fill="none" stroke="#f6e3ad" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+          <circle r="13" fill="url(#ms)" stroke="#6b4b18" stroke-width="1.4"/>
+          <circle r="5" fill="#6b4b18"/>
+          <circle cx="-4" cy="-4" r="3" fill="#fff4d0" opacity=".8"/>
+        </g>
+      </svg>
+      <button class="schluessel-knopf" id="tippen" type="button" aria-label="Schlüssel eine Viertelumdrehung drehen"></button>
+      <span class="fingerzeig" id="fingerzeig">↻ drehen</span>
+    </div>
+
+    <div class="feder" aria-live="polite">
+      <div class="feder-kopf"><span>Federspannung</span><span id="prozent">0 %</span></div>
+      <div class="feder-balken"><div class="feder-fuellung" id="fuellung"></div></div>
+    </div>
+
+    <ol class="ablauf" id="ablauf">
+      <li><h3>Anruf &amp; Termin</h3><p>Sie rufen an und schildern kurz, was mit Ihrer Uhr los ist. Gemeinsam vereinbaren wir einen Termin – Reparaturen nur nach Absprache.</p></li>
+      <li><h3>Uhr ansehen, Kostenvoranschlag</h3><p>Frau Englert schaut sich die Uhr an und erklärt, was zu tun ist. <span class="platzhalter">[Platzhalter: Kostenvoranschlag – Ablauf und Konditionen]</span></p></li>
+      <li><h3>Zerlegen &amp; reinigen</h3><p>Das Werk wird sorgfältig zerlegt, gereinigt und Teil für Teil geprüft. Für Gehäuse und Zifferblatt arbeitet das Atelier mit einem Ebenisten/Restaurator und einem Vergolder zusammen.</p></li>
+      <li><h3>Zusammensetzen &amp; einregulieren</h3><p>Das Werk wird wieder zusammengesetzt und eingestellt, bis Gang und Schlag stimmen.</p></li>
+      <li><h3>Ihre Uhr läuft wieder</h3><p>Sie holen Ihre Uhr ab – und zu Hause tickt sie wieder. <span class="platzhalter">[Platzhalter: Abholung / Lieferung]</span></p></li>
+    </ol>
+
+    <div class="fertig" id="fertig" aria-live="polite">
+      <h3>Tick … tack. Die Uhr läuft.</h3>
+      <p>Bei Ihrer Uhr fängt es mit einem Anruf an. Bitte rufen Sie an, bevor Sie vorbeikommen.</p>
+      <div class="knoepfe">
+        <a class="knopf voll" href="tel:+41336546053">033 654 60 53 anrufen</a>
+        <a class="knopf rand" href="mailto:info@art-uhr.ch?subject=Reparatur%20Pendeluhr">info@art-uhr.ch</a>
+      </div>
+      <div class="klein-knoepfe"><button type="button" class="textknopf" id="nochmal">Nochmals aufziehen</button></div>
+    </div>
+    <div class="klein-knoepfe" id="abkuerzung"><button type="button" class="textknopf" id="ganz">Alle Schritte direkt zeigen</button></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="abschnitt einblenden" aria-labelledby="t-leist">
+    <p class="ueberzeile">Leistungen</p>
+    <h2 id="t-leist">Was das Atelier für Sie tut</h2>
+    <div class="leistungen">
+      <div class="leistung">
+        <svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="27" fill="#f1e5c9"/><circle cx="29" cy="29" r="15" fill="#fffaf0" stroke="#6d1f2b" stroke-width="2"/><path d="M29 29V19M29 29l6 4" stroke="#6d1f2b" stroke-width="2.2" stroke-linecap="round"/><path d="M40 44l7 7" stroke="#b4893b" stroke-width="4" stroke-linecap="round"/><circle cx="38" cy="42" r="4" fill="none" stroke="#b4893b" stroke-width="2.4"/></svg>
+        <div><h3>Reparatur von Pendeluhren</h3><p>Vor allem antike Uhren: Schweizer, französische und Schwarzwälder Pendeluhren.</p></div>
+      </div>
+      <div class="leistung">
+        <svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="27" fill="#f1e5c9"/><path d="M18 46V22c0-7 5-11 11-11s11 4 11 11v24z" fill="#7a2633"/><circle cx="29" cy="24" r="7" fill="#fffaf0" stroke="#b4893b" stroke-width="1.6"/><rect x="23" y="34" width="12" height="9" rx="2" fill="#2e0d13" stroke="#b4893b"/></svg>
+        <div><h3>Restaurierung</h3><p>Für Gehäuse und Zifferblatt in Zusammenarbeit mit einem Ebenisten/Restaurator und einem Vergolder.</p></div>
+      </div>
+      <div class="leistung">
+        <svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="27" fill="#f1e5c9"/><rect x="21" y="8" width="16" height="42" rx="3" fill="#7a2633"/><circle cx="29" cy="18" r="6" fill="#fffaf0" stroke="#b4893b" stroke-width="1.4"/><line x1="29" y1="26" x2="29" y2="40" stroke="#dcbd72" stroke-width="1.5"/><circle cx="29" cy="42" r="3.4" fill="#dcbd72"/></svg>
+        <div><h3>Verkauf von Grossuhren</h3><p><span class="platzhalter">[Platzhalter: aktuelle Uhren im Verkauf]</span></p></div>
+      </div>
+      <div class="leistung">
+        <svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="27" fill="#f1e5c9"/><circle cx="29" cy="29" r="14" fill="#fffaf0" stroke="#6d1f2b" stroke-width="2"/><path d="M26 22l-3 8h6l-3 8" fill="none" stroke="#b4893b" stroke-width="2" stroke-linejoin="round"/></svg>
+        <div><h3>Quarzuhr-Service</h3><p>Auch Quarzuhren werden im Atelier betreut.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt einblenden" aria-labelledby="t-atelier">
+    <p class="ueberzeile">Das Atelier</p>
+    <h2 id="t-atelier">Von Arthur Maibach zu Martina Englert</h2>
+    <div class="portrait">
+      <figure>
+        <svg viewBox="0 0 300 150" role="img" aria-label="Gezeichnete Werkbank mit Lupe und Uhrwerkzeug">
+          <rect x="0" y="112" width="300" height="38" rx="4" fill="#7a2633"/>
+          <rect x="0" y="108" width="300" height="8" fill="#5a1822"/>
+          <path d="M40 108 L40 66 Q40 56 50 56 L92 56 Q102 56 102 66 L102 108" fill="#6d1f2b"/>
+          <circle cx="71" cy="80" r="17" fill="#fffaf0" stroke="#b4893b" stroke-width="3"/>
+          <path d="M71 80V69M71 80l7 3" stroke="#2b1a14" stroke-width="2" stroke-linecap="round"/>
+          <path d="M150 108 L176 46 L196 46" fill="none" stroke="#2b1a14" stroke-width="4" stroke-linecap="round"/>
+          <path d="M196 46 L226 34 L236 58 Z" fill="#b4893b"/>
+          <circle cx="216" cy="80" r="16" fill="none" stroke="#2b1a14" stroke-width="4"/>
+          <path d="M228 92 L246 108" stroke="#2b1a14" stroke-width="6" stroke-linecap="round"/>
+          <path d="M120 104 l30 -2" stroke="#b4893b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M256 106 l26 -20" stroke="#8a6326" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <figcaption>Illustration – wird später durch eigene Fotos ersetzt.</figcaption>
+      </figure>
+      <div class="zitatlos">
+        <p>Arthur Maibach hat das Atelier vor über 20 Jahren in Spiez gegründet. Rund drei Jahre lang arbeitete Martina Englert mit ihm zusammen – Ende 2018 ging er in Pension, und sie übernahm das Atelier.</p>
+        <p>Martina Englert ist gelernte Uhrmacherin, in der DDR geboren und lebt seit 2010 im Berner Oberland. Heute führt sie das Atelier für Pendeluhren als eigenes Unternehmen weiter.</p>
+        <p>Die Jungfrau Zeitung berichtete 2014 über das Atelier: «Die tickende Werkstatt».</p>
+      </div>
+    </div>
+    <dl class="fakten">
+      <dt>Gründung</dt><dd>vor über 20 Jahren in Spiez</dd>
+      <dt>Übernahme</dt><dd>Ende 2018 / Anfang 2019</dd>
+      <dt>Inhaberin</dt><dd>Martina Englert, Uhrmacherin</dd>
+    </dl>
+  </section>
+
+  <section class="abschnitt einblenden" aria-labelledby="t-spiez">
+    <p class="ueberzeile">Eigene Uhr</p>
+    <h2 id="t-spiez">Der SpieZgugger</h2>
+    <div class="spiezgugger">
+      <svg viewBox="0 0 110 150" role="img" aria-label="Zeichnung einer Uhr (kein Abbild des echten Modells)">
+        <path d="M20 60 C20 30 38 10 55 10 C72 10 90 30 90 60 L90 140 L20 140 Z" fill="#7a2633"/>
+        <circle cx="55" cy="58" r="28" fill="#b4893b"/>
+        <circle cx="55" cy="58" r="24" fill="#fffaf0"/>
+        <path d="M55 58V40M55 58l12 6" stroke="#2b1a14" stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="36" y="96" width="38" height="36" rx="5" fill="#2e0d13" stroke="#b4893b" stroke-width="1.5"/>
+        <line x1="55" y1="96" x2="55" y2="120" stroke="#dcbd72" stroke-width="1.4"/>
+        <circle cx="55" cy="122" r="5" fill="#dcbd72"/>
+      </svg>
+      <div>
+        <h3>Von Hand gefertigt</h3>
+        <p>Die eigene Uhr des Ateliers – von Hand gefertigt, nummeriert und signiert.</p>
+        <p><span class="platzhalter">[Platzhalter: Details, Bilder und Verfügbarkeit]</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt einblenden" aria-labelledby="t-stimmen">
+    <p class="ueberzeile">Kundenstimmen</p>
+    <p><span class="platzhalter">[Platzhalter: Kundenstimmen]</span></p>
+  </section>
+</div>
+
+<section class="kontakt" id="kontakt" aria-labelledby="t-kontakt">
+  <div class="wrap">
+    <p class="ueberzeile">Kontakt</p>
+    <h2 id="t-kontakt">Rufen Sie an, bevor Sie vorbeikommen.</h2>
+    <p>Reparaturen nur nach telefonischer Absprache – so nimmt sich Frau Englert Zeit für Ihre Uhr.</p>
+    <div class="knoepfe">
+      <a class="knopf voll" href="tel:+41336546053">033 654 60 53 anrufen</a>
+      <a class="knopf rand" href="mailto:info@art-uhr.ch?subject=Anfrage%20Pendeluhr">E-Mail: info@art-uhr.ch</a>
+    </div>
+    <div class="kontakt-liste">
+      <div><h3>Adresse</h3><p>Art-Uhr, Martina Englert<br>Berret 814, 3766 Boltigen<br><span class="platzhalter">[Adresse bitte bestätigen]</span></p></div>
+      <div><h3>Öffnungszeiten</h3><p>Montag bis Freitag zu den üblichen Geschäftszeiten <span class="platzhalter">[genaue Zeiten]</span><br>Reparaturen nur nach telefonischer Absprache.</p></div>
+      <div><h3>Telefon &amp; E-Mail</h3><p><a href="tel:+41336546053">033 654 60 53</a><br><a href="mailto:info@art-uhr.ch">info@art-uhr.ch</a></p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap fuss">
+  <p><strong>Art - Uhr</strong>, Atelier für Pendeluhren · Einzelunternehmen Martina Ines Englert · UID CHE-496.160.813</p>
+  <p>Illustrationen gezeichnet – werden später durch eigene Fotos ersetzt.</p>
+  <p>Entwurf / Demo von Max Rathsack – keine offizielle Webseite von Art-Uhr.</p>
+</footer>
+
+<script>
+(function(){
+  var NS="http://www.w3.org/2000/svg";
+  // Zifferblatt zeichnen
+  var striche=document.getElementById('striche'), ziffern=document.getElementById('ziffern');
+  var rom=['XII','I','II','III','IIII','V','VI','VII','VIII','IX','X','XI'];
+  for(var i=0;i<60;i++){
+    var a=i*6*Math.PI/180, r1=106, r2=(i%5===0)?96:101;
+    var l=document.createElementNS(NS,'line');
+    l.setAttribute('x1',160+r1*Math.sin(a));l.setAttribute('y1',168-r1*Math.cos(a));
+    l.setAttribute('x2',160+r2*Math.sin(a));l.setAttribute('y2',168-r2*Math.cos(a));
+    if(i%5===0)l.setAttribute('stroke-width','2');
+    striche.appendChild(l);
+  }
+  for(var h=0;h<12;h++){
+    var b=h*30*Math.PI/180, t=document.createElementNS(NS,'text');
+    t.setAttribute('x',(160+82*Math.sin(b)).toFixed(1));
+    t.setAttribute('y',(168-82*Math.cos(b)+6).toFixed(1));
+    t.textContent=rom[h];ziffern.appendChild(t);
+  }
+
+  var STUFE=180, MAX=STUFE*5, total=0, voll=false, tickTimer=null, laufMin=0;
+  var svg=document.getElementById('uhr'), schl=document.getElementById('schluessel');
+  var minZ=document.getElementById('min'), stdZ=document.getElementById('std');
+  var fuell=document.getElementById('fuellung'), proz=document.getElementById('prozent');
+  var items=document.querySelectorAll('#ablauf li'), fertig=document.getElementById('fertig');
+  var buehne=document.getElementById('buehne'), finger=document.getElementById('fingerzeig');
+  var abk=document.getElementById('abkuerzung');
+
+  function zeichnen(){
+    schl.setAttribute('transform','translate(215 200) scale(.84) rotate('+total.toFixed(1)+')');
+    var m=120+total*0.8+laufMin, s=250+(total*0.8+laufMin)/12;
+    minZ.setAttribute('transform','rotate('+m.toFixed(2)+' 160 168)');
+    stdZ.setAttribute('transform','rotate('+s.toFixed(2)+' 160 168)');
+    var p=Math.round(total/MAX*100);
+    fuell.style.width=p+'%';proz.textContent=p+' %';
+    var n=Math.floor(total/STUFE+1e-6);
+    for(var i=0;i<items.length;i++)items[i].classList.toggle('da',i<n);
+    if(total>0)finger.classList.add('weg');
+    if(total>=MAX&&!voll)fertigMachen();
+  }
+  function fertigMachen(){
+    voll=true;buehne.classList.add('laeuft');fertig.classList.add('da');abk.style.display='none';
+    if(!document.documentElement.classList.contains('pdf')){
+      tickTimer=setInterval(function(){laufMin+=1;zeichnen();},1000);
+    }
+  }
+  function zuruecksetzen(){
+    clearInterval(tickTimer);voll=false;total=0;laufMin=0;
+    buehne.classList.remove('laeuft');fertig.classList.remove('da');abk.style.display='';
+    finger.classList.remove('weg');zeichnen();
+    document.getElementById('t-auf').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function setzen(v){total=Math.max(0,Math.min(MAX,v));zeichnen();}
+  var anim=null;
+  function viertel(){
+    if(voll)return;
+    var start=total, ziel=Math.min(MAX,start+90), t0=null;
+    if(anim)cancelAnimationFrame(anim);
+    function schritt(ts){
+      if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/260);k=1-Math.pow(1-k,3);
+      setzen(start+(ziel-start)*k);if(k<1)anim=requestAnimationFrame(schritt);
+    }
+    anim=requestAnimationFrame(schritt);
+  }
+
+  // Ziehen im Kreis um das Aufzugsloch
+  var aktiv=false, letzter=0, startX=0, startY=0, startT=0, bewegt=0;
+  function mitte(){
+    var r=svg.getBoundingClientRect();
+    return {x:r.left+r.width*215/320, y:r.top+r.height*200/420};
+  }
+  function winkel(e){var m=mitte();return Math.atan2(e.clientY-m.y,e.clientX-m.x)*180/Math.PI;}
+  svg.addEventListener('pointerdown',function(e){
+    if(voll)return;aktiv=true;letzter=winkel(e);startX=e.clientX;startY=e.clientY;startT=Date.now();bewegt=0;
+    try{svg.setPointerCapture(e.pointerId);}catch(_){}
+    e.preventDefault();
+  });
+  svg.addEventListener('pointermove',function(e){
+    if(!aktiv)return;
+    var w=winkel(e), d=w-letzter;
+    if(d>180)d-=360;if(d<-180)d+=360;
+    letzter=w;bewegt=Math.max(bewegt,Math.hypot(e.clientX-startX,e.clientY-startY));
+    if(d>0&&d<90)setzen(total+d); // Ratsche: nur im Uhrzeigersinn
+  });
+  function ende(e){
+    if(!aktiv)return;aktiv=false;
+    if(bewegt<8&&Date.now()-startT<500)viertel();
+  }
+  svg.addEventListener('pointerup',ende);svg.addEventListener('pointercancel',function(){aktiv=false;});
+  var knopf=document.getElementById('tippen');
+  knopf.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();viertel();}});
+  knopf.addEventListener('click',function(e){if(e.detail===0)viertel();}); // Tastatur (Enter/Leertaste)
+  knopf.style.pointerEvents='none'; // Zeiger-Ereignisse gehen an das SVG, Tastatur an den Knopf
+  document.getElementById('ganz').addEventListener('click',function(){setzen(MAX);});
+  document.getElementById('nochmal').addEventListener('click',zuruecksetzen);
+
+  // Scroll-Einblendung
+  var els=document.querySelectorAll('.einblenden');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('sichtbar');io.unobserve(x.target);}});},{threshold:.12});
+    els.forEach(function(el){io.observe(el);});
+  }else els.forEach(function(el){el.classList.add('sichtbar');});
+
+  // PDF-Zustand
+  function pdfZustand(){
+    if(!document.documentElement.classList.contains('pdf'))return;
+    clearInterval(tickTimer);total=MAX;laufMin=0;zeichnen();
+    buehne.classList.add('laeuft');fertig.classList.add('da');abk.style.display='none';
+    els.forEach(function(el){el.classList.add('sichtbar');});
+  }
+  new MutationObserver(pdfZustand).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+  zeichnen();pdfZustand();
+})();
+</script>
+</body>
+</html>
