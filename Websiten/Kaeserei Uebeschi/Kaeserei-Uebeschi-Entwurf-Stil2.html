@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raclette-Abend – Käserei Uebeschi</title>
+<meta name="description" content="Entwurf: Raclette-, Fondue- und Apéro-Service der Käserei Uebeschi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tief:#081022; --nacht:#0E1830; --nacht2:#16233F; --nacht3:#22335A;
+  --glut:#F0742A; --glut-hell:#FF9F55; --kaese:#F6C651; --kaese-hell:#FFE08A;
+  --creme:#F4EAD7; --grau:#A8B6D2; --linie:rgba(244,234,215,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--nacht);color:var(--creme);font:400 16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:normal}
+a{color:inherit}
+.demo{background:var(--kaese);color:var(--tief);font-size:12.5px;font-weight:600;line-height:1.4;text-align:center;padding:8px 16px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.kopf{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:10px}
+.marke{font-family:"DM Serif Display",serif;font-size:21px;line-height:1.05;text-decoration:none}
+.marke small{display:block;font-family:Manrope;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--glut-hell);margin-top:3px}
+.kopf .tel{background:var(--glut);color:#1B0E05;font-weight:800;font-size:14px;padding:9px 15px;border-radius:99px;text-decoration:none;white-space:nowrap}
+
+.hero{background:linear-gradient(180deg,var(--tief) 0%,var(--nacht) 70%);padding-bottom:10px}
+.hero h1{font-size:clamp(42px,12vw,92px);letter-spacing:-.01em;margin-top:6px}
+.hero h1 em{color:var(--kaese);font-style:italic}
+.hero .lead{font-size:17.5px;margin-top:14px;color:#DCD3C2;max-width:32em}
+.hero-bild{margin:10px -20px 0}
+@media (min-width:760px){.hero-bild{max-width:720px;margin:10px auto 0}}
+.hero-bild svg{display:block;width:100%;height:auto}
+.knoepfe{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:14px;font-weight:800;text-decoration:none;font-size:16px;border:0;cursor:pointer;font-family:Manrope}
+.btn.glut{background:var(--glut);color:#1B0E05}
+.btn.rand{border:2px solid var(--creme);color:var(--creme);background:transparent}
+
+section{padding:70px 0 0}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--glut-hell);font-weight:800;margin-bottom:10px}
+.titel{font-size:clamp(34px,9.4vw,62px);margin-bottom:14px}
+.titel em{color:var(--kaese);font-style:italic}
+.text-mute{color:#CFC7B6}
+
+/* Fest-Tisch */
+.tisch-box{background:var(--nacht2);border:1px solid var(--linie);border-radius:26px;padding:20px 16px 18px;margin-top:20px}
+.regler-kopf{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.regler-kopf label{font-weight:800;font-size:15px}
+.gaeste{font-family:"DM Serif Display";font-size:46px;line-height:1;color:var(--kaese)}
+.gaeste small{font-family:Manrope;font-size:15px;color:var(--creme);margin-left:4px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;margin-top:6px;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--glut) var(--p,36%),var(--nacht3) var(--p,36%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--kaese);border:4px solid var(--tief);margin-top:-11px;box-shadow:0 0 0 2px var(--kaese)}
+input[type=range]::-moz-range-track{height:8px;border-radius:9px;background:var(--nacht3)}
+input[type=range]::-moz-range-progress{height:8px;border-radius:9px;background:var(--glut)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--kaese);border:4px solid var(--tief)}
+.skala{display:flex;justify-content:space-between;font-size:12px;color:var(--grau)}
+.arten{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 6px;border:0}
+.arten legend{font-weight:800;font-size:15px;margin-bottom:8px}
+.art{position:relative}
+.art input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.art span{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px 9px;border-radius:16px;border:2px solid var(--nacht3);font-weight:800;font-size:14px;transition:.2s}
+.art svg{width:44px;height:34px}
+.art input:checked+span{border-color:var(--kaese);background:rgba(246,198,81,.12);color:var(--kaese)}
+.art input:focus-visible+span{outline:3px solid var(--glut-hell);outline-offset:2px}
+.tisch-svg{display:block;width:100%;height:auto;margin-top:10px}
+.pop{transform-box:fill-box;transform-origin:50% 100%;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
+.tisch-zeile{font-family:"DM Serif Display";font-size:24px;line-height:1.2;margin-top:6px}
+.hinweis{font-size:13.5px;color:var(--grau);margin-top:6px}
+.anfrage{width:100%;margin-top:16px;font-size:17px;padding:17px 16px}
+
+/* Öfen */
+.ofen-wahl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--tief);padding:6px;border-radius:16px;margin-top:20px}
+.ofen-wahl button{background:transparent;border:0;color:var(--creme);font:800 14px Manrope;padding:12px 4px;border-radius:11px;cursor:pointer;line-height:1.2}
+.ofen-wahl button[aria-selected=true]{background:var(--glut);color:#1B0E05}
+.ofen-buehne{background:radial-gradient(ellipse at 50% 30%,#2A2A45 0%,var(--nacht2) 70%);border-radius:24px;margin-top:12px;border:1px solid var(--linie);overflow:hidden}
+.ofen-buehne svg{display:block;width:100%;height:auto}
+.ofen{display:none}.ofen.an{display:inline}
+.ofen-text{margin-top:14px}
+.ofen-text h3{font-size:30px;color:var(--kaese)}
+.gluehen{animation:gluehen 1.6s ease-in-out infinite alternate}
+@keyframes gluehen{from{opacity:.55}to{opacity:1}}
+.tropf{transform-box:fill-box;transform-origin:50% 0;animation:tropf 3.2s ease-in infinite}
+.tropf.b{animation-delay:1.1s}.tropf.c{animation-delay:2.1s}
+@keyframes tropf{0%{transform:scaleY(0)}55%{transform:scaleY(1)}85%{transform:scaleY(1.05);opacity:1}100%{transform:scaleY(1.05);opacity:0}}
+.blase{transform-box:fill-box;transform-origin:center;animation:blase 2s ease-in-out infinite}
+.blase:nth-child(2n){animation-delay:.7s}.blase:nth-child(3n){animation-delay:1.3s}
+@keyframes blase{0%,100%{transform:scale(.4);opacity:.3}50%{transform:scale(1);opacity:.9}}
+.welle{animation:welle 2.4s ease-in-out infinite}
+@keyframes welle{0%{opacity:0;transform:translateY(8px)}50%{opacity:.6}100%{opacity:0;transform:translateY(-10px)}}
+.schmelz{animation:schmelz 3.2s ease-in-out infinite alternate}
+@keyframes schmelz{from{fill:#F6C651}to{fill:#FFE38F}}
+
+/* Leistungen */
+.liste{display:grid;gap:12px;margin-top:20px}
+.posten{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start;padding:18px;border-radius:20px;background:var(--nacht2);border:1px solid var(--linie)}
+.posten h3{font-size:24px;color:var(--kaese);margin-bottom:4px}
+.posten p,.posten li{color:#D9D0BF}
+.posten ul{list-style:none}
+.posten li::before{content:"– ";color:var(--glut-hell)}
+
+/* Hochzeit */
+.hochzeit{margin-top:70px;background:linear-gradient(170deg,#2B1B2E 0%,#3A2030 45%,var(--nacht) 100%);padding:60px 0 50px}
+.hochzeit .titel em{color:#FFC9A3}
+.platte-liste{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.platte-liste div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;font-weight:600;font-size:15px}
+.zitat{margin-top:22px;padding:18px;border-left:4px solid var(--glut);background:rgba(0,0,0,.2);border-radius:4px 16px 16px 4px;font-family:"DM Serif Display";font-size:21px;line-height:1.3}
+.zitat small{display:block;font-family:Manrope;font-size:12.5px;color:var(--grau);margin-top:6px}
+
+/* Käserei */
+.kaeserei-grid{display:grid;gap:10px;margin-top:20px}
+.kachel{border-radius:18px;padding:16px;background:var(--nacht2);border:1px solid var(--linie)}
+.kachel b{font-family:"DM Serif Display";font-weight:400;font-size:22px;color:var(--kaese);display:block;line-height:1.15}
+.kachel span{font-size:15px;color:#D9D0BF}
+.platzhalter{margin-top:14px;border:2px dashed var(--glut);border-radius:14px;padding:12px 14px;font-weight:800;color:var(--glut-hell)}
+.zahlen{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--linie);border-radius:20px;overflow:hidden;margin-top:24px}
+.zahlen div{background:var(--nacht);padding:18px 14px}
+.zahlen b{font-family:"DM Serif Display";font-weight:400;font-size:44px;color:var(--glut-hell);line-height:1;display:block}
+.zahlen span{font-size:14px;color:#CFC7B6}
+
+/* Bewertung */
+.bewertung{display:flex;gap:18px;align-items:center;margin-top:14px;padding:22px;border-radius:24px;background:var(--nacht2);border:1px solid var(--linie)}
+.bewertung .note{font-family:"DM Serif Display";font-size:80px;line-height:.85;color:var(--kaese)}
+.stimmen{margin-top:14px;display:grid;gap:10px}
+.stimmen p{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--linie)}
+.stimmen small{display:block;font-size:12.5px;color:var(--grau)}
+
+/* Kontakt */
+.kontakt{margin-top:70px;background:var(--tief);padding:56px 0 34px;border-top:1px solid var(--linie)}
+.gross-knopf{display:flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;font-weight:800;border-radius:18px;padding:20px;margin-top:14px;font-size:21px;text-align:center}
+.gross-knopf.anruf{background:var(--glut);color:#1B0E05;font-size:24px}
+.gross-knopf.mail{background:var(--creme);color:var(--tief)}
+.gross-knopf.mail2{border:2px solid var(--kaese);color:var(--kaese);font-size:17px}
+.adresse{margin-top:24px;line-height:1.7}
+.adresse b{font-family:"DM Serif Display";font-weight:400;font-size:23px;display:block;color:var(--kaese)}
+.fuss{margin-top:28px;padding-top:16px;border-top:1px solid var(--linie);font-size:12.5px;color:var(--grau)}
+
+.zeig{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}
+.zeig.da{opacity:1;transform:none}
+html.pdf .zeig{opacity:1;transform:none;transition:none}
+html.pdf .pop{animation:none}
+html.pdf .tropf{animation:none;transform:none}
+html.pdf .blase,html.pdf .welle,html.pdf .gluehen,html.pdf .schmelz,html.pdf .funkeln{animation:none;opacity:.8}
+
+.funkeln{animation:funkeln 3s ease-in-out infinite}
+@keyframes funkeln{0%,100%{opacity:.25}50%{opacity:1}}
+
+@media (min-width:760px){
+  .liste,.kaeserei-grid{grid-template-columns:1fr 1fr}
+  .zahlen{grid-template-columns:repeat(4,1fr)}
+  .tisch-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:24px;align-items:center}
+  .kontakt .wrap{max-width:640px}
+  .platte-liste{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="demo">Entwurf / Demo von Max Rathsack – keine offizielle Webseite von Stefan Keusen Käserei Uebeschi</div>
+
+<div class="hero">
+  <div class="wrap">
+    <header class="kopf">
+      <a class="marke" href="#">Käserei Uebeschi<small>Raclette · Fondue · Apéro</small></a>
+      <a class="tel" href="tel:0333451542">Anrufen</a>
+    </header>
+    <h1>Raclette-Abend? <em>Wir bringen den Käse.</em></h1>
+    <p class="lead">Und die Kartoffeln, die Beilagen und auf Wunsch den Ofen. Raclette-, Fondue- und Apéro-Service von Stefan Keusen aus der Käserei in Uebeschi.</p>
+    <div class="knoepfe">
+      <a class="btn glut" href="#tisch">Fest-Tisch decken</a>
+      <a class="btn rand" href="#hochzeit">Hochzeitsapéro</a>
+    </div>
+    <div class="hero-bild">
+      <svg viewBox="0 0 430 330" role="img" aria-label="Nacht über dem Stockhorn, im Vordergrund schmilzt Raclette-Käse unter dem Ofen auf einen Teller">
+        <defs>
+          <radialGradient id="hGlow" cx=".62" cy=".55" r=".5"><stop offset="0" stop-color="#F0742A" stop-opacity=".55"/><stop offset="1" stop-color="#F0742A" stop-opacity="0"/></radialGradient>
+          <linearGradient id="hKaese" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE38F"/><stop offset="1" stop-color="#F2B33C"/></linearGradient>
+        </defs>
+        <!-- Sterne -->
+        <g fill="#F4EAD7">
+          <circle cx="30" cy="22" r="1.3" class="funkeln"/><circle cx="88" cy="48" r="1"/><circle cx="140" cy="16" r="1.5" class="funkeln" style="animation-delay:1s"/><circle cx="196" cy="40" r="1"/><circle cx="250" cy="12" r="1.2"/><circle cx="300" cy="54" r="1" class="funkeln" style="animation-delay:2s"/><circle cx="376" cy="26" r="1.4"/><circle cx="410" cy="62" r="1"/><circle cx="60" cy="86" r="1"/><circle cx="226" cy="78" r="1.1" class="funkeln"/>
+        </g>
+        <!-- Mond -->
+        <path d="M352 40 a20 20 0 1 0 22 26 a16 16 0 1 1 -22 -26z" fill="#FFE8B0"/>
+        <!-- Berge: Stockhorn-Kette -->
+        <path d="M0 160 L40 132 L70 140 L120 96 L150 112 L178 74 L196 70 L214 92 L250 118 L300 104 L350 126 L400 112 L430 124 V200 H0Z" fill="#1C2B4D"/>
+        <path d="M178 74 L196 70 L206 82 L194 84 L186 80Z" fill="#C9D4EA" opacity=".8"/>
+        <path d="M0 176 L60 158 L110 166 L170 150 L240 164 L310 150 L370 160 L430 152 V210 H0Z" fill="#15223F"/>
+        <!-- See -->
+        <path d="M0 196 H430 V214 H0Z" fill="#0B1428"/>
+        <path d="M40 202 h40 M120 206 h60 M230 203 h30 M300 208 h50" stroke="#FFE8B0" stroke-width="1.2" opacity=".35"/>
+        <!-- kleines Haus -->
+        <g transform="translate(60 172)"><path d="M0 18 L16 4 L32 18 V30 H0Z" fill="#0B1428"/><rect x="10" y="18" width="7" height="6" fill="#FFB357"/></g>
+        <!-- Tisch -->
+        <path d="M-10 250 L440 236 V330 H-10Z" fill="#2B1A12"/>
+        <path d="M-10 250 L440 236" stroke="#5A3A24" stroke-width="3"/>
+        <ellipse cx="270" cy="200" rx="190" ry="110" fill="url(#hGlow)"/>
+        <!-- Ofen: Heizbalken -->
+        <rect x="190" y="132" width="230" height="22" rx="7" fill="#2F2F3D" stroke="#0A0A12" stroke-width="2"/>
+        <rect x="200" y="152" width="210" height="6" rx="3" fill="#FF6A1A" class="gluehen"/>
+        <path d="M410 150 V250" stroke="#2F2F3D" stroke-width="8"/>
+        <path d="M230 168 q6 -6 0 -12 M290 172 q6 -6 0 -12 M350 168 q6 -6 0 -12" stroke="#FF9F55" stroke-width="2" fill="none" class="welle"/>
+        <!-- halber Laib (Schnittfläche nach oben) -->
+        <g transform="translate(320 196)">
+          <path d="M-96 0 A96 30 0 0 0 96 0 V22 A96 30 0 0 1 -96 22Z" fill="#C88A3A" stroke="#1B0E05" stroke-width="2"/>
+          <path d="M-96 0 A96 30 0 0 0 96 0Z" fill="url(#hKaese)" stroke="#1B0E05" stroke-width="2"/>
+          <path class="schmelz" d="M-84 2 A84 22 0 0 0 84 2 C50 6 20 2 0 6 C-26 2 -56 6 -84 2Z" fill="#F6C651"/>
+          <path d="M-60 34 V58 M60 34 V58" stroke="#4C5266" stroke-width="6"/>
+        </g>
+        <!-- herunterfliessender Käse -->
+        <path d="M236 210 C226 224 220 236 222 250 C224 262 232 270 238 276 C246 280 252 274 248 266 C240 254 246 236 256 222Z" fill="#F7C64F" stroke="#C9902B" stroke-width="1.2"/>
+        <path class="tropf" d="M240 276 c-3 6 -3 12 0 16 c3 -4 3 -10 0 -16z" fill="#F7C64F"/>
+        <!-- Teller -->
+        <ellipse cx="190" cy="288" rx="92" ry="24" fill="#E9E2D3" stroke="#1B0E05" stroke-width="2"/>
+        <ellipse cx="190" cy="286" rx="66" ry="15" fill="#F6F1E6"/>
+        <ellipse cx="150" cy="282" rx="16" ry="11" fill="#D8B05E" stroke="#8A6226" stroke-width="1.5"/>
+        <ellipse cx="172" cy="290" rx="14" ry="10" fill="#E2BC6A" stroke="#8A6226" stroke-width="1.5"/>
+        <path d="M196 278 C210 270 236 274 240 286 C232 296 206 296 196 290Z" fill="#F6C651" stroke="#C9902B" stroke-width="1.2"/>
+        <path d="M120 290 l10 -4 M126 296 l8 -6" stroke="#5E8C3A" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="244" cy="296" r="5" fill="#E7EDC8" stroke="#7A8B3A" stroke-width="1.5"/>
+        <circle cx="236" cy="300" r="4" fill="#E7EDC8" stroke="#7A8B3A" stroke-width="1.5"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section id="tisch" class="zeig">
+    <p class="eyebrow">Fest-Tisch decken</p>
+    <h2 class="titel">Wie gross wird <em>Ihr Fest?</em></h2>
+    <p class="text-mute">Schieben Sie die Gästezahl und wählen Sie, was auf den Tisch soll. Der Tisch deckt sich vor Ihren Augen – Ihre Anfrage schicken Sie danach mit einem Tipp per E-Mail.</p>
+    <div class="tisch-box">
+      <div class="regler-kopf">
+        <label for="gaeste">Anzahl Gäste</label>
+        <div class="gaeste"><span id="gZahl">60</span><small>Gäste</small></div>
+      </div>
+      <input type="range" id="gaeste" min="10" max="150" step="5" value="60" aria-valuetext="60 Gäste">
+      <div class="skala"><span>10</span><span>80</span><span>150</span></div>
+      <fieldset class="arten">
+        <legend>Was soll auf den Tisch?</legend>
+        <label class="art"><input type="radio" name="art" value="Raclette" checked><span>
+          <svg viewBox="0 0 44 34" aria-hidden="true"><rect x="4" y="3" width="36" height="7" rx="3" fill="#F0742A"/><path d="M8 24 A14 6 0 0 1 36 24Z" fill="#F6C651"/><path d="M14 24 c0 4 2 6 2 8" stroke="#F6C651" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Raclette</span></label>
+        <label class="art"><input type="radio" name="art" value="Fondue"><span>
+          <svg viewBox="0 0 44 34" aria-hidden="true"><path d="M8 12 H36 C36 22 31 27 22 27 C13 27 8 22 8 12Z" fill="#C8372B"/><ellipse cx="22" cy="12" rx="14" ry="3.5" fill="#F6C651"/><path d="M26 0 L21 12" stroke="#F4EAD7" stroke-width="2"/><path d="M18 33 q4 -6 8 0" fill="#3C8CFF"/></svg>Fondue</span></label>
+        <label class="art"><input type="radio" name="art" value="Apéro"><span>
+          <svg viewBox="0 0 44 34" aria-hidden="true"><ellipse cx="22" cy="24" rx="19" ry="7" fill="#F4EAD7"/><path d="M10 22 l7 -5 v6Z M20 20 h8 v4 h-8Z" fill="#F6C651"/><circle cx="33" cy="22" r="3" fill="#E0707A"/><path d="M28 4 V18" stroke="#F4EAD7" stroke-width="1.5"/><circle cx="28" cy="6" r="2.5" fill="#F0742A"/></svg>Apéro</span></label>
+      </fieldset>
+      <svg class="tisch-svg" id="tischSvg" viewBox="0 0 430 300" role="img" aria-label="Gezeichneter Fest-Tisch, der sich je nach Gästezahl und Auswahl füllt">
+        <defs>
+          <linearGradient id="gTuch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8DCC4"/><stop offset="1" stop-color="#F6EEDD"/></linearGradient>
+          <g id="tTeller"><ellipse rx="15" ry="5.6" fill="#FBF8F1" stroke="#7A6A55" stroke-width="1"/><ellipse rx="9.5" ry="3.3" fill="#EFE8DA"/></g>
+          <g id="tGlas"><path d="M-3 -16 h6 l-1 9 h-4z" fill="#BFD7F2" opacity=".85" stroke="#6C7FA0" stroke-width=".8"/><path d="M0 -7 v6 M-3 0 h6" stroke="#6C7FA0" stroke-width="1"/></g>
+          <g id="tKopf"><path d="M-13 0 C-13 -12 -8 -16 0 -16 C8 -16 13 -12 13 0Z" fill="#2B3E68"/><circle cy="-23" r="8" fill="#2B3E68"/></g>
+          <g id="tOfen">
+            <path d="M-26 -30 V0 M26 -30 V0" stroke="#3A3A4A" stroke-width="3"/>
+            <rect x="-30" y="-36" width="60" height="9" rx="3" fill="#3A3A4A"/>
+            <rect x="-26" y="-28" width="52" height="3" rx="1.5" fill="#FF6A1A"/>
+            <path d="M-20 -8 H20 V-2 L-20 0Z" fill="#C88A3A"/><path d="M-20 -10 H20 V-7 H-20Z" fill="#FFE08A"/>
+            <path d="M-20 -8 c-4 2 -5 6 -4 10" stroke="#F6C651" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </g>
+          <g id="tKartoffeln"><ellipse rx="16" ry="6" fill="#8A5A2B"/><ellipse cx="-6" cy="-3" rx="6" ry="4.5" fill="#D8B05E"/><ellipse cx="5" cy="-3" rx="6" ry="4.5" fill="#E2BC6A"/><ellipse cy="-6" rx="5.5" ry="4" fill="#D8B05E"/></g>
+          <g id="tCaquelon">
+            <path d="M-10 0 L-14 12 M10 0 L14 12" stroke="#3A3A4A" stroke-width="2.5"/>
+            <path d="M-4 10 q4 -10 8 0z" fill="#3C8CFF"/><path d="M-2 10 q2 -5 4 0z" fill="#BFE0FF"/>
+            <path d="M-20 -14 H20 C20 -2 12 4 0 4 C-12 4 -20 -2 -20 -14Z" fill="#C8372B" stroke="#6E1A12" stroke-width="1.2"/>
+            <ellipse cy="-14" rx="20" ry="5" fill="#F6C651" stroke="#6E1A12" stroke-width="1.2"/>
+            <path d="M20 -10 H32" stroke="#6E1A12" stroke-width="3" stroke-linecap="round"/>
+            <path d="M6 -34 L2 -14 M-6 -32 L-2 -14" stroke="#B9C3D6" stroke-width="1.5"/>
+          </g>
+          <g id="tBrot"><path d="M-18 0 C-18 -10 18 -10 18 0 Z" fill="#8A5A2B"/><path d="M-12 -4 l4 -6 l4 6z M-2 -5 l4 -6 l4 6z M8 -4 l3 -5 l3 5z" fill="#E6B873"/></g>
+          <g id="tKaesePlatte"><ellipse rx="26" ry="8" fill="#5A3A24"/><path d="M-18 -2 l10 -8 v9z M-6 -3 l10 -7 v8z M6 -2 h10 v-6 h-10z" fill="#F6C651" stroke="#C9902B" stroke-width=".8"/><circle cx="-14" cy="3" r="1.8" fill="#9B2B55"/><circle cx="-10" cy="4" r="1.8" fill="#9B2B55"/></g>
+          <g id="tFleischPlatte"><ellipse rx="26" ry="8" fill="#ECE4D6" stroke="#7A6A55" stroke-width=".8"/><circle cx="-14" cy="-1" r="5" fill="#C9545E"/><circle cx="-4" cy="-2" r="5" fill="#B8434E"/><circle cx="6" cy="-1" r="5" fill="#C9545E"/><circle cx="15" cy="0" r="4.5" fill="#A63B46"/><path d="M-18 -1 a4 4 0 0 1 8 0 M-8 -2 a4 4 0 0 1 8 0" stroke="#F0B8B8" stroke-width="1" fill="none"/></g>
+          <g id="tMelone"><path d="M-20 0 A20 9 0 0 0 20 0Z" fill="#4C8A3A"/><path d="M-17 0 A17 7 0 0 0 17 0Z" fill="#F58C5A"/><path d="M-8 2 l1 1 M0 3 l1 1 M8 2 l1 1" stroke="#3A1A10" stroke-width="1.2"/></g>
+          <g id="tDips"><ellipse cx="-11" rx="9" ry="4" fill="#ECE4D6"/><ellipse cx="-11" cy="-1" rx="6" ry="2.4" fill="#D9E9C7"/><ellipse cx="10" rx="9" ry="4" fill="#ECE4D6"/><ellipse cx="10" cy="-1" rx="6" ry="2.4" fill="#E86A3A"/></g>
+          <g id="tSpiessli"><ellipse rx="18" ry="6" fill="#ECE4D6"/><path d="M-10 -2 V-20 M0 -2 V-22 M10 -2 V-20" stroke="#B98A55" stroke-width="1.2"/><circle cx="-10" cy="-10" r="3" fill="#F6C651"/><circle cx="-10" cy="-15" r="2.6" fill="#C8372B"/><circle cx="0" cy="-12" r="3" fill="#F6C651"/><circle cx="0" cy="-17" r="2.6" fill="#5E8C3A"/><circle cx="10" cy="-10" r="3" fill="#F6C651"/><circle cx="10" cy="-15" r="2.6" fill="#C8372B"/></g>
+        </defs>
+        <!-- Boden + Raum -->
+        <rect x="0" y="0" width="430" height="300" fill="#121D38" rx="14"/>
+        <path d="M0 250 H430 V300 H0Z" fill="#0E1730"/>
+        <g id="koepfe"></g>
+        <!-- Tischplatte -->
+        <path d="M74 86 H356 L418 230 H12Z" fill="url(#gTuch)" stroke="#2A1F18" stroke-width="2"/>
+        <path d="M12 230 H418 V246 H12Z" fill="#CDBFA6" stroke="#2A1F18" stroke-width="2"/>
+        <path d="M30 246 V284 M400 246 V284 M70 246 V272 M360 246 V272" stroke="#4A3626" stroke-width="7" stroke-linecap="round"/>
+        <path d="M150 86 L120 230 M280 86 L310 230" stroke="#F0742A" stroke-width="0" />
+        <path d="M188 86 H242 L258 230 H172Z" fill="#F0742A" opacity=".22"/>
+        <g id="belag"></g>
+      </svg>
+      <p class="tisch-zeile" id="tischZeile">Raclette für rund 60 Gäste</p>
+      <p class="hinweis">Bild zur Einstimmung – Mengen, Ablauf und Ofen besprechen wir gerne persönlich mit Ihnen.</p>
+      <a class="btn glut anfrage" id="anfrage" href="mailto:kaesereiuebeschi@gmx.ch">Anfrage per E-Mail</a>
+    </div>
+  </section>
+
+  <section id="oefen" class="zeig">
+    <p class="eyebrow">Raclette-Öfen zur Miete</p>
+    <h2 class="titel">Welcher Ofen <em>darf es sein?</em></h2>
+    <p class="text-mute">Drei Öfen stehen bei uns zur Miete bereit. Tippen Sie, um jeden anzuschauen.</p>
+    <div class="ofen-wahl" role="tablist" aria-label="Ofen wählen">
+      <button role="tab" aria-selected="true" data-o="0">Schlitten&shy;ofen</button>
+      <button role="tab" aria-selected="false" data-o="1">Gas-Turbo</button>
+      <button role="tab" aria-selected="false" data-o="2">Elektro-Turbo</button>
+    </div>
+    <div class="ofen-buehne">
+      <svg viewBox="0 0 400 260" role="img" id="ofenSvg" aria-label="Zeichnung des gewählten Raclette-Ofens mit schmelzendem Käse">
+        <defs>
+          <linearGradient id="oKaese" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE38F"/><stop offset="1" stop-color="#F2B33C"/></linearGradient>
+          <linearGradient id="oMetall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8C93A6"/><stop offset="1" stop-color="#4C5266"/></linearGradient>
+          <g id="oLaib">
+            <!-- halber Laib, Schnittfläche nach oben -->
+            <path d="M-90 0 A90 30 0 0 0 90 0 V20 A90 30 0 0 1 -90 20Z" fill="#C88A3A" stroke="#1B0E05" stroke-width="2"/>
+            <path d="M-90 0 A90 30 0 0 0 90 0Z" fill="url(#oKaese)" stroke="#1B0E05" stroke-width="2"/>
+            <path class="schmelz" d="M-78 2 A78 22 0 0 0 78 2 C50 6 20 2 0 6 C-24 2 -54 6 -78 2Z" fill="#F6C651"/>
+            <g fill="#FFF3C4"><circle class="blase" cx="-40" cy="10" r="3"/><circle class="blase" cx="-6" cy="16" r="2.5"/><circle class="blase" cx="30" cy="12" r="3"/><circle class="blase" cx="56" cy="6" r="2"/><circle class="blase" cx="10" cy="6" r="2"/></g>
+            <path class="tropf" d="M-40 27 c-4 8 -4 20 0 26 c4 -6 4 -18 0 -26z" fill="#F7C64F"/>
+            <path class="tropf b" d="M6 30 c-3 6 -3 16 0 20 c3 -4 3 -14 0 -20z" fill="#F7C64F"/>
+            <path class="tropf c" d="M48 27 c-3 6 -3 14 0 18 c3 -4 3 -12 0 -18z" fill="#F7C64F"/>
+            <path d="M-48 24 C-46 34 -34 34 -32 24 M0 28 C2 34 12 34 12 28" fill="#F6C651"/>
+          </g>
+          <g id="oTeller"><ellipse rx="70" ry="13" fill="#E9E2D3" stroke="#1B0E05" stroke-width="1.5"/><ellipse rx="48" ry="8" fill="#F6F1E6"/><ellipse cx="-22" cy="-2" rx="11" ry="7" fill="#D8B05E" stroke="#8A6226"/><ellipse cx="-6" cy="2" rx="10" ry="6" fill="#E2BC6A" stroke="#8A6226"/><path d="M8 -3 C18 -8 34 -6 36 2 C30 7 14 7 8 3Z" fill="#F6C651" stroke="#C9902B"/></g>
+        </defs>
+        <!-- 0: Schlittenofen -->
+        <g class="ofen an" data-o="0">
+          <rect x="30" y="214" width="340" height="16" rx="4" fill="#6B4424" stroke="#1B0E05" stroke-width="2"/>
+          <path d="M70 70 V214 M330 70 V214" stroke="url(#oMetall)" stroke-width="9" stroke-linecap="round"/>
+          <rect x="60" y="56" width="280" height="28" rx="9" fill="#33333F" stroke="#0A0A12" stroke-width="2"/>
+          <rect x="74" y="84" width="252" height="7" rx="3.5" fill="#FF6A1A" class="gluehen"/>
+          <g stroke="#FF9F55" stroke-width="2" fill="none"><path class="welle" d="M120 112 q6 -6 0 -12 q-6 -6 0 -12"/><path class="welle" style="animation-delay:.8s" d="M200 114 q6 -6 0 -12 q-6 -6 0 -12"/><path class="welle" style="animation-delay:1.6s" d="M280 112 q6 -6 0 -12 q-6 -6 0 -12"/></g>
+          <!-- Schlitten -->
+          <path d="M96 196 C84 196 82 176 96 176 H304 C318 176 316 196 304 196Z" fill="none" stroke="url(#oMetall)" stroke-width="6"/>
+          <path d="M110 196 V214 M290 196 V214" stroke="#4C5266" stroke-width="6"/>
+          <use href="#oLaib" transform="translate(200 140)"/>
+          <path d="M310 186 H360" stroke="#6B4424" stroke-width="8" stroke-linecap="round"/>
+        </g>
+        <!-- 1: Gas-Turbo -->
+        <g class="ofen" data-o="1">
+          <rect x="40" y="214" width="250" height="14" rx="4" fill="#3A3A4A" stroke="#0A0A12" stroke-width="2"/>
+          <path d="M270 214 V84" stroke="#6A7186" stroke-width="12"/>
+          <path d="M70 92 Q190 40 300 92 V104 H70Z" fill="#B8432A" stroke="#1B0E05" stroke-width="2"/>
+          <path d="M84 96 Q190 56 288 96" stroke="#E06A45" stroke-width="3" fill="none"/>
+          <g class="gluehen" fill="#3C8CFF">
+            <path d="M100 104 q5 12 10 0z"/><path d="M130 104 q5 12 10 0z"/><path d="M160 104 q5 12 10 0z"/><path d="M190 104 q5 12 10 0z"/><path d="M220 104 q5 12 10 0z"/><path d="M250 104 q5 12 10 0z"/>
+          </g>
+          <g fill="#BFE0FF"><path d="M103 104 q2 6 4 0z"/><path d="M163 104 q2 6 4 0z"/><path d="M223 104 q2 6 4 0z"/></g>
+          <use href="#oLaib" transform="translate(170 152) scale(.88)"/>
+          <path d="M90 196 H250 M100 196 V214 M240 196 V214" stroke="#4C5266" stroke-width="6"/>
+          <!-- Gasflasche -->
+          <rect x="316" y="118" width="54" height="100" rx="20" fill="#4F6FA8" stroke="#1B0E05" stroke-width="2"/>
+          <rect x="332" y="104" width="22" height="16" rx="3" fill="#8C93A6" stroke="#1B0E05" stroke-width="2"/>
+          <path d="M343 104 C343 70 300 70 292 92" stroke="#1B0E05" stroke-width="5" fill="none"/>
+          <path d="M324 150 h38" stroke="#7E9AD0" stroke-width="4"/>
+        </g>
+        <!-- 2: Elektro-Turbo -->
+        <g class="ofen" data-o="2">
+          <rect x="40" y="216" width="300" height="12" rx="4" fill="#3A3A4A" stroke="#0A0A12" stroke-width="2"/>
+          <rect x="290" y="64" width="44" height="152" rx="8" fill="url(#oMetall)" stroke="#1B0E05" stroke-width="2"/>
+          <rect x="70" y="64" width="250" height="34" rx="8" fill="#C9CEDA" stroke="#1B0E05" stroke-width="2"/>
+          <path d="M80 98 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8" stroke="#FF6A1A" stroke-width="3" fill="none" class="gluehen" stroke-linejoin="round"/>
+          <circle cx="312" cy="140" r="10" fill="#2F2F3D" stroke="#1B0E05" stroke-width="2"/><path d="M312 132 V140" stroke="#F4EAD7" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="312" cy="114" r="4" fill="#FF4B3A" class="gluehen"/>
+          <use href="#oLaib" transform="translate(180 150) scale(.92)"/>
+          <path d="M100 196 H260 M110 196 V216 M250 196 V216" stroke="#4C5266" stroke-width="6"/>
+          <!-- Kabel + Stecker -->
+          <path d="M334 200 C360 204 352 236 374 236" stroke="#1B1B24" stroke-width="5" fill="none"/>
+          <rect x="370" y="226" width="22" height="20" rx="4" fill="#F4EAD7" stroke="#1B0E05" stroke-width="2"/>
+          <path d="M392 232 h6 M392 240 h6 M392 236 h4" stroke="#1B0E05" stroke-width="2"/>
+        </g>
+              </svg>
+    </div>
+    <div class="ofen-text" aria-live="polite">
+      <h3 id="ofenTitel">Schlittenofen</h3>
+      <p class="text-mute" id="ofenText">Der Klassiker: Der halbe Laib liegt im Schlitten, die Hitze kommt von oben. Ist der Käse geschmolzen, wird er direkt auf den Teller gestrichen.</p>
+    </div>
+  </section>
+
+  <section id="leistungen" class="zeig">
+    <p class="eyebrow">Partyservice</p>
+    <h2 class="titel">Alles für <em>einen langen Abend</em></h2>
+    <div class="liste">
+      <div class="posten">
+        <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#16233F" stroke="#F0742A" stroke-width="2"/><rect x="12" y="15" width="32" height="6" rx="2" fill="#F0742A"/><path d="M14 36 A14 6 0 0 1 42 36Z" fill="#F6C651"/><path d="M20 36 c0 4 2 6 2 8" stroke="#F6C651" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        <div><h3>Raclette-Service</h3><p>Wir kommen zu Ihnen – mit Käse, Kartoffeln und Beilagen.</p></div>
+      </div>
+      <div class="posten">
+        <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#16233F" stroke="#F0742A" stroke-width="2"/><path d="M16 14 V42 M40 14 V42" stroke="#A8B6D2" stroke-width="3"/><rect x="13" y="12" width="30" height="6" rx="2" fill="#A8B6D2"/><path d="M18 34 A10 5 0 0 1 38 34Z" fill="#F6C651"/></svg>
+        <div><h3>Raclette-Öfen mieten</h3><ul><li>Schlittenofen</li><li>Gas-Turbo</li><li>Elektro-Turbo</li></ul></div>
+      </div>
+      <div class="posten">
+        <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#16233F" stroke="#F0742A" stroke-width="2"/><path d="M14 24 H42 C42 34 36 38 28 38 C20 38 14 34 14 24Z" fill="#C8372B"/><ellipse cx="28" cy="24" rx="14" ry="3.5" fill="#F6C651"/><path d="M32 10 L27 24" stroke="#F4EAD7" stroke-width="2"/><path d="M24 46 q4 -6 8 0" fill="#3C8CFF"/></svg>
+        <div><h3>Fondue</h3><ul><li>Caquelons mit unserer hauseigenen Fondue-Mischung</li><li>4 Fondue-Tische zur Miete</li></ul></div>
+      </div>
+      <div class="posten">
+        <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#16233F" stroke="#F0742A" stroke-width="2"/><ellipse cx="28" cy="34" rx="17" ry="6" fill="#F4EAD7"/><path d="M17 32 l6 -4 v5Z M26 30 h7 v3 h-7Z" fill="#F6C651"/><circle cx="37" cy="32" r="2.5" fill="#E0707A"/><path d="M33 14 V28" stroke="#F4EAD7" stroke-width="1.5"/><circle cx="33" cy="16" r="2.5" fill="#F0742A"/></svg>
+        <div><h3>Apéro-Service</h3><p>Käse- und Fleischplatten, Backwaren, Melonen, Dips, Spiessli und eine Getränkekarte – rund 1000 Platten verlassen jedes Jahr unsere Käserei.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="hochzeit zeig" id="hochzeit">
+  <div class="wrap">
+    <p class="eyebrow" style="color:#FFC9A3">Im Sommer</p>
+    <h2 class="titel">Der Hochzeitsapéro <em>aus der Käserei</em></h2>
+    <svg viewBox="0 0 390 150" style="width:100%;height:auto;margin:6px 0 4px" aria-hidden="true">
+      <ellipse cx="195" cy="128" rx="180" ry="18" fill="#2A1726"/>
+      <ellipse cx="130" cy="118" rx="80" ry="18" fill="#F4EAD7" stroke="#1B0E05" stroke-width="1.5"/>
+      <path d="M70 114 l18 -12 v15z M92 112 l18 -12 v15z M114 110 h22 v-9 h-22z" fill="#F6C651" stroke="#C9902B"/>
+      <circle cx="150" cy="114" r="7" fill="#C9545E"/><circle cx="164" cy="116" r="7" fill="#B8434E"/><circle cx="178" cy="120" r="6" fill="#C9545E"/>
+      <path d="M86 126 a9 4 0 0 0 18 0" fill="#9B2B55"/>
+      <g transform="translate(262 22)"><path d="M0 0 h22 l-3 36 c-1 8 -15 8 -16 0z" fill="#F6D58A" opacity=".75" stroke="#F4EAD7" stroke-width="1.5"/><path d="M11 44 V86 M-2 90 h26" stroke="#F4EAD7" stroke-width="2.5" stroke-linecap="round"/><circle cx="8" cy="20" r="1.5" fill="#fff"/><circle cx="14" cy="28" r="1.2" fill="#fff"/></g>
+      <g transform="translate(300 18) rotate(10)"><path d="M0 0 h22 l-3 36 c-1 8 -15 8 -16 0z" fill="#F6D58A" opacity=".75" stroke="#F4EAD7" stroke-width="1.5"/><path d="M11 44 V86 M-2 90 h26" stroke="#F4EAD7" stroke-width="2.5" stroke-linecap="round"/><circle cx="10" cy="16" r="1.5" fill="#fff"/></g>
+      <path d="M286 10 l4 -8 M296 8 l8 -6 M302 16 l8 -2" stroke="#FFC9A3" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <p class="text-mute">Im Sommer richten wir vor allem Hochzeitsapéros aus – für kleine Runden und grosse Festhütten.</p>
+    <div class="platte-liste">
+      <div>Käseplatten</div><div>Fleischplatten</div><div>Backwaren</div><div>Melonen</div><div>Dips</div><div>Spiessli</div><div style="grid-column:1/-1">Getränkekarte</div>
+    </div>
+    <p class="zitat">Lob für den Apéro mit rund 110 Gästen in der Festhütte Blumenstein.<small>Aus dem Gästebuch, sinngemäss</small></p>
+    <div class="knoepfe">
+      <a class="btn glut" href="mailto:hochzeitsapero@gmx.ch?subject=Anfrage%20Hochzeitsap%C3%A9ro">hochzeitsapero@gmx.ch</a>
+      <a class="btn rand" href="https://hochzeitsapero.ch">hochzeitsapero.ch</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section id="kaeserei" class="zeig">
+    <p class="eyebrow">Tagsüber</p>
+    <h2 class="titel">Die Käserei <em>im Dorf</em></h2>
+    <p class="text-mute">Seit 1987 steht die Käserei in Uebeschi, westlich von Thun. Stefan Keusen hat sie 2009 mit 29 Jahren übernommen – heute ist sie der einzige Laden im Dorf.</p>
+    <div class="kaeserei-grid">
+      <div class="kachel"><b>Emmentaler AOP</b><span>mild oder rezent – bei der Taxation 2023 ausgezeichnet bewertet</span></div>
+      <div class="kachel"><b>Rund 50 Käsesorten</b><span>im Laden zur Auswahl</span></div>
+      <div class="kachel"><b>17 Joghurt-Sorten</b><span>wöchentlich selbst hergestellt</span></div>
+      <div class="kachel"><b>Butter, Ziger, Grillkäse</b><span>frisch aus der Käserei</span></div>
+      <div class="kachel"><b>Silofreie Milch</b><span>zweimal täglich von Bauern aus der Gegend</span></div>
+    </div>
+    <p class="platzhalter">Laden: [Öffnungszeiten – bitte bestätigen]</p>
+    <div class="zahlen">
+      <div><b>~30</b><span>Läden in der Region beliefert</span></div>
+      <div><b>10</b><span>Angestellte</span></div>
+      <div><b>2</b><span>Lernende</span></div>
+      <div><b>~1000</b><span>Käse- und Fleischplatten pro Jahr</span></div>
+    </div>
+  </section>
+
+  <section id="bewertungen" class="zeig">
+    <p class="eyebrow">Bewertungen</p>
+    <h2 class="titel">Zufriedene <em>Gäste</em></h2>
+    <div class="bewertung">
+      <div class="note">5.0</div>
+      <div>
+        <svg width="140" height="24" viewBox="0 0 140 24" aria-label="5 von 5 Sternen"><g fill="#F6C651"><path id="st" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/><use href="#st" x="28"/><use href="#st" x="56"/><use href="#st" x="84"/><use href="#st" x="112"/></g></svg>
+        <p style="font-size:14.5px;margin-top:4px">von 5 Sternen auf search.ch · 4 Bewertungen</p>
+      </div>
+    </div>
+    <div class="stimmen">
+      <p>Hervorragendes Preis-Leistungs-Verhältnis.<small>Gästebuch, sinngemäss</small></p>
+      <p>Das Raclette zum Abendessen war sehr gut.<small>Gästebuch, sinngemäss</small></p>
+    </div>
+  </section>
+</div>
+
+<footer class="kontakt" id="kontakt">
+  <div class="wrap">
+    <p class="eyebrow">Kontakt</p>
+    <h2 class="titel">Planen wir <em>Ihren Abend</em></h2>
+    <a class="gross-knopf anruf" href="tel:0333451542">
+      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" fill="#1B0E05"/></svg>
+      033 345 15 42</a>
+    <a class="gross-knopf mail" href="mailto:kaesereiuebeschi@gmx.ch">E-Mail an die Käserei</a>
+    <a class="gross-knopf mail2" href="mailto:hochzeitsapero@gmx.ch">Hochzeitsapéro: hochzeitsapero@gmx.ch</a>
+    <div class="adresse">
+      <b>Stefan Keusen Käserei Uebeschi</b>
+      Dorf 158, 3635 Uebeschi<br>
+      Westlich von Thun, am Tor zum Berner Oberland<br>
+      [Öffnungszeiten – bitte bestätigen]
+    </div>
+    <div class="fuss">Stefan Keusen Käserei Uebeschi · Einzelunternehmen · <span style="white-space:nowrap">UID CHE-114.820.808</span><br>Entwurf / Demo von Max Rathsack – keine offizielle Webseite.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  var regler=document.getElementById('gaeste'),zahl=document.getElementById('gZahl'),belag=document.getElementById('belag'),koepfe=document.getElementById('koepfe');
+  var zeile=document.getElementById('tischZeile'),anfrage=document.getElementById('anfrage');
+  var ofenNamen=['Schlittenofen','Gas-Turbo','Elektro-Turbo'],ofen=0;
+  var vorher={};
+  function art(){return document.querySelector('input[name=art]:checked').value}
+  // Tisch-Perspektive: v=0 hinten (y86), v=1 vorne (y230)
+  function punkt(u,v){var l=74+(12-74)*v,r=356+(418-356)*v;return{x:l+(r-l)*u,y:86+144*v,s:.62+.38*v}}
+  function setze(ziel,id,u,v,key,extra){
+    var p=punkt(u,v),g=document.createElementNS(NS,'g');
+    g.setAttribute('transform','translate('+p.x.toFixed(1)+' '+p.y.toFixed(1)+') scale('+(p.s*1.35*(extra||1)).toFixed(3)+')');
+    var inner=document.createElementNS(NS,'g');
+    if(!vorher[key])inner.setAttribute('class','pop');
+    inner.style.animationDelay=(Math.random()*.25).toFixed(2)+'s';
+    var use=document.createElementNS(NS,'use');use.setAttribute('href','#'+id);
+    inner.appendChild(use);g.appendChild(inner);ziel.appendChild(g);
+    return key;
+  }
+  function decken(){
+    var g=+regler.value,a=art(),neu={};
+    zahl.textContent=g;regler.setAttribute('aria-valuetext',g+' Gäste');
+    regler.style.setProperty('--p',((g-10)/140*100)+'%');
+    belag.innerHTML='';koepfe.innerHTML='';
+    var t=(g-10)/140;
+    var plaetze=Math.round(4+t*10),hinten=Math.ceil(plaetze/2),vorne=Math.floor(plaetze/2);
+    var i,k;
+    // Köpfe hinter dem Tisch
+    for(i=0;i<hinten;i++){var p=punkt((i+.5)/hinten,0);var h=document.createElementNS(NS,'g');h.setAttribute('transform','translate('+p.x.toFixed(1)+' 90) scale(.8)');var inn=document.createElementNS(NS,'g');if(!vorher['k'+i])inn.setAttribute('class','pop');var u=document.createElementNS(NS,'use');u.setAttribute('href','#tKopf');inn.appendChild(u);h.appendChild(inn);koepfe.appendChild(h);neu['k'+i]=1}
+    // hintere Teller
+    for(i=0;i<hinten;i++){neu[setze(belag,'tTeller',(i+.5)/hinten,.1,'th'+i)]=1;neu[setze(belag,'tGlas',(i+.5)/hinten+.035,.04,'gh'+i)]=1}
+    // Mitte
+    if(a==='Raclette'){
+      var o=1+Math.round(t*3);
+      for(i=0;i<o;i++){neu[setze(belag,'tOfen',(i+.5)/o,.5,'R'+i,1.05)]=1}
+      var kk=Math.max(1,o-1);for(i=0;i<kk;i++){neu[setze(belag,'tKartoffeln',(i+1)/(kk+1),.64,'RK'+i)]=1}
+    } else if(a==='Fondue'){
+      var c=1+Math.round(t*3);
+      for(i=0;i<c;i++){neu[setze(belag,'tCaquelon',(i+.5)/c,.5,'F'+i,1.1)]=1}
+      var bb=Math.max(1,c);for(i=0;i<bb;i++){neu[setze(belag,'tBrot',(i+.5)/bb+(i%2?.04:-.04),.66,'FB'+i)]=1}
+    } else {
+      var arten=['tKaesePlatte','tFleischPlatte','tMelone','tSpiessli','tDips','tBrot','tKaesePlatte','tFleischPlatte','tSpiessli','tMelone'];
+      var n=3+Math.round(t*5),r1=Math.ceil(n/2),r2=n-r1;
+      for(i=0;i<r1;i++){neu[setze(belag,arten[i*2%arten.length],(i+.5)/r1,.36,'A1'+i)]=1}
+      for(i=0;i<r2;i++){neu[setze(belag,arten[(i*2+1)%arten.length],(i+.5)/r2,.64,'A2'+i)]=1}
+    }
+    // vordere Teller
+    for(i=0;i<vorne;i++){neu[setze(belag,'tGlas',(i+.5)/vorne+.04,.84,'gv'+i)]=1;neu[setze(belag,'tTeller',(i+.5)/vorne,.92,'tv'+i)]=1}
+    vorher=neu;
+    var txt=a==='Raclette'?'Raclette mit '+ofenNamen[ofen]:a==='Fondue'?'Fondue':'Apéro';
+    zeile.textContent=txt+' für rund '+g+' Gäste';
+    var betreff='Anfrage '+(a==='Apéro'?'Apéro':a)+' für ca. '+g+' Gäste'+(a==='Raclette'?' ('+ofenNamen[ofen]+')':'');
+    var text='Grüezi Herr Keusen\n\nWir planen einen Anlass mit ca. '+g+' Gästen und interessieren uns für: '+txt.replace(' für rund '+g+' Gäste','')+'.\n\nDatum:\nOrt:\nTelefon:\n\nFreundliche Grüsse';
+    anfrage.href='mailto:kaesereiuebeschi@gmx.ch'+'?subject='+encodeURIComponent(betreff)+'&body='+encodeURIComponent(text);
+  }
+  regler.addEventListener('input',decken);
+  [].forEach.call(document.querySelectorAll('input[name=art]'),function(r){r.addEventListener('change',function(){vorher={};decken()})});
+
+  // Öfen
+  var texte=[
+    'Der Klassiker: Der halbe Laib liegt im Schlitten, die Hitze kommt von oben. Ist der Käse geschmolzen, wird er direkt auf den Teller gestrichen.',
+    'Mit Gas betrieben – praktisch, wenn Sie draussen feiern und kein Stromanschluss in der Nähe ist.',
+    'Mit Strom betrieben: einstecken, einschalten, und der Käse beginnt zu schmelzen.'
+  ];
+  var tabs=[].slice.call(document.querySelectorAll('.ofen-wahl button')),oefen=[].slice.call(document.querySelectorAll('#ofenSvg .ofen'));
+  function waehleOfen(i){
+    ofen=i;
+    tabs.forEach(function(t,j){t.setAttribute('aria-selected',j===i?'true':'false')});
+    oefen.forEach(function(o,j){o.classList.toggle('an',j===i)});
+    document.getElementById('ofenTitel').textContent=ofenNamen[i];
+    document.getElementById('ofenText').textContent=texte[i];
+    if(art()==='Raclette'){var alt=vorher;decken();}
+  }
+  tabs.forEach(function(t,j){t.addEventListener('click',function(){waehleOfen(j)})});
+  decken();
+
+  var els=[].slice.call(document.querySelectorAll('.zeig'));
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('da');io.unobserve(e.target)}})},{threshold:.1});els.forEach(function(e){io.observe(e)})}else els.forEach(function(e){e.classList.add('da')});
+
+  window.pdfModus=function(){
+    document.documentElement.classList.add('pdf');
+    els.forEach(function(e){e.classList.add('da')});
+    regler.value=60;document.querySelector('input[value=Raclette]').checked=true;waehleOfen(0);decken();
+  };
+  if(document.documentElement.classList.contains('pdf'))window.pdfModus();
+})();
+</script>
+</body>
+</html>

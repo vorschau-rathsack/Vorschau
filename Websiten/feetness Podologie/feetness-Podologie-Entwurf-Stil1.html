@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>feetness gmbh – Podologie in Thun · Entwurf Fusskarte</title>
+<meta name="description" content="Podologiepraxis feetness gmbh an der Kyburgstrasse 3 in Thun. Entwurf von Max Rathsack.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --salbei:#7f9b86; --salbei-d:#4d6656; --salbei-l:#dfe8df; --salbei-xl:#eef3ec;
+  --warm:#f8f4ed; --papier:#fffdf9; --terra:#c0663f; --terra-d:#9c4d2c; --terra-l:#f3dccf;
+  --tinte:#25332b; --grau:#5d6a62; --linie:#d9d3c7;
+  --serif:"Source Serif 4", Georgia, serif; --sans:"Outfit", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--warm);color:var(--tinte);font-size:17px;line-height:1.6;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:normal}
+.demo{background:var(--tinte);color:#f1ece2;font-size:12.5px;line-height:1.4;text-align:center;padding:8px 16px;letter-spacing:.01em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+/* Kopf */
+header.kopf{position:sticky;top:0;z-index:20;background:rgba(248,244,237,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linie)}
+.kopf .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.marke{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marke svg{width:30px;height:30px}
+.marke b{font-weight:500;font-size:21px;letter-spacing:.02em}
+.marke small{display:block;font-size:11px;color:var(--grau);letter-spacing:.12em;text-transform:uppercase;line-height:1;margin-top:2px}
+.kopf-tel{display:inline-flex;align-items:center;gap:7px;text-decoration:none;background:var(--salbei-d);color:#fff;font-weight:500;font-size:15px;padding:9px 15px;border-radius:40px}
+.kopf-tel svg{width:16px;height:16px}
+
+/* Hero */
+.hero{padding-top:34px;padding-bottom:10px}
+.eyebrow{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--salbei-d);font-weight:500;display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";width:26px;height:1px;background:var(--terra)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,9.4vw,62px);line-height:1.06;letter-spacing:-.015em;margin:14px 0 16px}
+h1 em{font-style:italic;color:var(--terra)}
+.lead{color:var(--grau);font-size:17.5px;max-width:34em}
+.hero-knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:500;font-size:16px;padding:14px 22px;border-radius:50px;border:1.5px solid var(--tinte);transition:transform .2s, background .2s}
+.knopf svg{width:18px;height:18px}
+.knopf.voll{background:var(--terra);border-color:var(--terra);color:#fff}
+.knopf:active{transform:scale(.97)}
+
+/* Fusskarte */
+.karte{margin-top:30px;background:var(--papier);border:1px solid var(--linie);border-radius:28px;padding:20px 16px 22px;position:relative}
+.karte-kopf{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:0 6px}
+.karte-kopf h2{font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.2}
+.karte-kopf span{font-size:12px;color:var(--grau);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.karte-hinweis{font-size:14.5px;color:var(--grau);padding:4px 6px 0}
+.fuss-feld{position:relative;max-width:330px;margin:6px auto 0}
+#fuss .kontur{fill:none;stroke:var(--tinte);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#fuss .hoehe{fill:none;stroke:var(--salbei);stroke-width:.9;opacity:.75}
+#fuss .hoehe.t{stroke:var(--terra);opacity:.45}
+#fuss .nagel{fill:var(--salbei-xl);stroke:var(--tinte);stroke-width:1.1}
+#fuss .raster{stroke:var(--linie);stroke-width:.6}
+#fuss .rtext{font:500 8px var(--sans);fill:#a49d90;letter-spacing:.1em}
+.zone{cursor:pointer;outline:none}
+.zone .ring{fill:var(--terra);opacity:.16;transform-box:fill-box;transform-origin:center;animation:puls 2.6s ease-out infinite}
+.zone .punkt{fill:var(--papier);stroke:var(--terra);stroke-width:2;transition:fill .25s}
+.zone text{font:600 10px var(--sans);fill:var(--terra-d);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.zone.aktiv .punkt{fill:var(--terra)}
+.zone.aktiv text{fill:#fff}
+.zone.aktiv .ring{opacity:.3}
+.zone:focus-visible .punkt{stroke-width:3.5}
+.zone .flaeche{fill:var(--terra);opacity:0;transition:opacity .3s}
+.zone.aktiv .flaeche{opacity:.13}
+@keyframes puls{0%{transform:scale(.6);opacity:.35}70%{transform:scale(1.6);opacity:0}100%{opacity:0}}
+.leit{stroke:var(--terra);stroke-width:1;stroke-dasharray:2 3;fill:none}
+
+.info{margin-top:14px;background:var(--salbei-xl);border-radius:20px;padding:18px 18px 16px;min-height:250px;position:relative}
+.info-nr{display:flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--salbei-d);font-weight:500}
+.info-nr i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--terra);color:#fff;display:grid;place-items:center;letter-spacing:0;font-size:13px}
+.info h3{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.2;margin:10px 0 8px}
+.info dl{display:grid;gap:10px}
+.info dt{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--terra-d);font-weight:600}
+.info dd{font-size:15.5px;line-height:1.55}
+.info-nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;border-top:1px solid var(--salbei-l);padding-top:12px}
+.info-nav button{font:500 14.5px var(--sans);background:none;border:1px solid var(--salbei);color:var(--salbei-d);border-radius:30px;padding:8px 14px;cursor:pointer}
+.info-nav span{font-size:13px;color:var(--grau)}
+.info .inhalt{animation:auf .35s ease}
+@keyframes auf{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Abschnitte */
+section{padding:62px 0 0}
+.abs-kopf{margin-bottom:24px}
+h2.titel{font-family:var(--serif);font-weight:400;font-size:clamp(29px,7.6vw,46px);line-height:1.1;letter-spacing:-.01em;margin-top:10px}
+h2.titel em{font-style:italic;color:var(--terra)}
+.leist{display:grid;gap:0;border-top:1px solid var(--linie)}
+.leist li{list-style:none;display:grid;grid-template-columns:44px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--linie)}
+.leist svg{width:40px;height:40px}
+.leist h3{font-weight:500;font-size:18.5px;line-height:1.3}
+.leist p{font-size:15.5px;color:var(--grau);margin-top:3px}
+
+.risiko{margin-top:28px;background:var(--salbei-d);color:#f4f1ea;border-radius:26px;padding:26px 22px;position:relative;overflow:hidden}
+.risiko h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,6.4vw,32px);line-height:1.15;margin-bottom:10px}
+.risiko p{font-size:16px;color:#dfe7df}
+.risiko .marke-kl{display:inline-block;margin-top:16px;font-size:13px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:7px 13px;border-radius:30px}
+.risiko svg.deko{position:absolute;right:-40px;top:-40px;width:160px;opacity:.16}
+
+.sport{display:grid;gap:20px;align-items:center}
+.sport-bild{background:var(--terra-l);border-radius:26px;padding:20px}
+.sport p{color:var(--grau)}
+
+.stimmen{display:grid;gap:14px}
+.wertung{display:flex;gap:12px}
+.wertung>div{flex:1;background:var(--papier);border:1px solid var(--linie);border-radius:20px;padding:16px}
+.wertung b{font-family:var(--serif);font-size:38px;font-weight:600;line-height:1;display:block}
+.wertung small{display:block;font-size:13.5px;color:var(--grau);margin-top:6px}
+.sterne{display:flex;gap:2px;margin-top:8px}
+.sterne svg{width:15px;height:15px}
+.zitat{background:var(--papier);border-left:3px solid var(--terra);border-radius:0 18px 18px 0;padding:14px 18px;font-family:var(--serif);font-size:17.5px;font-style:italic;line-height:1.45}
+.hinweis-klein{font-size:13px;color:var(--grau)}
+
+.ueber{display:grid;gap:22px}
+.ueber p{color:var(--grau);margin-bottom:12px}
+.fakten{list-style:none;border-top:1px solid var(--linie)}
+.fakten li{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--linie);font-size:15.5px}
+.fakten li b{font-family:var(--serif);font-weight:600;color:var(--terra-d)}
+
+.kontakt{background:var(--papier);border:1px solid var(--linie);border-radius:30px;padding:28px 18px;margin-top:8px}
+.kontakt .gross{display:flex;flex-direction:column;gap:12px;margin:22px 0}
+.kontakt .gross a{display:flex;align-items:center;gap:14px;text-decoration:none;border-radius:22px;padding:18px 20px}
+.kontakt .gross a svg{width:26px;height:26px;flex:none}
+.kontakt .gross a span{display:block;font-size:13px;opacity:.85}
+.kontakt .gross a b{display:block;font-weight:500;font-size:clamp(18px,5.2vw,22px);line-height:1.25}
+.k-mail b{font-size:clamp(15.5px,4.3vw,20px)!important;white-space:nowrap}
+.k-tel{background:var(--terra);color:#fff}
+.k-mail{background:var(--salbei-xl);color:var(--tinte);border:1px solid var(--salbei-l)}
+.adr{display:grid;gap:14px;font-size:15.5px}
+.adr div{display:grid;grid-template-columns:28px 1fr;gap:10px}
+.adr svg{width:22px;height:22px;margin-top:2px}
+.platz{background:#fff3c8;color:#6b5200;padding:1px 6px;border-radius:5px;font-size:.93em}
+
+footer{margin-top:60px;padding:28px 0 36px;border-top:1px solid var(--linie);font-size:13.5px;color:var(--grau)}
+footer p{margin-bottom:6px}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease}
+.rv.da{opacity:1;transform:none}
+
+@media (min-width:820px){
+  .hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:46px;align-items:start}
+  .karte{margin-top:0}
+  .sport{grid-template-columns:1fr 1fr}
+  .ueber{grid-template-columns:1.2fr 1fr}
+  .stimmen{grid-template-columns:1fr 1fr}
+  .leist{grid-template-columns:1fr 1fr;column-gap:40px}
+}
+html.pdf header.kopf{position:static;backdrop-filter:none}
+html.pdf .rv{opacity:1;transform:none;transition:none}
+html.pdf .zone .ring{animation:none;opacity:.18;transform:scale(1.25)}
+html.pdf .info .inhalt{animation:none}
+html.pdf{scroll-behavior:auto}
+</style>
+</head>
+<body>
+<div class="demo">Entwurf / Demo von Max Rathsack – keine offizielle Webseite von feetness gmbh</div>
+
+<header class="kopf">
+  <div class="wrap">
+    <a class="marke" href="#top" aria-label="feetness gmbh – Start">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="none" stroke="#4d6656" stroke-width="1.2"/><path d="M15 23c-3 0-4.2-2.4-4-4.6.2-2 1.6-3.2 1.4-5.3-.2-1.6-1.4-2.7-1.2-4.4.2-1.5 1.5-2.2 3.2-2.2 2.2 0 3.6 1 3.4 3-.2 2.5-.4 4.6-.2 6.6.2 2.6.6 6.9-2.6 6.9z" fill="none" stroke="#c0663f" stroke-width="1.3"/></svg>
+      <span><b>feetness</b><small>Podologie Thun</small></span>
+    </a>
+    <a class="kopf-tel" href="tel:0338554433"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Anrufen</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap hero">
+  <div class="hero-grid">
+    <div>
+      <p class="eyebrow">Podologiepraxis in Thun</p>
+      <h1>Gesunde Füsse, <em>Punkt für&nbsp;Punkt</em> versorgt.</h1>
+      <p class="lead">Fabienne M. Krebs, Podologin SPV, behandelt seit 2011 Nägel, Haut und empfindliche Füsse – gründlich, ruhig und ohne Zeitdruck. Auch für Risikopatienten mit Diabetes oder Durchblutungsstörungen.</p>
+      <div class="hero-knoepfe">
+        <a class="knopf voll" href="tel:0338554433"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>033 855 44 33</a>
+        <a class="knopf" href="#karte">Wo drückt der Schuh?</a>
+      </div>
+    </div>
+
+    <div class="karte" id="karte">
+      <div class="karte-kopf"><h2>Die Fusskarte</h2><span>Tippen Sie eine Stelle an</span></div>
+      <p class="karte-hinweis">Wo spüren Sie etwas? Wählen Sie die Stelle – wir erklären ohne Fachwörter, was dort oft dahintersteckt.</p>
+      <div class="fuss-feld">
+        <svg id="fuss" viewBox="0 0 300 520" role="group" aria-label="Fusssohle mit fünf antippbaren Stellen">
+          <!-- feines Raster wie auf einer Karte -->
+          <g class="raster">
+            <line x1="20" y1="130" x2="280" y2="130"/><line x1="20" y1="260" x2="280" y2="260"/><line x1="20" y1="390" x2="280" y2="390"/>
+          </g>
+          <text class="rtext" x="22" y="124">ZEHEN</text><text class="rtext" x="22" y="254">VORFUSS</text><text class="rtext" x="22" y="384">MITTELFUSS</text><text class="rtext" x="22" y="512">FERSE</text>
+          <!-- Sohle -->
+          <path class="kontur" d="M150 505C98 505 78 462 80 420C82 378 108 345 104 300C100 258 70 232 70 186C70 150 88 128 116 124C150 118 190 118 220 134C238 144 246 156 240 176C234 216 224 262 222 300C220 350 224 390 222 425C220 470 200 505 150 505Z"/>
+          <!-- Höhenlinien Ballen -->
+          <path class="hoehe" d="M92 188C92 160 112 146 140 144C175 142 214 150 224 172C232 192 214 214 182 218C140 224 92 222 92 188Z"/>
+          <path class="hoehe" d="M106 186C106 166 122 158 142 157C170 156 200 162 208 176C214 190 200 202 176 205C146 208 106 206 106 186Z"/>
+          <path class="hoehe t" d="M124 184C124 173 134 169 146 169C160 169 176 172 180 180C183 188 172 193 158 194C140 195 124 194 124 184Z"/>
+          <!-- Höhenlinien Ferse -->
+          <path class="hoehe" d="M104 440C104 404 126 388 152 388C180 388 200 406 200 440C200 474 180 492 152 492C124 492 104 474 104 440Z"/>
+          <path class="hoehe" d="M118 440C118 414 134 402 152 402C172 402 186 416 186 440C186 464 172 478 152 478C134 478 118 464 118 440Z"/>
+          <path class="hoehe t" d="M134 440C134 426 142 418 152 418C163 418 170 426 170 440C170 454 163 462 152 462C142 462 134 454 134 440Z"/>
+          <!-- Aussenkante / Gewölbe -->
+          <path class="hoehe" d="M206 240C202 290 200 340 204 390"/>
+          <path class="hoehe" d="M120 300C126 330 124 350 116 372" stroke-dasharray="3 4"/>
+          <!-- Zehen -->
+          <path class="kontur" d="M80 98C78 66 92 42 112 42C132 42 140 64 138 92C136 114 126 124 110 124C92 124 81 116 80 98Z"/>
+          <path class="kontur" d="M140 74C139 56 147 46 157 46C168 46 174 57 173 74C172 90 166 100 156 100C146 100 141 90 140 74Z"/>
+          <path class="kontur" d="M176 84C176 68 182 60 191 60C200 60 205 69 204 84C203 98 198 106 190 106C182 106 176 98 176 84Z"/>
+          <path class="kontur" d="M206 102C206 89 211 82 219 82C227 82 231 90 230 102C229 114 225 120 218 120C211 120 206 114 206 102Z"/>
+          <path class="kontur" d="M230 126C230 115 235 109 241 109C248 109 252 116 251 127C250 137 246 142 240 142C234 142 230 136 230 126Z"/>
+          <!-- Nagelkanten (sichtbar an den Zehenspitzen) -->
+          <path class="nagel" d="M96 50C102 40 122 40 128 50C122 47 102 47 96 50Z"/>
+          <path class="nagel" d="M147 52C151 46 163 46 167 52C162 50 152 50 147 52Z"/>
+          <path class="nagel" d="M183 65C186 60 196 60 199 65C195 64 187 64 183 65Z"/>
+          <!-- Zehenballen -->
+          <path class="hoehe" d="M95 96C98 82 122 80 126 96"/><path class="hoehe" d="M148 80C150 72 164 72 166 80"/>
+
+          <!-- Zonen -->
+          <g class="zone" data-z="0" tabindex="0" role="button" aria-label="Zone 1: Nagelrand">
+            <path class="flaeche" d="M80 98C78 66 92 42 112 42C132 42 140 64 138 92C136 114 126 124 110 124C92 124 81 116 80 98Z"/>
+            <circle class="ring" cx="90" cy="70" r="13"/><circle class="punkt" cx="90" cy="70" r="11"/><text x="90" y="70">1</text>
+          </g>
+          <g class="zone" data-z="1" tabindex="0" role="button" aria-label="Zone 2: Nagel">
+            <path class="flaeche" d="M140 74C139 56 147 46 157 46C168 46 174 57 173 74C172 90 166 100 156 100C146 100 141 90 140 74Z"/>
+            <circle class="ring" cx="157" cy="28" r="13"/><circle class="punkt" cx="157" cy="28" r="11"/><text x="157" y="28">2</text>
+            <path class="leit" d="M157 39V49"/>
+          </g>
+          <g class="zone" data-z="2" tabindex="0" role="button" aria-label="Zone 3: Zehenzwischenraum">
+            <ellipse class="flaeche" cx="139" cy="108" rx="10" ry="18"/>
+            <circle class="ring" cx="139" cy="114" r="13"/><circle class="punkt" cx="139" cy="114" r="11"/><text x="139" y="114">3</text>
+          </g>
+          <g class="zone" data-z="3" tabindex="0" role="button" aria-label="Zone 4: Ballen">
+            <path class="flaeche" d="M92 188C92 160 112 146 140 144C175 142 214 150 224 172C232 192 214 214 182 218C140 224 92 222 92 188Z"/>
+            <circle class="ring" cx="152" cy="182" r="13"/><circle class="punkt" cx="152" cy="182" r="11"/><text x="152" y="182">4</text>
+          </g>
+          <g class="zone" data-z="4" tabindex="0" role="button" aria-label="Zone 5: Ferse">
+            <path class="flaeche" d="M104 440C104 404 126 388 152 388C180 388 200 406 200 440C200 474 180 492 152 492C124 492 104 474 104 440Z"/>
+            <circle class="ring" cx="152" cy="440" r="13"/><circle class="punkt" cx="152" cy="440" r="11"/><text x="152" y="440">5</text>
+          </g>
+        </svg>
+      </div>
+      <div class="info" id="info" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<section id="leistungen">
+  <div class="wrap">
+    <div class="abs-kopf rv">
+      <p class="eyebrow">Leistungen</p>
+      <h2 class="titel">Medizinische Fusspflege – <em>nicht</em> Kosmetik.</h2>
+    </div>
+    <ul class="leist">
+      <li class="rv"><svg viewBox="0 0 40 40" fill="none" stroke="#4d6656" stroke-width="1.4"><path d="M12 30c-1-8 0-18 8-22 8 4 9 14 8 22"/><path d="M15 12c3-2 7-2 10 0" stroke="#c0663f"/><path d="M12 30h16"/></svg><div><h3>Eingewachsene &amp; verdickte Nägel</h3><p>Sorgfältiges Freilegen und Kürzen, damit der Nagel wieder schmerzfrei wachsen kann.</p></div></li>
+      <li class="rv"><svg viewBox="0 0 40 40" fill="none" stroke="#4d6656" stroke-width="1.4"><circle cx="20" cy="20" r="11"/><circle cx="20" cy="20" r="6"/><circle cx="20" cy="20" r="1.8" fill="#c0663f" stroke="none"/></svg><div><h3>Hühneraugen</h3><p>Behutsames Entfernen des Druckkerns und Beratung, wie Druckstellen künftig entlastet werden.</p></div></li>
+      <li class="rv"><svg viewBox="0 0 40 40" fill="none" stroke="#4d6656" stroke-width="1.4"><path d="M8 26c4-6 20-6 24 0"/><path d="M11 21c3-4 15-4 18 0"/><path d="M14 16c2-2 10-2 12 0" stroke="#c0663f"/></svg><div><h3>Hornhaut &amp; rissige Fersen</h3><p>Schonende Hornhautentfernung und Pflege, damit trockene, rissige Haut wieder geschmeidig wird.</p></div></li>
+      <li class="rv"><svg viewBox="0 0 40 40" fill="none" stroke="#4d6656" stroke-width="1.4"><rect x="8" y="14" width="24" height="12" rx="6"/><path d="M17 14v12M23 14v12" stroke="#c0663f"/></svg><div><h3>Wundversorgung &amp; Entlastungsverbände</h3><p>Fachgerechte Versorgung kleiner Wunden und Verbände, die Druckstellen gezielt entlasten.</p></div></li>
+      <li class="rv"><svg viewBox="0 0 40 40" fill="none" stroke="#4d6656" stroke-width="1.4"><path d="M6 28l8-6 6 3 8-12 6 4"/><circle cx="28" cy="13" r="2.5" fill="#c0663f" stroke="none"/></svg><div><h3>Sportlerfüsse</h3><p>Spezialisiert auf stark beanspruchte Füsse – mit langjähriger Erfahrung im Spitzensport.</p></div></li>
+      <li class="rv"><svg viewBox="0 0 40 40" fill="none" stroke="#4d6656" stroke-width="1.4"><rect x="13" y="9" width="14" height="23" rx="4"/><path d="M16 9V6h8v3"/><path d="M17 20h6" stroke="#c0663f"/></svg><div><h3>Pflegeprodukte</h3><p>Ausgewählte Produkte für die Pflege zu Hause: <span class="platz">[Produktmarken – bitte ergänzen]</span></p></div></li>
+    </ul>
+
+    <div class="risiko rv">
+      <svg class="deko" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="1.2"><ellipse cx="50" cy="50" rx="46" ry="40"/><ellipse cx="50" cy="50" rx="34" ry="29"/><ellipse cx="50" cy="50" rx="22" ry="18"/><ellipse cx="50" cy="50" rx="10" ry="8"/></svg>
+      <h3>Für Risikopatienten mit Diabetes oder Durchblutungsstörungen</h3>
+      <p>Empfindliche Füsse brauchen besondere Sorgfalt. Seit dem 1.&nbsp;Januar 2022 ist die Abrechnung über die Grundversicherung möglich – für Risikopatienten mit ärztlicher Verordnung. Details auf Anfrage.</p>
+      <span class="marke-kl">Praxis rollstuhlgängig</span>
+    </div>
+  </div>
+</section>
+
+<section id="sport">
+  <div class="wrap sport">
+    <div class="rv">
+      <p class="eyebrow">Sportlerfüsse</p>
+      <h2 class="titel">Für Füsse, die <em>viel</em> leisten.</h2>
+      <p style="margin-top:14px">Laufen, Springen, lange Trainingstage: Stark beanspruchte Füsse zeigen früh Druckstellen, Hornhaut oder Nagelprobleme. Fabienne M. Krebs bringt langjährige Erfahrung aus der Betreuung im Spitzensport mit – und weiss, worauf es bei aktiven Füssen ankommt.</p>
+    </div>
+    <div class="sport-bild rv">
+      <svg viewBox="0 0 300 170" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-label="Gezeichneter Laufschuh">
+        <path d="M10 156H290" stroke="#c0663f" stroke-width="1.2" stroke-dasharray="4 6"/>
+        <path d="M6 92h30M14 104h22M2 116h34" stroke="#c0663f" stroke-width="1.2"/>
+        <path d="M44 132c0 9 8 14 20 14h182c18 0 30-8 32-22l-4-8c-8 8-20 12-34 12H62c-10 0-18 0-18 4z" stroke="#25332b" stroke-width="1.6" fill="#fffdf9"/>
+        <path d="M58 132c-4-22 0-46 10-60 6-8 18-8 24 0 10 12 24 14 38 10l38-12c10-2 20 4 28 14 18 22 50 30 74 34 12 2 16 8 14 12" stroke="#25332b" stroke-width="1.6"/>
+        <path d="M72 66c-6-8-4-18 4-22" stroke="#25332b" stroke-width="1.4"/>
+        <path d="M130 82l6 10M146 76l6 10M162 72l6 10M178 76l6 9" stroke="#c0663f" stroke-width="1.6"/>
+        <path d="M70 116c40-4 80-18 118-12M76 124c50-2 100-10 160-2" stroke="#4d6656" stroke-width="1.1"/>
+        <path d="M60 140h214" stroke="#4d6656" stroke-width=".9" stroke-dasharray="2 4"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="bewertungen">
+  <div class="wrap">
+    <div class="abs-kopf rv">
+      <p class="eyebrow">Bewertungen</p>
+      <h2 class="titel">Was Patientinnen und Patienten <em>schätzen</em>.</h2>
+    </div>
+    <div class="stimmen">
+      <div class="wertung rv">
+        <div><b>4.5</b><div class="sterne" aria-label="4.5 von 5 Sternen"></div><small>von 5 · 11 Bewertungen auf search.ch</small></div>
+        <div><b>5.0</b><div class="sterne" aria-label="5 von 5 Sternen"></div><small>von 5 · 6 Bewertungen auf local.ch</small></div>
+      </div>
+      <div style="display:grid;gap:12px">
+        <p class="zitat rv">Sehr gründlich und genau – man wird ohne Zeitdruck behandelt.</p>
+        <p class="zitat rv">Klar etwas anderes als eine kosmetische Fusspflege.</p>
+        <p class="zitat rv">Die Hygiene in der Praxis wird ausdrücklich gelobt.</p>
+        <p class="hinweis-klein">Sinngemäss zusammengefasst aus öffentlichen Bewertungen auf search.ch und local.ch.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ueber">
+  <div class="wrap ueber">
+    <div class="rv">
+      <p class="eyebrow">Über die Praxis</p>
+      <h2 class="titel">Eine Podologin, <em>eine</em> Haltung: Sorgfalt.</h2>
+      <p style="margin-top:14px">Hinter feetness steht Fabienne M. Krebs, Podologin SPV und Geschäftsführerin. Sie behandelt in ihrer Praxis an der Kyburgstrasse 3 in Thun – rollstuhlgängig erreichbar.</p>
+      <p>Die Instrumente werden nach den Richtlinien von Swissmedic und dem Schweizerischen Podologen-Verband SPV aufbereitet und sterilisiert – zertifiziert.</p>
+    </div>
+    <ul class="fakten rv">
+      <li><b>2011</b><span>Start als Einzelfirma in Steffisburg</span></li>
+      <li><b>2013</b><span>Gründung der feetness gmbh</span></li>
+      <li><b>2015</b><span>Umzug an die Kyburgstrasse 3, Thun</span></li>
+      <li><b>2022</b><span>Abrechnung für Risikopatienten über die Grundversicherung möglich</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="wrap">
+    <div class="kontakt rv">
+      <p class="eyebrow">Termin &amp; Kontakt</p>
+      <h2 class="titel">Wir freuen uns auf Ihren <em>Anruf</em>.</h2>
+      <div class="gross">
+        <a class="k-tel" href="tel:0338554433"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><span>Jetzt anrufen</span><b>033 855 44 33</b></div></a>
+        <a class="k-mail" href="mailto:info@feetness-podologie.ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><span>E-Mail schreiben</span><b>info@feetness-podologie.ch</b></div></a>
+      </div>
+      <div class="adr">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="#4d6656" stroke-width="1.6"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>feetness gmbh<br>Kyburgstrasse 3<br>3600 Thun</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="#4d6656" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><span class="platz">[Öffnungszeiten – bitte ergänzen]</span></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="#4d6656" stroke-width="1.6"><circle cx="10" cy="5" r="1.8"/><path d="M10 8v6h6l2 5M10 11h5"/><path d="M8 12.5a5 5 0 1 0 6.5 6.3"/></svg><span>Praxis rollstuhlgängig</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>feetness gmbh</b> · Podologiepraxis · Kyburgstrasse 3 · 3600 Thun</p>
+    <p>Fabienne M. Krebs, Podologin SPV · UID CHE-412.975.235</p>
+    <p>feetness-podologie.ch · Entwurf: Max Rathsack</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var zonen=[
+    {name:"Nagelrand",titel:"Der Nagel drückt seitlich ein",typ:"Ein eingewachsener Nagel: Der Rand bohrt sich in die Haut, die Stelle ist gerötet und schmerzt beim Gehen oder im Schuh.",hilfe:"Der Nagelrand wird sorgfältig freigelegt und fachgerecht gekürzt, damit der Druck nachlässt. Sie erhalten Tipps zum richtigen Schneiden."},
+    {name:"Nagel",titel:"Der Nagel ist dick und schwer zu schneiden",typ:"Verdickte Nägel lassen sich kaum noch selbst schneiden und drücken im Schuh – häufig am grossen oder zweiten Zeh.",hilfe:"Die Nagelplatte wird behutsam abgetragen und in Form gebracht. So passt der Schuh wieder und der Nagel lässt sich einfacher pflegen."},
+    {name:"Zehenzwischenraum",titel:"Zwischen den Zehen drückt es",typ:"Wo Zehen aneinander reiben, entstehen gern Hühneraugen – kleine, harte Druckstellen mit einem schmerzhaften Kern.",hilfe:"Das Hühnerauge wird schonend entfernt. Ein passender Entlastungsverband oder Polster schützt die Stelle, damit sie in Ruhe bleibt."},
+    {name:"Ballen",titel:"Unter dem Vorfuss brennt es",typ:"Der Ballen trägt bei jedem Schritt viel Gewicht. Dort bilden sich oft dicke Hornhaut und Hühneraugen – besonders bei Sport und langem Stehen.",hilfe:"Hornhaut wird gleichmässig abgetragen, Druckkerne entfernt. Bei Bedarf entlasten Verbände die Stelle; dazu gibt es Pflegetipps für zu Hause."},
+    {name:"Ferse",titel:"Die Ferse ist trocken und rissig",typ:"Trockene Hornhaut an der Ferse kann einreissen. Die Risse schmerzen und können sich entzünden.",hilfe:"Die verhärtete Haut wird abgetragen, kleine Risse werden versorgt. Mit der passenden Pflege bleibt die Ferse geschmeidig."}
+  ];
+  var info=document.getElementById('info'),gs=[].slice.call(document.querySelectorAll('.zone')),akt=-1;
+  function zeige(i){
+    akt=(i+zonen.length)%zonen.length;var z=zonen[akt];
+    gs.forEach(function(g,j){g.classList.toggle('aktiv',j===akt);g.setAttribute('aria-pressed',j===akt)});
+    info.innerHTML='<div class="inhalt"><div class="info-nr"><i>'+(akt+1)+'</i>'+z.name+'</div><h3>'+z.titel+'</h3><dl><div><dt>Typisch hier</dt><dd>'+z.typ+'</dd></div><div><dt>So helfen wir</dt><dd>'+z.hilfe+'</dd></div></dl></div>'+
+      '<div class="info-nav"><button type="button" data-d="-1">‹ Zurück</button><span>Stelle '+(akt+1)+' von 5</span><button type="button" data-d="1">Weiter ›</button></div>';
+  }
+  gs.forEach(function(g,j){
+    g.addEventListener('click',function(){zeige(j)});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();zeige(j)}});
+  });
+  info.addEventListener('click',function(e){var b=e.target.closest('button');if(b)zeige(akt+ +b.dataset.d)});
+  zeige(document.documentElement.classList.contains('pdf')?3:0);
+  window.pdfModus=function(){zeige(3)};
+
+  var stern='<svg viewBox="0 0 20 20"><path d="M10 1.8l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z" fill="#c0663f"/></svg>';
+  var halb='<svg viewBox="0 0 20 20"><defs><linearGradient id="hg"><stop offset="50%" stop-color="#c0663f"/><stop offset="50%" stop-color="#e9ddd2"/></linearGradient></defs><path d="M10 1.8l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z" fill="url(#hg)"/></svg>';
+  var st=document.querySelectorAll('.sterne');st[0].innerHTML=stern+stern+stern+stern+halb;st[1].innerHTML=stern+stern+stern+stern+stern;
+
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('da');io.unobserve(e.target)}})},{threshold:.12});
+    rv.forEach(function(el){io.observe(el)});
+  } else rv.forEach(function(el){el.classList.add('da')});
+})();
+</script>
+</body>
+</html>
