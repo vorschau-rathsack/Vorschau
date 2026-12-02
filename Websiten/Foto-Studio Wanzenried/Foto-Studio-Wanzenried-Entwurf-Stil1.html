@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Foto-Studio Wanzenried – Dunkelkammer (Entwurf)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nacht:#0b0707;
+  --kammer:#160c0c;
+  --rubin:#b3122a;
+  --rubin-hell:#e0384f;
+  --glut:#ff6b5e;
+  --papier:#f3ece0;
+  --papier-dunkel:#d9cfbf;
+  --grau:#8f8178;
+  --mono:'Space Mono',ui-monospace,monospace;
+  --serif:'Fraunces',Georgia,serif;
+}
+*{box-sizing:border-box}
+html{background:var(--nacht)}
+body{margin:0;background:var(--nacht);color:var(--papier);font-family:var(--serif);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:84px;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:430px;margin:0 auto;padding:0 20px}
+@media (min-width:760px){.wrap{max-width:560px}}
+
+.demo{background:var(--papier);color:var(--nacht);font-family:var(--mono);font-size:11.5px;line-height:1.4;padding:8px 16px;text-align:center;letter-spacing:.01em}
+.demo b{color:var(--rubin)}
+
+/* Kopf */
+.kopf{display:flex;justify-content:space-between;align-items:center;padding:18px 0 0;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grau)}
+.lampe{display:inline-flex;align-items:center;gap:8px;color:var(--rubin-hell)}
+.lampe i{width:9px;height:9px;border-radius:50%;background:var(--rubin-hell);box-shadow:0 0 10px 3px rgba(224,56,79,.55);animation:glimm 4s infinite}
+@keyframes glimm{0%,100%{opacity:1}48%{opacity:1}50%{opacity:.6}53%{opacity:1}}
+
+/* Titel */
+.held{position:relative;padding:44px 0 28px;overflow-x:clip;margin:0 -20px;padding-left:20px;padding-right:20px}
+.held::before{content:"";position:absolute;left:50%;top:-40px;width:520px;height:420px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(179,18,42,.33),rgba(179,18,42,0));pointer-events:none}
+.ober{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--rubin-hell);margin:0 0 14px;position:relative}
+h1{position:relative;font-weight:300;font-size:clamp(40px,11.2vw,64px);line-height:1.02;letter-spacing:-.02em;margin:0 0 18px;font-variation-settings:"opsz" 144}
+h1 span{display:block;white-space:nowrap}
+h1 em{font-style:italic;font-weight:500;color:var(--glut)}
+.lead{position:relative;font-size:18px;font-weight:300;color:#e8dccb;margin:0 0 26px;max-width:34ch}
+.knoepfe{display:flex;gap:10px;flex-wrap:wrap;position:relative}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:2px;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:1.5px solid var(--rubin-hell);color:var(--papier);background:transparent;cursor:pointer}
+.btn.voll{background:var(--rubin);border-color:var(--rubin)}
+.btn svg{width:16px;height:16px}
+
+h2{font-weight:300;font-size:clamp(30px,8.4vw,44px);line-height:1.08;letter-spacing:-.015em;margin:0 0 12px;font-variation-settings:"opsz" 120}
+h2 span{white-space:nowrap}
+h2 em{font-style:italic;color:var(--glut)}
+.marke{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--grau);display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.marke::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#3a2222,transparent)}
+section{padding:56px 0 8px}
+
+/* Entwicklerschale */
+.schale-box{position:relative;margin:22px -20px 0;padding:0 8px}
+.schale-svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.schale-svg .wippe{transform-origin:215px 210px;transform-box:view-box}
+.laeuft .wippe{animation:wippen 2.6s ease-in-out infinite}
+@keyframes wippen{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg)}}
+.welle{animation:welle 3.2s linear infinite;animation-play-state:paused}
+.laeuft .welle{animation-play-state:running}
+@keyframes welle{from{transform:translateX(0)}to{transform:translateX(-60px)}}
+.steuer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.uhr{font-family:var(--mono);font-size:14px;color:var(--papier-dunkel);letter-spacing:.04em}
+.uhr b{display:block;font-size:28px;color:var(--glut);letter-spacing:.02em;font-weight:700;line-height:1.1}
+.balken{height:3px;background:#2b1818;margin-top:14px;position:relative;overflow:hidden}
+.balken i{position:absolute;inset:0 auto 0 0;width:0;background:var(--rubin-hell)}
+.hinweis{font-family:var(--mono);font-size:12px;color:var(--grau);margin:12px 0 0;min-height:2.6em}
+
+/* Wäscheleine */
+.leine{position:relative;margin:26px -20px 0;padding:0 10px}
+.reihe{position:relative;display:flex;justify-content:center;gap:12px;padding-top:26px;margin-bottom:22px}
+.reihe>svg.seil{position:absolute;left:0;top:0;width:100%;height:40px;pointer-events:none}
+.abzug{position:relative;width:31%;max-width:128px;background:var(--papier);border:none;padding:6px 6px 22px;cursor:pointer;color:var(--nacht);font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 10px 22px rgba(0,0,0,.5);transform-origin:50% -10px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.abzug:nth-child(2){transform:rotate(-2.5deg)}
+.abzug:nth-child(3){transform:rotate(1.8deg)}
+.abzug:nth-child(4){transform:rotate(-1deg)}
+.abzug:hover,.abzug[aria-pressed="true"]{transform:rotate(0) translateY(4px)}
+.abzug[aria-pressed="true"]{outline:2px solid var(--rubin-hell);outline-offset:3px}
+.abzug svg.bild{display:block;width:100%;height:auto;background:#1b1210}
+.abzug .titel{position:absolute;left:0;right:0;bottom:5px;text-align:center}
+.klammer{position:absolute;left:50%;top:-20px;width:14px;height:30px;transform:translateX(-50%)}
+.detail{background:#1a0f0f;border-left:3px solid var(--rubin);padding:16px 18px;margin:0 0 12px;display:none}
+.detail.offen{display:block;animation:auf .35s ease}
+@keyframes auf{from{opacity:0;transform:translateY(-6px)}}
+.detail h3{font-weight:500;font-size:22px;margin:0 0 6px}
+.detail p{margin:0;color:#e3d7c6;font-size:16px}
+.detail .preis{font-family:var(--mono);color:var(--glut);font-size:13px;margin-top:8px;display:block}
+.platzhalter{font-family:var(--mono);font-size:12px;color:#c9a35a;background:rgba(201,163,90,.08);border:1px dashed rgba(201,163,90,.5);padding:2px 6px;display:inline-block}
+.tipp-hinweis{font-family:var(--mono);font-size:12px;color:var(--grau);text-align:center;margin:0 0 14px}
+
+/* Stimmen */
+.note{display:flex;align-items:baseline;gap:14px;margin:6px 0 14px}
+.note b{font-weight:300;font-size:clamp(64px,19vw,96px);line-height:.9;color:var(--papier);letter-spacing:-.03em}
+.note small{font-family:var(--mono);font-size:12px;color:var(--grau);line-height:1.4}
+.zitat{border:1px dashed #4a2e2e;padding:18px;margin:16px 0 0;font-style:italic;color:#bba99a}
+
+/* Inhaberin */
+.inhaberin{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:center;margin-top:8px}
+.inhaberin svg{width:96px;height:120px;background:var(--papier);padding:5px 5px 14px;box-shadow:0 8px 18px rgba(0,0,0,.5);transform:rotate(-3deg)}
+
+/* Zeiten */
+.zeiten{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:14px;margin-top:6px}
+.zeiten td{padding:10px 0;border-bottom:1px solid #2a1919;vertical-align:top}
+.zeiten td:last-child{text-align:right;color:var(--papier)}
+.zeiten tr.zu td:last-child{color:var(--grau)}
+.vermerk{font-family:var(--mono);font-size:11.5px;color:var(--grau);margin:10px 0 0}
+
+.adresse{font-size:20px;font-weight:300;line-height:1.4;margin:6px 0 18px}
+.kontaktliste{list-style:none;padding:0;margin:0 0 20px;font-family:var(--mono);font-size:14px}
+.kontaktliste li{padding:10px 0;border-bottom:1px solid #2a1919;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.kontaktliste span{color:var(--grau)}
+.kontaktliste a{text-decoration:none;color:var(--papier);word-break:break-all}
+
+footer{margin-top:60px;padding:28px 0 36px;border-top:1px solid #2a1919;font-family:var(--mono);font-size:11.5px;color:var(--grau);line-height:1.7}
+
+/* Sticky */
+.leiste{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(11,7,7,.94);border-top:1px solid #3a1d1d;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;backdrop-filter:blur(6px)}
+.leiste a{flex:1;max-width:200px;min-height:50px}
+
+/* Scroll-Reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.rv.da{opacity:1;transform:none}
+
+/* PDF */
+html.pdf body{padding-bottom:0}
+html.pdf .leiste{position:static;background:var(--nacht)}
+html.pdf .rv{opacity:1;transform:none;transition:none}
+html.pdf .detail{display:block;animation:none}
+html.pdf .tipp-hinweis,html.pdf .lampe i{animation:none}
+html.pdf .welle,html.pdf .wippe{animation:none!important}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.laeuft .wippe,.welle{animation:none}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Entwurf / Demo</b> von Max Rathsack – keine offizielle Webseite von Foto-Studio Wanzenried</div>
+
+<div class="wrap">
+  <header class="kopf">
+    <span>Foto-Studio Wanzenried</span>
+    <span class="lampe"><i></i>Thun</span>
+  </header>
+
+  <div class="held">
+    <p class="ober">Rathausquai 7 · Thun</p>
+    <h1><span>Bilder,</span><span>die <em>bleiben.</em></span></h1>
+    <p class="lead">Porträts, Hochzeitsfotos, Bewerbungs- und Passfotos – im Fotostudio an der Aare, mitten in der Thuner Altstadt.</p>
+    <div class="knoepfe">
+      <a class="btn voll" href="tel:+41332223540">033 222 35 40</a>
+      <a class="btn" href="#entwickeln">Bild entwickeln ↓</a>
+    </div>
+  </div>
+
+  <!-- Entwickeln -->
+  <section id="entwickeln">
+    <p class="marke">01 · Dunkelkammer</p>
+    <h2 class="rv"><span>Bild <em>entwickeln</em></span></h2>
+    <p class="rv" style="margin:0;color:#e3d7c6">Halten Sie die Schale gedrückt – oder tippen Sie einmal. Langsam kommt das Bild aus dem Weiss.</p>
+
+    <div class="schale-box" id="schaleBox">
+      <svg class="schale-svg" id="schale" viewBox="0 0 430 400" role="img" aria-label="Entwicklerschale mit Fotopapier – gedrückt halten zum Entwickeln">
+        <defs>
+          <radialGradient id="rotlicht" cx="50%" cy="10%" r="80%">
+            <stop offset="0" stop-color="#5a0d17"/>
+            <stop offset=".55" stop-color="#1c0909"/>
+            <stop offset="1" stop-color="#0b0707"/>
+          </radialGradient>
+          <linearGradient id="fluessig" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3a0c12"/>
+            <stop offset="1" stop-color="#150606"/>
+          </linearGradient>
+          <linearGradient id="haar" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#2a1c17"/>
+            <stop offset="1" stop-color="#0d0807"/>
+          </linearGradient>
+          <clipPath id="papierClip"><rect x="117" y="98" width="196" height="232"/></clipPath>
+        </defs>
+        <rect width="430" height="400" fill="url(#rotlicht)"/>
+        <!-- Rotlicht-Lampe -->
+        <g opacity=".9">
+          <line x1="215" y1="0" x2="215" y2="20" stroke="#3a2a2a" stroke-width="2"/>
+          <path d="M197 20h36l-6 14h-24z" fill="#2a1a1a"/>
+          <ellipse cx="215" cy="36" rx="13" ry="5" fill="#ff4a4a"/>
+          <ellipse cx="215" cy="36" rx="34" ry="10" fill="#ff3b3b" opacity=".15"/>
+        </g>
+        <g class="wippe">
+          <!-- Schale -->
+          <path d="M58 74 L372 74 L400 366 L30 366 Z" fill="#241414"/>
+          <path d="M66 82 L364 82 L389 356 L41 356 Z" fill="url(#fluessig)"/>
+          <path d="M58 74 L372 74 L400 366 L30 366 Z" fill="none" stroke="#4a2626" stroke-width="3"/>
+          <path d="M30 366 L400 366 L396 378 L34 378 Z" fill="#160a0a"/>
+          <!-- Papier im Bad -->
+          <g clip-path="url(#papierClip)">
+            <rect x="117" y="98" width="196" height="232" fill="#f3ece0"/>
+            <g id="bild" transform="translate(117 98)">
+              <!-- Mitteltöne (erscheinen zuerst) -->
+              <g id="mittel" opacity="0">
+                <rect width="196" height="232" fill="#cfc2b0"/>
+                <path d="M0 232 L0 170 Q20 150 60 146 L136 146 Q176 150 196 170 L196 232Z" fill="#8c7b6c"/>
+                <ellipse cx="98" cy="96" rx="40" ry="50" fill="#b7a593"/>
+                <rect x="84" y="134" width="28" height="22" fill="#a8968a"/>
+                <path d="M54 92 Q52 38 98 34 Q146 38 142 94 Q148 134 154 162 L134 160 Q140 110 132 80 Q112 66 76 76 Q60 104 64 160 L42 164 Q50 132 54 92Z" fill="#6d5a4c"/>
+              </g>
+              <!-- Schatten (erscheinen später) -->
+              <g id="tief" opacity="0">
+                <path d="M54 92 Q52 38 98 34 Q146 38 142 94 Q148 134 154 162 L134 160 Q140 110 132 80 Q112 66 76 76 Q60 104 64 160 L42 164 Q50 132 54 92Z" fill="url(#haar)"/>
+                <path d="M0 232 L0 176 Q24 156 66 154 L98 176 L130 154 Q172 156 196 176 L196 232Z" fill="#1d1513"/>
+                <path d="M84 150 L98 176 L112 150" fill="none" stroke="#d8ccbd" stroke-width="2.2"/>
+                <path d="M77 92 q8 -5 16 0 M105 92 q8 -5 16 0" stroke="#1a1210" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+                <path d="M74 84 q10 -6 20 -2 M104 82 q10 -4 20 2" stroke="#2a1c17" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                <path d="M98 96 q-4 14 -2 20 q4 3 8 0" stroke="#5e4b40" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <path d="M86 126 q12 8 24 0" stroke="#4a2a26" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <path d="M132 86 Q142 110 128 140 Q120 146 112 144 Q132 120 132 86Z" fill="#5e4c40" opacity=".55"/>
+                <circle cx="56" cy="114" r="2.5" fill="#d8ccbd"/>
+              </g>
+              <!-- Glanz: Papierrand -->
+              <rect width="196" height="232" fill="none" stroke="#f3ece0" stroke-width="10"/>
+            </g>
+          </g>
+          <!-- Flüssigkeitsoberfläche: Wellen -->
+          <g opacity=".5" clip-path="url(#papierClip)">
+            <g class="welle">
+              <path d="M60 140 q15 -6 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" stroke="#ff8f8f" stroke-width="1.2" fill="none" opacity=".45"/>
+              <path d="M60 230 q15 -6 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" stroke="#ff8f8f" stroke-width="1.2" fill="none" opacity=".35"/>
+              <path d="M60 300 q15 -6 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" stroke="#ff8f8f" stroke-width="1.2" fill="none" opacity=".3"/>
+            </g>
+          </g>
+          <!-- Rotlicht-Schimmer über allem -->
+          <path d="M66 82 L364 82 L389 356 L41 356 Z" fill="#c4182e" opacity=".22" style="mix-blend-mode:multiply"/>
+          <!-- Zange -->
+          <g transform="translate(300 300) rotate(-24)">
+            <rect x="0" y="-6" width="96" height="12" rx="6" fill="#c9c2b6"/>
+            <rect x="0" y="-6" width="30" height="12" rx="3" fill="#6b6460"/>
+          </g>
+        </g>
+      </svg>
+      <div class="balken"><i id="balken"></i></div>
+    </div>
+
+    <div class="steuer">
+      <div class="uhr">Entwickler<b id="uhr">0:30</b></div>
+      <button class="btn voll" id="startBtn" type="button">Gedrückt halten</button>
+    </div>
+    <p class="hinweis" id="hinweis">Tipp: Antippen startet das Entwickeln, gedrückt halten steuert es selbst.</p>
+  </section>
+
+  <!-- Leistungen -->
+  <section id="leistungen">
+    <p class="marke">02 · Zum Trocknen aufgehängt</p>
+    <h2 class="rv"><span>Unsere <em>Abzüge</em></span></h2>
+    <p class="rv" style="margin:0;color:#e3d7c6">Fünf Dinge, für die man zu uns an den Rathausquai kommt. Tippen Sie einen Abzug an.</p>
+
+    <div class="leine" id="leine">
+      <div class="reihe">
+        <svg class="seil" viewBox="0 0 430 40" preserveAspectRatio="none"><path d="M0 12 Q215 34 430 12" stroke="#7a6a5e" stroke-width="1.5" fill="none"/></svg>
+        <button class="abzug" type="button" data-d="d1" aria-pressed="false">
+          <svg class="klammer" viewBox="0 0 14 30"><rect x="1" y="0" width="12" height="30" rx="2" fill="#b58b5c"/><rect x="6" y="0" width="2" height="30" fill="#7d5a36"/><rect x="0" y="12" width="14" height="4" fill="#9aa0a6"/></svg>
+          <svg class="bild" viewBox="0 0 100 120"><rect width="100" height="120" fill="#e9dfcf"/><ellipse cx="50" cy="52" rx="20" ry="25" fill="#8a7666"/><path d="M28 48 Q28 22 50 20 Q74 22 72 48 Q74 64 78 80 L68 78 Q72 54 66 40 Q50 34 34 40 Q28 56 32 78 L22 80 Q28 64 28 48Z" fill="#2a1d18"/><path d="M0 120 L0 98 Q20 84 50 84 Q80 84 100 98 L100 120Z" fill="#2a1d18"/></svg>
+          <span class="titel">Porträt</span>
+        </button>
+        <button class="abzug" type="button" data-d="d2" aria-pressed="false">
+          <svg class="klammer" viewBox="0 0 14 30"><rect x="1" y="0" width="12" height="30" rx="2" fill="#b58b5c"/><rect x="6" y="0" width="2" height="30" fill="#7d5a36"/><rect x="0" y="12" width="14" height="4" fill="#9aa0a6"/></svg>
+          <svg class="bild" viewBox="0 0 100 120"><rect width="100" height="120" fill="#d9cdbb"/><circle cx="36" cy="46" r="13" fill="#7a6656"/><circle cx="64" cy="42" r="13" fill="#7a6656"/><path d="M51 36 Q64 22 77 36 Q80 48 76 56 L74 44 Q64 36 54 44Z" fill="#2a1d18"/><path d="M18 120 L22 74 Q36 62 50 74 L54 120Z" fill="#f6f0e6"/><path d="M48 120 L50 70 Q64 58 80 70 L84 120Z" fill="#1c1412"/><path d="M24 36 Q36 20 50 38 Q54 64 46 84 L30 80 Q22 62 24 36Z" fill="#3a2a22" opacity=".9"/><circle cx="50" cy="100" r="5" fill="#b3122a"/></svg>
+          <span class="titel">Hochzeit</span>
+        </button>
+        <button class="abzug" type="button" data-d="d3" aria-pressed="false">
+          <svg class="klammer" viewBox="0 0 14 30"><rect x="1" y="0" width="12" height="30" rx="2" fill="#b58b5c"/><rect x="6" y="0" width="2" height="30" fill="#7d5a36"/><rect x="0" y="12" width="14" height="4" fill="#9aa0a6"/></svg>
+          <svg class="bild" viewBox="0 0 100 120"><rect width="100" height="120" fill="#cfd3d6"/><ellipse cx="50" cy="50" rx="18" ry="23" fill="#8a7666"/><path d="M32 44 Q34 24 50 24 Q68 24 68 44 Q60 32 50 34 Q40 32 32 44Z" fill="#2a1d18"/><path d="M0 120 L0 100 Q20 82 50 82 Q80 82 100 100 L100 120Z" fill="#26303a"/><path d="M42 82 L50 104 L58 82" fill="#f3ece0"/><path d="M48 88 L50 108 L52 88Z" fill="#b3122a"/></svg>
+          <span class="titel">Bewerbung</span>
+        </button>
+      </div>
+      <div class="detail" id="d1"><h3>Porträts</h3><p>Ein Bild von Ihnen, für Sie, für die Familie oder als Geschenk – mit Zeit, Ruhe und gutem Licht im Studio am Rathausquai.</p></div>
+      <div class="detail" id="d2"><h3>Hochzeitsfotos</h3><p>Ihr grosser Tag als Bilder, die man auch in vielen Jahren noch gern in die Hand nimmt.</p><span class="platzhalter">[Ablauf / Pakete – bitte ergänzen]</span></div>
+      <div class="detail" id="d3"><h3>Bewerbungsfotos</h3><p>Ein freundlicher, professioneller erster Eindruck für Lebenslauf und Online-Profil.</p></div>
+
+      <div class="reihe">
+        <svg class="seil" viewBox="0 0 430 40" preserveAspectRatio="none"><path d="M0 12 Q215 34 430 12" stroke="#7a6a5e" stroke-width="1.5" fill="none"/></svg>
+        <button class="abzug" type="button" data-d="d4" aria-pressed="false">
+          <svg class="klammer" viewBox="0 0 14 30"><rect x="1" y="0" width="12" height="30" rx="2" fill="#b58b5c"/><rect x="6" y="0" width="2" height="30" fill="#7d5a36"/><rect x="0" y="12" width="14" height="4" fill="#9aa0a6"/></svg>
+          <svg class="bild" viewBox="0 0 100 120"><rect width="100" height="120" fill="#f3ece0"/><rect x="18" y="14" width="64" height="84" fill="#e1e4e6" stroke="#9a9a9a" stroke-dasharray="3 3"/><ellipse cx="50" cy="52" rx="15" ry="19" fill="#8a7666"/><path d="M35 48 Q36 30 50 30 Q65 30 65 48 Q58 38 50 40 Q42 38 35 48Z" fill="#2a1d18"/><path d="M22 98 L22 88 Q34 76 50 76 Q66 76 78 88 L78 98Z" fill="#3e3a38"/><text x="50" y="112" font-family="Space Mono, monospace" font-size="8" text-anchor="middle" fill="#7a6a5e">35 × 45</text></svg>
+          <span class="titel">Passfoto</span>
+        </button>
+        <button class="abzug" type="button" data-d="d5" aria-pressed="false">
+          <svg class="klammer" viewBox="0 0 14 30"><rect x="1" y="0" width="12" height="30" rx="2" fill="#b58b5c"/><rect x="6" y="0" width="2" height="30" fill="#7d5a36"/><rect x="0" y="12" width="14" height="4" fill="#9aa0a6"/></svg>
+          <svg class="bild" viewBox="0 0 100 120"><rect width="100" height="120" fill="#2b1414"/><rect x="26" y="28" width="48" height="76" rx="4" fill="#d8cfc2"/><circle cx="50" cy="46" r="10" fill="#1a1010"/><circle cx="50" cy="46" r="5" fill="#5a2a30"/><rect x="34" y="66" width="32" height="20" fill="#f3ece0"/><circle cx="20" cy="20" r="3" fill="#ffcf5e"/><circle cx="82" cy="16" r="2.5" fill="#e0384f"/><circle cx="86" cy="96" r="3" fill="#ffcf5e"/><circle cx="14" cy="84" r="2.5" fill="#e0384f"/></svg>
+          <span class="titel">Fotobox</span>
+        </button>
+      </div>
+      <div class="detail" id="d4"><h3>Passfotos</h3><p>Für Pass, Identitätskarte und andere Ausweise – im Studio aufgenommen.</p><span class="platzhalter">[Format &amp; Ablauf – bitte bestätigen]</span></div>
+      <div class="detail" id="d5"><h3>Fotobox mieten</h3><p>Die Fotobox für Hochzeit, Geburtstag oder Firmenfest – zu mieten für Anlässe in Bern und Thun.</p><span class="preis">ab CHF 449</span></div>
+      <p class="tipp-hinweis" id="tippHinweis">↑ Abzug antippen für Details</p>
+      <p style="margin:6px 0 0;text-align:center"><span class="platzhalter">[Digitalisieren? – bitte bestätigen]</span></p>
+    </div>
+  </section>
+
+  <!-- Stimmen -->
+  <section id="stimmen">
+    <p class="marke">03 · Was Kundinnen sagen</p>
+    <div class="note rv"><b>4.7</b><small>von 5 Punkten<br>45 Bewertungen auf Infobel</small></div>
+    <p class="rv" style="margin:0;color:#e3d7c6">Gelobt werden immer wieder die Freundlichkeit und Professionalität im Studio, dass man rasch einen Termin bekommt – und die gute Qualität der Bilder.</p>
+    <p class="zitat rv">«[Ihre schönste Google-Bewertung]»</p>
+  </section>
+
+  <!-- Inhaberin -->
+  <section id="inhaberin">
+    <p class="marke">04 · Hinter der Kamera</p>
+    <div class="inhaberin rv">
+      <svg viewBox="0 0 86 100" aria-label="Platzhalter für ein Foto der Inhaberin"><rect width="86" height="100" fill="#2a1818"/><ellipse cx="43" cy="42" rx="15" ry="19" fill="#6e5a4c"/><path d="M26 42 Q24 18 43 16 Q62 18 60 42 Q62 56 66 70 L56 68 Q60 46 54 34 Q43 28 32 34 Q26 50 30 68 L20 70 Q26 56 26 42Z" fill="#120b09"/><path d="M0 100 L0 86 Q20 70 43 70 Q66 70 86 86 L86 100Z" fill="#120b09"/><text x="43" y="96" font-family="Space Mono, monospace" font-size="6" text-anchor="middle" fill="#8f8178">[Ihr Foto]</text></svg>
+      <div>
+        <h2 style="font-size:clamp(26px,7vw,34px);margin-bottom:6px"><span>Daniela</span> <span>Arbenz-Kramer</span></h2>
+        <p style="margin:0;color:#e3d7c6">Führt das Foto-Studio Wanzenried seit 1996 – am Rathausquai, direkt an der Aare.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Zeiten -->
+  <section id="zeiten">
+    <p class="marke">05 · Öffnungszeiten</p>
+    <table class="zeiten rv">
+      <tr><td>Montag</td><td>12–17</td></tr>
+      <tr class="zu"><td>Dienstag</td><td>geschlossen</td></tr>
+      <tr><td>Mittwoch</td><td>9–12 · 13–17</td></tr>
+      <tr><td>Donnerstag</td><td>9–12 · 13–17</td></tr>
+      <tr><td>Freitag</td><td>9–12 · 13–17</td></tr>
+      <tr><td>Samstag</td><td>9–12 · 13–16</td></tr>
+      <tr class="zu"><td>Sonntag</td><td>geschlossen</td></tr>
+    </table>
+    <p class="vermerk">Angaben laut bisheriger Webseite – bitte vor dem Besuch prüfen.</p>
+  </section>
+
+  <!-- Kontakt -->
+  <section id="kontakt">
+    <p class="marke">06 · Kontakt</p>
+    <h2 class="rv"><span>Kommen Sie</span> <span><em>vorbei.</em></span></h2>
+    <p class="adresse">Foto-Studio Wanzenried<br>Rathausquai 7<br>3600 Thun</p>
+    <ul class="kontaktliste">
+      <li><span>Telefon</span><a href="tel:+41332223540">033 222 35 40</a></li>
+      <li><span>E-Mail</span><a href="mailto:foto-wanzenried@bluewin.ch">foto-wanzenried@bluewin.ch</a></li>
+      <li><span>Lage</span>Thuner Altstadt, am Aarequai</li>
+    </ul>
+  </section>
+
+  <footer>
+    Foto-Studio Wanzenried · Rathausquai 7 · 3600 Thun<br>
+    Inhaberin: Daniela Arbenz-Kramer<br>
+    <span class="platzhalter">[Impressum &amp; Datenschutz – bitte ergänzen]</span><br><br>
+    Entwurf von Max Rathsack. Alle Bilder sind Platzhalter-Illustrationen.
+  </footer>
+</div>
+
+<nav class="leiste" aria-label="Kontakt">
+  <a class="btn voll" href="tel:+41332223540"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Anrufen</a>
+  <a class="btn" href="mailto:foto-wanzenried@bluewin.ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></svg>E-Mail</a>
+</nav>
+
+<script>
+(function(){
+  var istPdf=function(){return document.documentElement.classList.contains('pdf');};
+  /* --- Entwickeln --- */
+  var box=document.getElementById('schaleBox'), svg=document.getElementById('schale'), btn=document.getElementById('startBtn');
+  var mittel=document.getElementById('mittel'), tief=document.getElementById('tief');
+  var uhr=document.getElementById('uhr'), balken=document.getElementById('balken'), hinweis=document.getElementById('hinweis');
+  var p=0, laeuft=false, auto=false, druckStart=0, letzte=0, DAUER=7000; /* 30 "Entwickler-Sekunden" in 7 echten */
+  function zeichne(){
+    var a=Math.min(1,p*1.7), b=Math.max(0,Math.min(1,(p-.3)*1.5));
+    mittel.setAttribute('opacity',a.toFixed(3));
+    tief.setAttribute('opacity',b.toFixed(3));
+    var rest=Math.ceil(30*(1-p));
+    uhr.textContent='0:'+(rest<10?'0':'')+rest;
+    balken.style.width=(p*100)+'%';
+  }
+  function schritt(t){
+    if(!laeuft)return;
+    if(letzte)p=Math.min(1,p+(t-letzte)/DAUER);
+    letzte=t; zeichne();
+    if(p>=1){stopp();hinweis.textContent='Fertig entwickelt. Jetzt ins Stoppbad – und dann zu Ihnen nach Hause.';btn.textContent='Nochmals';return;}
+    requestAnimationFrame(schritt);
+  }
+  function start(){
+    if(p>=1){p=0;zeichne();}
+    if(laeuft)return;
+    laeuft=true;letzte=0;box.classList.add('laeuft');btn.textContent='Entwickelt …';
+    hinweis.textContent='Die Schale wird sanft geschwenkt …';
+    requestAnimationFrame(schritt);
+  }
+  function stopp(){laeuft=false;box.classList.remove('laeuft');if(p<1){btn.textContent='Weiter halten';}}
+  function runter(e){e.preventDefault();druckStart=performance.now();auto=false;start();}
+  function hoch(){
+    if(!laeuft)return;
+    if(performance.now()-druckStart<300){auto=true;hinweis.textContent='Läuft von selbst – einfach zuschauen.';return;}
+    if(!auto)stopp();
+  }
+  [svg,btn].forEach(function(el){
+    el.addEventListener('pointerdown',runter);
+    el.addEventListener('pointerup',hoch);
+    el.addEventListener('pointerleave',function(){if(!auto&&laeuft&&performance.now()-druckStart>=300)stopp();});
+    el.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();auto=true;start();}});
+  });
+  btn.addEventListener('click',function(e){e.preventDefault();});
+
+  /* --- Wäscheleine --- */
+  var abzuege=document.querySelectorAll('.abzug');
+  abzuege.forEach(function(a){
+    a.addEventListener('click',function(){
+      var offen=a.getAttribute('aria-pressed')==='true';
+      abzuege.forEach(function(x){x.setAttribute('aria-pressed','false');document.getElementById(x.dataset.d).classList.remove('offen');});
+      if(!offen){a.setAttribute('aria-pressed','true');document.getElementById(a.dataset.d).classList.add('offen');document.getElementById('tippHinweis').style.visibility='hidden';}
+    });
+  });
+
+  /* --- Scroll-Reveal --- */
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('da');io.unobserve(en.target);}});},{threshold:.15});
+    rv.forEach(function(el){io.observe(el);});
+  } else rv.forEach(function(el){el.classList.add('da');});
+
+  /* --- PDF-Zustand --- */
+  function pdfZustand(){p=1;zeichne();btn.textContent='Nochmals';hinweis.textContent='Fertig entwickelt. Jetzt ins Stoppbad – und dann zu Ihnen nach Hause.';document.getElementById('tippHinweis').style.display='none';}
+  if(istPdf())pdfZustand();
+  new MutationObserver(function(){if(istPdf())pdfZustand();}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+  zeichne();
+})();
+</script>
+</body>
+</html>

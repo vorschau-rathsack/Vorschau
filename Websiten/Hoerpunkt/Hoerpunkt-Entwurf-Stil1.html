@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hörpunkt Thun – Wir hören zu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sand:#f4ede1;
+  --sand2:#ebe0cd;
+  --papier:#fbf8f2;
+  --salbei:#5f7a64;
+  --salbei-d:#3f5745;
+  --salbei-h:#dfe7dc;
+  --tinte:#1e2a30;
+  --tinte2:#3d4a51;
+  --ton:#b8664a;
+  --linie:#d8ccb6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--sand);color:var(--tinte);font-family:Figtree,system-ui,sans-serif;font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:500;line-height:1.12;letter-spacing:-.01em;hyphens:none;word-break:keep-all;overflow-wrap:normal}
+h2{font-size:clamp(30px,8.4vw,46px);margin-bottom:14px}
+h3{font-size:24px;margin-bottom:6px}
+p+p{margin-top:12px}
+.kicker{font-size:15px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--salbei-d);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.kicker:before{content:"";width:26px;height:2px;background:var(--ton);border-radius:2px}
+
+/* Demo-Balken */
+.demo{background:var(--tinte);color:#f4ede1;font-size:15px;line-height:1.4;text-align:center;padding:9px 16px}
+.demo b{font-weight:600}
+
+/* Kopf */
+header{padding:18px 0 6px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo span{font-family:Newsreader,serif;font-size:27px;font-weight:600;letter-spacing:-.01em}
+.logo small{display:block;font-family:Figtree,sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--tinte2);margin-top:-4px}
+.kopf-tel{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:16px;background:var(--papier);border:2px solid var(--linie);border-radius:40px;padding:9px 15px;white-space:nowrap}
+
+/* Hero */
+.hero{padding:22px 0 34px}
+.hero h1{font-size:clamp(44px,13.4vw,88px);font-weight:500;margin:8px 0 14px;white-space:nowrap}
+.hero h1 em{font-style:italic;color:var(--salbei-d)}
+.hero .lead{font-size:20px;color:var(--tinte2);max-width:34ch}
+.hero-bild{margin:26px -6px 6px}
+.knoepfe{display:grid;gap:12px;margin-top:24px}
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;min-height:62px;border-radius:16px;font-size:19px;font-weight:600;text-decoration:none;padding:12px 20px;border:2px solid transparent;cursor:pointer;font-family:inherit;text-align:center}
+.btn-voll{background:var(--salbei-d);color:#fff}
+.btn-voll:hover{background:#334a39}
+.btn-rand{background:var(--papier);border-color:var(--tinte);color:var(--tinte)}
+.btn svg{flex:none}
+.ohne{margin-top:22px;background:var(--papier);border-left:5px solid var(--ton);border-radius:6px 16px 16px 6px;padding:15px 18px;font-size:17px}
+.ohne b{display:block;font-size:19px}
+
+section{padding:52px 0}
+.papier{background:var(--papier)}
+
+/* Hör-Demo */
+.demo-box{background:var(--tinte);color:#f4ede1;border-radius:26px;padding:28px 20px 26px;margin-top:22px;position:relative}
+.demo-box .hinweis{font-size:14px;color:#c9c2b3;margin-top:16px;text-align:center}
+.satz{font-family:Newsreader,serif;font-size:clamp(27px,7.4vw,36px);line-height:1.35;min-height:3.2em;text-align:center;padding:4px 2px 18px}
+.satz span{transition:opacity .35s,filter .35s,color .35s}
+.regler{display:flex;align-items:center;justify-content:center;gap:14px}
+.rund{width:60px;height:60px;border-radius:50%;border:2px solid #f4ede1;background:transparent;color:#f4ede1;font-size:30px;font-family:Figtree,sans-serif;line-height:1;cursor:pointer;flex:none}
+.rund:active{background:#f4ede1;color:var(--tinte)}
+.rund:focus-visible,.btn:focus-visible,#knopf:focus-visible{outline:3px solid #e9b796;outline-offset:3px}
+#knopf{width:180px;height:180px;touch-action:none;cursor:grab;flex:none;border-radius:50%}
+#knopf:active{cursor:grabbing}
+.stufe{text-align:center;margin-top:10px;font-size:18px;font-weight:600;color:#e9d9bd;min-height:1.6em}
+.leiste{height:8px;border-radius:8px;background:#3b4850;margin:10px auto 0;max-width:260px;overflow:hidden}
+.leiste i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9fb8a3,#e9b796);transition:width .3s}
+.satzwahl{display:block;margin:18px auto 0;background:none;border:none;color:#e9d9bd;font:600 16px Figtree,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:8px}
+.erkl{margin-top:22px;display:grid;gap:12px}
+.erkl div{background:var(--papier);border-radius:16px;padding:16px 18px;border:1px solid var(--linie)}
+.erkl b{color:var(--salbei-d)}
+.einladung{margin-top:22px;background:var(--salbei-h);border-radius:20px;padding:22px 20px}
+.einladung h3{font-size:27px}
+
+/* Leistungen */
+.leist{display:grid;gap:14px;margin-top:24px}
+.leist li{list-style:none;display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:start;background:var(--papier);border:1px solid var(--linie);border-radius:18px;padding:16px}
+.leist li svg{width:54px;height:54px}
+.leist h3{font-size:22px;margin-bottom:2px}
+.leist p{font-size:17px;color:var(--tinte2)}
+
+/* Kinder */
+.kinder{display:grid;gap:18px}
+.kinder-bild{background:var(--salbei-h);border-radius:24px;padding:12px}
+
+/* Inhaber */
+.inhaber{background:var(--salbei-d);color:#f6f1e7}
+.inhaber .kicker{color:#d7e3d4}
+.inhaber .kicker:before{background:#e9b796}
+.inhaber h2{color:#fff}
+.titel-liste{margin-top:18px;display:grid;gap:10px}
+.titel-liste div{display:flex;gap:12px;align-items:flex-start;font-size:18px}
+.titel-liste div:before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#e9b796;margin-top:10px}
+.zitatbox{margin-top:24px;border-top:1px solid rgba(255,255,255,.25);padding-top:20px;font-family:Newsreader,serif;font-size:26px;font-style:italic}
+
+/* Bewertung */
+.sterne{display:flex;gap:4px;margin:6px 0 8px}
+.bew{background:var(--papier);border-radius:22px;padding:24px 20px;border:1px solid var(--linie)}
+.bew .zahl{font-family:Newsreader,serif;font-size:64px;line-height:1}
+.platz{margin-top:18px;border:2px dashed var(--linie);border-radius:16px;padding:16px;color:var(--tinte2);font-style:italic}
+
+/* FAQ */
+details{border-bottom:1px solid var(--linie)}
+summary{list-style:none;cursor:pointer;padding:20px 44px 20px 0;font-size:20px;font-weight:600;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";position:absolute;right:6px;top:50%;width:14px;height:14px;border-right:2.5px solid var(--salbei-d);border-bottom:2.5px solid var(--salbei-d);transform:translateY(-70%) rotate(45deg);transition:transform .25s}
+details[open] summary:after{transform:translateY(-30%) rotate(-135deg)}
+details p{padding:0 0 20px;color:var(--tinte2)}
+
+/* Kontakt */
+.kontakt-karte{background:var(--papier);border-radius:24px;padding:24px 20px;border:1px solid var(--linie)}
+.zeile{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--sand2)}
+.zeile:last-child{border-bottom:none}
+.zeile svg{margin-top:4px}
+.zeiten{width:100%;border-collapse:collapse;margin-top:4px;font-size:17px}
+.zeiten td{padding:6px 0;vertical-align:top}
+.zeiten td:first-child{font-weight:600;padding-right:14px;white-space:nowrap}
+
+footer{background:var(--tinte);color:#cfc8ba;font-size:16px;padding:34px 0 40px}
+footer b{color:#fff;font-family:Newsreader,serif;font-size:22px;font-weight:500}
+footer p{margin-top:8px}
+
+/* Fixe Leiste unten */
+.unten{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(251,248,242,.96);border-top:1px solid var(--linie);padding:10px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;backdrop-filter:blur(6px)}
+.unten .btn{min-height:56px;font-size:18px;border-radius:14px}
+
+/* Einblenden */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.rv.da{opacity:1;transform:none}
+
+@media(min-width:760px){
+  body{font-size:19px}
+  .knoepfe{grid-template-columns:1fr 1fr}
+  .leist{grid-template-columns:1fr 1fr}
+  .kinder{grid-template-columns:1fr 1fr;align-items:center}
+  .erkl{grid-template-columns:1fr 1fr 1fr}
+  .unten{display:none}
+  body{padding-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* PDF */
+html.pdf body{padding-bottom:0}
+html.pdf .unten{display:none}
+html.pdf .rv{opacity:1;transform:none;transition:none}
+html.pdf .satz span{transition:none;filter:none!important}
+html.pdf .satzwahl{display:none}
+</style>
+</head>
+<body>
+
+<div class="demo"><b>Entwurf / Demo von Max Rathsack</b> – keine offizielle Webseite der Hörpunkt GmbH</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Hörpunkt – Startseite">
+      <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
+        <circle cx="23" cy="23" r="22" fill="#5f7a64"/>
+        <path d="M17 30c0-4 2-5 3.5-7 1.4-1.8 2.5-3.3 2.5-5.5a5.5 5.5 0 0 0-11 0" fill="none" stroke="#fbf8f2" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M17 30a3 3 0 0 0 5 1.8" fill="none" stroke="#fbf8f2" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="31" cy="21" r="2.6" fill="#e9b796"/>
+        <path d="M34.5 15.5a8 8 0 0 1 0 11" fill="none" stroke="#e9b796" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <div><span>Hörpunkt</span><small>Hörberatung · Thun</small></div>
+    </a>
+    <a class="kopf-tel" href="tel:+41332221415" aria-label="Anrufen: 033 222 14 15">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="#3f5745"/></svg>
+      Anrufen
+    </a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding-top:22px">
+  <div class="wrap">
+    <p class="kicker">Hörgeräte-Akustik am Bälliz</p>
+    <h1>Wir hören <em>zu.</em></h1>
+    <p class="lead">Ruhige, herstellerunabhängige Hörberatung in Thun – inhabergeführt, persönlich und mit Zeit für Ihre Fragen.</p>
+
+    <div class="hero-bild" aria-hidden="true">
+      <svg viewBox="0 36 400 194">
+        <!-- Tisch, zwei Tassen, zwei Personen im Gespräch: Linienzeichnung -->
+        <ellipse cx="200" cy="212" rx="178" ry="12" fill="#e6dac4"/>
+        <!-- Person links -->
+        <g fill="none" stroke="#1e2a30" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M70 206c-2-36 6-64 30-76 18-9 34-4 42 10"/>
+          <circle cx="104" cy="92" r="27" fill="#f4ede1"/>
+          <path d="M84 84c4-16 26-22 40-10 4 4 6 9 7 14"/>
+          <path d="M128 98c3 0 5 3 4 6"/>
+          <path d="M112 108c3 2 7 2 9 0"/>
+        </g>
+        <path d="M70 206c-2-36 6-64 30-76 18-9 34-4 42 10l14 66z" fill="#5f7a64" opacity=".9"/>
+        <!-- Person rechts -->
+        <g fill="none" stroke="#1e2a30" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="298" cy="88" r="28" fill="#f4ede1"/>
+          <path d="M272 80c2-18 30-28 48-12 4 4 6 10 6 16"/>
+          <path d="M276 94c-4 0-5 4-4 7"/>
+          <path d="M284 104c2 2 6 2 8 0"/>
+        </g>
+        <path d="M334 206c2-38-6-66-32-78-18-8-34-2-42 12l-16 66z" fill="#b8664a" opacity=".85"/>
+        <!-- Hand mit Hörgerät-Andeutung (rechte Person, Hand am Ohr) -->
+        <path d="M323 92c8-2 13 4 12 10" fill="none" stroke="#e9b796" stroke-width="5" stroke-linecap="round"/>
+        <!-- Tisch -->
+        <rect x="120" y="164" width="160" height="10" rx="5" fill="#1e2a30"/>
+        <path d="M150 174v32M250 174v32" stroke="#1e2a30" stroke-width="5" stroke-linecap="round"/>
+        <!-- Tassen -->
+        <path d="M160 146h22v14a6 6 0 0 1-6 6h-10a6 6 0 0 1-6-6z" fill="#fbf8f2" stroke="#1e2a30" stroke-width="2.4"/>
+        <path d="M182 150c6 0 6 9 0 9" fill="none" stroke="#1e2a30" stroke-width="2.4"/>
+        <path d="M222 146h22v14a6 6 0 0 1-6 6h-10a6 6 0 0 1-6-6z" fill="#fbf8f2" stroke="#1e2a30" stroke-width="2.4"/>
+        <path d="M222 150c-6 0-6 9 0 9" fill="none" stroke="#1e2a30" stroke-width="2.4"/>
+        <path d="M168 138c-3-5 3-7 0-12M236 138c-3-5 3-7 0-12" fill="none" stroke="#b6a98f" stroke-width="2" stroke-linecap="round"/>
+        <!-- Schallbögen vom Sprecher zum Zuhörer -->
+        <g fill="none" stroke="#5f7a64" stroke-width="2.6" stroke-linecap="round">
+          <path d="M150 74a20 20 0 0 1 0 28" opacity=".9"/>
+          <path d="M162 64a34 34 0 0 1 0 48" opacity=".6"/>
+          <path d="M174 54a48 48 0 0 1 0 68" opacity=".35"/>
+        </g>
+        <g fill="#b8664a"><circle cx="214" cy="88" r="4"/><circle cx="232" cy="88" r="4" opacity=".6"/><circle cx="250" cy="88" r="4" opacity=".3"/></g>
+      </svg>
+    </div>
+
+    <div class="knoepfe">
+      <a class="btn btn-voll" href="tel:+41332221415">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="#fff"/></svg>
+        033 222 14 15 anrufen
+      </a>
+      <a class="btn btn-rand" href="mailto:info@horpunkt.ch">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="#1e2a30" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="#1e2a30" stroke-width="2"/></svg>
+        E-Mail schreiben
+      </a>
+    </div>
+
+    <div class="ohne"><b>Ohne Termin vorbeikommen</b>Dienstag bis Donnerstag, 14:00–17:30 Uhr · Bälliz 37, 4. Stock, mit Lift</div>
+  </div>
+</section>
+
+<!-- INTERAKTIV: Drehknopf -->
+<section class="papier" id="hoeren">
+  <div class="wrap">
+    <p class="kicker rv">Zum Ausprobieren</p>
+    <h2 class="rv">So klingt es, wenn’s leiser wird</h2>
+    <p class="rv">Viele merken es zuerst so: Man hört zwar, versteht aber nicht mehr alles. Drehen Sie am Knopf – und schauen Sie, welche Laute zuerst verschwinden.</p>
+
+    <div class="demo-box rv">
+      <p class="satz" id="satz" aria-live="polite"></p>
+      <div class="regler">
+        <button class="rund" id="minus" aria-label="Weniger Hörverlust">−</button>
+        <svg id="knopf" viewBox="0 0 200 200" role="slider" tabindex="0" aria-label="Drehknopf Hörverlust" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+          <!-- Skala -->
+          <g id="skala"></g>
+          <circle cx="100" cy="100" r="66" fill="#2c3a41"/>
+          <circle cx="100" cy="100" r="58" fill="#f4ede1"/>
+          <circle cx="100" cy="100" r="58" fill="none" stroke="#d8ccb6" stroke-width="2"/>
+          <g id="rad">
+            <!-- Griffrillen -->
+            <g stroke="#cfc2a8" stroke-width="2" stroke-linecap="round" id="rillen"></g>
+            <circle cx="100" cy="100" r="40" fill="#ebe0cd"/>
+            <rect x="96" y="46" width="8" height="26" rx="4" fill="#b8664a"/>
+          </g>
+          <circle cx="100" cy="100" r="9" fill="#5f7a64"/>
+        </svg>
+        <button class="rund" id="plus" aria-label="Mehr Hörverlust">+</button>
+      </div>
+      <p class="stufe" id="stufe">Ganz normal hören</p>
+      <div class="leiste" aria-hidden="true"><i id="balken"></i></div>
+      <button class="satzwahl" id="satzwahl">Anderen Alltagssatz zeigen</button>
+      <p class="hinweis">Vereinfachte Darstellung – jedes Gehör ist anders.</p>
+    </div>
+
+    <div class="erkl">
+      <div class="rv"><b>Hohe Töne gehen zuerst.</b> Laute wie s, z, f, t, k, sch und ch sind fein und hoch. Sie verblassen oft als Erstes.</div>
+      <div class="rv"><b>Die Vokale bleiben.</b> A, e, i, o, u sind tiefer und kräftiger. Darum wirkt es «laut genug» – nur die Wörter fehlen.</div>
+      <div class="rv"><b>Man errät den Rest.</b> Das ist anstrengend, besonders in Gesellschaft oder am Telefon.</div>
+    </div>
+
+    <div class="einladung rv">
+      <h3>Wie ist es bei Ihnen?</h3>
+      <p>Der Hörtest bei Hörpunkt ist <b>kostenlos und unverbindlich</b>. Danach wissen Sie, woran Sie sind – ganz ohne Verpflichtung.</p>
+      <div class="knoepfe" style="margin-top:16px">
+        <a class="btn btn-voll" href="tel:+41332221415">Hörtest vereinbaren</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Leistungen -->
+<section id="leistungen">
+  <div class="wrap">
+    <p class="kicker rv">Was wir für Sie tun</p>
+    <h2 class="rv">Alles rund ums Hören</h2>
+    <ul class="leist">
+      <li class="rv">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="#dfe7dc"/><path d="M14 30h4l3-9 5 18 4-14 3 8 3-3h4" fill="none" stroke="#3f5745" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><h3>Kostenloser Hörtest</h3><p>Unverbindlich, in Ruhe erklärt. Sie erfahren, wie gut Sie hören.</p></div>
+      </li>
+      <li class="rv">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="#f3d9c9"/><path d="M22 36c0-4 2-5 3.5-7 1.4-1.8 2.5-3.3 2.5-5.5a5.5 5.5 0 0 0-11 0" fill="none" stroke="#8a4630" stroke-width="2.6" stroke-linecap="round"/><path d="M33 22a7 7 0 0 1 0 10M36.5 18.5a12 12 0 0 1 0 17" fill="none" stroke="#8a4630" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <div><h3>Höranalyse &amp; Anpassung</h3><p>Herstellerunabhängige Beratung und sorgfältige Anpassung Ihrer Hörgeräte.</p></div>
+      </li>
+      <li class="rv">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="#dfe7dc"/><path d="M33 15a6 6 0 0 0-7 8L16 33a2.8 2.8 0 0 0 4 4l10-10a6 6 0 0 0 8-7l-4 4-3-1-1-3z" fill="none" stroke="#3f5745" stroke-width="2.4" stroke-linejoin="round"/></svg>
+        <div><h3>Reparatur &amp; Einstellung</h3><p>Für Hörsysteme fast aller Hersteller – auch wenn Sie sie nicht bei uns gekauft haben.</p></div>
+      </li>
+      <li class="rv">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="#f3d9c9"/><path d="M20 18c6-4 16-2 17 7 1 6-4 8-5 12-1 3-4 4-6 3" fill="none" stroke="#8a4630" stroke-width="2.6" stroke-linecap="round"/><circle cx="26" cy="27" r="3.5" fill="#8a4630"/></svg>
+        <div><h3>Gehörschutz nach Mass</h3><p>Ohrabformungen und massgefertigter Gehörschutz – für Arbeit, Musik oder Schlaf.</p></div>
+      </li>
+      <li class="rv">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="#dfe7dc"/><path d="M15 27l12-10 12 10M18 25v12h18V25" fill="none" stroke="#3f5745" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="24" y="30" width="6" height="7" fill="#3f5745"/></svg>
+        <div><h3>Auch bei Ihnen zu Hause</h3><p>Vieles erledigen wir auf Wunsch bei Ihnen daheim. Für neue Geräte gibt es Fernbetreuung.</p></div>
+      </li>
+      <li class="rv">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="#f3d9c9"/><rect x="18" y="14" width="18" height="25" rx="3" fill="none" stroke="#8a4630" stroke-width="2.4"/><path d="M22 21h10M22 26h10M22 31h6" stroke="#8a4630" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <div><h3>Zubehör &amp; Formulare</h3><p>Zubehör für Ihre Geräte – und Hilfe bei den Versicherungsformalitäten.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Kinder -->
+<section class="papier" id="kinder">
+  <div class="wrap kinder">
+    <div>
+      <p class="kicker rv">Pädakustik</p>
+      <h2 class="rv">Auch für die Kleinsten</h2>
+      <p class="rv">Kinder hören anders – und sie brauchen eine besondere Begleitung. Thomas Ringgenberg ist Pädakustiker AHAKI und nimmt sich für Kinder und Eltern die nötige Zeit.</p>
+    </div>
+    <div class="kinder-bild rv" aria-hidden="true">
+      <svg viewBox="0 0 360 220">
+        <!-- Kind mit Papierflieger, Schallkreise -->
+        <path d="M0 196h360" stroke="#5f7a64" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
+        <g fill="none" stroke="#5f7a64" stroke-width="2.4" stroke-linecap="round" opacity=".6">
+          <path d="M150 70a30 30 0 0 1 0 40"/><path d="M164 58a48 48 0 0 1 0 64"/>
+        </g>
+        <circle cx="110" cy="88" r="30" fill="#fbf8f2" stroke="#1e2a30" stroke-width="2.6"/>
+        <path d="M84 78c6-16 36-20 50-4" fill="none" stroke="#1e2a30" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="100" cy="90" r="2.6" fill="#1e2a30"/><circle cx="120" cy="90" r="2.6" fill="#1e2a30"/>
+        <path d="M102 102c4 4 12 4 16 0" fill="none" stroke="#1e2a30" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M138 86c5-1 8 3 7 8" fill="none" stroke="#b8664a" stroke-width="5" stroke-linecap="round"/>
+        <path d="M78 196c0-40 12-74 32-74s32 34 32 74z" fill="#b8664a"/>
+        <path d="M140 142l40-24" stroke="#1e2a30" stroke-width="2.6" stroke-linecap="round"/>
+        <!-- Papierflieger -->
+        <path d="M232 60l90-24-50 70-10-30z" fill="#fbf8f2" stroke="#1e2a30" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M262 76l60-40" stroke="#1e2a30" stroke-width="2"/>
+        <path d="M182 120c20-10 30-40 50-56" fill="none" stroke="#1e2a30" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/>
+        <!-- Sterne -->
+        <path d="M300 130l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#e9b796"/>
+        <circle cx="250" cy="160" r="5" fill="#5f7a64"/><circle cx="330" cy="176" r="4" fill="#5f7a64" opacity=".6"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- Inhaber -->
+<section class="inhaber" id="inhaber">
+  <div class="wrap">
+    <p class="kicker rv">Inhabergeführt seit 2015</p>
+    <h2 class="rv">Thomas Ringgenberg</h2>
+    <p class="rv">Inhaber und Geschäftsführer der Hörpunkt GmbH. Bei ihm sprechen Sie mit dem Chef persönlich – ein unabhängiges Schweizer Unternehmen, nicht an einen Hersteller gebunden.</p>
+    <div class="titel-liste rv">
+      <div>Hörgeräte-Akustiker mit eidg. Fachausweis</div>
+      <div>Pädakustiker AHAKI</div>
+      <div>Mitglied bei Akustika</div>
+      <div>Hörpunkt am Bälliz in Thun, eröffnet am 1. Juli 2015</div>
+    </div>
+    <p class="zitatbox rv">Wir hören zu.</p>
+  </div>
+</section>
+
+<!-- Bewertungen -->
+<section id="bewertungen">
+  <div class="wrap">
+    <p class="kicker rv">Was Kundinnen und Kunden sagen</p>
+    <h2 class="rv">Gut aufgehoben</h2>
+    <div class="bew rv">
+      <div class="zahl">4,8 <span style="font-size:26px;color:#3d4a51">von 5</span></div>
+      <div class="sterne" aria-label="4,8 von 5 Sternen">
+        <svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.4 4.7L18.2 22 12 18l-6.2 4 1.6-7.7L2 9.6 9 9z" fill="#b8664a"/></svg>
+        <svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.4 4.7L18.2 22 12 18l-6.2 4 1.6-7.7L2 9.6 9 9z" fill="#b8664a"/></svg>
+        <svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.4 4.7L18.2 22 12 18l-6.2 4 1.6-7.7L2 9.6 9 9z" fill="#b8664a"/></svg>
+        <svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.4 4.7L18.2 22 12 18l-6.2 4 1.6-7.7L2 9.6 9 9z" fill="#b8664a"/></svg>
+        <svg width="28" height="28" viewBox="0 0 24 24"><defs><linearGradient id="halb"><stop offset="80%" stop-color="#b8664a"/><stop offset="80%" stop-color="#d8ccb6"/></linearGradient></defs><path d="M12 2l3 7 7 .6-5.4 4.7L18.2 22 12 18l-6.2 4 1.6-7.7L2 9.6 9 9z" fill="url(#halb)"/></svg>
+      </div>
+      <p>Durchschnitt aus 6 Bewertungen auf local.ch / search.ch</p>
+      <p class="platz">«[Ihre schönste Google-Bewertung]»</p>
+    </div>
+  </div>
+</section>
+
+<!-- Fragen -->
+<section class="papier" id="fragen">
+  <div class="wrap">
+    <p class="kicker rv">Gut zu wissen</p>
+    <h2 class="rv">Häufige Fragen</h2>
+    <div class="rv">
+      <details><summary>Kostet der Hörtest etwas?</summary><p>Nein. Der Hörtest ist kostenlos und unverbindlich.</p></details>
+      <details><summary>Brauche ich einen Termin?</summary><p>Dienstag bis Donnerstag von 14:00 bis 17:30 Uhr können Sie ohne Termin vorbeikommen. Montag bis Freitag, 7:30 bis 17:30 Uhr, gibt es Termine nach Vereinbarung.</p></details>
+      <details><summary>Ich habe meine Geräte anderswo gekauft.</summary><p>Kein Problem. Hörpunkt repariert und stellt Hörsysteme fast aller Hersteller ein.</p></details>
+      <details><summary>Ich kann nicht gut aus dem Haus.</summary><p>Vieles ist auch bei Ihnen zu Hause möglich. Fragen Sie einfach telefonisch nach.</p></details>
+      <details><summary>Wer hilft mir mit der Versicherung?</summary><p>Hörpunkt unterstützt Sie bei den Versicherungsformalitäten.</p></details>
+      <details><summary>Wie finde ich hinauf?</summary><p>Hörpunkt ist am Bälliz 37 im Haus Steinmann, im 4. Stock. Es hat einen Lift.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- Kontakt -->
+<section id="kontakt">
+  <div class="wrap">
+    <p class="kicker rv">Kontakt</p>
+    <h2 class="rv">Wir freuen uns auf Sie</h2>
+    <div class="kontakt-karte rv">
+      <div class="zeile">
+        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z" fill="none" stroke="#3f5745" stroke-width="2"/><circle cx="12" cy="10" r="2.6" fill="#3f5745"/></svg>
+        <div><b>Hörpunkt GmbH</b><br>Bälliz 37, 3600 Thun<br>Haus Steinmann, 4. Stock, mit Lift</div>
+      </div>
+      <div class="zeile">
+        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="#3f5745"/></svg>
+        <div><a href="tel:+41332221415"><b>033 222 14 15</b></a></div>
+      </div>
+      <div class="zeile">
+        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="#3f5745" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="#3f5745" stroke-width="2"/></svg>
+        <div><a href="mailto:info@horpunkt.ch"><b>info@horpunkt.ch</b></a></div>
+      </div>
+      <div class="zeile">
+        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#3f5745" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="#3f5745" stroke-width="2" stroke-linecap="round"/></svg>
+        <div>
+          <b>Öffnungszeiten</b>
+          <table class="zeiten">
+            <tr><td>Ohne Termin</td><td>Di–Do, 14:00–17:30</td></tr>
+            <tr><td>Mit Termin</td><td>Mo–Fr, 7:30–17:30<br>nach Vereinbarung</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="knoepfe">
+      <a class="btn btn-voll" href="tel:+41332221415">Jetzt anrufen</a>
+      <a class="btn btn-rand" href="mailto:info@horpunkt.ch">E-Mail schreiben</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Hörpunkt GmbH</b>
+    <p>Bälliz 37 · 3600 Thun · 033 222 14 15 · info@horpunkt.ch</p>
+    <p>Inhaber und Geschäftsführer: Thomas Ringgenberg<br>UID CHE-170.306.172</p>
+    <p style="margin-top:18px;font-size:14px;color:#9c968a">Entwurf / Demo von Max Rathsack – keine offizielle Webseite der Hörpunkt GmbH.</p>
+  </div>
+</footer>
+
+<div class="unten">
+  <a class="btn btn-voll" href="tel:+41332221415">Anrufen</a>
+  <a class="btn btn-rand" href="mailto:info@horpunkt.ch">E-Mail</a>
+</div>
+
+<script>
+(function(){
+  var SAETZE=[
+    'Sie sagte, der Zug fährt um sechs vom Bahnhof Thun.',
+    'Kannst du mir bitte das Salz und die Tasse reichen?',
+    'Am Freitag ist das Fest im Schadaupark.'
+  ];
+  var satzEl=document.getElementById('satz');
+  var nr=0, stufe=0, MAX=10;
+  var hoch=/^(sch|ch|[szftk])$/i, vokal=/^[aeiouäöüy]$/i;
+
+  function bauen(){
+    var s=SAETZE[nr], out='', i=0;
+    while(i<s.length){
+      var t=s.substr(i,3).toLowerCase()==='sch'?3:(s.substr(i,2).toLowerCase()==='ch'?2:1);
+      var g=s.substr(i,t), k;
+      if(hoch.test(g)) k='h'; else if(vokal.test(g)) k='v'; else if(/[a-zäöü]/i.test(g)) k='m'; else k='x';
+      out+='<span data-k="'+k+'">'+g+'</span>';
+      i+=t;
+    }
+    satzEl.innerHTML=out;
+    zeigen();
+  }
+  var TEXTE=['Ganz normal hören','Fast alles klar','Erste Laute werden leiser','s, f und t verblassen','«Ich höre, aber …»','Hohe Laute fast weg','Man muss raten','Auch andere Laute leiden','Gespräche werden mühsam','Vieles fehlt','Nur noch Vokale'];
+  function zeigen(){
+    var l=stufe/MAX;
+    satzEl.querySelectorAll('span').forEach(function(sp){
+      var k=sp.dataset.k, o=1, b=0;
+      if(k==='h'){o=Math.max(.04,1-l*1.65);b=l*4.5}
+      else if(k==='m'){o=Math.max(.15,1-Math.max(0,l-.4)*1.5);b=Math.max(0,l-.4)*3}
+      else if(k==='v'){o=1-l*.25}
+      sp.style.opacity=o.toFixed(2);
+      sp.style.filter=b>0?'blur('+b.toFixed(1)+'px)':'none';
+    });
+    document.getElementById('rad').setAttribute('transform','rotate('+(-135+stufe*27)+' 100 100)');
+    document.getElementById('stufe').textContent=TEXTE[stufe];
+    document.getElementById('balken').style.width=(stufe*10)+'%';
+    knopf.setAttribute('aria-valuenow',stufe);
+    knopf.setAttribute('aria-valuetext',TEXTE[stufe]);
+    for(var j=0;j<=MAX;j++){var d=document.getElementById('sk'+j); if(d) d.setAttribute('fill', j<=stufe?(j<5?'#9fb8a3':'#e9b796'):'#4a575e');}
+  }
+  // Skala und Rillen zeichnen
+  var knopf=document.getElementById('knopf'), sk=document.getElementById('skala'), ri=document.getElementById('rillen'), ns='http://www.w3.org/2000/svg';
+  for(var j=0;j<=MAX;j++){
+    var a=(-135+j*27-90)*Math.PI/180, c=document.createElementNS(ns,'circle');
+    c.setAttribute('cx',100+84*Math.cos(a)); c.setAttribute('cy',100+84*Math.sin(a)); c.setAttribute('r',j%5===0?6:4.2); c.id='sk'+j; sk.appendChild(c);
+  }
+  for(var r=0;r<24;r++){
+    var b=r*15*Math.PI/180, ln=document.createElementNS(ns,'line');
+    ln.setAttribute('x1',100+44*Math.cos(b)); ln.setAttribute('y1',100+44*Math.sin(b));
+    ln.setAttribute('x2',100+54*Math.cos(b)); ln.setAttribute('y2',100+54*Math.sin(b)); ri.appendChild(ln);
+  }
+  function setze(n){stufe=Math.max(0,Math.min(MAX,n));zeigen();}
+  document.getElementById('plus').onclick=function(){setze(stufe+1)};
+  document.getElementById('minus').onclick=function(){setze(stufe-1)};
+  document.getElementById('satzwahl').onclick=function(){nr=(nr+1)%SAETZE.length;bauen()};
+  knopf.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='ArrowUp'){setze(stufe+1);e.preventDefault()}
+    if(e.key==='ArrowLeft'||e.key==='ArrowDown'){setze(stufe-1);e.preventDefault()}
+  });
+  // Drehen per Ziehen
+  var zieht=false;
+  function winkel(e){
+    var r=knopf.getBoundingClientRect(), x=e.clientX-(r.left+r.width/2), y=e.clientY-(r.top+r.height/2);
+    var w=Math.atan2(x,-y)*180/Math.PI; // 0 = oben, im Uhrzeigersinn positiv
+    if(w<-150) w=-135; if(w>150) w=135;
+    return w;
+  }
+  knopf.addEventListener('pointerdown',function(e){zieht=true;knopf.setPointerCapture(e.pointerId);setze(Math.round((winkel(e)+135)/27));});
+  knopf.addEventListener('pointermove',function(e){if(zieht)setze(Math.round((winkel(e)+135)/27));});
+  ['pointerup','pointercancel'].forEach(function(t){knopf.addEventListener(t,function(){zieht=false})});
+
+  if(document.documentElement.classList.contains('pdf')) stufe=5;
+  bauen();
+  window.hpPdf=function(){setze(5)};
+
+  // Einblenden
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('da');io.unobserve(e.target)}})},{threshold:.12});
+    rv.forEach(function(el){io.observe(el)});
+  } else rv.forEach(function(el){el.classList.add('da')});
+
+  // PDF-Modus: alles offen
+  function pdfModus(){
+    if(!document.documentElement.classList.contains('pdf'))return;
+    document.querySelectorAll('details').forEach(function(d){d.open=true});
+    rv.forEach(function(el){el.classList.add('da')});
+    setze(5);
+  }
+  new MutationObserver(pdfModus).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+  pdfModus();
+})();
+</script>
+</body>
+</html>

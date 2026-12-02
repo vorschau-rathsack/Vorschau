@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Foto-Studio Wanzenried – Fotobox-Fest (Entwurf)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --creme:#fff3e0;
+  --koralle:#ff5a4e;
+  --koralle-tief:#d63a30;
+  --petrol:#0f5b63;
+  --petrol-tief:#0a3f45;
+  --senf:#f0b429;
+  --tinte:#1f2a2c;
+  --sans:'Bricolage Grotesque',system-ui,sans-serif;
+  --hand:'Caveat',cursive;
+}
+*{box-sizing:border-box}
+html{background:var(--creme)}
+body{margin:0;background:var(--creme);color:var(--tinte);font-family:var(--sans);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:86px;overflow-x:hidden}
+a{color:inherit}
+.innen{max-width:430px;margin:0 auto;padding:0 18px}
+@media (min-width:760px){.innen{max-width:560px}}
+
+.demo{background:var(--petrol-tief);color:#d9efe9;font-size:12px;line-height:1.4;padding:8px 14px;text-align:center}
+.demo b{color:var(--senf)}
+
+.kopf{display:flex;justify-content:space-between;align-items:center;padding:16px 0 4px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;letter-spacing:-.02em;line-height:1.05}
+.logo svg{width:34px;height:34px;flex:none}
+.logo small{display:block;font-weight:400;font-size:12px;letter-spacing:0;color:#4c5a5c}
+.kopf .ort{font-family:var(--hand);font-size:22px;color:var(--koralle-tief);transform:rotate(-4deg)}
+
+.held{position:relative;padding:26px 0 24px}
+.konfetti{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+h1{position:relative;font-weight:800;font-size:clamp(54px,16.5vw,96px);line-height:.88;letter-spacing:-.05em;margin:0 0 14px;font-variation-settings:"opsz" 96}
+h1 span{display:block;white-space:nowrap}
+h1 .k{color:var(--koralle)}
+.hand{font-family:var(--hand);font-weight:700;font-size:28px;line-height:1.1;color:var(--petrol);margin:0 0 14px;transform:rotate(-2deg);display:inline-block}
+.lead{position:relative;margin:0 0 22px;max-width:33ch}
+.tasten{display:flex;flex-wrap:wrap;gap:10px;position:relative}
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:16px;font-family:var(--sans);font-weight:800;font-size:16px;text-decoration:none;border:3px solid var(--tinte);background:#fff;color:var(--tinte);box-shadow:4px 4px 0 var(--tinte);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.knopf:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--tinte)}
+.knopf.k{background:var(--koralle);color:#fff}
+.knopf.s{background:var(--senf)}
+.knopf svg{width:18px;height:18px}
+
+h2{font-weight:800;font-size:clamp(34px,10vw,54px);line-height:.95;letter-spacing:-.04em;margin:0 0 10px;font-variation-settings:"opsz" 96}
+h2 span{white-space:nowrap;display:inline-block}
+.dach{font-family:var(--hand);font-size:26px;font-weight:700;color:var(--koralle-tief);margin:0 0 2px;transform:rotate(-2deg);display:inline-block}
+section{padding:48px 0 12px}
+
+/* Fotobox mit Bildschirm */
+.box{position:relative;margin:18px auto 0;background:var(--senf);border:3px solid var(--tinte);border-radius:28px;padding:16px 14px 0;box-shadow:6px 6px 0 var(--tinte)}
+.box-kopf{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.linse{width:46px;height:46px;border-radius:50%;background:var(--tinte);border:5px solid #fff;box-shadow:0 0 0 3px var(--tinte);position:relative}
+.linse::after{content:"";position:absolute;left:9px;top:8px;width:10px;height:10px;border-radius:50%;background:#7fb7bd}
+.blitz{width:84px;height:26px;border:3px solid var(--tinte);border-radius:8px;background:#fffbe9}
+.box-name{font-weight:800;font-size:13px;letter-spacing:.14em}
+.schirm{position:relative;border:3px solid var(--tinte);border-radius:14px;overflow:hidden;background:var(--petrol)}
+.schirm svg{display:block;width:100%;height:auto}
+.zaehler{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:120px;color:#fff;text-shadow:5px 5px 0 var(--koralle);pointer-events:none;opacity:0}
+.zaehler.an{animation:zahl .8s ease-out}
+@keyframes zahl{0%{opacity:0;transform:scale(1.8)}25%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.8)}}
+.blitzlicht{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.blitzlicht.an{animation:blitz .7s ease-out}
+@keyframes blitz{0%{opacity:1}100%{opacity:0}}
+.schlitz{height:16px;margin:14px 34px 0;background:var(--tinte);border-radius:8px 8px 0 0}
+.box-fuss{display:flex;justify-content:center;padding:10px 0 12px;font-family:var(--hand);font-size:20px;font-weight:700}
+
+/* Abzug aus dem Schlitz */
+.ausgabe{position:relative;margin:0 46px;height:0;overflow:hidden;transition:height 1.8s cubic-bezier(.3,.8,.3,1)}
+.sofort{position:absolute;left:0;right:0;bottom:0;background:#fff;border:2px solid var(--tinte);border-top:none;padding:12px 12px 8px;box-shadow:4px 4px 0 rgba(31,42,44,.25)}
+.sofort svg{display:block;width:100%;height:auto;border:2px solid var(--tinte);filter:saturate(.85) contrast(1.05)}
+.sofort p{margin:6px 0 0;text-align:center;font-family:var(--hand);font-size:22px;font-weight:700;line-height:1.1}
+
+/* Requisiten-Tisch */
+.tisch{margin:30px -6px 0;background:var(--koralle);border:3px solid var(--tinte);border-radius:18px;padding:12px 10px 14px;box-shadow:5px 5px 0 var(--tinte)}
+.tisch p{margin:0 4px 8px;color:#fff;font-weight:600;font-size:14px}
+.requisiten{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.req{background:var(--creme);border:2.5px solid var(--tinte);border-radius:12px;padding:6px 2px 4px;cursor:pointer;font:600 11px/1.1 var(--sans);color:var(--tinte);display:flex;flex-direction:column;align-items:center;gap:3px;transition:transform .15s}
+.req svg{width:38px;height:30px}
+.req[aria-pressed="true"]{background:var(--senf);transform:translateY(-3px) rotate(-3deg)}
+.ausloesen{display:flex;gap:10px;margin-top:22px}
+.ausloesen .knopf{flex:1}
+.punkt{display:inline-block;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--tinte)}
+.ausloesen .knopf[disabled]{opacity:.55;cursor:default}
+
+.prop{transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.3,1.7,.5,1),opacity .2s}
+.prop.weg{opacity:0;transform:scale(.3)}
+
+/* Miete */
+.miete{background:var(--petrol);color:#fff;border-radius:24px;padding:26px 20px 24px;position:relative;margin-top:6px;border:3px solid var(--tinte)}
+.miete h2{color:#fff}
+.preisknopf{position:absolute;right:-6px;top:-28px;width:112px;height:112px;border-radius:50%;background:var(--senf);color:var(--tinte);border:3px solid var(--tinte);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(10deg);text-align:center;line-height:1}
+.preisknopf small{font-family:var(--hand);font-size:20px;font-weight:700}
+.preisknopf b{font-size:26px;font-weight:800;letter-spacing:-.03em}
+.preisknopf i{font-style:normal;font-size:12px;font-weight:600}
+.miete ul{list-style:none;padding:0;margin:14px 0 18px}
+.miete li{padding:8px 0 8px 30px;position:relative;border-bottom:1.5px dashed rgba(255,255,255,.3)}
+.miete li::before{content:"";position:absolute;left:4px;top:15px;width:12px;height:12px;border-radius:3px;background:var(--koralle);transform:rotate(45deg)}
+.platz{display:inline-block;font-size:13px;font-weight:600;border:2px dashed currentColor;border-radius:8px;padding:3px 8px;opacity:.9}
+
+/* Leistungen */
+.karten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+@media (max-width:350px){.karten{grid-template-columns:1fr}}
+.karte{border:3px solid var(--tinte);border-radius:18px;padding:12px 12px 14px;background:#fff;box-shadow:4px 4px 0 var(--tinte)}
+.karte:nth-child(1){background:#ffd9d2}
+.karte:nth-child(2){background:#fde6b0;transform:rotate(1deg)}
+.karte:nth-child(3){background:#cfe7e4;transform:rotate(-1deg)}
+.karte:nth-child(4){background:#fff}
+.karte svg{width:100%;height:70px;display:block;margin-bottom:6px}
+.karte h3{margin:0 0 4px;font-size:clamp(14px,3.9vw,19px);white-space:nowrap;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.karte p{margin:0;font-size:14px;line-height:1.35}
+
+/* Bewertung */
+.stern{display:flex;align-items:center;gap:16px;margin:12px 0 14px}
+.stern .kreis{flex:none;width:104px;height:104px;border-radius:50%;background:var(--koralle);color:#fff;border:3px solid var(--tinte);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-8deg);line-height:1}
+.stern .kreis b{font-size:38px;font-weight:800;letter-spacing:-.04em}
+.stern .kreis small{font-size:12px;font-weight:600}
+.blase{position:relative;background:#fff;border:3px solid var(--tinte);border-radius:20px;padding:14px 16px;font-family:var(--hand);font-size:24px;font-weight:700;color:#6b7678;margin-top:14px}
+.blase::after{content:"";position:absolute;left:28px;bottom:-14px;width:22px;height:22px;background:#fff;border-right:3px solid var(--tinte);border-bottom:3px solid var(--tinte);transform:rotate(45deg) skew(10deg,10deg)}
+
+/* Inhaberin */
+.chefin{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center;margin-top:10px}
+.chefin svg{width:110px;height:auto;transform:rotate(-4deg)}
+
+/* Zeiten */
+.woche{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:14px}
+.tag{border:2.5px solid var(--tinte);border-radius:12px;background:#fff;text-align:center;padding:8px 1px;font-size:11.5px;line-height:1.25;font-weight:600}
+.tag b{display:block;font-size:16px;font-weight:800;margin-bottom:4px}
+.tag.zu{background:transparent;border-style:dashed;color:#7a8486}
+.tag:nth-child(3),.tag:nth-child(4),.tag:nth-child(5){background:#cfe7e4}
+.tag:nth-child(6){background:#fde6b0}
+.tag:nth-child(1){background:#ffd9d2}
+.notiz{font-size:13px;color:#4c5a5c;margin:10px 0 0}
+
+.adresse{font-size:20px;font-weight:600;line-height:1.35;margin:8px 0 14px}
+.kontakt-zeilen{display:grid;gap:8px;margin:0}
+.kontakt-zeilen a{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border:2.5px solid var(--tinte);border-radius:14px;background:#fff;text-decoration:none;font-weight:600}
+.kontakt-zeilen a span{color:#4c5a5c;font-weight:400}
+
+footer{margin-top:52px;padding:24px 0 34px;border-top:3px dotted var(--tinte);font-size:13px;color:#4c5a5c;line-height:1.7}
+
+.leiste{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:10px;justify-content:center;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(255,243,224,0),var(--creme) 30%)}
+.leiste .knopf{flex:1;max-width:200px}
+
+.auf{opacity:0;transform:translateY(16px) rotate(-1deg);transition:opacity .6s,transform .6s cubic-bezier(.3,1.4,.5,1)}
+.auf.da{opacity:1;transform:none}
+
+html.pdf body{padding-bottom:0}
+html.pdf .leiste{position:static;background:none}
+html.pdf .auf{opacity:1;transform:none;transition:none}
+html.pdf .prop{transition:none}
+html.pdf .ausgabe{transition:none}
+@media (prefers-reduced-motion:reduce){.auf{opacity:1;transform:none}.prop,.ausgabe{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Entwurf / Demo</b> von Max Rathsack – keine offizielle Webseite von Foto-Studio Wanzenried</div>
+
+<div class="innen">
+  <header class="kopf">
+    <span class="logo">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="3" width="28" height="28" rx="8" fill="#ff5a4e" stroke="#1f2a2c" stroke-width="2.5"/><circle cx="17" cy="17" r="7" fill="#fff3e0" stroke="#1f2a2c" stroke-width="2.5"/><circle cx="17" cy="17" r="2.5" fill="#1f2a2c"/></svg>
+      <span>Foto-Studio<br>Wanzenried<small>Rathausquai 7 · Thun</small></span>
+    </span>
+    <span class="ort">Fotobox &amp; Studio</span>
+  </header>
+
+  <div class="held">
+    <svg class="konfetti" viewBox="0 0 400 360" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="330" y="20" width="12" height="6" rx="2" fill="#ff5a4e" transform="rotate(30 336 23)"/>
+      <circle cx="372" cy="76" r="5" fill="#f0b429"/>
+      <path d="M300 112 q6 -8 12 0 t12 0" stroke="#0f5b63" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </svg>
+    <h1><span>Lächeln,</span><span class="k">bitte!</span></h1>
+    <p class="hand">Fotobox-Miete in Bern &amp; Thun – <span style="white-space:nowrap">ab CHF 449</span></p>
+    <p class="lead">Und dazu das Fotostudio am Rathausquai: Porträts, Hochzeitsfotos, Bewerbungs- und Passfotos.</p>
+    <div class="tasten">
+      <a class="knopf k" href="#tisch">Fotobox ausprobieren</a>
+      <a class="knopf" href="tel:+41332223540">Anrufen</a>
+    </div>
+  </div>
+
+  <!-- Requisiten-Tisch -->
+  <section id="tisch">
+    <p class="dach">Probier's aus!</p>
+    <h2 class="auf"><span>Der Requisiten-</span><span>Tisch</span></h2>
+    <p class="auf" style="margin:0">Tippen Sie Schnauz, Brille, Hut, Krone oder Sprechblase an – dann auf «Auslösen».</p>
+
+    <div class="box" id="fotobox">
+      <div class="box-kopf">
+        <div class="blitz" aria-hidden="true"></div>
+        <div class="linse" aria-hidden="true"></div>
+        <span class="box-name">FOTOBOX</span>
+      </div>
+      <div class="schirm">
+        <svg viewBox="0 0 400 300" id="buehne" role="img" aria-label="Gezeichnetes Paar vor der Fotobox">
+          <g id="szene">
+            <rect width="400" height="300" fill="#0f5b63"/>
+            <!-- Girlande -->
+            <path d="M-10 18 Q200 70 410 18" stroke="#fff3e0" stroke-width="2" fill="none"/>
+            <path d="M14 26 l22 6 -14 18z" fill="#ff5a4e"/><path d="M62 38 l22 4 -12 19z" fill="#f0b429"/>
+            <path d="M112 46 l22 2 -10 20z" fill="#fff3e0"/><path d="M164 50 l22 0 -11 20z" fill="#ff5a4e"/>
+            <path d="M214 50 l22 -2 -10 21z" fill="#f0b429"/><path d="M266 46 l22 -4 -9 20z" fill="#fff3e0"/>
+            <path d="M316 38 l22 -6 -8 20z" fill="#ff5a4e"/><path d="M364 26 l22 -7 -7 19z" fill="#f0b429"/>
+            <circle cx="40" cy="120" r="4" fill="#f0b429"/><circle cx="372" cy="110" r="4" fill="#ff5a4e"/><circle cx="26" cy="230" r="3" fill="#fff3e0"/><circle cx="380" cy="220" r="3" fill="#f0b429"/>
+            <!-- Person links -->
+            <path d="M58 300 Q62 226 140 218 Q212 226 218 300Z" fill="#ff5a4e"/>
+            <path d="M122 206 h36 v20 q-18 10 -36 0z" fill="#e8ad86"/>
+            <ellipse cx="140" cy="158" rx="46" ry="54" fill="#f2c09a"/>
+            <ellipse cx="94" cy="162" rx="8" ry="13" fill="#e8ad86"/><ellipse cx="186" cy="162" rx="8" ry="13" fill="#e8ad86"/>
+            <path d="M94 150 Q90 100 140 98 Q192 100 186 150 Q178 124 150 120 Q120 128 104 124 Q96 134 94 150Z" fill="#3b2417"/>
+            <circle cx="124" cy="156" r="5" fill="#1f2a2c"/><circle cx="156" cy="156" r="5" fill="#1f2a2c"/>
+            <path d="M114 142 q10 -6 20 -1 M146 141 q10 -5 20 1" stroke="#3b2417" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path d="M140 160 q-4 12 1 16" stroke="#c98a64" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M120 188 q20 20 40 0 q-20 8 -40 0z" fill="#fff" stroke="#1f2a2c" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="112" cy="178" r="7" fill="#ff8f80" opacity=".5"/><circle cx="168" cy="178" r="7" fill="#ff8f80" opacity=".5"/>
+            <!-- Person rechts -->
+            <path d="M206 160 Q200 96 264 92 Q330 96 322 170 Q330 230 312 262 L216 262 Q198 220 206 160Z" fill="#6b3a1e"/>
+            <path d="M190 300 Q194 232 264 224 Q336 232 340 300Z" fill="#f0b429"/>
+            <path d="M248 212 h32 v18 q-16 10 -32 0z" fill="#c78457"/>
+            <ellipse cx="264" cy="164" rx="44" ry="52" fill="#d99a6c"/>
+            <path d="M222 150 Q228 108 268 108 Q300 110 306 140 Q284 122 262 130 Q240 126 222 150Z" fill="#6b3a1e"/>
+            <circle cx="248" cy="162" r="5" fill="#1f2a2c"/><circle cx="280" cy="162" r="5" fill="#1f2a2c"/>
+            <path d="M238 149 q10 -5 18 0 M272 149 q10 -5 18 0" stroke="#4a2410" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M264 166 q-3 10 2 14" stroke="#a86a44" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M248 192 q16 16 32 0" stroke="#7a2a22" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <circle cx="238" cy="184" r="7" fill="#ff8f80" opacity=".45"/><circle cx="292" cy="184" r="7" fill="#ff8f80" opacity=".45"/>
+            <circle cx="224" cy="186" r="4" fill="#f0b429" stroke="#1f2a2c" stroke-width="1.5"/>
+
+            <!-- Requisiten -->
+            <g class="prop weg" data-p="hut">
+              <g transform="rotate(-10 140 92)">
+                <rect x="96" y="96" width="88" height="10" rx="5" fill="#1f2a2c"/>
+                <rect x="110" y="44" width="60" height="56" rx="4" fill="#1f2a2c"/>
+                <rect x="110" y="82" width="60" height="10" fill="#ff5a4e"/>
+              </g>
+            </g>
+            <g class="prop weg" data-p="schnauz">
+              <path d="M140 180 Q128 168 114 174 Q104 180 98 172 Q100 190 118 188 Q132 186 140 180 Q148 186 162 188 Q180 190 182 172 Q176 180 166 174 Q152 168 140 180Z" fill="#2a170e"/>
+            </g>
+            <g class="prop weg" data-p="brille">
+              <g fill="none" stroke="#ff5a4e" stroke-width="5">
+                <path d="M248 176 l-16 -14 a8.5 8.5 0 0 1 16 -8 a8.5 8.5 0 0 1 16 8z" fill="rgba(255,90,78,.35)" stroke-linejoin="round"/>
+                <path d="M280 176 l-16 -14 a8.5 8.5 0 0 1 16 -8 a8.5 8.5 0 0 1 16 8z" fill="rgba(255,90,78,.35)" stroke-linejoin="round"/>
+                <path d="M264 162 h0 M232 162 l-12 -4 M296 162 l12 -4" stroke-linecap="round"/>
+              </g>
+            </g>
+            <g class="prop weg" data-p="krone">
+              <path d="M232 108 L236 70 L252 90 L264 62 L276 90 L292 70 L296 108Z" fill="#f0b429" stroke="#1f2a2c" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="264" cy="96" r="5" fill="#ff5a4e" stroke="#1f2a2c" stroke-width="2"/>
+              <circle cx="246" cy="100" r="3.5" fill="#fff3e0"/><circle cx="282" cy="100" r="3.5" fill="#fff3e0"/>
+            </g>
+            <g class="prop weg" data-p="blase">
+              <path d="M14 78 Q14 62 30 62 L106 62 Q122 62 122 78 L122 104 Q122 120 106 120 L70 120 L88 142 L52 120 L30 120 Q14 120 14 104Z" fill="#fff" stroke="#1f2a2c" stroke-width="3" stroke-linejoin="round"/>
+              <text x="68" y="99" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="25" fill="#1f2a2c">Hoi zäme!</text>
+            </g>
+          </g>
+        </svg>
+        <div class="zaehler" id="zaehler">3</div>
+        <div class="blitzlicht" id="blitzlicht"></div>
+      </div>
+      <div class="schlitz" aria-hidden="true"></div>
+    </div>
+    <div class="ausgabe" id="ausgabe" aria-live="polite">
+      <div class="sofort" id="sofort">
+        <div id="abzugBild"></div>
+        <p>Foto-Studio Wanzenried · Thun</p>
+      </div>
+    </div>
+
+    <div class="tisch">
+      <p>Requisiten-Tisch – antippen zum Aufsetzen:</p>
+      <div class="requisiten">
+        <button class="req" type="button" data-p="schnauz" aria-pressed="false"><svg viewBox="0 0 38 30"><path d="M19 16 Q14 10 8 13 Q4 16 2 12 Q3 21 10 20 Q16 19 19 16 Q22 19 28 20 Q35 21 36 12 Q34 16 30 13 Q24 10 19 16Z" fill="#2a170e"/></svg>Schnauz</button>
+        <button class="req" type="button" data-p="brille" aria-pressed="false"><svg viewBox="0 0 38 30"><g fill="rgba(255,90,78,.35)" stroke="#ff5a4e" stroke-width="2.5" stroke-linejoin="round"><path d="M11 22 l-8 -7 a4.5 4.5 0 0 1 8 -4.5 a4.5 4.5 0 0 1 8 4.5z"/><path d="M27 22 l-8 -7 a4.5 4.5 0 0 1 8 -4.5 a4.5 4.5 0 0 1 8 4.5z"/></g></svg>Brille</button>
+        <button class="req" type="button" data-p="hut" aria-pressed="false"><svg viewBox="0 0 38 30"><rect x="4" y="23" width="30" height="5" rx="2.5" fill="#1f2a2c"/><rect x="10" y="3" width="18" height="21" rx="2" fill="#1f2a2c"/><rect x="10" y="17" width="18" height="4" fill="#ff5a4e"/></svg>Hut</button>
+        <button class="req" type="button" data-p="krone" aria-pressed="false"><svg viewBox="0 0 38 30"><path d="M5 26 L6 8 L13 16 L19 4 L25 16 L32 8 L33 26Z" fill="#f0b429" stroke="#1f2a2c" stroke-width="2" stroke-linejoin="round"/></svg>Krone</button>
+        <button class="req" type="button" data-p="blase" aria-pressed="false"><svg viewBox="0 0 38 30"><path d="M3 8 Q3 3 8 3 L30 3 Q35 3 35 8 L35 17 Q35 22 30 22 L18 22 L12 28 L12 22 L8 22 Q3 22 3 17Z" fill="#fff" stroke="#1f2a2c" stroke-width="2" stroke-linejoin="round"/></svg>Blase</button>
+      </div>
+    </div>
+    <div class="ausloesen">
+      <button class="knopf k" type="button" id="ausloeser"><i class="punkt"></i>Auslösen</button>
+      <button class="knopf" type="button" id="abraeumen">Abräumen</button>
+    </div>
+  </section>
+
+  <!-- Fotobox-Miete -->
+  <section id="miete">
+    <div class="miete auf">
+      <div class="preisknopf"><small>ab</small><b>CHF 449</b><i>Fotobox-Miete</i></div>
+      <p class="dach" style="color:#ffb3a8">Für Ihr Fest</p>
+      <h2><span>Fotobox</span><br><span>mieten</span></h2>
+      <ul>
+        <li>Für Anlässe in <b>Bern &amp; Thun</b></li>
+        <li>Hochzeit, Geburtstag, Firmenfest, Vereinsabend</li>
+        <li>Ab CHF 449</li>
+      </ul>
+      <p style="margin:0 0 18px"><span class="platz">[Mietbedingungen – bitte ergänzen]</span></p>
+      <a class="knopf s" href="mailto:foto-wanzenried@bluewin.ch?subject=Anfrage%20Fotobox-Miete">Fotobox anfragen</a>
+    </div>
+  </section>
+
+  <!-- Studio -->
+  <section id="studio">
+    <p class="dach">Im Studio am Rathausquai</p>
+    <h2 class="auf"><span>Auch ohne</span> <span>Party</span></h2>
+    <div class="karten">
+      <div class="karte auf">
+        <svg viewBox="0 0 120 70"><circle cx="60" cy="30" r="16" fill="#f2c09a" stroke="#1f2a2c" stroke-width="2.5"/><path d="M44 28 Q44 12 60 12 Q76 12 76 28 Q68 18 60 20 Q52 18 44 28Z" fill="#1f2a2c"/><path d="M28 70 Q32 48 60 48 Q88 48 92 70Z" fill="#ff5a4e" stroke="#1f2a2c" stroke-width="2.5"/></svg>
+        <h3>Porträts</h3><p>Für Sie, die Familie oder als Geschenk.</p>
+      </div>
+      <div class="karte auf">
+        <svg viewBox="0 0 120 70"><circle cx="46" cy="34" r="20" fill="none" stroke="#1f2a2c" stroke-width="4"/><circle cx="74" cy="34" r="20" fill="none" stroke="#ff5a4e" stroke-width="4"/><path d="M60 4 l5 6 -5 6 -5 -6z" fill="#0f5b63"/></svg>
+        <h3>Hochzeitsfotos</h3><p>Ihr grosser Tag – in Bildern zum Behalten.</p>
+      </div>
+      <div class="karte auf">
+        <svg viewBox="0 0 120 70"><circle cx="60" cy="28" r="14" fill="#d99a6c" stroke="#1f2a2c" stroke-width="2.5"/><path d="M30 70 Q34 46 60 46 Q86 46 90 70Z" fill="#0f5b63" stroke="#1f2a2c" stroke-width="2.5"/><path d="M53 46 L60 62 L67 46" fill="#fff" stroke="#1f2a2c" stroke-width="2"/></svg>
+        <h3>Bewerbungsfotos</h3><p>Ein sympathischer erster Eindruck.</p>
+      </div>
+      <div class="karte auf">
+        <svg viewBox="0 0 120 70"><rect x="40" y="4" width="40" height="54" rx="2" fill="#fff" stroke="#1f2a2c" stroke-width="2.5"/><circle cx="60" cy="26" r="9" fill="#f2c09a" stroke="#1f2a2c" stroke-width="2"/><path d="M46 58 Q48 42 60 42 Q72 42 74 58Z" fill="#f0b429" stroke="#1f2a2c" stroke-width="2"/></svg>
+        <h3>Passfotos</h3><p>Für Pass, ID und Ausweise.</p>
+      </div>
+    </div>
+    <p style="margin:16px 0 0"><span class="platz" style="color:#8a5a12">[Digitalisieren? – bitte bestätigen]</span></p>
+  </section>
+
+  <!-- Bewertungen -->
+  <section id="stimmen">
+    <p class="dach">Das sagen Kundinnen</p>
+    <div class="stern auf">
+      <div class="kreis"><b>4.7</b><small>von 5</small></div>
+      <p style="margin:0">45 Bewertungen auf Infobel. Gelobt werden Freundlichkeit, Professionalität, rasche Termine und gute Bildqualität.</p>
+    </div>
+    <div class="blase auf">«[Ihre schönste Google-Bewertung]»</div>
+  </section>
+
+  <!-- Inhaberin -->
+  <section id="inhaberin">
+    <div class="chefin auf">
+      <svg viewBox="0 0 110 130" aria-label="Platzhalter-Illustration für ein Foto der Inhaberin"><rect x="3" y="3" width="104" height="124" rx="4" fill="#fff" stroke="#1f2a2c" stroke-width="3"/><rect x="11" y="11" width="88" height="88" fill="#cfe7e4"/><circle cx="55" cy="50" r="17" fill="#f2c09a" stroke="#1f2a2c" stroke-width="2"/><path d="M36 54 Q34 28 55 28 Q76 28 74 54 Q76 70 80 84 L68 80 Q72 58 66 44 Q55 38 44 44 Q38 58 42 80 L30 84 Q34 70 36 54Z" fill="#6b3a1e"/><path d="M24 99 Q28 74 55 74 Q82 74 86 99Z" fill="#ff5a4e"/><text x="55" y="118" text-anchor="middle" font-family="Caveat, cursive" font-size="15" font-weight="700" fill="#1f2a2c">[Ihr Foto]</text></svg>
+      <div>
+        <p class="dach" style="font-size:22px">Seit 1996</p>
+        <h2 style="font-size:clamp(26px,7.4vw,36px)"><span>Daniela</span> <span>Arbenz-Kramer</span></h2>
+        <p style="margin:0;font-size:15.5px">führt das Foto-Studio Wanzenried in der Thuner Altstadt.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Zeiten -->
+  <section id="zeiten">
+    <p class="dach">Wann wir da sind</p>
+    <h2 class="auf"><span>Öffnungszeiten</span></h2>
+    <div class="woche auf">
+      <div class="tag"><b>Mo</b>12–17</div>
+      <div class="tag zu"><b>Di</b>zu</div>
+      <div class="tag"><b>Mi</b>9–12<br>13–17</div>
+      <div class="tag"><b>Do</b>9–12<br>13–17</div>
+      <div class="tag"><b>Fr</b>9–12<br>13–17</div>
+      <div class="tag"><b>Sa</b>9–12<br>13–16</div>
+      <div class="tag zu"><b>So</b>zu</div>
+    </div>
+    <p class="notiz">Laut bisheriger Webseite – bitte vor dem Besuch prüfen.</p>
+  </section>
+
+  <!-- Kontakt -->
+  <section id="kontakt">
+    <p class="dach">Vorbeikommen oder anrufen</p>
+    <h2 class="auf"><span>Kontakt</span></h2>
+    <p class="adresse">Foto-Studio Wanzenried<br>Rathausquai 7, 3600 Thun</p>
+    <div class="kontakt-zeilen">
+      <a href="tel:+41332223540"><span>Telefon</span>033 222 35 40</a>
+      <a href="mailto:foto-wanzenried@bluewin.ch"><span>E-Mail</span>foto-wanzenried@bluewin.ch</a>
+    </div>
+  </section>
+
+  <footer>
+    Foto-Studio Wanzenried · Inhaberin Daniela Arbenz-Kramer · Rathausquai 7 · 3600 Thun<br>
+    <span class="platz">[Impressum &amp; Datenschutz – bitte ergänzen]</span><br><br>
+    Entwurf von Max Rathsack. Alle Illustrationen sind Platzhalter.
+  </footer>
+</div>
+
+<nav class="leiste" aria-label="Kontakt">
+  <a class="knopf k" href="tel:+41332223540"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Anrufen</a>
+  <a class="knopf" href="mailto:foto-wanzenried@bluewin.ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>E-Mail</a>
+</nav>
+
+<script>
+(function(){
+  var props=document.querySelectorAll('#szene .prop'), knoepfe=document.querySelectorAll('.req');
+  var ausgabe=document.getElementById('ausgabe'), sofort=document.getElementById('sofort'), bildPlatz=document.getElementById('abzugBild');
+  var zaehler=document.getElementById('zaehler'), blitz=document.getElementById('blitzlicht'), ausloeser=document.getElementById('ausloeser');
+  function setzeProp(name,an){
+    document.querySelector('#szene .prop[data-p="'+name+'"]').classList.toggle('weg',!an);
+    document.querySelector('.req[data-p="'+name+'"]').setAttribute('aria-pressed',an?'true':'false');
+  }
+  knoepfe.forEach(function(k){k.addEventListener('click',function(){setzeProp(k.dataset.p,k.getAttribute('aria-pressed')!=='true');});});
+  document.getElementById('abraeumen').addEventListener('click',function(){knoepfe.forEach(function(k){setzeProp(k.dataset.p,false);});ausgabe.style.height='0px';});
+
+  function abzug(sofortig){
+    var orig=document.getElementById('buehne'), kopie=orig.cloneNode(true);
+    kopie.removeAttribute('id');kopie.setAttribute('aria-label','Sofortbild');
+    kopie.querySelectorAll('[id]').forEach(function(n){n.removeAttribute('id');});
+    kopie.querySelectorAll('.prop.weg').forEach(function(n){n.parentNode.removeChild(n);});
+    kopie.querySelectorAll('.prop').forEach(function(n){n.removeAttribute('class');});
+    bildPlatz.innerHTML='';bildPlatz.appendChild(kopie);
+    if(sofortig){ausgabe.style.transition='none';}
+    ausgabe.style.height='0px';
+    void ausgabe.offsetHeight;
+    if(!sofortig)ausgabe.style.transition='';
+    ausgabe.style.height=sofort.offsetHeight+'px';
+  }
+  function zeige(z){zaehler.textContent=z;zaehler.classList.remove('an');void zaehler.offsetWidth;zaehler.classList.add('an');}
+  ausloeser.addEventListener('click',function(){
+    ausloeser.disabled=true;ausgabe.style.height='0px';
+    zeige('3');
+    setTimeout(function(){zeige('2');},850);
+    setTimeout(function(){zeige('1');},1700);
+    setTimeout(function(){blitz.classList.remove('an');void blitz.offsetWidth;blitz.classList.add('an');},2550);
+    setTimeout(function(){abzug(false);ausloeser.disabled=false;ausloeser.innerHTML='<i class="punkt"></i>Nochmals';},2900);
+  });
+  window.addEventListener('resize',function(){if(parseFloat(ausgabe.style.height)>0)ausgabe.style.height=sofort.offsetHeight+'px';});
+
+  var auf=document.querySelectorAll('.auf');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('da');io.unobserve(en.target);}});},{threshold:.12});
+    auf.forEach(function(x){io.observe(x);});
+  } else auf.forEach(function(x){x.classList.add('da');});
+
+  function pdf(){
+    if(!document.documentElement.classList.contains('pdf'))return;
+    ['schnauz','brille','hut','krone','blase'].forEach(function(n){setzeProp(n,true);});
+    abzug(true);
+  }
+  new MutationObserver(pdf).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+</body>
+</html>
