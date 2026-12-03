@@ -28,8 +28,8 @@ h1,h2,.big{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;line-hei
 @keyframes b{50%{transform:translate(-50%,7px)}}
 #hero .loc{position:absolute;top:16vh;left:20px;font-size:13px;letter-spacing:3px;opacity:0}
 /* WELLE */
-#welle{height:560vh}
-#welle svg{position:absolute;inset:0;width:100%;height:100%}
+#welle{height:500vh}
+#welle canvas{position:absolute;inset:0;width:100%;height:100%;background:#0d4a63}.vshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,33,46,.75),rgba(6,33,46,0) 40%)}.load{position:absolute;bottom:90px;left:0;right:0;text-align:center;font-size:12px;opacity:.7}
 .cap{position:absolute;top:12vh;left:20px;right:20px;z-index:2}
 .cap .n{font-size:12px;letter-spacing:3px;color:var(--coral)}
 .cap h2{font-size:clamp(36px,10vw,70px);margin-top:6px}
@@ -106,40 +106,10 @@ footer{padding:20px 20px 100px;font-size:12px;opacity:.6;background:var(--deep)}
 </div></section>
 
 <section id="welle" class="pin"><div class="stick">
-  <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0" stop-color="#7cc4e4"/><stop id="s2" offset="1" stop-color="#d9f0f6"/></linearGradient>
-      <linearGradient id="lk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a7090"/><stop offset="1" stop-color="#06212e"/></linearGradient>
-    </defs>
-    <rect width="400" height="800" fill="url(#sky)"/>
-    <circle id="sun" cx="300" cy="300" r="34" fill="#ffe29a"/>
-    <!-- Jura-Hügel -->
-    <path d="M0 470 Q60 430 120 455 T240 445 T400 450 L400 500 L0 500Z" fill="#5d8a7a" opacity=".7"/>
-    <path d="M0 485 Q90 465 170 480 T400 478 L400 500 L0 500Z" fill="#46705f"/>
-    <rect y="495" width="400" height="305" fill="url(#lk)"/>
-    <g id="glints" fill="#fff" opacity=".35"><rect x="40" y="540" width="30" height="2"/><rect x="250" y="580" width="40" height="2"/><rect x="120" y="640" width="26" height="2"/><rect x="310" y="700" width="36" height="2"/></g>
-    <!-- Welle -->
-    <path id="wake" d="M0 600 L0 600 Z" fill="#e9f6f7" opacity=".9"/>
-    <path id="wake2" d="" fill="#bfe6ee" opacity=".8"/>
-    <!-- Surfer -->
-    <g id="surfer" opacity="0"><g transform="scale(1.4)">
-      <path d="M-14 0 Q0 -6 14 0 Q0 4 -14 0Z" fill="#ff6b4a"/>
-      <g stroke="#06212e" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M-6 -2 L-2 -14 L4 -2"/><path d="M-2 -14 L0 -28"/><path d="M0 -24 L-10 -20 M0 -24 L10 -27"/></g>
-      <circle cx="0" cy="-32" r="4.5" fill="#06212e"/>
-    </g></g>
-    <line id="rope" x1="0" y1="0" x2="0" y2="0" stroke="#06212e" stroke-width="1.5"/>
-    <!-- Boot (Supra SV450 stilisiert) -->
-    <g id="boat">
-      <path d="M-70 0 L66 0 Q80 -2 86 -14 L-64 -14 Q-72 -10 -70 0Z" fill="#f4f6f7"/>
-      <path d="M-70 0 L66 0 Q74 -1 80 -6 L-68 -6Z" fill="#0d4a63"/>
-      <path d="M-50 -14 L40 -14 L30 -24 L-40 -24Z" fill="#dfe6e8"/>
-      <path d="M-20 -24 L-28 -52 M28 -24 L18 -52 M-30 -52 L22 -52" stroke="#222" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-      <rect x="-82" y="-4" width="14" height="4" fill="#9aa"/>
-      <text x="-30" y="-16" font-size="8" font-weight="700" fill="#0d4a63" font-family="Inter">dsBoot</text>
-    </g>
-  </svg>
+  <canvas id="cv"></canvas><div class="vshade"></div>
   <div class="prog"><i id="pf"></i></div>
-  <div class="cap"><div class="n" id="cn">1 / 5</div><h2 id="ct">Ab in den Hafen</h2><p id="cp">Treffpunkt Hafen Sugiez – Captain, Benzin und Material sind schon an Bord.</p></div>
+  <div class="cap"><div class="n" id="cn">1 / 4</div><h2 id="ct">Die Welle steht</h2><p id="cp">Ballast rein, Swell Surf 3.0 an – hinter der Supra baut sich deine Welle auf.</p></div>
+  <div class="load" id="ld">Welle lädt …</div>
 </div></section>
 
 <section id="boot">
@@ -203,11 +173,16 @@ const $=s=>document.querySelector(s),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),s
 const prog=el=>{const r=el.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))};
 const mix=(a,b,t)=>a.map((x,i)=>Math.round(x+(b[i]-x)*t));
 const rgb=a=>`rgb(${a.join(',')})`;
-const caps=[[0,"Ab in den Hafen","Treffpunkt Hafen Sugiez – Captain, Benzin und Material sind schon an Bord."],
-[.18,"Ballast rein","Die Supra SV450 legt sich ins Wasser – Swell Surf 3.0 formt die Welle."],
-[.38,"Die Welle wächst","Hinter dem Boot baut sich deine Welle auf – lang und sauber."],
-[.6,"Leine los","Beim Wakesurfen lässt du die Leine los und surfst die Welle frei."],
-[.82,"Bis zum Sonnenuntergang","Sessions bis 21:00 – der Murtensee im Abendlicht."]];
+const caps=[[0,"Die Welle steht","Ballast rein, Swell Surf 3.0 an – hinter der Supra baut sich deine Welle auf."],
+[.25,"Leine los","Beim Wakesurfen lässt du die Leine los und surfst die Welle frei."],
+[.55,"Rein in die Welle","Der Captain hält die Welle sauber – du suchst dir deine Linie."],
+[.8,"Und Kurve!","Genau dafür gibt's Einzelsessions mit Coach – auch für Anfänger."]];
+const N=110,imgs=[];let loaded=0;
+for(let i=1;i<=N;i++){const im=new Image();im.onload=()=>{loaded++;if(loaded===N)$('#ld').style.display='none';else $('#ld').textContent='Welle lädt … '+Math.round(loaded/N*100)+'%'};im.src='welle/f'+String(i).padStart(3,'0')+'.jpg';imgs.push(im)}
+const cv=document.getElementById('cv'),cx=cv.getContext('2d');let lastF=-1;
+function draw(fi){const im=imgs[fi];if(!im||!im.complete||!im.naturalWidth){return false}
+ const dpr=Math.min(2,devicePixelRatio||1),W=cv.clientWidth*dpr,H=cv.clientHeight*dpr;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+ const r=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*r,h=im.naturalHeight*r;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h);return true}
 function tick(){
   let p=prog($('#hero'));
   $('#hph').style.transform=`scale(${1.3-.3*ease(seg(p,0,.7))}) translateY(${p*-6}%)`;
@@ -218,25 +193,9 @@ function tick(){
 
   p=prog($('#welle'));$('#pf').style.width=p*100+'%';
   let k=0;caps.forEach((c,i)=>{if(p>=c[0])k=i});
-  if($('#ct').dataset.k!=k){$('#ct').dataset.k=k;$('#cn').textContent=(k+1)+' / 5';$('#ct').textContent=caps[k][1];$('#cp').textContent=caps[k][2];
+  if($('#ct').dataset.k!=k){$('#ct').dataset.k=k;$('#cn').textContent=(k+1)+' / 4';$('#ct').textContent=caps[k][1];$('#cp').textContent=caps[k][2];
     $('.cap').animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:450,easing:'ease-out'})}
-  const bx=-120+ease(seg(p,0,.3))*400 + seg(p,.3,1)*10, by=600 + seg(p,.18,.3)*6, w=ease(seg(p,.32,.6));
-  $('#boat').setAttribute('transform',`translate(${bx},${by}) scale(1.5)`);
-  // Welle hinter dem Boot (links vom Heck)
-  const hx=bx-118, h=95*w, L=250*w+10;
-  $('#wake').setAttribute('d',`M${hx} ${by} Q${hx-L*.35} ${by-h} ${hx-L*.6} ${by-h*.55} Q${hx-L*.8} ${by-h*.15} ${hx-L} ${by+2} L${hx} ${by+2}Z`);
-  $('#wake2').setAttribute('d',`M${hx} ${by+3} Q${hx-L*.5} ${by-h*.35} ${hx-L*1.1} ${by+6} Z`);
-  const sv=seg(p,.45,.55);$('#surfer').setAttribute('opacity',sv);
-  const sx=hx-L*.3+Math.sin(p*40)*8*seg(p,.62,1), sy=by-h*.7+Math.cos(p*40)*3;
-  $('#surfer').setAttribute('transform',`translate(${sx},${sy}) rotate(${-14+Math.sin(p*40)*6})`);
-  const rp=1-seg(p,.6,.66);
-  $('#rope').setAttribute('x1',bx-118);$('#rope').setAttribute('y1',by-12);$('#rope').setAttribute('x2',sx+10*rp+(1-rp)*-30);$('#rope').setAttribute('y2',sy-22+(1-rp)*30);
-  $('#rope').setAttribute('opacity',sv*rp);
-  const ev=seg(p,.75,1);
-  document.getElementById('s1').setAttribute('stop-color',rgb(mix([124,196,228],[58,42,96],ev)));
-  document.getElementById('s2').setAttribute('stop-color',rgb(mix([217,240,246],[255,150,90],ev)));
-  $('#sun').setAttribute('cy',300+ev*170);$('#sun').setAttribute('fill',rgb(mix([255,226,154],[255,120,60],ev)));
-  $('#glints').setAttribute('fill',ev>.5?'#ffb547':'#fff');$('.cap').style.color=ev>.4?'#e9f6f7':'#06212e';
+  const fi=Math.min(N-1,Math.round(p*(N-1)));if(fi!==lastF&&draw(fi))lastF=fi;
 
   p=prog($('#bilder'));const t=$('#track');t.style.transform=`translateX(${-(t.scrollWidth-innerWidth+20)*ease(p)}px)`;
   requestAnimationFrame(tick);
