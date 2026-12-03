@@ -177,8 +177,8 @@ const caps=[[0,"Die Welle steht","Ballast rein, Swell Surf 3.0 an – hinter der
 [.25,"Leine los","Beim Wakesurfen lässt du die Leine los und surfst die Welle frei."],
 [.55,"Rein in die Welle","Der Captain hält die Welle sauber – du suchst dir deine Linie."],
 [.8,"Und Kurve!","Genau dafür gibt's Einzelsessions mit Coach – auch für Anfänger."]];
-const N=110,imgs=[];let loaded=0;
-for(let i=1;i<=N;i++){const im=new Image();im.onload=()=>{loaded++;if(loaded===N)$('#ld').style.display='none';else $('#ld').textContent='Welle lädt … '+Math.round(loaded/N*100)+'%'};im.src='welle/f'+String(i).padStart(3,'0')+'.jpg';imgs.push(im)}
+const N=120,imgs=[];let loaded=0;
+for(let i=1;i<=N;i++){const im=new Image();im.onload=()=>{loaded++;if(loaded===N)$('#ld').style.display='none';else $('#ld').textContent='Welle lädt … '+Math.round(loaded/N*100)+'%'};im.src='welle/f'+String(i).padStart(3,'0')+'.jpg?v=3';imgs.push(im)}
 const cv=document.getElementById('cv'),cx=cv.getContext('2d');let lastF=-1;
 function draw(fi){const im=imgs[fi];if(!im||!im.complete||!im.naturalWidth){return false}
  const dpr=Math.min(2,devicePixelRatio||1),W=cv.clientWidth*dpr,H=cv.clientHeight*dpr;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
