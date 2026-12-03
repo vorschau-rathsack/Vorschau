@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head><script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spori Holzbau AG – Entwurf Stil 2</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf7f1;--ink:#26221d;--wood:#b97a3f;--moss:#4d6a4a;--soft:#efe8dc}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.demo{background:#e8c547;font-size:11px;font-weight:700;text-align:center;padding:5px 8px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 22px}
+nav b{font-family:'DM Serif Display',serif;font-size:22px;font-weight:400}
+nav a{background:var(--ink);color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:9px 14px;border-radius:99px}
+.hero{margin:0 14px;border-radius:24px;height:62vh;min-height:420px;background:#7b5a3b center/cover;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(20,16,12,.8))}
+.hero div{position:absolute;left:22px;right:22px;bottom:24px;color:#fff;z-index:1}
+h1,h2{font-family:'DM Serif Display',serif;font-weight:400;line-height:1.05}
+.hero h1{font-size:clamp(38px,10vw,64px)}
+.hero p{margin-top:10px;opacity:.9;line-height:1.5}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:18px 14px}
+.facts div{background:var(--soft);border-radius:16px;padding:14px 10px;text-align:center}
+.facts b{display:block;font-family:'DM Serif Display',serif;font-size:28px;font-weight:400;color:var(--wood)}
+.facts span{font-size:12px}
+section{padding:44px 22px}
+h2{font-size:clamp(32px,8vw,50px)}
+.sub{margin:10px 0 20px;line-height:1.55;opacity:.75}
+/* Haus-Finder */
+.finder{background:#fff;border-radius:24px;padding:14px;box-shadow:0 10px 30px rgba(38,34,29,.08)}
+.finder svg{width:100%;height:auto;display:block}
+.z{cursor:pointer;transition:.25s}
+.z:hover{filter:brightness(1.08)}
+.z.sel{filter:none;stroke:#e0631d;stroke-width:4}
+.pulse{fill:#e0631d;animation:pu 1.6s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pu{50%{transform:scale(1.5);opacity:.5}}
+.info{min-height:86px;padding:14px 6px 4px}
+.info h3{font-size:18px}
+.info p{font-size:14px;opacity:.75;margin-top:4px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{border:1.5px solid #d9cfbf;background:#fff;border-radius:99px;padding:8px 13px;font:500 13px 'DM Sans',sans-serif;cursor:pointer}
+.chips button.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.basket{margin-top:18px;background:var(--moss);color:#fff;border-radius:20px;padding:18px}
+.basket h3{font-size:16px}
+.basket ul{margin:10px 0 14px 18px;font-size:14px;line-height:1.7}
+.basket .empty{opacity:.75;font-size:14px;margin:8px 0 14px}
+.basket a{display:block;text-align:center;background:#fff;color:var(--moss);font-weight:700;padding:13px;border-radius:14px;text-decoration:none}
+/* Extras */
+.extra{display:grid;gap:12px}
+.card{background:var(--soft);border-radius:20px;padding:20px}
+.card h3{font-family:'DM Serif Display',serif;font-weight:400;font-size:24px}
+.card p{font-size:14px;line-height:1.55;margin-top:6px;opacity:.8}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 22px 10px;margin:0 -22px}
+.gal div{flex:0 0 78%;aspect-ratio:4/3;border-radius:20px;background:#8a6a4a center/cover;scroll-snap-align:center}
+.kontakt{background:var(--ink);color:#f3ede3;border-radius:28px 28px 0 0}
+.kontakt .row{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);line-height:1.6}
+.kontakt a{color:#f2c08a;font-weight:700;text-decoration:none}
+.fab{position:fixed;right:14px;bottom:14px;background:var(--wood);color:#fff;font-weight:700;padding:14px 18px;border-radius:99px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+footer{background:var(--ink);color:#f3ede3;opacity:.95;padding:10px 22px 90px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="demo">Entwurf / Demo von Max Rathsack – keine offizielle Webseite der Spori Holzbau AG. Fotos provisorisch von spori-holzbau.ch</div>
+<nav><b>Spori Holzbau</b><a href="tel:+41334374784">033 437 47 84</a></nav>
+<div class="hero" style="background-image:url('https://www.spori-holzbau.ch/wp-content/uploads/2026/04/20240920_184817-scaled-uai-2560x1706.jpg')">
+  <div><h1>Ihr Holzbau aus Steffisburg.</h1><p>Zimmerei, Holzbau und Innenausbau – Familienbetrieb seit 1948.</p></div>
+</div>
+<div class="facts"><div><b>1948</b><span>gegründet</span></div><div><b>~10</b><span>Mitarbeitende</span></div><div><b>11</b><span>Leistungen</span></div></div>
+
+<section>
+  <h2>Was möchten Sie umsetzen?</h2>
+  <p class="sub">Tippen Sie aufs Haus oder auf die Begriffe – wir stellen Ihre Anfrage zusammen.</p>
+  <div class="finder">
+    <svg viewBox="0 0 400 270">
+      <rect x="0" y="240" width="400" height="30" fill="#d9e4cf"/>
+      <!-- Carport -->
+      <g class="z" data-k="Carports / Kleinbauten"><rect x="292" y="168" width="96" height="72" fill="#f1e6d4"/><path d="M286 168 L394 168 L394 158 L286 158 Z" fill="#9a6a3c"/><rect x="296" y="168" width="5" height="72" fill="#9a6a3c"/><rect x="379" y="168" width="5" height="72" fill="#9a6a3c"/><rect x="312" y="206" width="56" height="22" rx="8" fill="#7d8c9c"/></g>
+      <!-- Fassade -->
+      <g class="z" data-k="Fassaden"><rect x="70" y="120" width="210" height="120" fill="#d9a66c"/><g stroke="#b9854d" stroke-width="2"><line x1="90" y1="120" x2="90" y2="240"/><line x1="110" y1="120" x2="110" y2="240"/><line x1="130" y1="120" x2="130" y2="240"/><line x1="230" y1="120" x2="230" y2="240"/><line x1="250" y1="120" x2="250" y2="240"/><line x1="270" y1="120" x2="270" y2="240"/></g></g>
+      <!-- Innenausbau (Schnitt) -->
+      <g class="z" data-k="Innenausbau"><rect x="140" y="130" width="80" height="62" fill="#fff7ea"/><rect x="150" y="150" width="20" height="42" fill="#c89466"/><rect x="180" y="160" width="32" height="10" fill="#c89466"/><rect x="185" y="170" width="4" height="22" fill="#c89466"/><rect x="203" y="170" width="4" height="22" fill="#c89466"/></g>
+      <!-- Boden -->
+      <g class="z" data-k="Bodenbeläge"><rect x="140" y="192" width="80" height="10" fill="#a8743f"/><g stroke="#8a5a2b"><line x1="160" y1="192" x2="160" y2="202"/><line x1="185" y1="192" x2="185" y2="202"/><line x1="205" y1="192" x2="205" y2="202"/></g></g>
+      <!-- Dach -->
+      <g class="z" data-k="Dachsanierungen"><path d="M50 124 L175 36 L300 124 L282 128 L175 54 L68 128 Z" fill="#8f3b2a"/></g>
+      <!-- Dachfenster -->
+      <g class="z" data-k="Dachfenster"><path d="M206 66 L232 84 L226 92 L200 74 Z" fill="#a9d1ea" stroke="#5a4636" stroke-width="2"/></g>
+      <!-- Terrasse -->
+      <g class="z" data-k="Terrassen / Balkone"><rect x="10" y="226" width="60" height="14" fill="#c08850"/><g stroke="#8a5a2b"><line x1="10" y1="231" x2="70" y2="231"/><line x1="10" y1="236" x2="70" y2="236"/></g><rect x="14" y="200" width="3" height="26" fill="#8a5a2b"/><rect x="62" y="200" width="3" height="26" fill="#8a5a2b"/><rect x="12" y="200" width="56" height="3" fill="#8a5a2b"/></g>
+      <rect x="236" y="206" width="26" height="34" fill="#5a4636"/>
+      <circle class="pulse" cx="175" cy="80" r="5"/><circle class="pulse" cx="335" cy="180" r="5" style="animation-delay:.5s"/><circle class="pulse" cx="40" cy="215" r="5" style="animation-delay:1s"/>
+    </svg>
+    <div class="info" id="info"><h3>Tippen Sie auf einen Teil des Hauses</h3><p>Dach, Dachfenster, Fassade, Terrasse, Carport, Innenausbau oder Boden.</p></div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="basket"><h3>Ihre Anfrage</h3><div id="list"><p class="empty">Noch nichts ausgewählt.</p></div><a id="send" href="mailto:info@spori-holzbau.ch">Anfrage per E-Mail senden</a></div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="extra">
+    <div class="card"><h3>Materialzuschnitt</h3><p>Bretter, Latten und Pfosten nach Mass zugeschnitten – für Ihr eigenes Projekt.</p></div>
+    <div class="card"><h3>Brennholz ab Hof</h3><p>Direkt bei uns am Schwäbismattweg 10 in Steffisburg erhältlich.</p></div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <h2>Aus unseren Projekten</h2>
+  <p class="sub">Zum Wischen.</p>
+  <div class="gal">
+    <div style="background-image:url('https://www.spori-holzbau.ch/wp-content/uploads/2026/04/25-1-scaled.jpg')"></div>
+    <div style="background-image:url('https://www.spori-holzbau.ch/wp-content/uploads/2026/04/20240830_164149-scaled-uai-2560x1706.jpg')"></div>
+    <div style="background-image:url('https://www.spori-holzbau.ch/wp-content/uploads/2026/08/20260812_111205-scaled-e1786527806261.jpg')"></div>
+    <div style="background-image:url('https://www.spori-holzbau.ch/wp-content/uploads/2026/05/20260501_155050-scaled-e1777644060995.jpg')"></div>
+  </div>
+</section>
+
+<section class="kontakt">
+  <h2>Kontakt</h2>
+  <div class="row"><b>Spori Holzbau AG</b><br>Schwäbismattweg 10, 3613 Steffisburg</div>
+  <div class="row"><a href="tel:+41334374784">033 437 47 84</a> · <a href="mailto:info@spori-holzbau.ch">info@spori-holzbau.ch</a></div>
+  <div class="row">Mo – Do 07:00 – 12:00 / 13:15 – 17:15<br>Fr 07:00 – 12:00 / 13:15 – 16:00</div>
+</section>
+<footer>Entwurf von Max Rathsack · Inhalte von spori-holzbau.ch · Fotos provisorisch.</footer>
+<a class="fab" href="tel:+41334374784">📞 Anrufen</a>
+
+<script>
+const info={
+ "Dachsanierungen":"Neues Dach oder Sanierung des bestehenden – dicht, gedämmt und sauber ausgeführt.",
+ "Dachfenster":"Mehr Licht im Dachgeschoss – neue Dachfenster oder Ersatz.",
+ "Fassaden":"Holzfassaden neu oder saniert.",
+ "Terrassen / Balkone":"Terrassen und Balkone aus Holz.",
+ "Carports / Kleinbauten":"Carports, Unterstände und Kleinbauten.",
+ "Innenausbau":"Innenausbau und Schreinerarbeiten nach Mass.",
+ "Bodenbeläge":"Bodenbeläge aus Holz.",
+ "Neubau / Anbau":"Neubauten und Anbauten in Holzbauweise.",
+ "Sanierungen":"Sanierung, Renovation und Umbau.",
+ "Schreinerei / Service":"Schreinerarbeiten und Service.",
+ "Materialzuschnitt":"Bretter, Latten und Pfosten nach Mass."};
+const sel=new Set();
+const chips=document.getElementById('chips');
+chips.innerHTML=Object.keys(info).map(k=>`<button data-k="${k}">${k}</button>`).join('');
+function toggle(k){sel.has(k)?sel.delete(k):sel.add(k);render(k)}
+function render(k){
+  document.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('sel',sel.has(e.dataset.k)));
+  if(k){document.getElementById('info').innerHTML=`<h3>${k}${sel.has(k)?' ✓':''}</h3><p>${info[k]}</p>`}
+  const l=[...sel];
+  document.getElementById('list').innerHTML=l.length?'<ul>'+l.map(x=>`<li>${x}</li>`).join('')+'</ul>':'<p class="empty">Noch nichts ausgewählt.</p>';
+  const body=encodeURIComponent('Grüezi\n\nIch interessiere mich für:\n- '+l.join('\n- ')+'\n\nOrt / Objekt:\nGewünschter Zeitraum:\n\nFreundliche Grüsse');
+  document.getElementById('send').href=`mailto:info@spori-holzbau.ch?subject=${encodeURIComponent('Anfrage Holzbau')}&body=${body}`;
+}
+document.querySelectorAll('[data-k]').forEach(e=>e.addEventListener('click',()=>toggle(e.dataset.k)));
+</script>
+</body>
+</html>
