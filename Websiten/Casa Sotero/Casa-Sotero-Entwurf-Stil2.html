@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bodegas Casa Sotero – Azulejo (Entwurf 2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,800;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --weiss:#ffffff;--kalk:#f6f8fc;--kobalt:#1d48a6;--kobalt2:#13327a;--himmel:#dfe8f8;
+  --zitrone:#f4d23c;--zitrone2:#fff4bf;--tinte:#14213d;--grau:#56607a;--holz:#c99a5e;--holz2:#9c6c35;--holz3:#e2bd86;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--weiss);color:var(--tinte);font-family:"DM Sans",system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:hidden}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;hyphens:manual;overflow-wrap:break-word}
+.demo{background:var(--zitrone);color:#2b2500;font-size:13px;line-height:1.4;text-align:center;padding:8px 14px;font-weight:500}
+.w{max-width:640px;margin:0 auto;padding:0 18px}
+.bord{display:block;width:100%;height:34px}
+
+/* Kopf */
+.kopf{padding:26px 0 0}
+.rahmen{position:relative;border:3px solid var(--kobalt);padding:22px;background:#fff}
+.kachelrand{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rahmen-innen{z-index:1;border:3px solid var(--kobalt);padding:30px 20px 26px;position:relative;background:linear-gradient(180deg,#fff 0%,var(--kalk) 100%)}
+.ecke{position:absolute;width:46px;height:46px}
+.ecke.ol{left:-3px;top:-3px}.ecke.or{right:-3px;top:-3px;transform:scaleX(-1)}
+.ecke.ul{left:-3px;bottom:-3px;transform:scaleY(-1)}.ecke.ur{right:-3px;bottom:-3px;transform:scale(-1,-1)}
+.ort{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--kobalt)}
+.kopf h1{font-size:clamp(42px,12.5vw,72px);font-weight:800;line-height:.98;letter-spacing:-.02em;color:var(--kobalt2);margin:10px 0 12px}
+.kopf h1 span{display:block;font-weight:400;font-style:italic;font-size:.45em;letter-spacing:0;color:var(--tinte);margin-bottom:4px}
+.kopf p{font-size:18px;color:var(--grau);max-width:32ch}
+.zitron{position:absolute;right:16px;top:20px;width:64px;height:64px}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.b{display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 14px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;text-align:center;border:2px solid var(--kobalt);color:var(--kobalt);background:#fff;cursor:pointer;font-family:inherit}
+.b.voll{background:var(--kobalt);color:#fff}
+.b.gelb{background:var(--zitrone);border-color:var(--zitrone);color:#2b2500}
+
+section{padding:44px 0 6px}
+.kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--kobalt);background:var(--himmel);padding:5px 10px;border-radius:4px;margin-bottom:10px}
+h2{font-size:clamp(31px,8.6vw,46px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--kobalt2);margin-bottom:12px}
+h2 em{font-style:italic;font-weight:400;color:var(--tinte)}
+.grau{color:var(--grau)}
+
+/* Kiste */
+.kistenbox{margin-top:16px;background:var(--kalk);border:2px solid var(--kobalt);border-radius:14px;padding:14px 12px 16px;position:relative}
+.kistenbox svg.kiste{display:block;width:100%;height:auto}
+.fach{cursor:pointer}
+.fach .leer{fill:#7a4f22;opacity:.0}
+.fach:hover .leer{opacity:.12}
+.fach:focus{outline:none}
+.fach:focus-visible .rand{stroke:var(--kobalt);stroke-width:3}
+.flasche{transform-box:fill-box;transform-origin:50% 100%}
+.flasche.rein{animation:rein .45s cubic-bezier(.3,1.4,.5,1)}
+@keyframes rein{from{transform:translateY(-60px);opacity:0}to{transform:none;opacity:1}}
+.kategorien{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
+.kat{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 7px;background:#fff;border:2px solid var(--kobalt);border-radius:10px;color:var(--kobalt2);font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;min-height:76px}
+.kat svg{width:20px;height:42px}
+.kat:active{transform:translateY(1px)}
+.kat:disabled{opacity:.4;cursor:default}
+.zaehler{margin-top:14px;padding:12px 14px;border-radius:10px;background:#fff;border:1px solid var(--himmel);display:flex;align-items:center;gap:12px}
+.balken{flex:0 0 74px;height:10px;border-radius:5px;background:var(--himmel);overflow:hidden}
+.balken i{display:block;height:100%;width:0;background:var(--kobalt);transition:width .35s}
+.zaehler p{font-size:15.5px;line-height:1.35}
+.zaehler b{color:var(--kobalt2)}
+.inhalt{font-size:14px;color:var(--grau);margin-top:8px;min-height:20px}
+.voll-meldung{display:none;margin-top:12px;padding:16px;border-radius:12px;background:var(--zitrone2);border:2px solid var(--zitrone)}
+.voll-meldung.sicht{display:block;animation:pop .4s ease}
+@keyframes pop{from{transform:scale(.97);opacity:0}to{transform:none;opacity:1}}
+.voll-meldung h3{font-size:22px;color:var(--kobalt2);margin-bottom:4px}
+.voll-meldung p{font-size:15.5px;margin-bottom:12px}
+.klein{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:13.5px;color:var(--grau)}
+.leeren{background:none;border:none;color:var(--kobalt);font-family:inherit;font-weight:700;font-size:14px;text-decoration:underline;cursor:pointer;padding:8px 0}
+
+/* Sortiment */
+.regal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ware{border:1px solid #cfdaf0;border-radius:12px;padding:14px 13px;background:#fff;position:relative;overflow:hidden}
+.ware::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:repeating-linear-gradient(90deg,var(--kobalt) 0 10px,#fff 10px 14px)}
+.ware svg{width:40px;height:40px;display:block;margin:4px 0 6px}
+.ware h3{font-size:18px;font-weight:600;line-height:1.15;color:var(--kobalt2);margin-bottom:3px}
+.ware p{font-size:14.5px;color:var(--grau);line-height:1.4}
+.ware.breit{grid-column:1/-1}
+.platz{margin-top:10px;padding:14px;border:2px dashed var(--kobalt);border-radius:12px;text-align:center;color:var(--grau);font-size:15px}
+.platz b{display:block;font-family:"Fraunces",serif;color:var(--kobalt2);font-size:20px}
+
+/* Geschichte */
+.jahre{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.jahr{background:var(--kobalt);color:#fff;border-radius:12px;padding:16px 14px}
+.jahr b{font-family:"Fraunces",serif;font-size:40px;font-weight:800;line-height:1;color:var(--zitrone);display:block;margin-bottom:6px}
+.jahr p{font-size:15px;line-height:1.4}
+
+/* Degustation */
+.degu{margin-top:14px;border-radius:14px;overflow:hidden;border:2px solid var(--kobalt)}
+.degu-kopf{background:var(--kobalt);color:#fff;padding:16px}
+.degu-kopf h3{font-size:24px;font-weight:600}
+.degu-kopf p{font-size:15.5px;opacity:.9}
+.degu-preise{display:grid;grid-template-columns:1fr 1fr}
+.degu-preise div{padding:14px 16px}
+.degu-preise div+div{border-left:1px solid var(--himmel)}
+.degu-preise b{font-family:"Fraunces",serif;font-size:30px;font-weight:800;color:var(--kobalt2);display:block;white-space:nowrap}
+.degu-preise span{font-size:14.5px;color:var(--grau)}
+
+/* Lieferung */
+.band{margin-top:44px;background:var(--kobalt2);color:#fff;padding:36px 0 30px}
+.band h2{color:#fff}
+.band h2 em{color:var(--zitrone)}
+.punkte{list-style:none;display:grid;gap:12px;margin-top:8px}
+.punkte li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.punkte svg{width:34px;height:34px}
+.punkte b{display:block;font-size:17px}
+.punkte span{opacity:.85;font-size:15.5px}
+
+/* Kontakt */
+.kontakt-karte{margin-top:14px;border:3px solid var(--kobalt);border-radius:16px;padding:18px 16px;background:#fff}
+.tel{display:flex;align-items:center;justify-content:center;gap:10px;min-height:62px;border-radius:999px;background:var(--kobalt);color:#fff;text-decoration:none;font-weight:700;font-size:20px}
+.tel svg{width:22px;height:22px}
+.mail{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:10px;border-radius:999px;border:2px solid var(--kobalt);color:var(--kobalt);text-decoration:none;font-weight:700;font-size:17px}
+.spalten{display:grid;gap:18px;margin-top:20px}
+.spalten h3{font-size:19px;color:var(--kobalt2);margin-bottom:4px}
+.zeiten{list-style:none}
+.zeiten li{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dotted #b9c7e6}
+.stimmen{margin-top:16px;text-align:center;color:var(--grau);font-style:italic}
+footer{margin-top:30px;padding:20px 18px 34px;text-align:center;font-size:13px;color:var(--grau);background:var(--kalk)}
+footer p+p{margin-top:4px}
+
+@media(min-width:760px){
+  .regal{grid-template-columns:repeat(3,1fr)}
+  .spalten{grid-template-columns:1fr 1fr}
+}
+html.pdf *{animation:none!important;transition:none!important}
+</style>
+</head>
+<body>
+<!-- Gezeichnete Kachel (Azulejo), wird für Bordüren verwendet -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="kachel" viewBox="0 0 40 40">
+      <rect width="40" height="40" fill="#fff"/>
+      <rect x=".5" y=".5" width="39" height="39" fill="none" stroke="#1d48a6" stroke-width=".8"/>
+      <path d="M0 8A8 8 0 0 0 8 0M32 0A8 8 0 0 0 40 8M40 32A8 8 0 0 0 32 40M8 40A8 8 0 0 0 0 32" fill="none" stroke="#1d48a6" stroke-width="1.6"/>
+      <path d="M20 6C24 12 24 16 20 20C16 16 16 12 20 6Z M34 20C28 24 24 24 20 20C24 16 28 16 34 20Z M20 34C16 28 16 24 20 20C24 24 24 28 20 34Z M6 20C12 16 16 16 20 20C16 24 12 24 6 20Z" fill="#1d48a6"/>
+      <path d="M11 11L16 16M29 11L24 16M29 29L24 24M11 29L16 24" stroke="#1d48a6" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="20" cy="20" r="3.2" fill="#f4d23c" stroke="#1d48a6" stroke-width=".8"/>
+    </symbol>
+    <pattern id="randmuster" width="22" height="22" patternUnits="userSpaceOnUse">
+      <use href="#kachel" width="22" height="22"/>
+    </pattern>
+    <pattern id="bordmuster" width="34" height="34" patternUnits="userSpaceOnUse">
+      <use href="#kachel" width="34" height="34"/>
+    </pattern>
+    <symbol id="eckstueck" viewBox="0 0 46 46">
+      <rect width="46" height="46" fill="#1d48a6"/>
+      <path d="M0 46V20A20 20 0 0 1 20 0H46" fill="none" stroke="#fff" stroke-width="1.4"/>
+      <path d="M23 9C28 14 28 18 23 23C18 18 18 14 23 9Z" fill="#fff" transform="rotate(-45 23 23)"/>
+      <circle cx="23" cy="23" r="3" fill="#f4d23c"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="demo">Entwurf / Demo von Max Rathsack – keine offizielle Webseite von Bodegas Casa Sotero</div>
+
+<header class="kopf">
+  <div class="w">
+    <div class="rahmen">
+      <svg class="kachelrand" aria-hidden="true"><rect width="100%" height="100%" fill="url(#randmuster)"/></svg>
+      <div class="rahmen-innen">
+        <svg class="zitron" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M14 36C14 22 26 14 38 16C50 18 56 30 52 40C48 52 34 56 24 50C18 47 14 42 14 36Z" fill="#f4d23c" stroke="#1d48a6" stroke-width="1.6"/>
+          <path d="M52 40L57 43" stroke="#1d48a6" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M38 16C40 8 48 5 54 7C52 14 45 18 38 16Z" fill="#fff" stroke="#1d48a6" stroke-width="1.6"/>
+          <path d="M40 15C44 11 48 9 52 8" stroke="#1d48a6" stroke-width="1" fill="none"/>
+          <circle cx="26" cy="32" r="1.4" fill="#1d48a6" opacity=".4"/><circle cx="32" cy="40" r="1.2" fill="#1d48a6" opacity=".4"/>
+        </svg>
+        <div class="ort">Blumenstein · Thun</div>
+        <h1><span>Bodegas</span>Casa Sotero</h1>
+        <p>Wein und Delikatessen aus Spanien – importiert von Sotero Vacas Alonso.</p>
+        <div class="cta">
+          <a class="b voll" href="#kiste">Kiste packen</a>
+          <a class="b" href="tel:+41796723473">079 672 34 73</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="kiste">
+  <div class="w">
+    <span class="kicker">¡Vamos!</span>
+    <h2>Ihre Kiste <em>packen</em></h2>
+    <p class="grau">Tippen Sie auf eine Sorte – die Flasche kommt ins nächste freie Fach. Ein Fach antippen nimmt die Flasche wieder heraus. Ab 12 Flaschen liefert Casa Sotero im Umkreis von ca. 20 km um Thun gratis.</p>
+
+    <div class="kistenbox">
+      <svg class="kiste" id="kiste-svg" viewBox="0 0 360 304" role="group" aria-label="Holzkiste mit 12 Fächern">
+        <!-- Rückwand -->
+        <rect x="10" y="22" width="340" height="272" rx="4" fill="#e2bd86" stroke="#9c6c35" stroke-width="2"/>
+        <g stroke="#c99a5e" stroke-width="1" fill="none" opacity=".8">
+          <path d="M14 60C80 56 150 64 230 58S330 62 346 60"/>
+          <path d="M14 112C90 116 170 108 240 113S320 110 346 112"/>
+          <path d="M14 196C70 192 160 200 250 194S330 198 346 196"/>
+          <path d="M14 250C100 254 180 246 260 251S334 248 346 250"/>
+        </g>
+        <g id="faecher"></g>
+        <!-- Vorderleisten -->
+        <rect x="6" y="154" width="348" height="16" rx="2" fill="#c99a5e" stroke="#9c6c35" stroke-width="2"/>
+        <rect x="6" y="288" width="348" height="12" rx="2" fill="#c99a5e" stroke="#9c6c35" stroke-width="2"/>
+        <rect x="6" y="14" width="348" height="12" rx="2" fill="#c99a5e" stroke="#9c6c35" stroke-width="2"/>
+        <path d="M30 162H120M180 160H300M60 294H200M40 20H150M220 19H330" stroke="#9c6c35" stroke-width=".8" opacity=".7"/>
+        <!-- Brandzeichen -->
+        <text x="180" y="166" text-anchor="middle" font-family="Fraunces,serif" font-size="9.5" font-weight="600" fill="#6b4518" letter-spacing="2">CASA SOTERO · ESPAÑA</text>
+        <circle cx="16" cy="162" r="2" fill="#6b4518"/><circle cx="344" cy="162" r="2" fill="#6b4518"/>
+        <circle cx="16" cy="20" r="2" fill="#6b4518"/><circle cx="344" cy="20" r="2" fill="#6b4518"/>
+      </svg>
+
+      <div class="kategorien" id="kategorien">
+        <button class="kat" type="button" data-t="tinto"><svg viewBox="0 0 20 42"><path d="M6 1h8v12c0 2 4 3 4 8v19H2V21c0-5 4-6 4-8Z" fill="#5b1020"/></svg>Tinto</button>
+        <button class="kat" type="button" data-t="blanco"><svg viewBox="0 0 20 42"><path d="M7 1h6v10l3 9v21H4V20l3-9Z" fill="#cfc768"/></svg>Blanco</button>
+        <button class="kat" type="button" data-t="rosado"><svg viewBox="0 0 20 42"><path d="M7 1h6v10l3 9v21H4V20l3-9Z" fill="#eb8fa1"/></svg>Rosado</button>
+        <button class="kat" type="button" data-t="cava"><svg viewBox="0 0 20 42"><path d="M6 1h8v12c0 3 4 5 4 9v19H2V22c0-4 4-6 4-9Z" fill="#244a2e"/><path d="M6 1h8v10H6Z" fill="#e0b63e"/></svg>Cava</button>
+        <button class="kat" type="button" data-t="sherry"><svg viewBox="0 0 20 42"><path d="M6 3h8v12c0 2 4 3 4 7v19H2V22c0-4 4-5 4-7Z" fill="#9a5414"/><rect x="5" y="0" width="10" height="5" rx="1" fill="#5a3a1a"/></svg>Sherry</button>
+      </div>
+
+      <div class="zaehler">
+        <div class="balken"><i id="balken"></i></div>
+        <p id="zaehltext">Noch <b>12 Flaschen</b> bis zur Gratis-Lieferung (ca. 20 km um Thun).</p>
+      </div>
+      <div class="inhalt" id="inhalt">Die Kiste ist noch leer.</div>
+
+      <div class="voll-meldung" id="voll" role="status">
+        <h3>¡Perfecto! Die Kiste ist voll.</h3>
+        <p>12 Flaschen – damit ist die Lieferung im Umkreis von ca. 20 km um Thun gratis. Schicken Sie Ihre Auswahl einfach per E-Mail an Casa Sotero.</p>
+        <a class="b gelb" id="mail-kiste" href="mailto:info@casasotero.ch">Kiste per E-Mail anfragen</a>
+      </div>
+      <div class="klein"><span>Ausserhalb der Region: gestaffeltes Porto.</span><button class="leeren" type="button" id="leeren">Kiste leeren</button></div>
+    </div>
+  </div>
+</section>
+
+<svg class="bord" aria-hidden="true" style="margin-top:40px"><rect width="100%" height="34" fill="url(#bordmuster)"/></svg>
+
+<section id="sortiment">
+  <div class="w">
+    <span class="kicker">Sortiment</span>
+    <h2>Aus ganz <em>Spanien</em></h2>
+    <p class="grau">Weine aus Rioja, Ribera del Duero, Toro, Priorat, Rías Baixas und weiteren Regionen – dazu, was auf einen spanischen Tisch gehört.</p>
+    <div class="regal">
+      <div class="ware breit">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 4h4v6c0 1 3 2 3 5v21H5V15c0-3 3-4 3-5Z" fill="#5b1020"/><path d="M18 4h4v6l2 5v21h-8V15l2-5Z" fill="#cfc768"/><path d="M28 4h4v6c0 2 3 3 3 6v20h-10V16c0-3 3-4 3-6Z" fill="#244a2e"/><path d="M28 4h4v5h-4Z" fill="#e0b63e"/></svg>
+        <h3>Rot, Weiss, Rosé &amp; Cava</h3>
+        <p>Zunehmend auch Bio- und vegane Weine.</p>
+      </div>
+      <div class="ware">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 6h16l-3 14a5 5 0 0 1-10 0Z" fill="none" stroke="#1d48a6" stroke-width="1.6"/><path d="M13.5 12h13l-1.8 8a5 5 0 0 1-9.4 0Z" fill="#c07a22"/><path d="M20 25v8M14 34h12" stroke="#1d48a6" stroke-width="1.6"/></svg>
+        <h3>Sherry &amp; Brandy</h3>
+        <p>z.B. von Hijos de Juan Antonio Peinado.</p>
+      </div>
+      <div class="ware">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 24C10 13 27 10 35 17C31 27 14 31 5 24Z" fill="#b8475a" stroke="#1d48a6" stroke-width="1.6"/><path d="M35 17l3-3" stroke="#1d48a6" stroke-width="2" stroke-linecap="round"/><path d="M12 22c5 2 12 0 17-4" stroke="#fff" stroke-width="1.2" fill="none"/></svg>
+        <h3>Pata Negra</h3>
+        <p>Ibérico de Bellota und de Cebo.</p>
+      </div>
+      <div class="ware">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="12" width="28" height="12" rx="6" fill="#a8434f" stroke="#1d48a6" stroke-width="1.6"/><circle cx="14" cy="18" r="1.4" fill="#fff"/><circle cx="21" cy="16" r="1.2" fill="#fff"/><circle cx="26" cy="20" r="1.4" fill="#fff"/><path d="M34 18c3 0 4 2 3 4" stroke="#1d48a6" stroke-width="1.4" fill="none"/></svg>
+        <h3>Salchichón</h3>
+        <p>Ibérico de Bellota und de Cebo.</p>
+      </div>
+      <div class="ware">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M16 3h8v6l4 5v22H12V14l4-5Z" fill="none" stroke="#1d48a6" stroke-width="1.6"/><path d="M13 20h14v15H13Z" fill="#9a9a2c"/><ellipse cx="20" cy="27" rx="3" ry="4" fill="#f4d23c"/></svg>
+        <h3>Olivenöl</h3>
+        <p>Spanische Olivenöle.</p>
+      </div>
+      <div class="ware">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 28L20 12L36 28Z" fill="#f4d23c" stroke="#1d48a6" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 28v5h32v-5" fill="#f2df8a" stroke="#1d48a6" stroke-width="1.6"/><circle cx="18" cy="22" r="1.6" fill="#fff"/><circle cx="25" cy="25" r="1.2" fill="#fff"/></svg>
+        <h3>Käse</h3>
+        <p>Spanischer Käse.</p>
+      </div>
+      <div class="ware">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="10" width="32" height="22" rx="3" fill="#fff" stroke="#1d48a6" stroke-width="1.6"/><path d="M4 18h32M20 10v22" stroke="#1d48a6" stroke-width="1.4"/><path d="M20 10c-4-6-10-4-7 0M20 10c4-6 10-4 7 0" stroke="#1d48a6" stroke-width="1.6" fill="#f4d23c"/></svg>
+        <h3>Geschenkgutscheine</h3>
+        <p>Ein Jahr gültig.</p>
+      </div>
+    </div>
+    <div class="platz"><b>[Wein des Monats]</b>Platz für eine Flasche, die gerade besonders empfohlen wird.</div>
+  </div>
+</section>
+
+<section id="geschichte">
+  <div class="w">
+    <span class="kicker">Historia</span>
+    <h2>Aus Guadalajara <em>ins</em> Berner Oberland</h2>
+    <p class="grau">Sotero Vacas Alonso stammt aus der Provinz Guadalajara in Spanien.</p>
+    <div class="jahre">
+      <div class="jahr"><b>1983</b><p>Eröffnung des Restaurants «Casa Sotero» in Blumenstein – mit Mittelmeerküche.</p></div>
+      <div class="jahr"><b>2007</b><p>Seither nur noch Import von Wein und Delikatessen.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="degustation">
+  <div class="w">
+    <span class="kicker">Degustación</span>
+    <h2>Das <em>Degustations</em>&shy;menü</h2>
+    <div class="degu">
+      <div class="degu-kopf">
+        <h3>Apéro + 8 Gänge</h3>
+        <p>Zu jedem Gang ein spanischer Wein, dazu Mineralwasser. Degustationen in Thun und Bern.</p>
+      </div>
+      <div class="degu-preise">
+        <div><b>CHF 88</b><span>pro Person, mit Dessert</span></div>
+        <div><b>CHF 79</b><span>pro Person, ohne Dessert</span></div>
+      </div>
+    </div>
+    <p class="grau" style="margin-top:10px;font-size:15px">Nächste Termine: [Daten folgen]</p>
+  </div>
+</section>
+
+<div class="band" id="lieferung">
+  <div class="w">
+    <h2>Lieferung &amp; <em>Märkte</em></h2>
+    <ul class="punkte">
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="10" width="18" height="13" rx="2" fill="none" stroke="#f4d23c" stroke-width="1.8"/><path d="M20 14h6l5 5v4H20Z" fill="none" stroke="#f4d23c" stroke-width="1.8" stroke-linejoin="round"/><circle cx="9" cy="25" r="3" fill="#13327a" stroke="#fff" stroke-width="1.8"/><circle cx="26" cy="25" r="3" fill="#13327a" stroke="#fff" stroke-width="1.8"/></svg><div><b>Gratis ab 12 Flaschen</b><span>im Umkreis von ca. 20 km um Thun</span></div></li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M5 8h24v18H5Z" fill="none" stroke="#f4d23c" stroke-width="1.8"/><path d="M5 8l12 10L29 8" fill="none" stroke="#fff" stroke-width="1.8"/></svg><div><b>Übrige Schweiz</b><span>gestaffeltes Porto, Lieferung in 2–3 Arbeitstagen</span></div></li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 14L8 6h18l4 8Z" fill="none" stroke="#f4d23c" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 14c0 3 4 3 4 0 0 3 5 3 5 0 0 3 4 3 4 0 0 3 5 3 5 0 0 3 4 3 4 0" fill="none" stroke="#f4d23c" stroke-width="1.8"/><path d="M7 17v12M27 17v12M7 29h20" stroke="#fff" stroke-width="1.8"/></svg><div><b>Auf dem Markt</b><span>Marktstände in Thun, Interlaken und Steffisburg</span></div></li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 4l3.5 8 8.5.7-6.5 5.6 2 8.4L17 22l-7.5 4.7 2-8.4L5 12.7l8.5-.7Z" fill="none" stroke="#f4d23c" stroke-width="1.8" stroke-linejoin="round"/></svg><div><b>An der BEA</b><span>Casa Sotero ist Aussteller an der BEA</span></div></li>
+    </ul>
+  </div>
+</div>
+
+<section id="kontakt">
+  <div class="w">
+    <span class="kicker">Contacto</span>
+    <h2>Vorbeikommen <em>oder</em> anrufen</h2>
+    <div class="kontakt-karte">
+      <a class="tel" href="tel:+41796723473"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1Z" fill="currentColor"/></svg>Anrufen: 079 672 34 73</a>
+      <a class="mail" href="mailto:info@casasotero.ch">info@casasotero.ch</a>
+      <div class="spalten">
+        <div>
+          <h3>Adresse</h3>
+          <p>Bodegas Casa Sotero<br>Riedbachstrasse 1<br>3638 Blumenstein</p>
+          <p class="grau" style="font-size:15px;margin-top:4px">Parkplatz vor Ort</p>
+        </div>
+        <div>
+          <h3>Öffnungszeiten</h3>
+          <ul class="zeiten">
+            <li><span>Donnerstag</span><span>14–20 Uhr</span></li>
+            <li><span>Freitag</span><span>14–20 Uhr</span></li>
+            <li><span>Samstag</span><span>10–17 Uhr</span></li>
+          </ul>
+          <p class="grau" style="font-size:15px;margin-top:6px">Sonst nach telefonischer Vereinbarung.</p>
+        </div>
+      </div>
+    </div>
+    <p class="stimmen">[Kundenstimmen folgen]</p>
+  </div>
+</section>
+</main>
+
+<svg class="bord" aria-hidden="true" style="margin-top:30px"><rect width="100%" height="34" fill="url(#bordmuster)"/></svg>
+<footer style="margin-top:0">
+  <p>Bodegas Casa Sotero · Inhaber Sotero Vacas Alonso · Einzelunternehmen</p>
+  <p>UID CHE-376.271.521 · Riedbachstrasse 1, 3638 Blumenstein</p>
+</footer>
+
+<script>
+(function(){
+  var NAME={tinto:"Tinto",blanco:"Blanco",rosado:"Rosado",cava:"Cava",sherry:"Sherry"};
+  // Gezeichnete Flaschen, Ursprung = Boden-Mitte
+  var FORM={
+    tinto:function(){return '<path d="M-13 -2V-60Q-13 -69 -5.5 -73V-95H5.5V-73Q13 -69 13 -60V-2Q13 0 11 0H-11Q-13 0 -13 -2Z" fill="#5b1020"/>'+
+      '<rect x="-6" y="-100" width="12" height="13" rx="1.5" fill="#8a1a30"/>'+
+      '<rect x="-11" y="-48" width="22" height="26" rx="1" fill="#f6efe0"/><path d="M-7 -40H7M-5 -35H5" stroke="#5b1020" stroke-width="1.4"/><path d="M-9 -66Q-10 -40 -9 -6" stroke="#fff" stroke-width="1.6" opacity=".25" fill="none"/>'},
+    blanco:function(){return '<path d="M-11 -2V-50Q-11 -58 -7.5 -66L-4.5 -86V-96H4.5V-86L7.5 -66Q11 -58 11 -50V-2Q11 0 9 0H-9Q-11 0 -11 -2Z" fill="#cfc768"/>'+
+      '<rect x="-5" y="-101" width="10" height="9" rx="1.5" fill="#1d48a6"/>'+
+      '<rect x="-9" y="-40" width="18" height="22" rx="1" fill="#fff"/><path d="M-6 -33H6M-4 -28H4" stroke="#1d48a6" stroke-width="1.3"/><path d="M-8 -54Q-9 -30 -8 -6" stroke="#fff" stroke-width="1.6" opacity=".45" fill="none"/>'},
+    rosado:function(){return '<path d="M-11 -2V-50Q-11 -58 -7.5 -66L-4.5 -86V-96H4.5V-86L7.5 -66Q11 -58 11 -50V-2Q11 0 9 0H-9Q-11 0 -11 -2Z" fill="#eb8fa1"/>'+
+      '<rect x="-5" y="-101" width="10" height="9" rx="1.5" fill="#f4d23c"/>'+
+      '<rect x="-9" y="-40" width="18" height="22" rx="1" fill="#fff"/><path d="M-6 -33H6M-4 -28H4" stroke="#c4455d" stroke-width="1.3"/><path d="M-8 -54Q-9 -30 -8 -6" stroke="#fff" stroke-width="1.6" opacity=".5" fill="none"/>'},
+    cava:function(){return '<path d="M-13.5 -2V-50Q-13.5 -62 -6 -74V-92H6V-74Q13.5 -62 13.5 -50V-2Q13.5 0 11.5 0H-11.5Q-13.5 0 -13.5 -2Z" fill="#244a2e"/>'+
+      '<path d="M-6.5 -100H6.5V-80Q6.5 -76 9 -72H-9Q-6.5 -76 -6.5 -80Z" fill="#e0b63e"/>'+
+      '<ellipse cx="0" cy="-36" rx="11" ry="9" fill="#f6efe0"/><path d="M-6 -37H6" stroke="#244a2e" stroke-width="1.4"/><path d="M-10 -56Q-11 -30 -10 -6" stroke="#fff" stroke-width="1.6" opacity=".25" fill="none"/>'},
+    sherry:function(){return '<path d="M-12 -2V-52Q-12 -60 -5 -64V-80H5V-64Q12 -60 12 -52V-2Q12 0 10 0H-10Q-12 0 -12 -2Z" fill="#9a5414"/>'+
+      '<rect x="-7" y="-90" width="14" height="11" rx="2" fill="#5a3a1a"/>'+
+      '<rect x="-10" y="-42" width="20" height="22" rx="1" fill="#f4d23c"/><path d="M-6 -34H6M-4 -29H4" stroke="#5a3a1a" stroke-width="1.3"/><path d="M-9 -56Q-10 -30 -9 -6" stroke="#fff" stroke-width="1.6" opacity=".3" fill="none"/>'}
+  };
+  var faecher=document.getElementById('faecher'),kiste=new Array(12).fill(null);
+  var SW=53,X0=21,ROW=[{top:28,bottom:152},{top:172,bottom:286}];
+  var html='';
+  for(var i=0;i<12;i++){
+    var r=i<6?0:1,c=i%6,x=X0+c*SW,R=ROW[r];
+    html+='<g class="fach" data-i="'+i+'" tabindex="0" role="button" aria-label="Fach '+(i+1)+'">'+
+      '<rect class="rand" x="'+(x+1)+'" y="'+R.top+'" width="'+(SW-2)+'" height="'+(R.bottom-R.top)+'" fill="#d4a86e" stroke="#9c6c35" stroke-width="1.2"/>'+
+      '<rect class="leer" x="'+(x+1)+'" y="'+R.top+'" width="'+(SW-2)+'" height="'+(R.bottom-R.top)+'"/>'+
+      '<text x="'+(x+SW/2)+'" y="'+(R.bottom-10)+'" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#9c6c35">'+(i+1)+'</text>'+
+      '<g class="platz" transform="translate('+(x+SW/2)+' '+(R.bottom-2)+')"></g></g>';
+  }
+  // Trennwände
+  for(var c2=0;c2<=6;c2++){html+='<rect x="'+(X0+c2*SW-2)+'" y="26" width="4" height="262" fill="#b98448" pointer-events="none"/>'}
+  faecher.innerHTML=html;
+
+  var balken=document.getElementById('balken'),text=document.getElementById('zaehltext'),inhalt=document.getElementById('inhalt'),
+      voll=document.getElementById('voll'),mail=document.getElementById('mail-kiste');
+  function zaehle(){var z={};kiste.forEach(function(t){if(t)z[t]=(z[t]||0)+1});return z}
+  function zeichne(i,neu){
+    var g=faecher.querySelector('.fach[data-i="'+i+'"] .platz'),t=kiste[i];
+    g.innerHTML=t?'<g class="flasche'+(neu?' rein':'')+'">'+FORM[t]()+'</g>':'';
+    g.parentNode.setAttribute('aria-label','Fach '+(i+1)+(t?': '+NAME[t]+' – antippen zum Herausnehmen':': leer'));
+  }
+  function update(){
+    var n=kiste.filter(Boolean).length,rest=12-n,z=zaehle();
+    balken.style.width=(n/12*100)+'%';
+    text.innerHTML=rest>0?'Noch <b>'+rest+(rest===1?' Flasche':' Flaschen')+'</b> bis zur Gratis-Lieferung (ca. 20 km um Thun).':'<b>12 von 12</b> – Gratis-Lieferung im Umkreis von ca. 20 km um Thun.';
+    var teile=Object.keys(NAME).filter(function(k){return z[k]}).map(function(k){return z[k]+'×\u00a0'+NAME[k]});
+    inhalt.textContent=n?'In der Kiste: '+teile.join(' · '):'Die Kiste ist noch leer.';
+    document.querySelectorAll('.kat').forEach(function(b){b.disabled=rest===0});
+    voll.classList.toggle('sicht',rest===0);
+    var body='Guten Tag Herr Vacas\n\nIch möchte gerne eine 12er-Kiste zusammenstellen:\n'+
+      Object.keys(NAME).filter(function(k){return z[k]}).map(function(k){return '- '+z[k]+' × '+NAME[k]}).join('\n')+
+      '\n\nKönnen Sie mir passende Weine vorschlagen und mir ein Angebot machen?\n\nFreundliche Grüsse\n';
+    mail.href='mailto:info@casasotero.ch?subject='+encodeURIComponent('Anfrage 12er-Kiste')+'&body='+encodeURIComponent(body);
+  }
+  function lege(t){var i=kiste.indexOf(null);if(i<0)return;kiste[i]=t;zeichne(i,true);update()}
+  document.querySelectorAll('.kat').forEach(function(b){b.addEventListener('click',function(){lege(b.dataset.t)})});
+  faecher.querySelectorAll('.fach').forEach(function(f){
+    function raus(){var i=+f.dataset.i;if(kiste[i]){kiste[i]=null;zeichne(i);update()}}
+    f.addEventListener('click',raus);
+    f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();raus()}});
+  });
+  document.getElementById('leeren').addEventListener('click',function(){for(var i=0;i<12;i++){kiste[i]=null;zeichne(i)}update()});
+  update();
+  // PDF-Zustand: 7 Flaschen gepackt
+  function pdfZustand(){
+    if(!document.documentElement.classList.contains('pdf'))return;
+    var demo=['tinto','tinto','tinto','blanco','blanco','rosado','cava'];
+    for(var i=0;i<12;i++){kiste[i]=demo[i]||null;zeichne(i)}update();
+  }
+  pdfZustand();
+  new MutationObserver(pdfZustand).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bodegas Casa Sotero – Mesa de Ocho (Entwurf 3)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --creme:#f6ecd6;--creme2:#efe0bf;--ocker:#c98f2c;--ocker2:#e2b55a;--oliv:#5f6a2c;--oliv2:#3f4a1c;
+  --terra:#b4502c;--terra2:#8e3a1d;--erde:#3b2414;--braun:#6a4a32;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--creme);color:var(--erde);font-family:"Work Sans",system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:hidden}
+h1,h2,h3{font-family:"Abril Fatface",Georgia,serif;font-weight:400;hyphens:manual;overflow-wrap:break-word;line-height:1.02}
+.demo{background:var(--erde);color:var(--creme);font-size:13px;line-height:1.4;text-align:center;padding:8px 14px}
+.w{max-width:640px;margin:0 auto;padding:0 20px}
+
+/* Kopf mit Bogen */
+.kopf{background:var(--terra);color:var(--creme);padding:28px 0 0;position:relative;overflow:hidden}
+.kopf .w{position:relative;z-index:1}
+.bogen{display:block;width:100%;max-width:390px;margin:0 auto;height:auto}
+.kopf .zeile{display:flex;justify-content:space-between;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--creme2)}
+.kopf h1{font-size:clamp(50px,15vw,84px);text-align:center;margin:-10px 0 0;color:var(--creme);letter-spacing:.005em}
+.kopf h1 small{display:block;font-family:"Work Sans",sans-serif;font-size:14px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--ocker2);margin-bottom:6px}
+.kopf .satz{text-align:center;font-size:18px;max-width:30ch;margin:14px auto 0;color:var(--creme2)}
+.kopf .knoepfe{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 0;padding-bottom:28px}
+.kn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 12px;text-decoration:none;font-weight:700;font-size:16px;border-radius:6px;border:2px solid var(--creme);color:var(--creme);text-align:center;font-family:inherit;cursor:pointer;background:transparent}
+.kn.voll{background:var(--creme);color:var(--terra2)}
+.welle{display:block;width:100%;height:22px;background:var(--terra)}
+
+section{padding:46px 0 8px}
+.marke{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--terra);display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.marke svg{width:18px;height:18px}
+h2{font-size:clamp(34px,9.6vw,52px);color:var(--erde);margin-bottom:12px}
+h2 span{color:var(--terra)}
+.sanft{color:var(--braun)}
+
+/* Tisch */
+.tischbox{margin-top:16px;background:var(--oliv2);border-radius:18px;padding:14px 12px 16px;color:var(--creme)}
+.tischbox svg.tisch{display:block;width:100%;max-width:400px;margin:0 auto;height:auto}
+.platz{cursor:pointer}
+.platz:focus{outline:none}
+.platz:focus-visible .rand{stroke:#fff;stroke-width:3}
+.speise{opacity:0;transform:scale(.4);transform-box:fill-box;transform-origin:center;transition:opacity .45s,transform .5s cubic-bezier(.3,1.5,.5,1)}
+.platz.auf .speise{opacity:1;transform:none}
+.wein{opacity:0;transition:opacity .6s .2s}
+.platz.auf .wein{opacity:1}
+.nummer{font-family:"Abril Fatface",serif;font-size:15px;fill:#b08a5a}
+.platz.auf .nummer{opacity:0}
+.platz.jetzt .rand{stroke:var(--ocker2);stroke-width:3}
+.dessertloeffel{transition:opacity .4s}
+.ohne .dessertloeffel{opacity:.12}
+.apero{opacity:0;transition:opacity .5s}
+.tisch.mit-apero .apero{opacity:1}
+.anzeige{margin-top:12px;background:var(--creme);color:var(--erde);border-radius:10px;padding:14px 14px 12px;min-height:94px}
+.anzeige .gang{font-family:"Abril Fatface",serif;font-size:24px;color:var(--terra2);line-height:1.1}
+.anzeige p{font-size:15.5px;margin-top:4px}
+.fort{display:flex;gap:4px;margin-top:10px}
+.fort i{flex:1;height:6px;border-radius:3px;background:#e3d3ad}
+.fort i.an{background:var(--terra)}
+.steuer{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px}
+.naechster{min-height:56px;border:none;border-radius:8px;background:var(--ocker);color:var(--erde);font-family:inherit;font-weight:700;font-size:18px;cursor:pointer}
+.naechster:disabled{opacity:.5;cursor:default}
+.neu{min-height:56px;padding:0 14px;border:2px solid var(--creme2);border-radius:8px;background:transparent;color:var(--creme);font-family:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.schalter{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;border:2px solid var(--creme2);border-radius:10px;overflow:hidden}
+.schalter button{padding:10px 6px;min-height:62px;border:none;background:transparent;color:var(--creme);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;line-height:1.25}
+.schalter button b{display:block;font-family:"Abril Fatface",serif;font-weight:400;font-size:22px}
+.schalter button[aria-pressed="true"]{background:var(--creme);color:var(--terra2)}
+.hinweis{font-size:13.5px;color:var(--creme2);margin-top:10px;text-align:center}
+
+/* Degustationen */
+.orte{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ortkarte{background:#fff8e8;border:2px solid var(--ocker);border-radius:12px;padding:14px;text-align:center}
+.ortkarte b{font-family:"Abril Fatface",serif;font-weight:400;font-size:30px;color:var(--terra);display:block}
+.ortkarte span{font-size:14.5px;color:var(--braun)}
+
+/* Delikatessen */
+.deli{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.deli div{text-align:center}
+.deli svg{width:100%;max-width:110px;height:auto;display:block;margin:0 auto 6px}
+.deli b{display:block;font-size:15px;line-height:1.25}
+.deli span{display:block;font-size:13px;color:var(--braun);line-height:1.3;margin-top:2px}
+.weine{margin-top:22px;background:var(--oliv);color:var(--creme);border-radius:14px;padding:18px 16px}
+.weine h3{font-size:24px;margin-bottom:6px;color:var(--ocker2)}
+.weine p{font-size:15.5px}
+.weine .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.weine .tags span{font-size:13.5px;font-weight:600;border:1px solid var(--creme2);border-radius:999px;padding:4px 10px}
+.monat{margin-top:12px;border:2px dashed var(--terra);border-radius:12px;padding:14px;text-align:center;color:var(--braun);font-size:15px}
+.monat b{display:block;font-family:"Abril Fatface",serif;font-weight:400;font-size:22px;color:var(--terra)}
+
+/* Gutschein */
+.gutschein{margin-top:16px;position:relative;background:var(--ocker2);border-radius:10px;padding:22px 20px 20px;color:var(--erde);overflow:hidden}
+.gutschein::before,.gutschein::after{content:"";position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:var(--creme);transform:translateY(-50%)}
+.gutschein::before{left:-13px}.gutschein::after{right:-13px}
+.gutschein .linie{border-top:2px dashed var(--terra2);margin:12px 0;opacity:.6}
+.gutschein h3{font-size:30px;color:var(--terra2)}
+.gutschein .wert{font-size:15.5px}
+.gutschein .gueltig{display:inline-block;margin-top:4px;background:var(--erde);color:var(--creme);font-weight:700;font-size:14px;padding:5px 10px;border-radius:4px}
+
+/* Geschichte */
+.chronik{margin-top:14px;display:grid;gap:0;border-left:4px solid var(--terra);padding-left:16px}
+.chronik div{padding:4px 0 16px}
+.chronik b{font-family:"Abril Fatface",serif;font-weight:400;font-size:34px;color:var(--oliv);line-height:1}
+.chronik p{font-size:16px}
+
+/* Lieferung + Kontakt */
+.liefer{display:grid;gap:10px;margin-top:14px}
+.liefer div{background:#fff8e8;border-radius:12px;padding:14px 16px;border-left:6px solid var(--oliv)}
+.liefer b{display:block;font-size:17px}
+.liefer span{font-size:15.5px;color:var(--braun)}
+.kontakt{margin-top:50px;background:var(--oliv2);color:var(--creme);padding:40px 0 34px}
+.kontakt h2{color:var(--creme)}
+.kontakt h2 span{color:var(--ocker2)}
+.ruf{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;background:var(--terra);color:#fff;text-decoration:none;font-weight:700;font-size:20px;border-radius:10px;margin-top:16px}
+.ruf svg{width:22px;height:22px}
+.post{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px solid var(--creme2);color:var(--creme);text-decoration:none;font-weight:600;font-size:17px;border-radius:10px;margin-top:10px}
+.infos{display:grid;gap:18px;margin-top:22px}
+.infos h3{font-size:22px;color:var(--ocker2);margin-bottom:4px}
+.infos dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.infos dt{font-weight:600}
+.infos dd{text-align:right}
+.stimme{margin-top:20px;text-align:center;font-style:italic;color:var(--creme2)}
+footer{background:var(--erde);color:var(--creme2);text-align:center;font-size:13px;padding:20px 20px 34px}
+footer p+p{margin-top:4px}
+@media(min-width:760px){.infos{grid-template-columns:1fr 1fr}}
+html.pdf *{animation:none!important;transition:none!important}
+</style>
+</head>
+<body>
+<div class="demo">Entwurf / Demo von Max Rathsack – keine offizielle Webseite von Bodegas Casa Sotero</div>
+
+<header class="kopf">
+  <div class="w">
+    <div class="zeile"><span>Blumenstein</span><span>seit 1983</span></div>
+    <svg class="bogen" viewBox="0 0 390 200" aria-hidden="true">
+      <!-- Mediterraner Bogen mit Weinranke -->
+      <path d="M60 200V110A135 110 0 0 1 330 110V200" fill="none" stroke="#e2b55a" stroke-width="3"/>
+      <path d="M78 200V112A117 96 0 0 1 312 112V200" fill="none" stroke="#f6ecd6" stroke-width="1.2" opacity=".6"/>
+      <path d="M70 120C100 60 160 24 200 22C246 22 300 60 322 116" fill="none" stroke="#5f6a2c" stroke-width="3" stroke-linecap="round"/>
+      <g fill="#5f6a2c">
+        <path d="M108 70c-14-4-20 6-16 14 8 0 16-6 16-14Z"/><path d="M150 38c-8-12-20-8-20 2 6 6 16 6 20-2Z"/>
+        <path d="M250 36c8-12 20-8 20 2-6 6-16 6-20-2Z"/><path d="M290 70c14-4 20 6 16 14-8 0-16-6-16-14Z"/>
+      </g>
+      <g fill="#3b2414"><circle cx="196" cy="34" r="6"/><circle cx="208" cy="34" r="6"/><circle cx="202" cy="44" r="6"/><circle cx="190" cy="44" r="6"/><circle cx="214" cy="44" r="6"/><circle cx="196" cy="54" r="6"/><circle cx="208" cy="54" r="6"/><circle cx="202" cy="64" r="6"/></g>
+      <g fill="none" stroke="#e2b55a" stroke-width="1"><circle cx="196" cy="34" r="6"/><circle cx="208" cy="34" r="6"/><circle cx="202" cy="44" r="6"/><circle cx="190" cy="44" r="6"/><circle cx="214" cy="44" r="6"/><circle cx="196" cy="54" r="6"/><circle cx="208" cy="54" r="6"/><circle cx="202" cy="64" r="6"/></g>
+      <!-- Weinglas und Flasche im Bogen -->
+      <path d="M168 130h24l-3 22a9 9 0 0 1-18 0Z" fill="none" stroke="#f6ecd6" stroke-width="2"/>
+      <path d="M170 140h20l-1.6 12a8.5 8.5 0 0 1-16.8 0Z" fill="#8e3a1d"/>
+      <path d="M180 161v20M170 183h20" stroke="#f6ecd6" stroke-width="2"/>
+      <path d="M212 108h10v20c0 4 8 6 8 14v40h-26v-40c0-8 8-10 8-14Z" fill="#3b2414" stroke="#f6ecd6" stroke-width="1.6"/>
+      <rect x="207" y="150" width="20" height="16" fill="#f6ecd6"/>
+    </svg>
+    <h1><small>Bodegas</small>Casa Sotero</h1>
+    <p class="satz">Spanischer Wein und Delikatessen – und ein Tisch für acht Gänge.</p>
+    <div class="knoepfe">
+      <a class="kn voll" href="#tisch">Menü aufdecken</a>
+      <a class="kn" href="tel:+41796723473">Anrufen</a>
+    </div>
+  </div>
+</header>
+<svg class="welle" viewBox="0 0 430 22" preserveAspectRatio="none" aria-hidden="true" style="background:var(--creme)"><path d="M0 0H430V8C400 20 370 20 344 10S290 0 258 10 200 20 172 10 116 0 86 10 30 20 0 8Z" fill="#b4502c"/></svg>
+
+<main>
+<section id="tisch">
+  <div class="w">
+    <div class="marke"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="#b4502c" stroke-width="2"/><circle cx="9" cy="9" r="3" fill="#b4502c"/></svg>Mesa de Ocho</div>
+    <h2>Acht Gänge, <span>ein Tisch</span></h2>
+    <p class="sanft">Apéro, acht Gänge, zu jedem Gang ein spanischer Wein, dazu Mineralwasser. Decken Sie den Tisch auf – mit «Nächster Gang» oder indem Sie auf einen Teller tippen.</p>
+
+    <div class="tischbox" id="tischbox">
+      <svg class="tisch" id="tisch-svg" viewBox="0 0 360 520" role="group" aria-label="Gedeckter Tisch von oben mit acht Tellern">
+        <!-- Stühle -->
+        <g fill="#8e3a1d" opacity=".9">
+          <rect x="2" y="70" width="26" height="50" rx="8"/><rect x="2" y="180" width="26" height="50" rx="8"/><rect x="2" y="290" width="26" height="50" rx="8"/><rect x="2" y="400" width="26" height="50" rx="8"/>
+          <rect x="332" y="70" width="26" height="50" rx="8"/><rect x="332" y="180" width="26" height="50" rx="8"/><rect x="332" y="290" width="26" height="50" rx="8"/><rect x="332" y="400" width="26" height="50" rx="8"/>
+        </g>
+        <!-- Tisch -->
+        <rect x="34" y="20" width="292" height="480" rx="16" fill="#c98f2c"/>
+        <g stroke="#a8741f" stroke-width="1.2" fill="none" opacity=".7">
+          <path d="M40 60C120 64 240 56 320 62"/><path d="M40 170C110 166 250 174 320 168"/><path d="M40 280C140 284 230 276 320 282"/><path d="M40 390C120 386 240 394 320 388"/><path d="M40 470C150 474 230 466 320 472"/>
+        </g>
+        <!-- Läufer -->
+        <rect x="160" y="20" width="40" height="480" fill="#5f6a2c"/>
+        <path d="M160 20V500M200 20V500" stroke="#f6ecd6" stroke-width="1" stroke-dasharray="4 3" opacity=".6"/>
+        <!-- Wasserkaraffe -->
+        <g transform="translate(180 262)">
+          <circle r="15" fill="#dfeff0" stroke="#f6ecd6" stroke-width="2" opacity=".95"/><circle r="9" fill="#bfe0e4"/><path d="M8 -12l6 -5" stroke="#f6ecd6" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <text x="180" y="292" text-anchor="middle" font-family="Work Sans,sans-serif" font-size="7.5" fill="#f6ecd6">Wasser</text>
+        <!-- Apéro-Brett -->
+        <g class="apero">
+          <rect x="164" y="128" width="32" height="56" rx="5" fill="#a8741f" stroke="#6a4a32" stroke-width="1.5"/>
+          <circle cx="174" cy="140" r="4" fill="#5f6a2c"/><circle cx="185" cy="138" r="4" fill="#3f4a1c"/><circle cx="178" cy="150" r="4" fill="#5f6a2c"/>
+          <path d="M168 160h24l-2 6h-20Z" fill="#f2d48a"/><path d="M168 170h24l-2 6h-20Z" fill="#b8475a"/>
+          <text x="180" y="122" text-anchor="middle" font-family="Work Sans,sans-serif" font-size="7.5" fill="#f6ecd6">Apéro</text>
+        </g>
+        <g id="plaetze"></g>
+      </svg>
+
+      <div class="anzeige" aria-live="polite">
+        <div class="gang" id="ganganzeige">Der Tisch ist gedeckt</div>
+        <p id="gangtext">Acht leere Teller, acht leere Gläser. Tippen Sie auf «Nächster Gang».</p>
+        <div class="fort" id="fort"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="steuer">
+        <button class="naechster" id="naechster" type="button">Apéro servieren</button>
+        <button class="neu" id="neu" type="button">Neu decken</button>
+      </div>
+      <div class="schalter" role="group" aria-label="Menü mit oder ohne Dessert">
+        <button type="button" id="mit" aria-pressed="true"><b>CHF 88</b>mit Dessert</button>
+        <button type="button" id="ohne" aria-pressed="false"><b>CHF 79</b>ohne Dessert</button>
+      </div>
+      <p class="hinweis">Preise pro Person · Die Gerichte stehen hier als Platzhalter: [Menü folgt]</p>
+    </div>
+  </div>
+</section>
+
+<section id="degustationen">
+  <div class="w">
+    <div class="marke"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2h8l-1 6a3 3 0 0 1-6 0Z" fill="#b4502c"/><path d="M9 11v5M6 16h6" stroke="#b4502c" stroke-width="2"/></svg>Degustaciones</div>
+    <h2>An zwei <span>Orten</span></h2>
+    <p class="sanft">Die Degustationsmenüs finden in Thun und in Bern statt.</p>
+    <div class="orte">
+      <div class="ortkarte"><b>Thun</b><span>Termine: [folgen]</span></div>
+      <div class="ortkarte"><b>Bern</b><span>Termine: [folgen]</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="delikatessen">
+  <div class="w">
+    <div class="marke"><svg viewBox="0 0 18 18" aria-hidden="true"><ellipse cx="9" cy="10" rx="6" ry="4.5" fill="#5f6a2c"/><path d="M9 5.5V2" stroke="#5f6a2c" stroke-width="2"/></svg>Delicias</div>
+    <h2>Was auf den <span>Tisch</span> kommt</h2>
+    <div class="deli">
+      <div>
+        <svg viewBox="0 0 110 110" aria-hidden="true">
+          <circle cx="55" cy="55" r="52" fill="#efe0bf"/>
+          <!-- Schinkenkeule -->
+          <path d="M26 74C18 52 34 28 58 26C76 25 86 36 84 48C82 58 72 62 64 70C56 78 48 86 38 86C32 86 28 80 26 74Z" fill="#8e3a1d" stroke="#3b2414" stroke-width="2"/>
+          <path d="M34 72C30 56 40 38 58 36" stroke="#f6ecd6" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+          <path d="M82 44L96 30" stroke="#3b2414" stroke-width="7" stroke-linecap="round"/>
+          <path d="M82 44L96 30" stroke="#c98f2c" stroke-width="3" stroke-linecap="round"/>
+          <path d="M38 86l-6 8" stroke="#3b2414" stroke-width="3"/>
+        </svg>
+        <b>Pata Negra</b><span>Ibérico de Bellota / Cebo, auch Salchichón</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 110 110" aria-hidden="true">
+          <circle cx="55" cy="55" r="52" fill="#efe0bf"/>
+          <!-- Ölkanne -->
+          <path d="M36 40h38v50a4 4 0 0 1-4 4H40a4 4 0 0 1-4-4Z" fill="#5f6a2c" stroke="#3b2414" stroke-width="2"/>
+          <path d="M44 40V30h22v10" fill="none" stroke="#3b2414" stroke-width="2"/>
+          <path d="M60 30l10-12h6l-4 6" fill="none" stroke="#3b2414" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M42 58h26v22H42Z" fill="#f6ecd6"/>
+          <path d="M55 62c5 4 5 10 0 14-5-4-5-10 0-14Z" fill="#c98f2c"/>
+          <path d="M80 82c2 4 2 7 0 9-2-2-2-5 0-9Z" fill="#c98f2c"/>
+        </svg>
+        <b>Olivenöl</b><span>aus Spanien</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 110 110" aria-hidden="true">
+          <circle cx="55" cy="55" r="52" fill="#efe0bf"/>
+          <!-- Käselaib mit Stück -->
+          <ellipse cx="50" cy="66" rx="30" ry="12" fill="#c98f2c" stroke="#3b2414" stroke-width="2"/>
+          <path d="M20 66V50a30 12 0 0 1 60 0v16" fill="#e2b55a" stroke="#3b2414" stroke-width="2"/>
+          <ellipse cx="50" cy="50" rx="30" ry="12" fill="#f2d48a" stroke="#3b2414" stroke-width="2"/>
+          <path d="M26 54l4 4M34 58l4-2M44 60l3 3" stroke="#3b2414" stroke-width="1.3" opacity=".5"/>
+          <path d="M70 80l22-8v10l-22 8Z" fill="#e2b55a" stroke="#3b2414" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M70 80l12-12 10 4" fill="#f2d48a" stroke="#3b2414" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <b>Käse</b><span>spanische Sorten</span>
+      </div>
+    </div>
+    <div class="weine">
+      <h3>Und natürlich: Wein</h3>
+      <p>Rot-, Weiss-, Roséweine und Cava – zunehmend auch Bio- und vegane Weine. Dazu Sherry und Brandy, zum Beispiel von Hijos de Juan Antonio Peinado.</p>
+      <div class="tags"><span>Rioja</span><span>Ribera del Duero</span><span>Toro</span><span>Priorat</span><span>Rías Baixas</span><span>und weitere</span></div>
+    </div>
+    <div class="monat"><b>[Wein des Monats]</b>Hier wird regelmässig eine Flasche vorgestellt.</div>
+  </div>
+</section>
+
+<section id="gutscheine">
+  <div class="w">
+    <div class="marke"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="6" width="14" height="10" fill="#b4502c"/><path d="M9 6V16M2 10h14" stroke="#f6ecd6" stroke-width="1.4"/></svg>Regalo</div>
+    <h2>Gutscheine <span>verschenken</span></h2>
+    <div class="gutschein">
+      <h3>Geschenkgutschein</h3>
+      <p class="wert">Bodegas Casa Sotero · Betrag: [folgt]</p>
+      <div class="linie"></div>
+      <span class="gueltig">1 Jahr gültig</span>
+    </div>
+  </div>
+</section>
+
+<section id="geschichte">
+  <div class="w">
+    <div class="marke"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="#b4502c" stroke-width="2.4"/></svg>Historia</div>
+    <h2>Vom Herd <span>zum Keller</span></h2>
+    <p class="sanft">Sotero Vacas Alonso stammt aus der Provinz Guadalajara in Spanien.</p>
+    <div class="chronik">
+      <div><b>1983</b><p>Er eröffnet in Blumenstein das Restaurant «Casa Sotero» mit Mittelmeerküche.</p></div>
+      <div><b>2007</b><p>Seither nur noch Import von Wein und Delikatessen.</p></div>
+      <div><b>Heute</b><p>Laden in Blumenstein, Degustationen in Thun und Bern, Aussteller an der BEA, Marktstände in Thun, Interlaken und Steffisburg.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="lieferung">
+  <div class="w">
+    <div class="marke"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="5" width="10" height="8" fill="#5f6a2c"/><path d="M11 8h4l2 3v2h-6Z" fill="#5f6a2c"/></svg>Entrega</div>
+    <h2>Geliefert <span>nach Hause</span></h2>
+    <div class="liefer">
+      <div><b>Gratis ab 12 Flaschen</b><span>im Umkreis von ca. 20 km um Thun</span></div>
+      <div><b>Übrige Schweiz</b><span>gestaffeltes Porto, Lieferung in 2–3 Arbeitstagen</span></div>
+      <div><b>Marktstände</b><span>in Thun, Interlaken und Steffisburg – und an der BEA</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="kontakt" id="kontakt">
+  <div class="w">
+    <h2>¡Hasta <span>pronto!</span></h2>
+    <p>Bodegas Casa Sotero · Sotero Vacas Alonso</p>
+    <a class="ruf" href="tel:+41796723473"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1Z" fill="currentColor"/></svg>079 672 34 73 anrufen</a>
+    <a class="post" href="mailto:info@casasotero.ch">info@casasotero.ch</a>
+    <div class="infos">
+      <div>
+        <h3>So finden Sie uns</h3>
+        <p>Riedbachstrasse 1<br>3638 Blumenstein<br>Parkplatz vor Ort</p>
+      </div>
+      <div>
+        <h3>Öffnungszeiten</h3>
+        <dl>
+          <dt>Donnerstag</dt><dd>14–20 Uhr</dd>
+          <dt>Freitag</dt><dd>14–20 Uhr</dd>
+          <dt>Samstag</dt><dd>10–17 Uhr</dd>
+        </dl>
+        <p style="margin-top:6px;font-size:15px;color:var(--creme2)">Sonst nach telefonischer Vereinbarung.</p>
+      </div>
+    </div>
+    <p class="stimme">[Kundenstimmen folgen]</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Bodegas Casa Sotero · Inhaber Sotero Vacas Alonso · Einzelunternehmen</p>
+  <p>UID CHE-376.271.521</p>
+</footer>
+
+<script>
+(function(){
+  // Gezeichnete Platzhalter-Speisen (Ursprung = Tellermitte)
+  var SPEISE=[
+    '<circle cx="-9" cy="-6" r="7" fill="#e2b55a" stroke="#6a4a32" stroke-width="1.2"/><circle cx="8" cy="-8" r="6" fill="#b8475a" stroke="#6a4a32" stroke-width="1.2"/><circle cx="0" cy="9" r="7" fill="#5f6a2c" stroke="#3b2414" stroke-width="1.2"/>',
+    '<circle r="20" fill="#e7a04a"/><path d="M-10 -2C-6 -10 6 -10 8 -2S-2 8 -4 2" fill="none" stroke="#f6ecd6" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="9" r="2" fill="#5f6a2c"/>',
+    '<path d="M-18 4C-10 -12 12 -12 18 2C10 10 -10 12 -18 4Z" fill="#d9d2c0" stroke="#6a4a32" stroke-width="1.2"/><path d="M18 2L24 -4V8Z" fill="#d9d2c0" stroke="#6a4a32" stroke-width="1.2"/><circle cx="-10" cy="-1" r="1.6" fill="#3b2414"/><path d="M-4 -4C0 0 0 4 -4 6" stroke="#6a4a32" fill="none"/>',
+    '<path d="M-16 -6C-8 -12 8 -12 16 -6C8 -2 -8 -2 -16 -6Z" fill="#b8475a"/><path d="M-16 2C-8 -4 8 -4 16 2C8 6 -8 6 -16 2Z" fill="#c9566a"/><path d="M-16 10C-8 4 8 4 16 10C8 14 -8 14 -16 10Z" fill="#b8475a"/><path d="M-12 -6H12M-12 2H12M-12 10H12" stroke="#f6ecd6" stroke-width=".8" opacity=".7"/>',
+    '<circle r="19" fill="#e2b55a"/><circle cx="-8" cy="-6" r="3" fill="#b4502c"/><circle cx="6" cy="-9" r="3" fill="#5f6a2c"/><circle cx="9" cy="5" r="3" fill="#b4502c"/><circle cx="-5" cy="8" r="3" fill="#5f6a2c"/><circle cx="0" cy="-1" r="2.4" fill="#f6ecd6"/>',
+    '<rect x="-16" y="-9" width="32" height="18" rx="7" fill="#7a3a20" stroke="#3b2414" stroke-width="1.2"/><path d="M-10 -3L10 3M-10 3L6 7" stroke="#3b2414" stroke-width="1.4" opacity=".6"/><path d="M-20 12C-10 18 10 18 20 12" stroke="#8e3a1d" stroke-width="3" fill="none" stroke-linecap="round"/>',
+    '<path d="M-14 8L0 -14L14 8Z" fill="#f2d48a" stroke="#6a4a32" stroke-width="1.2" stroke-linejoin="round"/><circle cx="-2" cy="0" r="1.6" fill="#c98f2c"/><circle cx="4" cy="4" r="1.2" fill="#c98f2c"/><circle cx="14" cy="-10" r="4" fill="#8e3a1d"/><circle cx="-14" cy="-10" r="3.4" fill="#5f6a2c"/>',
+    '<circle r="13" fill="#f2d48a" stroke="#c98f2c" stroke-width="3"/><path d="M-8 -2C-3 -6 3 -6 8 -2" stroke="#8e3a1d" stroke-width="2" fill="none"/><circle cx="0" cy="4" r="2.2" fill="#b4502c"/><path d="M14 -14l-6 6" stroke="#5f6a2c" stroke-width="2.4" stroke-linecap="round"/>'
+  ];
+  var Y=[95,205,315,425],plaetze=document.getElementById('plaetze'),svg=document.getElementById('tisch-svg'),html='';
+  for(var i=0;i<8;i++){
+    var links=i<4,cx=links?98:262,cy=Y[i%4],s=links?1:-1,gx=cx+46*s,gy=cy-40,lx=cx+48*s;
+    html+='<g class="platz" data-i="'+i+'" tabindex="0" role="button" aria-label="Teller '+(i+1)+'">'+
+      // Besteck: Gabel und Messer
+      '<path d="M'+(cx-26)+' '+(cy-48)+'H'+(cx+26)+'M'+(cx+18)+' '+(cy-51)+'V'+(cy-45)+'M'+(cx+22)+' '+(cy-51)+'V'+(cy-45)+'" stroke="#e9e2cf" stroke-width="2.4" stroke-linecap="round"/>'+
+      '<path d="M'+(cx-26)+' '+(cy+48)+'H'+(cx+26)+'" stroke="#e9e2cf" stroke-width="2.6" stroke-linecap="round"/>'+
+      // Dessertlöffel
+      '<g class="dessertloeffel"><path d="M'+lx+' '+(cy-8)+'V'+(cy+24)+'" stroke="#e9e2cf" stroke-width="2" stroke-linecap="round"/><ellipse cx="'+lx+'" cy="'+(cy-12)+'" rx="3.4" ry="5" fill="#e9e2cf"/></g>'+
+      // Teller
+      '<circle class="rand" cx="'+cx+'" cy="'+cy+'" r="38" fill="#fbf6ea" stroke="#d9c9a3" stroke-width="1.6"/>'+
+      '<circle cx="'+cx+'" cy="'+cy+'" r="27" fill="none" stroke="#e6d9b8" stroke-width="1.2"/>'+
+      '<path d="M'+(cx-32)+' '+cy+'A32 32 0 0 1 '+cx+' '+(cy-32)+'" fill="none" stroke="#b4502c" stroke-width="1" opacity=".5" stroke-dasharray="2 3"/>'+
+      '<text class="nummer" x="'+cx+'" y="'+(cy+6)+'" text-anchor="middle">'+(i+1)+'</text>'+
+      '<g transform="translate('+cx+' '+cy+')"><g class="speise">'+SPEISE[i]+'</g></g>'+
+      // Glas
+      '<circle cx="'+gx+'" cy="'+gy+'" r="11" fill="#fff" fill-opacity=".35" stroke="#f6ecd6" stroke-width="1.6"/>'+
+      '<circle class="wein" cx="'+gx+'" cy="'+gy+'" r="8" fill="#7d1f33"/>'+
+      '<circle cx="'+(gx-3)+'" cy="'+(gy-4)+'" r="2" fill="#fff" opacity=".7"/>'+
+      '</g>';
+  }
+  plaetze.innerHTML=html;
+  // Reihenfolge: links oben nach unten, dann rechts (wie am Tisch herum)
+  var schritt=0; // 0 = leer, 1 = Apéro, 2..9 = Gang 1..8
+  var anz=document.getElementById('ganganzeige'),txt=document.getElementById('gangtext'),btn=document.getElementById('naechster'),fort=document.querySelectorAll('#fort i');
+  function zeige(){
+    svg.classList.toggle('mit-apero',schritt>=1);
+    document.querySelectorAll('.platz').forEach(function(p){var i=+p.dataset.i;p.classList.toggle('auf',schritt>=i+2);p.classList.toggle('jetzt',schritt===i+2)});
+    fort.forEach(function(f,i){f.classList.toggle('an',i<schritt)});
+    if(schritt===0){anz.textContent='Der Tisch ist gedeckt';txt.textContent='Acht leere Teller, acht leere Gläser. Tippen Sie auf «Apéro servieren».';btn.textContent='Apéro servieren'}
+    else if(schritt===1){anz.textContent='Apéro';txt.textContent='Zum Ankommen – [Apéro folgt]. Wasser steht bereit.';btn.textContent='Nächster Gang'}
+    else{var g=schritt-1;anz.textContent='Gang '+g+' von 8';txt.textContent='[Gericht folgt] · dazu ein spanischer Wein';btn.textContent=g<8?'Nächster Gang':'Alle 8 Gänge serviert'}
+    if(schritt===9){txt.textContent='Alle acht Gänge, acht Weine – ¡Buen provecho! Auskunft per Telefon oder E-Mail.'}
+    btn.disabled=schritt>=9;
+  }
+  btn.addEventListener('click',function(){if(schritt<9){schritt++;zeige()}});
+  document.getElementById('neu').addEventListener('click',function(){schritt=0;zeige()});
+  document.querySelectorAll('.platz').forEach(function(p){
+    function tippe(){var ziel=+p.dataset.i+2;schritt=Math.max(schritt,ziel);zeige()}
+    p.addEventListener('click',tippe);
+    p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tippe()}});
+  });
+  var mit=document.getElementById('mit'),ohne=document.getElementById('ohne'),box=document.getElementById('tischbox');
+  function dessert(an){mit.setAttribute('aria-pressed',an);ohne.setAttribute('aria-pressed',!an);box.classList.toggle('ohne',!an)}
+  mit.addEventListener('click',function(){dessert(true)});ohne.addEventListener('click',function(){dessert(false)});
+  zeige();
+  function pdfZustand(){if(document.documentElement.classList.contains('pdf')){schritt=9;zeige()}}
+  pdfZustand();
+  new MutationObserver(pdfZustand).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+</body>
+</html>

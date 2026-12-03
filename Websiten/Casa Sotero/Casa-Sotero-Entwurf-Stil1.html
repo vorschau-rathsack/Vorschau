@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bodegas Casa Sotero – Mapa del Vino (Entwurf 1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nacht:#140a0c;--tief:#21100f;--wein:#5a1424;--wein2:#7d1f33;
+  --gold:#c9a25a;--ocker:#a9792f;--creme:#efe4d0;--creme2:#c8b9a1;--linie:rgba(201,162,90,.28);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--nacht);color:var(--creme);font-family:"Josefin Sans",system-ui,sans-serif;font-weight:300;font-size:17px;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;hyphens:manual;overflow-wrap:break-word;line-height:1.05}
+a{color:var(--gold)}
+.demo{background:#e9d9b6;color:#2a1410;font-size:13px;line-height:1.4;text-align:center;padding:8px 14px;font-weight:400}
+.w{max-width:620px;margin:0 auto;padding:0 22px}
+
+/* Kopf */
+.kopf{position:relative;padding:34px 0 40px;text-align:center;background:radial-gradient(120% 80% at 50% 0%,#3a1219 0%,var(--nacht) 70%)}
+.marke{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:400}
+.siegel{display:block;margin:22px auto 14px;width:92px;height:92px}
+.kopf h1{font-size:clamp(46px,14vw,78px);letter-spacing:.005em;margin:0 0 6px}
+.kopf h1 em{display:block;font-style:italic;font-weight:500;color:var(--gold);font-size:.52em;letter-spacing:.04em;margin-bottom:6px}
+.kopf .unter{color:var(--creme2);font-size:16px;max-width:30ch;margin:14px auto 0}
+.zier{display:block;margin:26px auto 0;width:180px;height:14px}
+.knoepfe{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.k{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:2px;font-family:"Josefin Sans",sans-serif;font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid var(--gold);color:var(--gold);background:transparent;cursor:pointer}
+.k.voll{background:var(--gold);color:#1a0b0c}
+
+section{padding:56px 0 8px}
+.etikett{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:400;margin-bottom:12px}
+.etikett::after{content:"";flex:1;height:1px;background:var(--linie)}
+h2{font-size:clamp(34px,9.5vw,50px);margin-bottom:14px}
+h2 i{color:var(--gold);font-weight:500}
+p+p{margin-top:12px}
+.leise{color:var(--creme2)}
+
+/* Karte */
+.kartenbox{margin-top:18px;border:1px solid var(--linie);background:linear-gradient(180deg,#1d0e10,#170b0d);position:relative}
+.kartenbox svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.land{fill:#2a1416;stroke:var(--gold);stroke-width:1.1;stroke-linejoin:round}
+.portugal{fill:none;stroke:var(--creme2);stroke-width:.7;stroke-dasharray:3 3;opacity:.55}
+.fluss{fill:none;stroke:#6f8fa0;stroke-width:1;opacity:.55;stroke-linecap:round}
+.meer{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:10px;fill:var(--creme2);opacity:.55;letter-spacing:.1em}
+.ort{fill:var(--creme2);opacity:.6}
+.ortname{font-size:7px;fill:var(--creme2);opacity:.7;font-family:"Josefin Sans",sans-serif;letter-spacing:.05em}
+.reg{cursor:pointer}
+.reg .hof{fill:var(--wein2);opacity:.35;transition:opacity .3s,r .3s}
+.reg .punkt{fill:var(--gold);stroke:#1a0b0c;stroke-width:1.2}
+.reg text{font-size:8.5px;fill:var(--creme);font-family:"Josefin Sans",sans-serif;font-weight:600;letter-spacing:.06em;paint-order:stroke;stroke:#1a0b0c;stroke-width:2.4px}
+.reg.an .hof{opacity:.85;fill:var(--wein2)}
+.reg.an .punkt{fill:#f3d08a}
+.reg.heimat .punkt{fill:var(--creme)}
+.reg.heimat .hof{fill:var(--ocker)}
+.puls{fill:none;stroke:var(--gold);stroke-width:1;opacity:0}
+.reg.an .puls{animation:puls 2.2s ease-out infinite}
+@keyframes puls{0%{r:6;opacity:.9}100%{r:22;opacity:0}}
+.reg:focus{outline:none}
+.reg:focus-visible .punkt{stroke:#fff;stroke-width:2}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-family:"Josefin Sans",sans-serif;font-size:13px;letter-spacing:.08em;padding:9px 13px;border:1px solid var(--linie);background:transparent;color:var(--creme);cursor:pointer;border-radius:2px;min-height:40px}
+.chip[aria-pressed="true"]{border-color:var(--gold);background:rgba(201,162,90,.14);color:#f3d08a}
+.zurueck{position:absolute;right:10px;bottom:10px;font-family:"Josefin Sans",sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:rgba(20,10,12,.8);color:var(--gold);border:1px solid var(--linie);padding:8px 10px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+.zurueck.sicht{opacity:1;pointer-events:auto}
+.info{margin-top:16px;padding:22px 20px;border:1px solid var(--gold);background:linear-gradient(160deg,#2b1114,#1a0c0e);position:relative;min-height:170px}
+.info::before{content:"";position:absolute;inset:5px;border:1px solid var(--linie);pointer-events:none}
+.info small{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.info h3{font-size:34px;margin:4px 0 10px}
+.info p{font-size:16px}
+.info .fussnote{font-size:13px;color:var(--creme2);margin-top:12px;font-style:normal}
+.info.neu{animation:auf .45s ease}
+@keyframes auf{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Zeitstrahl */
+.zeit{position:relative;margin-top:24px;padding-left:34px}
+.zeit::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--gold),var(--wein2))}
+.station{position:relative;padding-bottom:30px}
+.station::before{content:"";position:absolute;left:-30px;top:8px;width:13px;height:13px;border:1px solid var(--gold);background:var(--nacht);transform:rotate(45deg)}
+.station.jetzt::before{background:var(--gold)}
+.jahr{font-family:"Cormorant Garamond",serif;font-size:44px;font-weight:700;color:var(--gold);line-height:1}
+.station h3{font-size:25px;margin:4px 0 6px}
+
+/* Sortiment */
+.liste{list-style:none;margin-top:18px;border-top:1px solid var(--linie)}
+.liste li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:16px 0;border-bottom:1px solid var(--linie)}
+.liste svg{width:44px;height:44px}
+.liste b{display:block;font-family:"Cormorant Garamond",serif;font-size:23px;font-weight:600;line-height:1.15;margin-bottom:2px}
+.liste span{color:var(--creme2);font-size:15.5px}
+.monat{margin-top:22px;padding:18px;border:1px dashed var(--gold);text-align:center;color:var(--creme2)}
+.monat b{display:block;font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:26px;font-weight:600}
+
+/* Degustation */
+.degu{margin-top:18px;display:grid;gap:12px}
+.preis{border:1px solid var(--linie);padding:20px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.preis .z{font-family:"Cormorant Garamond",serif;font-size:44px;font-weight:700;color:var(--gold);line-height:1;white-space:nowrap}
+.preis .z small{font-size:18px;font-weight:500}
+.preis p{flex:1 1 180px;font-size:15.5px}
+
+/* Fakten */
+.fakten{display:grid;gap:12px;margin-top:18px}
+.fakt{border-left:2px solid var(--gold);padding:4px 0 4px 16px}
+.fakt b{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;display:block}
+.fakt span{color:var(--creme2);font-size:15.5px}
+.stimmen{margin-top:22px;text-align:center;color:var(--creme2);font-style:italic;font-family:"Cormorant Garamond",serif;font-size:20px}
+
+/* Kontakt */
+.kontakt{margin-top:56px;padding:46px 0 34px;background:linear-gradient(180deg,var(--wein) 0%,#2c0b12 100%);border-top:1px solid var(--gold)}
+.kontakt h2{text-align:center}
+.anruf{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:64px;margin:22px 0 12px;background:var(--gold);color:#1a0b0c;text-decoration:none;font-weight:600;font-size:20px;letter-spacing:.06em;border-radius:2px}
+.anruf svg{width:22px;height:22px}
+.mail{display:flex;align-items:center;justify-content:center;min-height:54px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-size:17px;letter-spacing:.04em}
+.kt{margin-top:26px;display:grid;gap:18px}
+.kt h3{font-size:22px;color:var(--gold);margin-bottom:4px}
+.zeiten{width:100%;border-collapse:collapse;font-size:16px}
+.zeiten td{padding:6px 0;border-bottom:1px solid rgba(239,228,208,.14)}
+.zeiten td:last-child{text-align:right;white-space:nowrap}
+footer{padding:26px 22px 40px;text-align:center;font-size:13px;color:var(--creme2);background:#12080a}
+footer p+p{margin-top:6px}
+
+@media(min-width:760px){
+  .degu{grid-template-columns:1fr 1fr}
+  .kt{grid-template-columns:1fr 1fr}
+}
+
+/* PDF-Zustand */
+html.pdf .info.neu{animation:none}
+html.pdf .reg.an .puls{animation:none;opacity:.6;r:14}
+html.pdf *{animation:none!important;transition:none!important}
+</style>
+</head>
+<body>
+<div class="demo">Entwurf / Demo von Max Rathsack – keine offizielle Webseite von Bodegas Casa Sotero</div>
+
+<header class="kopf">
+  <div class="w">
+    <div class="marke">Vinos &amp; Delicias · Blumenstein</div>
+    <svg class="siegel" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="46" fill="none" stroke="#c9a25a" stroke-width="1.2"/>
+      <circle cx="50" cy="50" r="40" fill="none" stroke="#c9a25a" stroke-width=".6" stroke-dasharray="1.5 3"/>
+      <!-- Traube von Hand -->
+      <g fill="#7d1f33" stroke="#c9a25a" stroke-width=".9">
+        <circle cx="44" cy="40" r="5.2"/><circle cx="55" cy="40" r="5.2"/><circle cx="38.5" cy="49" r="5.2"/>
+        <circle cx="49.5" cy="49" r="5.2"/><circle cx="60.5" cy="49" r="5.2"/><circle cx="44" cy="58" r="5.2"/>
+        <circle cx="55" cy="58" r="5.2"/><circle cx="49.5" cy="67" r="5.2"/>
+      </g>
+      <path d="M50 34 C50 28 52 24 56 21" fill="none" stroke="#c9a25a" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M53 27 C59 22 67 24 69 29 C63 32 57 31 53 27Z" fill="none" stroke="#c9a25a" stroke-width="1.1"/>
+    </svg>
+    <h1><em>Bodegas</em>Casa Sotero</h1>
+    <p class="unter">Spanische Weine und Delikatessen – direkt importiert, seit 2007 aus Blumenstein bei Thun.</p>
+    <svg class="zier" viewBox="0 0 180 14" aria-hidden="true"><path d="M0 7H70M110 7H180" stroke="#c9a25a" stroke-width=".8"/><path d="M90 1L97 7L90 13L83 7Z" fill="none" stroke="#c9a25a"/><circle cx="76" cy="7" r="1.6" fill="#c9a25a"/><circle cx="104" cy="7" r="1.6" fill="#c9a25a"/></svg>
+    <div class="knoepfe">
+      <a class="k voll" href="#karte">Karte entdecken</a>
+      <a class="k" href="tel:+41796723473">Anrufen</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="karte">
+  <div class="w">
+    <div class="etikett">Mapa del Vino</div>
+    <h2>Woher <i>unsere</i> Weine kommen</h2>
+    <p class="leise">Tippen Sie auf einen Punkt: Die Karte rückt die Region näher und erzählt, wo sie liegt. Der helle Punkt ist Guadalajara – die Heimat von Sotero Vacas.</p>
+
+    <div class="kartenbox">
+      <button class="zurueck" id="zurueck" type="button">← ganze Karte</button>
+      <svg id="spanien" viewBox="0 0 410 320" role="group" aria-label="Karte Spaniens mit Weinregionen">
+        <!-- Meere -->
+        <text class="meer" x="70" y="8">Golf von Biskaya</text>
+        <text class="meer" x="300" y="262">Mittelmeer</text>
+        <text class="meer" x="14" y="300">Atlantik</text>
+        <!-- Portugal, gestrichelt -->
+        <path class="portugal" d="M28 82 L37 111 L28 147 L19 178 L10 201 L31 212 L29 232 L25 268 L58 268 L73 261"/>
+        <text class="ortname" x="40" y="180" style="opacity:.45">PORTUGAL</text>
+        <!-- Spanien, vereinfachte Umrisslinie -->
+        <path class="land" d="M58 11 L90 16 L124 19 L152 21 L181 23 L208 29 L241 26 L253 40 L285 44 L316 48 L346 59 L372 61 L391 63 L394 67 L382 82 L361 101 L331 113 L322 128 L306 140 L293 155 L284 175 L291 192 L301 203 L289 208 L280 217 L276 232 L274 246 L258 258 L242 270 L229 279 L205 279 L184 282 L163 280 L146 290 L127 306 L117 298 L106 287 L96 276 L84 266 L73 261 L70 230 L85 203 L85 196 L70 170 L88 147 L91 116 L109 94 L85 82 L49 75 L28 82 L34 71 L25 59 L16 44 L26 35 L37 29 L43 26 Z"/>
+        <!-- Balearen, angedeutet -->
+        <path class="land" d="M352 170 L366 165 L377 172 L368 180 L355 178 Z"/>
+        <path class="land" d="M388 160 L397 158 L400 164 L392 166 Z"/>
+        <path class="land" d="M330 186 L338 183 L341 190 L333 192 Z"/>
+        <!-- Flüsse -->
+        <path class="fluss" d="M172 40 C190 48 205 55 221 61 C240 70 255 82 269 92 C290 105 308 115 322 128"/>
+        <path class="fluss" d="M221 87 C205 88 195 90 184 91 C170 92 162 92 154 92 C145 94 140 96 133 97 C127 98 124 98 122 97 C110 104 98 110 91 116 C70 117 52 113 37 111"/>
+        <text class="ortname" x="268" y="102" style="font-style:italic">Ebro</text>
+        <text class="ortname" x="150" y="104" style="font-style:italic">Duero</text>
+        <!-- Orientierung -->
+        <circle class="ort" cx="184" cy="139" r="2"/><text class="ortname" x="160" y="150">Madrid</text>
+        <circle class="ort" cx="361" cy="101" r="2"/><text class="ortname" x="337" y="94">Barcelona</text>
+
+        <!-- Regionen -->
+        <g class="reg" data-r="rioja" tabindex="0" role="button" aria-label="Rioja">
+          <circle class="puls" cx="221" cy="61" r="6"/><circle class="hof" cx="221" cy="61" r="12"/><circle class="punkt" cx="221" cy="61" r="5"/>
+          <text x="231" y="58">Rioja</text>
+        </g>
+        <g class="reg" data-r="ribera" tabindex="0" role="button" aria-label="Ribera del Duero">
+          <circle class="puls" cx="184" cy="91" r="6"/><circle class="hof" cx="184" cy="91" r="12"/><circle class="punkt" cx="184" cy="91" r="5"/>
+          <text x="168" y="77">Ribera del Duero</text>
+        </g>
+        <g class="reg" data-r="toro" tabindex="0" role="button" aria-label="Toro">
+          <circle class="puls" cx="133" cy="97" r="6"/><circle class="hof" cx="133" cy="97" r="12"/><circle class="punkt" cx="133" cy="97" r="5"/>
+          <text x="114" y="118">Toro</text>
+        </g>
+        <g class="reg" data-r="priorat" tabindex="0" role="button" aria-label="Priorat">
+          <circle class="puls" cx="317" cy="109" r="6"/><circle class="hof" cx="317" cy="109" r="12"/><circle class="punkt" cx="317" cy="109" r="5"/>
+          <text x="275" y="123">Priorat</text>
+        </g>
+        <g class="reg" data-r="rias" tabindex="0" role="button" aria-label="Rías Baixas">
+          <circle class="puls" cx="36" cy="63" r="6"/><circle class="hof" cx="36" cy="63" r="12"/><circle class="punkt" cx="36" cy="63" r="5"/>
+          <text x="46" y="57">Rías Baixas</text>
+        </g>
+        <g class="reg heimat" data-r="guadalajara" tabindex="0" role="button" aria-label="Guadalajara, Heimat von Sotero">
+          <circle class="puls" cx="214" cy="126" r="6"/><circle class="hof" cx="214" cy="126" r="12"/><circle class="punkt" cx="214" cy="126" r="5"/>
+          <text x="224" y="134">Guadalajara</text>
+          <text x="224" y="143" style="font-size:6.5px;font-weight:400;fill:#c9a25a">Heimat von Sotero</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="chips" id="chips" role="group" aria-label="Region wählen">
+      <button class="chip" type="button" data-r="rioja" aria-pressed="false">Rioja</button>
+      <button class="chip" type="button" data-r="ribera" aria-pressed="false">Ribera del Duero</button>
+      <button class="chip" type="button" data-r="toro" aria-pressed="false">Toro</button>
+      <button class="chip" type="button" data-r="priorat" aria-pressed="false">Priorat</button>
+      <button class="chip" type="button" data-r="rias" aria-pressed="false">Rías Baixas</button>
+      <button class="chip" type="button" data-r="guadalajara" aria-pressed="false">Guadalajara ★</button>
+    </div>
+
+    <div class="info" id="info" aria-live="polite">
+      <small>Ihre Reise beginnt hier</small>
+      <h3>Wählen Sie eine Region</h3>
+      <p>Rioja, Ribera del Duero, Toro, Priorat und Rías Baixas – aus diesen und weiteren Regionen Spaniens holt Casa Sotero Rot-, Weiss-, Roséweine und Cava nach Blumenstein.</p>
+    </div>
+  </div>
+</section>
+
+<section id="geschichte">
+  <div class="w">
+    <div class="etikett">Historia</div>
+    <h2>Von Guadalajara <i>nach</i> Blumenstein</h2>
+    <p class="leise">Sotero Vacas Alonso stammt aus der Provinz Guadalajara. Im Berner Oberland hat er sich ein Stück Spanien aufgebaut – zuerst am Herd, dann im Weinkeller.</p>
+    <div class="zeit">
+      <div class="station">
+        <div class="jahr">1983</div>
+        <h3>Restaurant «Casa Sotero»</h3>
+        <p>In Blumenstein eröffnet Sotero Vacas sein Restaurant mit Mittelmeerküche.</p>
+      </div>
+      <div class="station">
+        <div class="jahr">2007</div>
+        <h3>Ganz dem Import gewidmet</h3>
+        <p>Aus dem Restaurant wird ein Importgeschäft: seither nur noch Wein und Delikatessen aus Spanien.</p>
+      </div>
+      <div class="station jetzt">
+        <div class="jahr">Heute</div>
+        <h3>Bodega, Degustationen, Märkte</h3>
+        <p>Laden an der Riedbachstrasse, Degustationsmenüs in Thun und Bern, Aussteller an der BEA und Marktstände in Thun, Interlaken und Steffisburg.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sortiment">
+  <div class="w">
+    <div class="etikett">La Bodega</div>
+    <h2>Im Keller <i>und</i> im Regal</h2>
+    <ul class="liste">
+      <li>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M18 4h8v9c0 3 5 5 5 11v15a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2V24c0-6 5-8 5-11Z" fill="#5a1424" stroke="#c9a25a" stroke-width="1.1"/><rect x="15" y="25" width="14" height="9" fill="none" stroke="#c9a25a" stroke-width=".8"/></svg>
+        <div><b>Tinto, Blanco, Rosado &amp; Cava</b><span>Aus Rioja, Ribera del Duero, Toro, Priorat, Rías Baixas und weiteren Regionen – zunehmend auch Bio- und vegane Weine.</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M14 8h16l-2 14a6 6 0 0 1-12 0Z" fill="none" stroke="#c9a25a" stroke-width="1.1"/><path d="M15 15h14l-1 7a6 6 0 0 1-12 0Z" fill="#a9792f"/><path d="M22 28v10M16 39h12" stroke="#c9a25a" stroke-width="1.1"/></svg>
+        <div><b>Sherry &amp; Brandy</b><span>Zum Beispiel von Hijos de Juan Antonio Peinado.</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 26c6-10 22-14 30-6-4 10-20 14-30 6Z" fill="#5a1424" stroke="#c9a25a" stroke-width="1.1"/><path d="M38 20l3-3" stroke="#c9a25a" stroke-width="1.4" stroke-linecap="round"/><path d="M14 25c6 2 14 0 19-4" stroke="#efe4d0" stroke-width=".8" fill="none" stroke-dasharray="2 2"/></svg>
+        <div><b>Pata Negra &amp; Salchichón</b><span>Ibérico de Bellota und Ibérico de Cebo.</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M17 4h10v6l4 5v24a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2V15l4-5Z" fill="none" stroke="#c9a25a" stroke-width="1.1"/><path d="M14 24h16v15H14Z" fill="#6b6a2a" opacity=".8"/><path d="M22 28c3 3 3 6 0 8-3-2-3-5 0-8Z" fill="#c9a25a"/></svg>
+        <div><b>Olivenöl &amp; Käse</b><span>Spanische Olivenöle und Käse für den Tisch zu Hause.</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="5" y="12" width="34" height="22" rx="1" fill="none" stroke="#c9a25a" stroke-width="1.1"/><path d="M5 20h34M22 12v22" stroke="#c9a25a" stroke-width=".8"/><path d="M22 12c-4-6-10-4-8 0M22 12c4-6 10-4 8 0" fill="none" stroke="#c9a25a" stroke-width="1.1"/></svg>
+        <div><b>Geschenkgutscheine</b><span>Zum Verschenken – ein Jahr gültig.</span></div>
+      </li>
+    </ul>
+    <div class="monat"><b>[Wein des Monats]</b>Hier kann jeden Monat eine Flasche aus dem Sortiment vorgestellt werden.</div>
+  </div>
+</section>
+
+<section id="degustation">
+  <div class="w">
+    <div class="etikett">Degustación</div>
+    <h2>Acht Gänge, <i>acht</i> Weine</h2>
+    <p class="leise">Ein Abend durch Spanien: Apéro, acht Gänge und zu jedem Gang ein spanischer Wein, dazu Mineralwasser. Degustationen finden in Thun und Bern statt.</p>
+    <div class="degu">
+      <div class="preis"><div class="z">CHF 88 <small>p. P.</small></div><p>Apéro, 8 Gänge, zu jedem Gang ein Wein, Mineralwasser – mit Dessert.</p></div>
+      <div class="preis"><div class="z">CHF 79 <small>p. P.</small></div><p>Das gleiche Menü ohne Dessert.</p></div>
+    </div>
+    <p style="margin-top:14px" class="leise">Nächste Daten: [Termine folgen] – Auskunft per Telefon oder E-Mail.</p>
+  </div>
+</section>
+
+<section id="lieferung">
+  <div class="w">
+    <div class="etikett">Entrega &amp; Mercados</div>
+    <h2>Zu Ihnen <i>nach</i> Hause</h2>
+    <div class="fakten">
+      <div class="fakt"><b>Gratis ab 12 Flaschen</b><span>im Umkreis von ca. 20 km um Thun.</span></div>
+      <div class="fakt"><b>Übrige Schweiz</b><span>gestaffeltes Porto, Lieferung in 2–3 Arbeitstagen.</span></div>
+      <div class="fakt"><b>Auf Märkten &amp; an der BEA</b><span>Marktstände in Thun, Interlaken und Steffisburg – und als Aussteller an der BEA.</span></div>
+    </div>
+    <p class="stimmen">[Kundenstimmen folgen]</p>
+  </div>
+</section>
+
+<section class="kontakt" id="kontakt">
+  <div class="w">
+    <div class="etikett">Contacto</div>
+    <h2>Besuchen Sie <i>die</i> Bodega</h2>
+    <a class="anruf" href="tel:+41796723473">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1Z" fill="currentColor"/></svg>
+      079 672 34 73
+    </a>
+    <a class="mail" href="mailto:info@casasotero.ch">info@casasotero.ch</a>
+    <div class="kt">
+      <div>
+        <h3>Adresse</h3>
+        <p>Bodegas Casa Sotero<br>Riedbachstrasse 1<br>3638 Blumenstein</p>
+        <p class="leise" style="margin-top:6px">Parkplatz vor Ort.</p>
+      </div>
+      <div>
+        <h3>Öffnungszeiten</h3>
+        <table class="zeiten">
+          <tr><td>Donnerstag</td><td>14–20 Uhr</td></tr>
+          <tr><td>Freitag</td><td>14–20 Uhr</td></tr>
+          <tr><td>Samstag</td><td>10–17 Uhr</td></tr>
+        </table>
+        <p class="leise" style="margin-top:8px;font-size:15px">Sonst nach telefonischer Vereinbarung.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Bodegas Casa Sotero · Inhaber Sotero Vacas Alonso · Einzelunternehmen · UID CHE-376.271.521</p>
+  <p>Riedbachstrasse 1, 3638 Blumenstein</p>
+</footer>
+
+<script>
+(function(){
+  var REG={
+    rioja:{c:[221,61],t:"Rioja",k:"Norden · am Ebro",p:"Die Rioja liegt im Norden Spaniens am Ebro – eine der bekanntesten Weinregionen des Landes."},
+    ribera:{c:[184,91],t:"Ribera del Duero",k:"Kastilien-León · am Duero",p:"Wie der Name sagt: das «Ufer des Duero». Die Region zieht sich auf der Hochebene von Kastilien-León dem Fluss entlang."},
+    toro:{c:[133,97],t:"Toro",k:"Kastilien-León · am Duero",p:"Toro liegt weiter westlich am Duero, in der Provinz Zamora, nicht weit von der Grenze zu Portugal."},
+    priorat:{c:[317,109],t:"Priorat",k:"Katalonien",p:"Das Priorat liegt in Katalonien, im Hinterland von Tarragona – eine kleine, hügelige Region nahe am Mittelmeer."},
+    rias:{c:[36,63],t:"Rías Baixas",k:"Galicien · am Atlantik",p:"Ganz im Nordwesten, in Galicien: Rías Baixas liegt an den Meeresbuchten des Atlantiks."},
+    guadalajara:{c:[214,126],t:"Guadalajara",k:"Heimat von Sotero",p:"Die Provinz Guadalajara liegt nordöstlich von Madrid in Kastilien-La Mancha. Von hier stammt Sotero Vacas Alonso – und hier beginnt die Geschichte von Casa Sotero."}
+  };
+  var svg=document.getElementById('spanien'),info=document.getElementById('info'),zur=document.getElementById('zurueck');
+  var VOLL=[0,0,410,320],vb=VOLL.slice(),anim=null;
+  function setVB(v){svg.setAttribute('viewBox',v.map(function(n){return n.toFixed(1)}).join(' '))}
+  function fahre(ziel){
+    if(document.documentElement.classList.contains('pdf')){vb=ziel.slice();setVB(vb);return}
+    var start=vb.slice(),t0=null;cancelAnimationFrame(anim);
+    function schritt(t){if(!t0)t0=t;var f=Math.min(1,(t-t0)/700),e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;
+      vb=start.map(function(s,i){return s+(ziel[i]-s)*e});setVB(vb);if(f<1)anim=requestAnimationFrame(schritt)}
+    anim=requestAnimationFrame(schritt);
+  }
+  function waehle(id,zoom){
+    var r=REG[id];if(!r)return;
+    document.querySelectorAll('.reg').forEach(function(g){g.classList.toggle('an',g.dataset.r===id)});
+    document.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed',c.dataset.r===id?'true':'false')});
+    info.classList.remove('neu');void info.offsetWidth;info.classList.add('neu');
+    info.innerHTML='<small>'+r.k+'</small><h3>'+r.t+'</h3><p>'+r.p+'</p>'+
+      (id==='guadalajara'?'<p class="fussnote">1983 eröffnete er in Blumenstein das Restaurant «Casa Sotero», seit 2007 importiert er Wein und Delikatessen.</p>':'<p class="fussnote">Weine aus dieser Region: [Auswahl folgt] – fragen Sie im Laden nach.</p>');
+    if(zoom!==false){var w=230,h=w*320/410,x=Math.max(-20,Math.min(410-w+20,r.c[0]-w/2)),y=Math.max(-10,Math.min(320-h+10,r.c[1]-h/2));fahre([x,y,w,h])}
+    zur.classList.add('sicht');
+  }
+  document.querySelectorAll('.reg').forEach(function(g){
+    g.addEventListener('click',function(){waehle(g.dataset.r)});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();waehle(g.dataset.r)}});
+  });
+  document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){waehle(c.dataset.r)})});
+  zur.addEventListener('click',function(){fahre(VOLL);zur.classList.remove('sicht')});
+  // PDF: Rioja hervorgehoben, ganze Karte sichtbar
+  function pdfZustand(){if(document.documentElement.classList.contains('pdf')){waehle('rioja',false);zur.classList.remove('sicht')}}
+  pdfZustand();
+  new MutationObserver(pdfZustand).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+</body>
+</html>

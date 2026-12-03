@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Massage &amp; Therapie Martina Hofer – Entwurf «Wo drückt's?»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --grund:#fbf7f2;
+  --papier:#ffffff;
+  --linie:#ecdfd2;
+  --terra:#c4593a;
+  --koralle:#e8836a;
+  --koralle-hell:#fbe3da;
+  --petrol:#1d4b57;
+  --petrol-tief:#123540;
+  --petrol-hell:#dcebec;
+  --text:#22313a;
+  --text2:#5c6870;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--grund);color:var(--text);font-family:"Lora",Georgia,serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.ui{font-family:"Outfit",system-ui,sans-serif}
+h1,h2,h3{color:var(--petrol-tief);line-height:1.05;letter-spacing:-.02em;hyphens:manual;overflow-wrap:break-word}
+a{color:inherit}
+.hinweis{background:var(--terra);color:#fff;font-family:"Outfit",sans-serif;font-size:13px;line-height:1.4;text-align:center;padding:8px 16px}
+.w{max-width:980px;margin:0 auto;padding:0 20px}
+
+/* Kopf */
+.kopf{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;max-width:980px;margin:0 auto}
+.logo{font-family:"Outfit",sans-serif;text-decoration:none;line-height:1.1}
+.logo b{display:block;font-size:19px;font-weight:700;color:var(--petrol-tief);letter-spacing:-.01em}
+.logo span{display:block;font-size:13px;color:var(--terra);font-weight:500}
+.kopf a.tel{flex:none;font-family:"Outfit",sans-serif;font-weight:600;font-size:15px;text-decoration:none;background:var(--petrol);color:#fff;border-radius:10px;padding:10px 14px}
+
+/* Hero */
+.hero{padding-top:20px;padding-bottom:8px}
+.marker{display:inline-block;font-family:"Outfit",sans-serif;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--terra);background:var(--koralle-hell);border-radius:6px;padding:4px 9px}
+.hero h1{font-size:clamp(48px,14.5vw,104px);font-weight:700;margin:14px 0 4px}
+.hero h1 .krakel{display:block;width:min(260px,62%);height:auto;margin-top:2px}
+.hero p{font-size:18px;color:var(--text2);max-width:34ch}
+
+/* Körper-Widget */
+.koerper-karte{margin:26px 0 0;background:var(--papier);border:1px solid var(--linie);border-radius:22px;padding:18px 16px 20px;box-shadow:0 20px 40px -32px rgba(18,53,64,.5)}
+.umschalter{display:grid;grid-template-columns:1fr 1fr;background:var(--grund);border:1px solid var(--linie);border-radius:12px;padding:4px;gap:4px}
+.umschalter button{font-family:"Outfit",sans-serif;font-size:16px;font-weight:600;border:0;background:transparent;color:var(--text2);border-radius:9px;min-height:46px;cursor:pointer}
+.umschalter button[aria-pressed="true"]{background:var(--petrol);color:#fff}
+.umschalter button:focus-visible{outline:3px solid var(--koralle);outline-offset:2px}
+.figur-rahmen{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+.figur{position:relative;display:flex;justify-content:center}
+.figur svg{width:min(250px,64vw);height:auto;display:block;overflow:visible}
+.figur .ansicht-name{position:absolute;left:0;top:4px;font-family:"Outfit",sans-serif;font-size:13px;color:var(--text2);writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.1em;text-transform:uppercase}
+.koerper-fuell{fill:#f6ebe2}
+.koerper-linie{fill:none;stroke:var(--petrol);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.detail{fill:none;stroke:#9db3b6;stroke-width:1.2;stroke-linecap:round}
+.nur-hinten{display:none}
+svg.hinten .nur-hinten{display:inline}
+svg.hinten .nur-vorne{display:none}
+.zone{cursor:pointer;outline:none}
+.zone .flaeche{fill:var(--koralle);fill-opacity:0;stroke:var(--koralle);stroke-opacity:0;stroke-width:1.2;stroke-dasharray:3 3;transition:fill-opacity .25s}
+.zone:hover .flaeche,.zone:focus-visible .flaeche{fill-opacity:.14;stroke-opacity:.9}
+.zone .punkt{fill:var(--terra)}
+.zone .puls{fill:none;stroke:var(--terra);stroke-width:1.6;opacity:0;transform-box:fill-box;transform-origin:center}
+.zone .ruhe{fill:#fff;stroke:var(--terra);stroke-width:1.6}
+.zone.aktiv .flaeche{fill-opacity:.28;stroke-opacity:1}
+.zone.aktiv .puls{animation:pulsieren 1.6s ease-out infinite}
+.zone.aktiv .ruhe{fill:var(--terra)}
+@keyframes pulsieren{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
+
+.antwort{border-top:1px dashed var(--linie);padding-top:16px}
+.antwort .leer{font-family:"Outfit",sans-serif;color:var(--text2);font-size:17px;text-align:center;padding:6px 8px}
+.antwort .leer b{color:var(--terra)}
+.antwort h3{font-size:30px;font-weight:700}
+.antwort .unter{font-family:"Outfit",sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--terra);font-weight:600;margin-bottom:4px}
+.vorschlaege{list-style:none;margin:12px 0 14px;display:grid;gap:8px}
+.vorschlaege li{font-family:"Outfit",sans-serif;font-size:17px;font-weight:500;display:flex;align-items:center;gap:10px;background:var(--petrol-hell);color:var(--petrol-tief);border-radius:10px;padding:10px 12px}
+.vorschlaege li::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--petrol);transform:rotate(45deg)}
+.beratung{font-style:italic;color:var(--text2);font-size:16px;border-left:3px solid var(--koralle);padding-left:12px}
+.knopf{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:12px;font-family:"Outfit",sans-serif;font-weight:600;font-size:17px;text-decoration:none;padding:0 20px;border:0;cursor:pointer}
+.knopf-terra{background:var(--terra);color:#fff}
+.knopf-terra:hover{background:#ad4b2e}
+.knopf-rand{border:1.5px solid currentColor}
+.knopf:focus-visible,.zone:focus-visible{outline:3px solid var(--koralle);outline-offset:3px}
+.antwort .knopf{margin-top:16px}
+.hinweis-klein{font-size:14px;color:var(--text2);margin-top:12px;text-align:center}
+
+/* Abschnitte */
+.teil{padding-top:64px}
+.teil-kopf{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}
+.teil-kopf .nr{font-family:"Outfit",sans-serif;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--terra)}
+.teil h2{font-size:clamp(36px,10vw,58px);font-weight:700}
+.teil .intro{color:var(--text2);max-width:40ch;margin-top:8px}
+
+.raster{display:grid;gap:12px;margin-top:24px;counter-reset:a}
+.angebot-k{background:var(--papier);border:1px solid var(--linie);border-radius:16px;padding:18px 18px 18px;counter-increment:a;position:relative}
+.angebot-k::before{content:counter(a,decimal-leading-zero);font-family:"Outfit",sans-serif;font-weight:700;font-size:14px;color:var(--koralle);display:block;margin-bottom:6px}
+.angebot-k h3{font-size:23px;font-weight:600;margin-bottom:4px}
+.angebot-k p{font-size:16px;color:var(--text2)}
+.angebot-k.offen{background:transparent;border-style:dashed}
+.angebot-k.offen::before{content:"+"}
+.ph{color:var(--terra);font-style:italic}
+
+/* Preis-Band */
+.preisband{margin-top:64px;background:var(--petrol);color:#fff;border-radius:26px;padding:30px 22px;position:relative;overflow:hidden}
+.preisband .welle{position:absolute;right:-30px;top:-20px;width:200px;height:auto;opacity:.5}
+.preisband .label{font-family:"Outfit",sans-serif;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#f3b9a7;font-weight:600}
+.preisband .betrag{font-family:"Outfit",sans-serif;font-weight:700;font-size:clamp(58px,18vw,96px);line-height:1;letter-spacing:-.03em;margin:8px 0 0}
+.preisband .betrag small{display:block;margin-top:8px;font-size:20px;font-weight:500;letter-spacing:0;color:#cfe1e2}
+.preisband .anders{margin-top:8px;color:#f3b9a7;font-style:italic}
+.punkte{display:grid;gap:12px;margin-top:22px}
+.punkt-k{background:rgba(255,255,255,.08);border-radius:14px;padding:14px 16px}
+.punkt-k h3{color:#fff;font-size:19px;font-weight:600;margin-bottom:3px;letter-spacing:0}
+.punkt-k p{color:#d8e6e7;font-size:15.5px}
+
+/* Über */
+.ueber{display:grid;gap:22px;margin-top:22px}
+.foto{aspect-ratio:1;max-width:320px;width:100%;border-radius:20px;background:var(--koralle-hell);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.foto svg{position:absolute;inset:0;width:100%;height:100%}
+.foto span{position:relative;font-family:"Outfit",sans-serif;font-weight:600;color:var(--terra);background:#fff;border-radius:8px;padding:6px 12px}
+.daten{list-style:none;display:grid;gap:0;margin-top:14px;border-top:1px solid var(--linie)}
+.daten li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--linie);padding:11px 0;font-size:16px}
+.daten li span:first-child{font-family:"Outfit",sans-serif;color:var(--text2)}
+.daten li span:last-child{text-align:right;font-weight:500}
+
+/* Bewertung */
+.bewertung{display:flex;align-items:center;gap:20px;margin-top:22px;background:var(--papier);border:1px solid var(--linie);border-radius:20px;padding:20px}
+.bewertung .zahl{font-family:"Outfit",sans-serif;font-weight:700;font-size:64px;line-height:1;color:var(--terra);letter-spacing:-.03em}
+.bewertung p{font-size:16px;color:var(--text2)}
+.bewertung p b{font-family:"Outfit",sans-serif;color:var(--petrol-tief);font-size:18px}
+.stimme{margin-top:12px;border:1.5px dashed var(--linie);border-radius:20px;padding:18px 20px;color:var(--text2);font-style:italic}
+
+/* Kontakt */
+.kontakt{margin-top:64px;background:var(--petrol-tief);color:#eaf2f2;padding:56px 0 40px}
+.kontakt h2{color:#fff;font-size:clamp(36px,10vw,58px);font-weight:700}
+.kontakt .intro{color:#bcd2d4}
+.kontakt .teil-kopf .nr{color:#f3b9a7}
+.k-knoepfe{display:grid;gap:10px;margin-top:22px}
+.knopf-hell{color:#fff}
+.k-raster{display:grid;gap:14px;margin-top:26px}
+.k-box{border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:18px}
+.k-box h3{color:#fff;font-size:19px;font-weight:600;margin-bottom:6px;letter-spacing:0}
+.k-box a{color:#f3b9a7;text-decoration:none;font-family:"Outfit",sans-serif;font-weight:600;overflow-wrap:anywhere}
+.tage{list-style:none;font-family:"Outfit",sans-serif;font-size:16px}
+.tage li{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.tage li.zu{color:#8eaab0}
+.fuss{margin-top:30px;font-size:14px;color:#8eaab0;font-family:"Outfit",sans-serif}
+
+@media(min-width:760px){
+  .figur-rahmen{grid-template-columns:1fr 1fr;align-items:center}
+  .antwort{border-top:0;border-left:1px dashed var(--linie);padding:0 0 0 22px}
+  .raster{grid-template-columns:repeat(2,1fr)}
+  .punkte,.k-raster{grid-template-columns:repeat(3,1fr)}
+  .ueber{grid-template-columns:300px 1fr;align-items:start}
+  .k-knoepfe{grid-template-columns:1fr 1fr;max-width:560px}
+}
+
+/* PDF-Zustand */
+html.pdf *{transition:none!important}
+html.pdf .zone.aktiv .puls{animation:none;opacity:.5;transform:scale(2.2)}
+</style>
+</head>
+<body>
+
+<div class="hinweis">Entwurf / Demo von Max Rathsack – keine offizielle Webseite von Massage &amp; Therapie Martina Hofer</div>
+
+<header class="kopf">
+  <a class="logo" href="#top"><b>Martina Hofer</b><span>Massage &amp; Therapie · Steffisburg</span></a>
+  <a class="tel" href="tel:+41793379191">079 337 91 91</a>
+</header>
+
+<main id="top">
+  <section class="hero w">
+    <span class="marker">Massagepraxis in Steffisburg</span>
+    <h1>Wo drückt's?
+      <svg class="krakel" viewBox="0 0 260 18" aria-hidden="true"><path d="M3 12C30 4 52 4 70 10S110 16 132 9 176 3 198 10 240 15 257 6" fill="none" stroke="#e8836a" stroke-width="4" stroke-linecap="round"/></svg>
+    </h1>
+    <p>Tippen Sie auf die Stelle, die Sie spüren – und sehen Sie, welche Angebote Martina Hofer dafür in ihrer Praxis hat.</p>
+
+    <div class="koerper-karte">
+      <div class="umschalter" role="group" aria-label="Ansicht wählen">
+        <button type="button" id="btnVorne" aria-pressed="true">Vorderseite</button>
+        <button type="button" id="btnHinten" aria-pressed="false">Rückseite</button>
+      </div>
+
+      <div class="figur-rahmen">
+        <div class="figur">
+          <span class="ansicht-name ui" id="ansichtName">Vorderseite</span>
+          <svg id="koerper" viewBox="0 0 200 440" role="img" aria-label="Körper-Silhouette mit antippbaren Zonen">
+            <defs>
+              <path id="halbFuell" d="M101 58L91 58C91 70 89 77 84 80C74 84 62 86 56 94C50 102 48 116 47 132C45 160 42 190 40 214C39 228 36 244 36 256C35 266 40 272 45 268C49 264 48 250 50 238C53 214 56 190 59 168C61 150 63 134 66 122C67 146 68 170 67 190C66 206 62 222 63 240C64 280 68 310 70 336C71 360 68 384 72 406C73 414 70 420 66 426C64 432 74 434 86 432C92 431 92 424 91 416C90 380 94 350 94 330C95 300 97 270 100 252L101 252Z"/>
+              <path id="halbLinie" d="M91 58C91 70 89 77 84 80C74 84 62 86 56 94C50 102 48 116 47 132C45 160 42 190 40 214C39 228 36 244 36 256C35 266 40 272 45 268C49 264 48 250 50 238C53 214 56 190 59 168C61 150 63 134 66 122C67 146 68 170 67 190C66 206 62 222 63 240C64 280 68 310 70 336C71 360 68 384 72 406C73 414 70 420 66 426C64 432 74 434 86 432C92 431 92 424 91 416C90 380 94 350 94 330C95 300 97 270 100 252"/>
+            </defs>
+            <!-- Boden-Schatten -->
+            <ellipse cx="100" cy="434" rx="56" ry="5" fill="#ecdfd2"/>
+            <!-- Körper -->
+            <use href="#halbFuell" class="koerper-fuell"/>
+            <use href="#halbFuell" class="koerper-fuell" transform="translate(200 0) scale(-1 1)"/>
+            <use href="#halbLinie" class="koerper-linie"/>
+            <use href="#halbLinie" class="koerper-linie" transform="translate(200 0) scale(-1 1)"/>
+            <ellipse cx="100" cy="36" rx="21" ry="26" class="koerper-fuell"/>
+            <ellipse cx="100" cy="36" rx="21" ry="26" class="koerper-linie"/>
+            <!-- Details vorne -->
+            <g class="nur-vorne">
+              <path class="detail" d="M76 90C84 93 92 93 98 91M124 90C116 93 108 93 102 91"/>
+              <path class="detail" d="M84 236C90 242 96 246 100 248M116 236C110 242 104 246 100 248"/>
+              <path class="detail" d="M78 334C81 338 85 338 88 334M112 334C115 338 119 338 122 334"/>
+            </g>
+            <!-- Details hinten -->
+            <g class="nur-hinten">
+              <path d="M79 36C79 18 89 10 100 10S121 18 121 36C121 46 118 56 112 60C106 56 94 56 88 60C82 56 79 46 79 36Z" fill="#d9c4b4"/>
+              <ellipse cx="100" cy="36" rx="21" ry="26" class="koerper-linie"/>
+              <path class="detail" d="M100 84V232" stroke-dasharray="2 4"/>
+              <path class="detail" d="M74 104C80 98 90 100 90 112C89 124 81 128 75 122M126 104C120 98 110 100 110 112C111 124 119 128 125 122"/>
+              <path class="detail" d="M70 236C80 248 92 250 100 244C108 250 120 248 130 236"/>
+            </g>
+
+            <!-- Zonen -->
+            <g class="zone" data-zone="nacken" tabindex="0" role="button" aria-label="Nacken">
+              <ellipse class="flaeche" cx="100" cy="72" rx="15" ry="11"/>
+              <circle class="puls" cx="100" cy="72" r="5"/><circle class="ruhe" cx="100" cy="72" r="5"/>
+            </g>
+            <g class="zone" data-zone="schultern" tabindex="0" role="button" aria-label="Schultern">
+              <ellipse class="flaeche" cx="67" cy="95" rx="17" ry="12"/>
+              <ellipse class="flaeche" cx="133" cy="95" rx="17" ry="12"/>
+              <circle class="puls" cx="67" cy="95" r="5"/><circle class="ruhe" cx="67" cy="95" r="5"/>
+              <circle class="puls" cx="133" cy="95" r="5"/><circle class="ruhe" cx="133" cy="95" r="5"/>
+            </g>
+            <g class="zone nur-hinten" data-zone="ruecken" tabindex="0" role="button" aria-label="Rücken">
+              <ellipse class="flaeche" cx="100" cy="142" rx="26" ry="28"/>
+              <circle class="puls" cx="100" cy="142" r="5"/><circle class="ruhe" cx="100" cy="142" r="5"/>
+            </g>
+            <g class="zone nur-hinten" data-zone="kreuz" tabindex="0" role="button" aria-label="Kreuz">
+              <ellipse class="flaeche" cx="100" cy="200" rx="26" ry="16"/>
+              <circle class="puls" cx="100" cy="200" r="5"/><circle class="ruhe" cx="100" cy="200" r="5"/>
+            </g>
+            <g class="zone nur-vorne" data-zone="beine" tabindex="0" role="button" aria-label="Beine">
+              <ellipse class="flaeche" cx="82" cy="290" rx="13" ry="34"/>
+              <ellipse class="flaeche" cx="118" cy="290" rx="13" ry="34"/>
+              <circle class="puls" cx="82" cy="290" r="5"/><circle class="ruhe" cx="82" cy="290" r="5"/>
+              <circle class="puls" cx="118" cy="290" r="5"/><circle class="ruhe" cx="118" cy="290" r="5"/>
+            </g>
+            <g class="zone nur-hinten" data-zone="waden" tabindex="0" role="button" aria-label="Waden">
+              <ellipse class="flaeche" cx="81" cy="372" rx="12" ry="28"/>
+              <ellipse class="flaeche" cx="119" cy="372" rx="12" ry="28"/>
+              <circle class="puls" cx="81" cy="370" r="5"/><circle class="ruhe" cx="81" cy="370" r="5"/>
+              <circle class="puls" cx="119" cy="370" r="5"/><circle class="ruhe" cx="119" cy="370" r="5"/>
+            </g>
+            <g class="zone" data-zone="fuesse" tabindex="0" role="button" aria-label="Füsse">
+              <ellipse class="flaeche" cx="78" cy="424" rx="15" ry="9"/>
+              <ellipse class="flaeche" cx="122" cy="424" rx="15" ry="9"/>
+              <circle class="puls" cx="78" cy="424" r="5"/><circle class="ruhe" cx="78" cy="424" r="5"/>
+              <circle class="puls" cx="122" cy="424" r="5"/><circle class="ruhe" cx="122" cy="424" r="5"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="antwort" id="antwort" aria-live="polite">
+          <p class="leer" id="leer">Tippen Sie auf einen <b>Punkt</b> am Körper.<br>Rücken und Kreuz finden Sie auf der Rückseite.</p>
+          <div id="ergebnis" hidden>
+            <p class="unter">Mögliche Angebote aus der Praxis</p>
+            <h3 id="zoneTitel">Schultern</h3>
+            <ul class="vorschlaege" id="vorschlaege"></ul>
+            <p class="beratung">Frau Hofer berät Sie persönlich, welche Behandlung passt.</p>
+            <a class="knopf knopf-terra" href="tel:+41793379191">Termin anfragen</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="hinweis-klein">Die Zuordnung ist nur eine Orientierung – keine Diagnose.</p>
+  </section>
+
+  <section class="teil w" id="angebot" aria-labelledby="angebot-h">
+    <div class="teil-kopf"><span class="nr">Was es gibt</span></div>
+    <h2 id="angebot-h">Das Angebot</h2>
+    <p class="intro">Alle Massagen auch für Kinder und Jugendliche.</p>
+    <div class="raster">
+      <article class="angebot-k"><h3>Klassische Massage</h3><p>Ganz- oder Teilkörpermassage mit Streichungen, Knetungen und Reibungen.</p></article>
+      <article class="angebot-k"><h3>Sportmassage</h3><p>Für alle, die Sport treiben. <span class="ph">[Beschreibung von Frau Hofer]</span></p></article>
+      <article class="angebot-k"><h3>Fussreflexzonen&shy;massage</h3><p>Massage an den Füssen. <span class="ph">[Beschreibung von Frau Hofer]</span></p></article>
+      <article class="angebot-k"><h3>Triggerpunkt&shy;massage</h3><p>Gezielter Druck auf einzelne Punkte in der Muskulatur. <span class="ph">[Beschreibung von Frau Hofer]</span></p></article>
+      <article class="angebot-k"><h3>Schröpfen</h3><p>Behandlung mit Schröpfgläsern und leichtem Unterdruck.</p></article>
+      <article class="angebot-k"><h3>Dorn-Therapie</h3><p><span class="ph">[Beschreibung von Frau Hofer]</span></p></article>
+      <article class="angebot-k"><h3>Hot-Stone-Massage</h3><p>Massage mit erwärmten Steinen.</p></article>
+      <article class="angebot-k offen"><h3 class="ph">[weitere Angebote]</h3><p class="ph">[Text folgt]</p></article>
+    </div>
+
+    <div class="preisband">
+      <svg class="welle" viewBox="0 0 200 120" aria-hidden="true">
+        <path d="M10 30C40 10 70 50 100 30S160 10 190 30" fill="none" stroke="#e8836a" stroke-width="2"/>
+        <path d="M10 55C40 35 70 75 100 55S160 35 190 55" fill="none" stroke="#e8836a" stroke-width="2"/>
+        <path d="M10 80C40 60 70 100 100 80S160 60 190 80" fill="none" stroke="#e8836a" stroke-width="2"/>
+      </svg>
+      <span class="label">Preis</span>
+      <div class="betrag">CHF 90.–<small>pro Stunde</small></div>
+      <p class="anders">[30/45 Min. – Preis folgt]</p>
+      <div class="punkte">
+        <div class="punkt-k"><h3>EMR-anerkannt</h3><p>EMR-Nr. 28880. Ob Ihre Zusatzversicherung Kosten übernimmt, klären Sie bitte mit Ihrer Krankenkasse.</p></div>
+        <div class="punkt-k"><h3>24 Stunden</h3><p>Termine bitte spätestens 24 Stunden vorher absagen.</p></div>
+        <div class="punkt-k"><h3>Für Gross und Klein</h3><p>Auch für Kinder und Jugendliche.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="teil w" id="ueber" aria-labelledby="ueber-h">
+    <div class="teil-kopf"><span class="nr">Wer massiert</span></div>
+    <h2 id="ueber-h">Martina Hofer</h2>
+    <div class="ueber">
+      <div class="foto">
+        <svg viewBox="0 0 320 320" aria-hidden="true">
+          <circle cx="160" cy="300" r="120" fill="none" stroke="#e8836a" stroke-width="2"/>
+          <circle cx="160" cy="300" r="160" fill="none" stroke="#e8836a" stroke-width="1.2" stroke-dasharray="4 6"/>
+          <circle cx="160" cy="130" r="44" fill="none" stroke="#c4593a" stroke-width="2"/>
+        </svg>
+        <span>[Ihr Foto hier]</span>
+      </div>
+      <div>
+        <p class="ph">[Persönlicher Text von Frau Hofer – Ihr Weg zur Massage und was Ihnen wichtig ist.]</p>
+        <ul class="daten">
+          <li><span>Ausbildung</span><span>Dipl. Berufsmasseurin</span></li>
+          <li><span>Anerkennung</span><span>EMR-Nr. 28880</span></li>
+          <li><span>Praxis</span><span>Aumattweg 54, Steffisburg</span></li>
+          <li><span>Termine</span><span>Mo–Mi, 08:00–19:00</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="teil w" aria-labelledby="bew-h">
+    <div class="teil-kopf"><span class="nr">Was andere sagen</span></div>
+    <h2 id="bew-h">Bewertungen</h2>
+    <div class="bewertung">
+      <div class="zahl">5,0</div>
+      <p><b>von 5 Sternen</b><br>6 Bewertungen auf massagevergleich.ch</p>
+    </div>
+    <p class="stimme">[Kundenstimme – nur mit Einverständnis]</p>
+  </section>
+
+  <section class="kontakt" id="kontakt" aria-labelledby="kontakt-h">
+    <div class="w">
+      <div class="teil-kopf"><span class="nr">So erreichen Sie mich</span></div>
+      <h2 id="kontakt-h">Termin anfragen</h2>
+      <p class="intro">Am einfachsten per Telefon. Sie können auch eine E&#8209;Mail schreiben.</p>
+      <div class="k-knoepfe">
+        <a class="knopf knopf-terra" href="tel:+41793379191">Anrufen: 079 337 91 91</a>
+        <a class="knopf knopf-rand knopf-hell" href="mailto:massagemartina@bluewin.ch?subject=Terminanfrage">E&#8209;Mail schreiben</a>
+      </div>
+      <div class="k-raster">
+        <div class="k-box">
+          <h3>Adresse</h3>
+          <p>Aumattweg 54<br>3613 Steffisburg</p>
+        </div>
+        <div class="k-box">
+          <h3>E-Mail</h3>
+          <p><a href="mailto:massagemartina@bluewin.ch">massagemartina@bluewin.ch</a></p>
+        </div>
+        <div class="k-box">
+          <h3>Öffnungszeiten</h3>
+          <ul class="tage">
+            <li><span>Mo – Mi</span><span>08:00–19:00</span></li>
+            <li class="zu"><span>Do – So</span><span>geschlossen</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="fuss">Massage &amp; Therapie Martina Hofer · Einzelunternehmen · UID&nbsp;CHE&#8209;291.622.188</p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var ZONEN={
+    nacken:{titel:'Nacken',liste:['Klassische Massage','Triggerpunktmassage','Hot-Stone-Massage']},
+    schultern:{titel:'Schultern',liste:['Klassische Massage','Triggerpunktmassage','Schröpfen','Hot-Stone-Massage']},
+    ruecken:{titel:'Rücken',liste:['Klassische Massage','Triggerpunktmassage','Schröpfen','Dorn-Therapie','Hot-Stone-Massage']},
+    kreuz:{titel:'Kreuz',liste:['Klassische Massage','Dorn-Therapie','Schröpfen','Triggerpunktmassage']},
+    beine:{titel:'Beine',liste:['Sportmassage','Klassische Massage','Triggerpunktmassage']},
+    waden:{titel:'Waden',liste:['Sportmassage','Klassische Massage','Triggerpunktmassage']},
+    fuesse:{titel:'Füsse',liste:['Fussreflexzonenmassage','Klassische Massage']}
+  };
+  var svg=document.getElementById('koerper'),
+      vorne=document.getElementById('btnVorne'),
+      hinten=document.getElementById('btnHinten'),
+      name=document.getElementById('ansichtName'),
+      leer=document.getElementById('leer'),
+      ergebnis=document.getElementById('ergebnis'),
+      titel=document.getElementById('zoneTitel'),
+      liste=document.getElementById('vorschlaege'),
+      zonen=[].slice.call(svg.querySelectorAll('.zone'));
+
+  function ansicht(h){
+    svg.classList.toggle('hinten',h);
+    vorne.setAttribute('aria-pressed',!h);
+    hinten.setAttribute('aria-pressed',h);
+    name.textContent=h?'Rückseite':'Vorderseite';
+    // Beine vorne ↔ Waden hinten, damit die Auswahl beim Umschalten nicht verloren geht
+    var aktiv=svg.querySelector('.zone.aktiv');
+    if(aktiv){
+      var z=aktiv.dataset.zone;
+      if(h&&z==='beine')waehle('waden');
+      else if(!h&&z==='waden')waehle('beine');
+      else if(!h&&(z==='ruecken'||z==='kreuz'))waehle(null);
+    }
+  }
+  function waehle(z){
+    zonen.forEach(function(g){g.classList.toggle('aktiv',g.dataset.zone===z);g.setAttribute('aria-pressed',g.dataset.zone===z);});
+    if(!z){ergebnis.hidden=true;leer.hidden=false;return;}
+    var d=ZONEN[z];
+    titel.textContent=d.titel;
+    liste.innerHTML='';
+    d.liste.forEach(function(a){var li=document.createElement('li');li.textContent=a;liste.appendChild(li);});
+    leer.hidden=true;ergebnis.hidden=false;
+  }
+  zonen.forEach(function(g){
+    g.addEventListener('click',function(){waehle(g.dataset.zone);});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();waehle(g.dataset.zone);}});
+  });
+  vorne.addEventListener('click',function(){ansicht(false);});
+  hinten.addEventListener('click',function(){ansicht(true);});
+
+  // PDF-Zustand: Rückseite, Schultern ausgewählt
+  function pdf(){ if(document.documentElement.classList.contains('pdf')){ansicht(true);waehle('schultern');} }
+  new MutationObserver(pdf).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+  pdf();
+})();
+</script>
+</body>
+</html>
