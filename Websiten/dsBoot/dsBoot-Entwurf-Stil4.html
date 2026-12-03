@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head><script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dsBoot – Die perfekte Welle auf dem Murtensee</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#06212e;--lake:#0d4a63;--foam:#e9f6f7;--sun:#ffb547;--coral:#ff6b4a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--deep);color:var(--foam);overflow-x:hidden}
+h1,h2,.big{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;line-height:.95;letter-spacing:-.5px}
+.pin{position:relative}.stick{position:sticky;top:0;height:100vh;overflow:hidden}
+.top{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;transition:background .3s}
+.top.solid{background:rgba(6,33,46,.85);backdrop-filter:blur(8px)}
+.top img{height:30px;filter:brightness(0) invert(1)}
+.top a{background:var(--sun);color:var(--deep);font-weight:700;font-size:13px;padding:9px 14px;border-radius:99px;text-decoration:none}
+/* HERO */
+#hero{height:240vh}
+#hero .ph{position:absolute;inset:0;background:#0d4a63 center/cover;will-change:transform}
+#hero .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,33,46,.1) 30%,rgba(6,33,46,.9))}
+#hero .t{position:absolute;left:20px;right:20px;bottom:16vh}
+#hero h1{font-size:clamp(56px,17vw,140px)}
+#hero h1 span{display:block;overflow:hidden}#hero h1 i{display:block;font-style:normal}
+#hero p{margin-top:14px;font-size:17px;max-width:420px;line-height:1.5}
+.hint{position:absolute;bottom:5vh;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:3px;animation:b 1.6s infinite}
+@keyframes b{50%{transform:translate(-50%,7px)}}
+#hero .loc{position:absolute;top:16vh;left:20px;font-size:13px;letter-spacing:3px;opacity:0}
+/* WELLE */
+#welle{height:560vh}
+#welle svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;top:12vh;left:20px;right:20px;z-index:2}
+.cap .n{font-size:12px;letter-spacing:3px;color:var(--coral)}
+.cap h2{font-size:clamp(36px,10vw,70px);margin-top:6px}
+.cap p{margin-top:8px;max-width:380px;line-height:1.5;opacity:.85}
+.prog{position:absolute;left:20px;right:20px;top:9vh;height:3px;background:rgba(255,255,255,.15);z-index:2}
+.prog i{display:block;height:100%;background:var(--sun);width:0}
+/* BOOT */
+#boot{padding:20vh 20px 12vh;background:linear-gradient(var(--deep),#0a3141)}
+.lab{font-size:12px;letter-spacing:3px;color:var(--sun)}
+#boot h2,#rechner h2,#bilder h2,#info h2,#kontakt h2{font-size:clamp(40px,11vw,76px);margin:8px 0 18px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:18px}
+.stat b{font-family:'Bricolage Grotesque';font-size:40px;color:var(--sun);display:block}
+.stat span{font-size:13px;opacity:.8}
+.feat{display:flex;flex-wrap:wrap;gap:8px}
+.feat span{border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:7px 12px;font-size:13px}
+.stack{position:relative;height:360px;margin-top:34px}
+.stack div{position:absolute;inset:0;border-radius:22px;background:#0d4a63 center/cover;box-shadow:0 20px 40px rgba(0,0,0,.4);transition:transform .6s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.stack small{position:absolute;bottom:-26px;left:0;right:0;text-align:center;font-size:12px;opacity:.6}
+/* RECHNER */
+#rechner{padding:14vh 20px;background:var(--foam);color:var(--deep)}
+#rechner .lab{color:var(--coral)}
+.tabs{display:flex;background:#d4ebee;border-radius:99px;padding:4px;margin-bottom:20px}
+.tabs button{flex:1;border:0;background:none;padding:11px 6px;border-radius:99px;font:700 14px Inter;color:var(--deep);cursor:pointer}
+.tabs button.on{background:var(--deep);color:#fff}
+.panel{background:#fff;border-radius:24px;padding:20px;box-shadow:0 14px 40px rgba(6,33,46,.12)}
+.panel label{display:flex;justify-content:space-between;font-weight:700;margin:16px 0 8px;font-size:15px}
+.panel label b{color:var(--coral)}
+input[type=range]{width:100%;accent-color:var(--coral);height:28px}
+.lvl{display:flex;gap:4px;margin-top:20px}
+.lvl div{flex:1;text-align:center;font-size:10px;font-weight:700;padding:8px 2px;border-radius:8px;background:#eef4f5;color:#7b8c92;transition:.3s}
+.lvl div.on{background:var(--deep);color:var(--sun);transform:translateY(-4px)}
+.total{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;padding-top:18px;border-top:2px dashed #d4e2e5}
+.total .big{font-size:44px;color:var(--deep)}
+.total small{display:block;font-size:13px;opacity:.65;margin-top:4px}
+.wave{height:60px;margin-top:16px;border-radius:14px;background:linear-gradient(#d4ebee,#d4ebee);overflow:hidden;position:relative}
+.wave svg{position:absolute;bottom:0;left:0;width:200%;height:100%;animation:wv 4s linear infinite}
+@keyframes wv{to{transform:translateX(-50%)}}
+.wa{display:block;margin-top:18px;text-align:center;background:#25d366;color:#fff;font-weight:700;padding:15px;border-radius:16px;text-decoration:none}
+.fine{font-size:12px;opacity:.6;margin-top:10px;line-height:1.5}
+/* BILDER */
+#bilder{height:340vh;background:#0a3141}
+#bilder .head{position:absolute;top:11vh;left:20px;right:20px}
+.track{position:absolute;top:32vh;left:0;display:flex;gap:16px;padding:0 20px;will-change:transform}
+.track div{flex:0 0 min(80vw,420px);height:54vh;border-radius:24px;background:#0d4a63 center/cover;position:relative;overflow:hidden}
+.track div span{position:absolute;left:14px;bottom:14px;background:rgba(6,33,46,.75);padding:6px 10px;border-radius:99px;font-size:12px}
+/* INFO */
+#info{padding:14vh 20px;background:var(--deep)}
+details{border-bottom:1px solid rgba(255,255,255,.15);padding:16px 0}
+summary{font-weight:700;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--sun);font-size:22px;transition:.3s}
+details[open] summary::after{transform:rotate(45deg)}
+details ul{margin:12px 0 0 18px;line-height:1.8;opacity:.85;font-size:15px}
+/* KONTAKT */
+#kontakt{padding:14vh 20px 20vh;background:linear-gradient(#ff8a5c,#ffb547);color:var(--deep)}
+#kontakt .row{padding:14px 0;border-bottom:1px solid rgba(6,33,46,.2);line-height:1.6}
+#kontakt a{color:var(--deep);font-weight:700}
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:flex;gap:10px}
+.bar a{flex:1;text-align:center;padding:15px;border-radius:16px;font-weight:700;text-decoration:none}
+.bar .a1{background:var(--foam);color:var(--deep)}.bar .a2{background:#25d366;color:#fff}
+footer{padding:20px 20px 100px;font-size:12px;opacity:.6;background:var(--deep)}
+</style>
+</head>
+<body>
+<div class="top" id="top"><img src="https://cdn1.site-media.eu/images/0/14875511/dsBootLogo.png" alt="dsBoot" onerror="this.outerHTML='<b>dsBoot</b>'"><a href="#rechner">Session planen</a></div>
+
+<section id="hero" class="pin"><div class="stick">
+  <div class="ph" id="hph" style="background-image:url('https://cdn1.site-media.eu/images/1200/14986841/JoergenSurfen.jpeg')"></div>
+  <div class="sh"></div>
+  <div class="loc" id="loc">HAFEN SUGIEZ · MURTENSEE</div>
+  <div class="t"><h1><span><i>Die</i></span><span><i>perfekte</i></span><span><i>Welle.</i></span></h1>
+  <p>Wakesurf, Wakeboard &amp; Wakefoil auf dem Murtensee – mit Captain, Coach und einem Boot, das richtig Welle macht.</p></div>
+  <div class="hint">SCROLLEN ↓</div>
+</div></section>
+
+<section id="welle" class="pin"><div class="stick">
+  <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0" stop-color="#7cc4e4"/><stop id="s2" offset="1" stop-color="#d9f0f6"/></linearGradient>
+      <linearGradient id="lk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a7090"/><stop offset="1" stop-color="#06212e"/></linearGradient>
+    </defs>
+    <rect width="400" height="800" fill="url(#sky)"/>
+    <circle id="sun" cx="300" cy="300" r="34" fill="#ffe29a"/>
+    <!-- Jura-Hügel -->
+    <path d="M0 470 Q60 430 120 455 T240 445 T400 450 L400 500 L0 500Z" fill="#5d8a7a" opacity=".7"/>
+    <path d="M0 485 Q90 465 170 480 T400 478 L400 500 L0 500Z" fill="#46705f"/>
+    <rect y="495" width="400" height="305" fill="url(#lk)"/>
+    <g id="glints" fill="#fff" opacity=".35"><rect x="40" y="540" width="30" height="2"/><rect x="250" y="580" width="40" height="2"/><rect x="120" y="640" width="26" height="2"/><rect x="310" y="700" width="36" height="2"/></g>
+    <!-- Welle -->
+    <path id="wake" d="M0 600 L0 600 Z" fill="#e9f6f7" opacity=".9"/>
+    <path id="wake2" d="" fill="#bfe6ee" opacity=".8"/>
+    <!-- Surfer -->
+    <g id="surfer" opacity="0"><g transform="scale(1.4)">
+      <path d="M-14 0 Q0 -6 14 0 Q0 4 -14 0Z" fill="#ff6b4a"/>
+      <g stroke="#06212e" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M-6 -2 L-2 -14 L4 -2"/><path d="M-2 -14 L0 -28"/><path d="M0 -24 L-10 -20 M0 -24 L10 -27"/></g>
+      <circle cx="0" cy="-32" r="4.5" fill="#06212e"/>
+    </g></g>
+    <line id="rope" x1="0" y1="0" x2="0" y2="0" stroke="#06212e" stroke-width="1.5"/>
+    <!-- Boot (Supra SV450 stilisiert) -->
+    <g id="boat">
+      <path d="M-70 0 L66 0 Q80 -2 86 -14 L-64 -14 Q-72 -10 -70 0Z" fill="#f4f6f7"/>
+      <path d="M-70 0 L66 0 Q74 -1 80 -6 L-68 -6Z" fill="#0d4a63"/>
+      <path d="M-50 -14 L40 -14 L30 -24 L-40 -24Z" fill="#dfe6e8"/>
+      <path d="M-20 -24 L-28 -52 M28 -24 L18 -52 M-30 -52 L22 -52" stroke="#222" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <rect x="-82" y="-4" width="14" height="4" fill="#9aa"/>
+      <text x="-30" y="-16" font-size="8" font-weight="700" fill="#0d4a63" font-family="Inter">dsBoot</text>
+    </g>
+  </svg>
+  <div class="prog"><i id="pf"></i></div>
+  <div class="cap"><div class="n" id="cn">1 / 5</div><h2 id="ct">Ab in den Hafen</h2><p id="cp">Treffpunkt Hafen Sugiez – Captain, Benzin und Material sind schon an Bord.</p></div>
+</div></section>
+
+<section id="boot">
+  <span class="lab">UNSER BOOT</span>
+  <h2>Supra SV450.<br>Gebaut für Wellen.</h2>
+  <div class="stats">
+    <div class="stat"><b data-c="7.30">0</b><span>m Länge mit Plattform</span></div>
+    <div class="stat"><b data-c="2.59">0</b><span>m Breite</span></div>
+    <div class="stat"><b data-c="15">0</b><span>Personen maximal</span></div>
+    <div class="stat"><b data-c="6.2">0</b><span>L V8 · Indmar Ford Raptor 400</span></div>
+  </div>
+  <div class="feat"><span>Ballast</span><span>Surf Pipe Exhaust</span><span>Swell Surf 3.0</span><span>Sound System</span></div>
+  <div class="stack" id="stack">
+    <div style="background-image:url('https://cdn1.site-media.eu/images/1200/14875661/C4540C23-1326-40BA-A9F5-659AED51DAB4_1_105_c.jpeg')"></div>
+    <div style="background-image:url('https://cdn1.site-media.eu/images/1200/14875652/IMG_4004.jpeg')"></div>
+    <div style="background-image:url('https://cdn1.site-media.eu/images/1200/14875655/99A2931A-3C70-45DF-93A2-D6C0B2462534.jpeg')"></div>
+    <small>Antippen für das nächste Bild</small>
+  </div>
+</section>
+
+<section id="rechner">
+  <span class="lab">SESSION PLANEN</span>
+  <h2>Was kostet mein Sommer?</h2>
+  <div class="tabs"><button class="on" data-m="e">Einzel</button><button data-m="g">Gruppe</button><button data-m="c">Charter</button></div>
+  <div class="panel" id="panel"></div>
+</section>
+
+<section id="bilder" class="pin"><div class="stick">
+  <div class="head"><span class="lab">AUF DEM WASSER</span><h2>Sommer am<br>Murtensee</h2></div>
+  <div class="track" id="track">
+    <div style="background-image:url('https://cdn1.site-media.eu/images/1200/14986841/JoergenSurfen.jpeg')"><span>Einzelsession</span></div>
+    <div style="background-image:url('https://cdn1.site-media.eu/images/1200/14875644/IMG_5563.jpeg')"><span>Gruppensession</span></div>
+    <div style="background-image:url('https://cdn1.site-media.eu/images/1200/14875655/99A2931A-3C70-45DF-93A2-D6C0B2462534.jpeg')"><span>Supra SV450</span></div>
+    <div style="background-image:url('https://cdn1.site-media.eu/images/1200/14875652/IMG_4004.jpeg')"><span>Murtensee</span></div>
+    <div style="background-image:url('https://cdn1.site-media.eu/images/1200/14875661/C4540C23-1326-40BA-A9F5-659AED51DAB4_1_105_c.jpeg')"><span>Hafen Sugiez</span></div>
+  </div>
+</div></section>
+
+<section id="info">
+  <span class="lab">NICE TO KNOW</span>
+  <h2>Gut zu wissen</h2>
+  <details open><summary>Inklusive</summary><ul><li>Boot mit Benzin und Captain</li><li>Surf-Coach für Anfänger</li><li>Surf- und Wakeleinen, Wakesurf</li><li>Schwimmweste, Rettungsmaterial, Wasser</li></ul></details>
+  <details><summary>Mitnehmen</summary><ul><li>Eigenes Surf-Material (falls vorhanden)</li><li>Badekleider, Tuch, Sonnenschutz</li><li>Je nach Temperatur Neopren und warme Kleider</li></ul></details>
+  <details><summary>Wer darf mit?</summary><ul><li>Ab 18 Jahren</li><li>Kinder ab 10 Jahren mit Erziehungsberechtigten</li><li>Wakesessions: mindestens 3 Personen an Bord inkl. Captain</li></ul></details>
+  <details><summary>Absagen &amp; Wetter</summary><ul><li>Einzelsessions bis 24 h vorher kostenlos</li><li>Gruppensessions und Teamevents bis 72 h vorher kostenlos</li><li>Absage wegen Wetter kostenlos</li></ul></details>
+  <details><summary>Abholung</summary><ul><li>Base im Hafen Sugiez (Port de Cygnes)</li><li>Abholungen im ganzen 3-Seen-Gebiet möglich</li><li>Parkplatz bei der Protection civile</li></ul></details>
+</section>
+
+<section id="kontakt">
+  <span class="lab" style="color:var(--deep)">LET'S GO</span>
+  <h2>Ab aufs Wasser.</h2>
+  <div class="row"><b>Saison April bis Oktober</b><br>Mo – Do 17:00 – 21:00<br>Fr 14:00 – 21:00<br>Sa &amp; So 10:00 – 21:00<br><small>Gruppen, Charter und Teamevents auch ausserhalb auf Anfrage.</small></div>
+  <div class="row"><a href="tel:+41767747772">076 774 77 72</a> · <a href="tel:+41797348418">079 734 84 18</a><br><a href="mailto:letsgo@denk-sport.ch">letsgo@denk-sport.ch</a></div>
+  <div class="row">dsBoot · denksport AG<br>Hafen Sugiez (Port de Cygnes), Murtensee</div>
+</section>
+<footer>Entwurf von Max Rathsack für dsBoot · Preise exkl. MwSt. gemäss dsboot.ch</footer>
+<div class="bar"><a class="a1" href="tel:+41767747772">📞 Anrufen</a><a class="a2" id="waBar" href="https://wa.me/41767747772">WhatsApp</a></div>
+
+<script>
+const $=s=>document.querySelector(s),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(p,s,e)=>cl((p-s)/(e-s)),ease=t=>1-Math.pow(1-t,3);
+const prog=el=>{const r=el.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))};
+const mix=(a,b,t)=>a.map((x,i)=>Math.round(x+(b[i]-x)*t));
+const rgb=a=>`rgb(${a.join(',')})`;
+const caps=[[0,"Ab in den Hafen","Treffpunkt Hafen Sugiez – Captain, Benzin und Material sind schon an Bord."],
+[.18,"Ballast rein","Die Supra SV450 legt sich ins Wasser – Swell Surf 3.0 formt die Welle."],
+[.38,"Die Welle wächst","Hinter dem Boot baut sich deine Welle auf – lang und sauber."],
+[.6,"Leine los","Beim Wakesurfen lässt du die Leine los und surfst die Welle frei."],
+[.82,"Bis zum Sonnenuntergang","Sessions bis 21:00 – der Murtensee im Abendlicht."]];
+function tick(){
+  let p=prog($('#hero'));
+  $('#hph').style.transform=`scale(${1.3-.3*ease(seg(p,0,.7))}) translateY(${p*-6}%)`;
+  document.querySelectorAll('#hero h1 i').forEach((e,i)=>e.style.transform=`translateY(${-130*ease(seg(p,.3+i*.07,.6+i*.07))}%)`);
+  $('#hero p').style.opacity=1-seg(p,.2,.4);$('.hint').style.opacity=1-seg(p,0,.1);
+  $('#loc').style.opacity=seg(p,.55,.8);
+  $('#top').classList.toggle('solid',scrollY>innerHeight*1.5);
+
+  p=prog($('#welle'));$('#pf').style.width=p*100+'%';
+  let k=0;caps.forEach((c,i)=>{if(p>=c[0])k=i});
+  if($('#ct').dataset.k!=k){$('#ct').dataset.k=k;$('#cn').textContent=(k+1)+' / 5';$('#ct').textContent=caps[k][1];$('#cp').textContent=caps[k][2];
+    $('.cap').animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:450,easing:'ease-out'})}
+  const bx=-120+ease(seg(p,0,.3))*400 + seg(p,.3,1)*10, by=600 + seg(p,.18,.3)*6, w=ease(seg(p,.32,.6));
+  $('#boat').setAttribute('transform',`translate(${bx},${by}) scale(1.5)`);
+  // Welle hinter dem Boot (links vom Heck)
+  const hx=bx-118, h=95*w, L=250*w+10;
+  $('#wake').setAttribute('d',`M${hx} ${by} Q${hx-L*.35} ${by-h} ${hx-L*.6} ${by-h*.55} Q${hx-L*.8} ${by-h*.15} ${hx-L} ${by+2} L${hx} ${by+2}Z`);
+  $('#wake2').setAttribute('d',`M${hx} ${by+3} Q${hx-L*.5} ${by-h*.35} ${hx-L*1.1} ${by+6} Z`);
+  const sv=seg(p,.45,.55);$('#surfer').setAttribute('opacity',sv);
+  const sx=hx-L*.3+Math.sin(p*40)*8*seg(p,.62,1), sy=by-h*.7+Math.cos(p*40)*3;
+  $('#surfer').setAttribute('transform',`translate(${sx},${sy}) rotate(${-14+Math.sin(p*40)*6})`);
+  const rp=1-seg(p,.6,.66);
+  $('#rope').setAttribute('x1',bx-118);$('#rope').setAttribute('y1',by-12);$('#rope').setAttribute('x2',sx+10*rp+(1-rp)*-30);$('#rope').setAttribute('y2',sy-22+(1-rp)*30);
+  $('#rope').setAttribute('opacity',sv*rp);
+  const ev=seg(p,.75,1);
+  document.getElementById('s1').setAttribute('stop-color',rgb(mix([124,196,228],[58,42,96],ev)));
+  document.getElementById('s2').setAttribute('stop-color',rgb(mix([217,240,246],[255,150,90],ev)));
+  $('#sun').setAttribute('cy',300+ev*170);$('#sun').setAttribute('fill',rgb(mix([255,226,154],[255,120,60],ev)));
+  $('#glints').setAttribute('fill',ev>.5?'#ffb547':'#fff');$('.cap').style.color=ev>.4?'#e9f6f7':'#06212e';
+
+  p=prog($('#bilder'));const t=$('#track');t.style.transform=`translateX(${-(t.scrollWidth-innerWidth+20)*ease(p)}px)`;
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+// Zähler
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,to=+el.dataset.c,dec=el.dataset.c.includes('.')?2:0;let s=null;
+ const f=ts=>{s=s||ts;const q=ease(cl((ts-s)/1200));el.textContent=(to*q).toFixed(dec===2&&el.dataset.c.split('.')[1].length===1?1:dec);if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f);io.unobserve(el)}),{threshold:.6});
+document.querySelectorAll('[data-c]').forEach(e=>io.observe(e));
+
+// Bilderstapel
+const cards=[...document.querySelectorAll('#stack div')];let order=cards.map((_,i)=>i);
+function lay(){order.forEach((c,i)=>{cards[c].style.zIndex=10-i;cards[c].style.transform=`translateY(${i*14}px) scale(${1-i*.05}) rotate(${i?(i%2?3:-3):0}deg)`})}
+lay();cards.forEach(c=>c.onclick=()=>{order.push(order.shift());lay()});
+
+// Rechner
+const tiers=[["Start",0,75,null],["Easy",76,150,4.5],["Performance",151,300,4.0],["Power",301,450,3.5],["Super Hero",451,1e9,3.0]];
+const grp={1:250,2:450,3:600,4:700,5:800};
+const wave=`<div class="wave"><svg viewBox="0 0 800 60" preserveAspectRatio="none"><path id="wp" fill="#0d4a63" d=""/></svg></div>`;
+let mode='e',st={n:6,m:20,h:2,c:60,p:4};
+function wavePath(a){let d='M0 60';for(let x=0;x<=800;x+=20)d+=` L${x} ${60-(10+a*40)*(.55+.45*Math.sin(x/127*Math.PI))}`;return d+' L800 60Z'}
+function build(){
+  const P=$('#panel');let h='';
+  if(mode==='e')h=`<label>Sessions pro Saison <b id="vn"></b></label><input type="range" min="1" max="40" value="${st.n}" data-k="n">
+    <label>Minuten pro Session <b id="vm"></b></label><input type="range" min="15" max="45" step="5" value="${st.m}" data-k="m">
+    <div class="lvl">${tiers.map((t,i)=>`<div data-t="${i}">${t[0]}</div>`).join('')}</div>`;
+  else if(mode==='g')h=`<label>Dauer <b id="vh"></b></label><input type="range" min="1" max="5" value="${st.h}" data-k="h">
+    <label>Personen <b id="vp"></b></label><input type="range" min="3" max="8" value="${st.p}" data-k="p">`;
+  else h=`<label>Dauer <b id="vc"></b></label><input type="range" min="60" max="300" step="30" value="${st.c}" data-k="c">
+    <p class="fine" style="margin-top:12px">Ohne Wakesession – baden, geniessen, romantische Ausfahrt, Hochzeit oder 3-Seen-Tour.</p>`;
+  P.innerHTML=h+wave+`<div class="total"><div><small id="t1"></small><span class="big" id="tt"></span><small id="t2"></small></div></div><p class="fine" id="fn"></p><a class="wa" id="wa">Per WhatsApp anfragen</a>`;
+  P.querySelectorAll('input').forEach(i=>i.oninput=()=>{st[i.dataset.k]=+i.value;update()});
+  update();
+}
+function update(){
+  let total=0,msg='',lvl=0,t1='',t2='',fn='';const S=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
+  if(mode==='e'){
+    const tot=st.n*st.m,ti=tiers.findIndex(t=>tot>=t[1]&&tot<=t[2]);
+    total=ti===0?st.n*(70+Math.max(0,st.m-15)*4.5):tot*tiers[ti][3];
+    S('vn',st.n);S('vm',st.m+' Min.');document.querySelectorAll('[data-t]').forEach(d=>d.classList.toggle('on',+d.dataset.t===ti));
+    t1=tot+' Minuten in der Saison';t2=ti?'CHF '+tiers[ti][3].toFixed(2)+' pro Minute':'15 Min. CHF 70.–, jede weitere Min. CHF 4.50';
+    fn='Abgerechnet wird pro Minute am Saisonende – je mehr du fährst, desto günstiger die Minute. Richtwert, exkl. MwSt.';
+    msg=`Hoi dsBoot! Ich möchte Einzelsessions buchen: ca. ${st.n} Sessions à ${st.m} Min. diese Saison.`;lvl=Math.min(1,tot/500);
+  }else if(mode==='g'){
+    total=grp[st.h];S('vh',st.h+' h');S('vp',st.p);
+    t1='Boot exklusiv für eure Gruppe – Captain und Benzin inklusive';t2='≈ CHF '+Math.round(total/st.p)+' pro Person';fn='Empfohlen 3–4 Personen, maximal 8. Exkl. MwSt.';
+    msg=`Hoi dsBoot! Wir möchten eine Gruppensession buchen: ${st.h} h, ${st.p} Personen.`;lvl=st.h/5;
+  }else{
+    total=200+(st.c-60)/30*90;S('vc',String(st.c/60).replace('.',',')+' h');
+    t1='Captain und Benzin inklusive, bis 8 Personen';t2='1 h CHF 200.–, jede weitere 30 Min. CHF 90.–';fn='Exkl. MwSt.';
+    msg=`Hoi dsBoot! Wir möchten das Boot chartern (ohne Wakesession): ca. ${String(st.c/60).replace('.',',')} h.`;lvl=.1+st.c/600;
+  }
+  S('t1',t1);S('tt','CHF '+Math.round(total));S('t2',t2);S('fn',fn);
+  document.getElementById('wa').href='https://wa.me/41767747772?text='+encodeURIComponent(msg);
+  document.getElementById('wp').setAttribute('d',wavePath(lvl));
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');mode=b.dataset.m;build()});
+build();
+</script>
+</body>
+</html>
