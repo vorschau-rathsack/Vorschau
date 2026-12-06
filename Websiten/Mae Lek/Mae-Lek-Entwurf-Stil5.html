@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head><script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mae Lek – Entwurf Wok-Scroll</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#9b1e14;--deep:#1a0806;--cream:#fbefdc;--chili:#ff5a36;--basil:#4f8f3a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Work Sans',system-ui,sans-serif;background:var(--deep);color:var(--cream);overflow-x:hidden}
+h1,h2,.big{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:1px;line-height:.9}
+.demo{position:fixed;top:0;left:0;right:0;z-index:60;background:#e9b44c;color:#111;font-size:11px;font-weight:700;text-align:center;padding:4px}
+.pin{position:relative}.stick{position:sticky;top:0;height:100vh;overflow:hidden}
+#wok{height:620vh;background:var(--red)}
+#wok svg{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:min(120vw,620px)}
+.ttl{position:absolute;top:9vh;left:18px;right:18px;z-index:3}
+.ttl .s{font-size:12px;letter-spacing:4px;opacity:.8}
+.ttl h1{font-size:clamp(64px,19vw,150px)}
+.step{position:absolute;bottom:9vh;left:18px;right:18px;z-index:3}
+.step .n{font-family:'Bebas Neue';font-size:20px;color:#ffd27a}
+.step h2{font-size:clamp(40px,12vw,80px)}
+.step p{max-width:360px;line-height:1.5;opacity:.9}
+.reveal{position:absolute;inset:0;background:center/cover;clip-path:circle(0% at 50% 56%);z-index:2}
+.reveal::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(26,8,6,.85))}
+.bar{position:absolute;left:18px;right:18px;top:calc(9vh - 14px);height:3px;background:rgba(255,255,255,.2);z-index:4}.bar i{display:block;height:100%;background:#ffd27a;width:0}
+/* Strip */
+#strip{height:420vh;background:var(--deep)}
+#strip .head{position:absolute;top:10vh;left:18px;right:18px}
+#strip h2{font-size:clamp(54px,15vw,110px)}
+.track{position:absolute;top:30vh;left:0;display:flex;gap:16px;padding:0 18px;will-change:transform}
+.card{flex:0 0 min(74vw,340px);text-align:center}
+.card .pl{width:100%;aspect-ratio:1;border-radius:50%;background:center/cover;box-shadow:0 30px 60px rgba(0,0,0,.6);will-change:transform}
+.card h3{font-family:'Bebas Neue';font-weight:400;font-size:34px;margin-top:18px;line-height:1}
+.card p{font-size:14px;opacity:.75;margin-top:4px}
+.card span{display:inline-block;margin-top:8px;font-size:11px;letter-spacing:2px;color:#9fd18a}
+/* Mittag */
+#mittag{padding:14vh 18px;background:var(--cream);color:var(--deep)}
+#mittag h2{font-size:clamp(54px,15vw,110px);color:var(--red)}
+.days{display:flex;gap:8px;margin:20px 0}
+.days button{flex:1;padding:12px 0;border-radius:12px;border:2px solid var(--deep);background:none;font:700 14px 'Work Sans';cursor:pointer}
+.days button.on{background:var(--deep);color:var(--cream)}
+.days button:disabled{opacity:.3;cursor:default}
+.lm{background:#fff;border-radius:22px;padding:20px;box-shadow:0 12px 30px rgba(0,0,0,.08)}
+.lm li{list-style:none;padding:12px 0;border-bottom:1px dashed #d8c6ab;font-weight:600;font-size:17px}
+.lm li:last-child{border:0}
+.price{display:flex;gap:10px;margin-top:16px}
+.price div{flex:1;background:var(--red);color:var(--cream);border-radius:16px;padding:14px}
+.price b{font-family:'Bebas Neue';font-size:44px;display:block;line-height:1}
+.note{font-size:12px;opacity:.65;margin-top:12px;line-height:1.5}
+.today{display:inline-block;background:#ffd27a;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700;margin-bottom:8px}
+/* Kontakt */
+#kontakt{padding:12vh 18px 20vh;background:var(--red)}
+#kontakt h2{font-size:clamp(54px,15vw,110px)}
+#kontakt .r{padding:14px 0;border-bottom:1px solid rgba(251,239,220,.25);line-height:1.6}
+#kontakt a{color:#ffd27a;font-weight:700}
+.fab{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:flex;gap:10px}
+.fab a{flex:1;text-align:center;padding:15px;border-radius:14px;font-weight:700;text-decoration:none}
+.fab .a{background:#ffd27a;color:#111}.fab .b{background:var(--deep);color:var(--cream);border:1px solid #ffd27a}
+</style>
+</head>
+<body>
+<div class="demo">Entwurf von Max Rathsack für Mae Lek · Fotos von mae-lek.ch</div>
+
+<section id="wok" class="pin"><div class="stick">
+  <div class="bar"><i id="bf"></i></div>
+  <div class="ttl" id="ttl"><div class="s">THAI RESTAURANT · STEFFISBURG</div><h1>Mae Lek</h1></div>
+  <svg viewBox="0 0 400 400" id="sc">
+    <g id="flames" transform="translate(200 330)">
+      <path class="fl" d="M-60 0 Q-50 -40 -30 -10 Q-20 -60 0 -5 Q20 -70 30 -10 Q50 -45 60 0Z" fill="#ff8a1f"/>
+      <path class="fl" d="M-40 0 Q-30 -25 -15 -5 Q0 -40 15 -5 Q30 -28 40 0Z" fill="#ffd23f"/>
+    </g>
+    <g id="woks">
+      <path d="M70 230 Q200 360 330 230 Z" fill="#1d1d1d"/>
+      <path d="M70 230 Q200 330 330 230" fill="none" stroke="#3a3a3a" stroke-width="4"/>
+      <rect x="320" y="222" width="70" height="12" rx="6" fill="#5a3b22" transform="rotate(-12 320 228)"/>
+    </g>
+    <g id="ing">
+      <g class="it" data-s=".08" data-x="-260" data-y="-80"><ellipse cx="160" cy="250" rx="18" ry="8" fill="#e8d7b0"/><ellipse cx="185" cy="256" rx="14" ry="7" fill="#f0e1bd"/></g>
+      <g class="it" data-s=".16" data-x="260" data-y="-140"><path d="M210 245 q20 -14 36 -2 q-16 12 -36 2z" fill="#d6261c"/><path d="M246 243 l8 -5" stroke="#3f7a2a" stroke-width="3"/><path d="M190 258 q18 -12 32 -2 q-14 10 -32 2z" fill="#e33a22"/></g>
+      <g class="it" data-s=".24" data-x="-220" data-y="-220"><ellipse cx="175" cy="240" rx="13" ry="7" fill="#4f8f3a" transform="rotate(-25 175 240)"/><ellipse cx="200" cy="236" rx="13" ry="7" fill="#5ea544" transform="rotate(20 200 236)"/><ellipse cx="225" cy="244" rx="12" ry="6" fill="#4f8f3a" transform="rotate(-10 225 244)"/></g>
+      <g class="it" data-s=".32" data-x="240" data-y="-260"><circle cx="150" cy="252" r="5" fill="#f4f1e6"/><circle cx="162" cy="246" r="4" fill="#f4f1e6"/><circle cx="240" cy="252" r="5" fill="#f4f1e6"/></g>
+    </g>
+    <g id="steam" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0">
+      <path d="M160 200 q-12 -20 0 -40 q12 -20 0 -40"/><path d="M200 190 q-12 -20 0 -40 q12 -20 0 -40"/><path d="M240 200 q-12 -20 0 -40 q12 -20 0 -40"/>
+    </g>
+  </svg>
+  <div class="reveal" id="rv"></div>
+  <div class="step"><div class="n" id="sn">01</div><h2 id="st">Heisser Wok</h2><p id="sp">Bei Mae Lek wird jedes Gericht frisch für Sie gekocht.</p></div>
+</div></section>
+
+<section id="strip" class="pin"><div class="stick">
+  <div class="head"><h2>Frisch<br>aus dem Wok</h2></div>
+  <div class="track" id="track"></div>
+</div></section>
+
+<section id="mittag">
+  <h2>Mittags&shy;menü</h2>
+  <p>Mit Jasminreis und Salat. Wählen Sie den Tag:</p>
+  <div class="days" id="days"></div>
+  <div class="lm" id="lm"></div>
+  <div class="price"><div><b>CHF 19</b>im Restaurant, mit Salat</div><div><b>CHF 16</b>Takeaway, ohne Salat</div></div>
+  <p class="note">Kleine Portion CHF 2.– weniger · Spiegelei + CHF 1.– · alle Preise inkl. MwSt. · Samstag und Sonntag mittags original thailändische Nudelsuppe.</p>
+</section>
+
+<section id="kontakt">
+  <h2>Tisch<br>reservieren</h2>
+  <div class="r">Wir haben nur wenige Tische – am Abend lieber reservieren.</div>
+  <div class="r">Mo · Do–So 11:30–14:00 · 18:00–21:30<br>Di &amp; Mi geschlossen · Küche bis 20:30</div>
+  <div class="r">Bernstrasse 33, 3613 Steffisburg<br><a href="tel:+41335251499">033 525 14 99</a> · <a href="mailto:info@mae-lek.ch">info@mae-lek.ch</a></div>
+</section>
+<div class="fab"><a class="a" href="tel:+41335251499">Reservieren</a><a class="b" href="#mittag">Mittagsmenü</a></div>
+
+<script>
+const F='https://files.web.host.ch/';
+const DISHES=[
+ {n:'Pad Kra Pao Gai',d:'Pouletbrust mit Thai-Basilikum',v:1,img:F+'fc/c3/fcc3be8d-cef0-4bde-9445-a6ede8b40d43.jpg',c:'#3d6b2f'},
+ {n:'Geng Kiew Wan Gai',d:'Grünes Curry mit Pouletbrust',v:1,img:F+'df/e8/dfe89720-f8b8-4296-b0d6-8bf6c30b0190.jpg',c:'#4f7a2a'},
+ {n:'Geng Deng Gai',d:'Rotes Curry mit Pouletbrust',v:1,img:F+'7d/25/7d25d95f-c61e-469d-935c-9eaf3ba8c65d.jpg',c:'#a8341f'},
+ {n:'Massaman Curry',d:'Das klassische Massaman Curry',v:1,img:F+'dc/41/dc41465b-3492-4244-8a65-a6bd630e93a9.jpg',c:'#b0702a'},
+ {n:'Pad Thai Gung',d:'Reisnudeln mit Crevetten, Ei und Erdnüssen',v:0,img:F+'12/af/12afbdb1-0e2d-45da-be2e-c7fd27b12bbd.jpg',c:'#c9862d'},
+ {n:'Pad Khing Gai',d:'Pouletbrust mit Ingwer und Gemüse',v:1,img:F+'12/f3/12f390f5-724e-46c5-b91e-655c13999698.jpg',c:'#a7882f'},
+ {n:'Nua Pad Naman Hoi',d:'Rind mit Gemüse an Austernsauce',v:0,img:F+'5a/89/5a89eee1-4984-4260-97b8-980ecadb22eb.jpg',c:'#6b3a22'},
+ {n:'Pad Med Mamuang',d:'Poulet mit Cashewnüssen, süss-sauer',v:1,img:F+'cc/56/cc56bc4d-e4dc-4f77-b574-f62f5dfe3c4f.jpg',c:'#b5542a'},
+ {n:'Pad Si Yu Gai',d:'Reisnudeln mit Poulet an süsser Sojasauce',v:1,img:F+'05/5c/055c503d-67c8-491c-9ef5-bb4e9e20ae9e.jpg',c:'#7a4a22'},
+ {n:'Khao Pad Gai',d:'Gebratener Reis mit Poulet und Gemüse',v:1,img:F+'9f/f9/9ff90d04-7aef-4aa5-b5b8-08d7a61d88d3.jpg',c:'#b3892f'}];
+const HERO=[F+'a9/08/a9080943-521e-4370-a031-39470e935cbc.jpg',F+'54/ad/54ad53e5-0e50-45e5-97f3-0c48ca8f7872.jpg'];
+const LOGO=F+'8b/f7/8bf71c8c-11fc-4df3-89d4-416408a23b95.PNG';
+const LUNCH={1:['Massaman Poulet','Poulet mit Thai-Basilikum und Gemüse'],4:['Rotes Curry mit Gemüse und Poulet','Poulet mit Thai-Basilikum und Gemüse'],5:['Grünes Curry mit Gemüse und Poulet','Poulet mit Thai-Basilikum und Gemüse']};
+
+const $=s=>document.querySelector(s),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(p,s,e)=>cl((p-s)/(e-s)),ease=t=>1-Math.pow(1-t,3);
+const prog=el=>{const r=el.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))};
+const steps=[[0,"Heisser Wok","Bei Mae Lek wird jedes Gericht frisch für Sie gekocht."],[.08,"Knoblauch & Chili","Mild oder richtig scharf – genau so, wie Sie es mögen."],[.24,"Thai-Basilikum","Echte thailändische Kräuter und Gewürze."],[.45,"Kurz schwenken","Ein paar Sekunden über der Flamme …"],[.62,"Pad Kra Pao Gai","… und fertig: Pouletbrust mit Thai-Basilikum."]];
+$('#rv').style.backgroundImage=`url('${DISHES[0].img}')`;
+const its=[...document.querySelectorAll('.it')];
+$('#track').innerHTML=DISHES.map(d=>`<div class="card"><div class="pl" style="background-image:url('${d.img}')"></div><h3>${d.n}</h3><p>${d.d}</p>${d.v?'<span>VEGAN MÖGLICH</span>':''}</div>`).join('');
+function tick(){
+  let p=prog($('#wok'));$('#bf').style.width=p*100+'%';
+  let k=0;steps.forEach((s,j)=>{if(p>=s[0])k=j});
+  if($('#st').dataset.k!=k){$('#st').dataset.k=k;$('#sn').textContent='0'+(k+1);$('#st').textContent=steps[k][1];$('#sp').textContent=steps[k][2];
+    $('.step').animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:400,easing:'ease-out'})}
+  its.forEach(g=>{const s=+g.dataset.s,t=ease(seg(p,s,s+.12));g.setAttribute('transform',`translate(${(1-t)*g.dataset.x} ${(1-t)*g.dataset.y}) rotate(${(1-t)*180} 200 250)`);g.style.opacity=seg(p,s-.02,s+.02)});
+  const toss=seg(p,.45,.6),j=Math.sin(toss*Math.PI*4)*14*(toss>0&&toss<1?1:0);
+  $('#woks').setAttribute('transform',`translate(0 ${-Math.abs(j)}) rotate(${j*.4} 200 260)`);
+  $('#ing').setAttribute('transform',`translate(0 ${-Math.abs(Math.sin(toss*Math.PI*4))*40})`);
+  const fl=.4+seg(p,0,.1)*.6+seg(p,.45,.55)*.6;document.querySelectorAll('.fl').forEach((f,n)=>f.setAttribute('transform',`scale(${fl*(1+Math.sin(Date.now()/90+n)*.08)} ${fl*(1+Math.sin(Date.now()/70+n)*.15)})`));
+  $('#steam').setAttribute('opacity',seg(p,.3,.45)*(.6+Math.sin(Date.now()/300)*.2));
+  $('#steam').setAttribute('transform',`translate(0 ${-((Date.now()/30)%20)})`);
+  const r=seg(p,.62,.85);$('#rv').style.clipPath=`circle(${ease(r)*120}% at 50% 56%)`;$('#rv').style.transform=`scale(${1.15-.15*r})`;
+  $('#ttl').style.opacity=1-seg(p,.03,.08);
+  p=prog($('#strip'));const t=$('#track');t.style.transform=`translateX(${-(t.scrollWidth-innerWidth+18)*ease(p)}px)`;
+  document.querySelectorAll('.pl').forEach((e,n)=>e.style.transform=`rotate(${p*540+n*30}deg)`);
+  requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+// Mittag
+const names={1:'Mo',4:'Do',5:'Fr'},wd=new Date().getDay();let cur=LUNCH[wd]?wd:1;
+$('#days').innerHTML=[1,2,3,4,5].map(d=>`<button data-d="${d}" ${LUNCH[d]?'':'disabled'}>${['','Mo','Di','Mi','Do','Fr'][d]}</button>`).join('');
+function lunch(){document.querySelectorAll('#days button').forEach(b=>b.classList.toggle('on',+b.dataset.d===cur));
+ $('#lm').innerHTML=(cur===wd?'<span class="today">HEUTE</span>':'')+'<ul>'+LUNCH[cur].map((x,n)=>`<li>${n+1}. ${x}</li>`).join('')+'</ul>';
+ $('#lm').animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:350})}
+document.querySelectorAll('#days button').forEach(b=>b.onclick=()=>{cur=+b.dataset.d;lunch()});lunch();
+</script>
+</body>
+</html>

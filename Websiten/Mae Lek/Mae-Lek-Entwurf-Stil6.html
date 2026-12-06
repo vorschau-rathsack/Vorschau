@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head><script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mae Lek – Entwurf Drehtisch</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f0e4;--ink:#2a2118;--green:#2f5a3a;--sage:#dfe6d2;--terra:#c4643a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,serif;line-height:1.02}
+.demo{background:#e9c46a;font-size:11px;font-weight:800;text-align:center;padding:5px}
+header{text-align:center;padding:26px 20px 6px}
+header img{height:54px}
+header h1{font-size:clamp(36px,10vw,64px);margin-top:10px}
+header p{opacity:.7;margin-top:8px}
+.stars{display:inline-block;margin-top:12px;background:#fff;border-radius:99px;padding:6px 14px;font-weight:800;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+/* Drehtisch */
+.tablewrap{position:relative;height:min(118vw,620px);margin-top:10px;overflow:hidden;touch-action:pan-y}
+.table{position:absolute;left:50%;top:58%;width:min(150vw,760px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-30%);background:radial-gradient(circle,#b98a5a 0 30%,#a5763f 30.5% 31%,#b98a5a 31.5% 100%);box-shadow:inset 0 0 0 14px #8f6234,0 30px 60px rgba(0,0,0,.2);cursor:grab}
+.table .d{position:absolute;left:50%;top:50%;width:17%;aspect-ratio:1;margin:-8.5% 0 0 -8.5%;border-radius:50%;background:center/cover;box-shadow:0 10px 20px rgba(0,0,0,.35),0 0 0 6px #fbf6ec}
+.table .d.sel{box-shadow:0 14px 26px rgba(0,0,0,.45),0 0 0 6px var(--terra)}
+.pointer{position:absolute;left:50%;top:10px;transform:translateX(-50%);text-align:center;z-index:3;pointer-events:none}
+.pointer h2{font-size:clamp(26px,7vw,40px)}
+.pointer p{font-size:14px;opacity:.75}
+.pointer .v{font-size:11px;font-weight:800;color:var(--green);letter-spacing:1px}
+.hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:12px;font-weight:800;letter-spacing:2px;opacity:.55}
+.addbtn{display:block;margin:14px auto 0;padding:14px 26px;border:0;border-radius:99px;background:var(--green);color:#fff;font:800 15px 'Nunito Sans';cursor:pointer}
+/* Tisch-Auswahl */
+.box{margin:26px 18px;background:#fff;border-radius:24px;padding:20px;box-shadow:0 14px 34px rgba(0,0,0,.07)}
+.box h3{font-size:24px}
+.ppl{display:flex;align-items:center;gap:14px;margin:14px 0}
+.ppl button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:none;font-size:22px;font-weight:800;cursor:pointer}
+.ppl b{font-family:Fraunces;font-size:34px;min-width:40px;text-align:center}
+.seats{display:flex;gap:6px;flex-wrap:wrap}
+.seats i{width:22px;height:22px;border-radius:50%;background:var(--sage);display:block;transition:.3s}
+.seats i.on{background:var(--terra);transform:scale(1.1)}
+.mine{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;min-height:56px}
+.mine div{width:56px;height:56px;border-radius:50%;background:center/cover;position:relative;animation:pop .4s cubic-bezier(.2,1.6,.4,1)}
+.mine div button{position:absolute;right:-4px;top:-4px;width:20px;height:20px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:11px;cursor:pointer}
+@keyframes pop{from{transform:scale(0)}}
+.empty{opacity:.5;font-size:14px;align-self:center}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+input,select{width:100%;padding:13px;border-radius:12px;border:1.5px solid #ddd2bf;font:inherit;background:#fffdf8}
+.send{display:block;text-align:center;margin-top:14px;padding:15px;border-radius:14px;background:var(--terra);color:#fff;font-weight:800;text-decoration:none}
+/* Galerie Scroll */
+.gal{padding:40px 18px;columns:2;column-gap:12px}
+.gal div{break-inside:avoid;margin-bottom:12px;border-radius:20px;background:center/cover;opacity:0;transform:translateY(60px) rotate(var(--r));transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.gal div.on{opacity:1;transform:rotate(0)}
+section{padding:40px 18px}
+.k{font-size:12px;font-weight:800;letter-spacing:3px;color:var(--green)}
+section h2{font-size:clamp(32px,9vw,54px);margin:8px 0 12px}
+.hours div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #e0d4bf}
+.off{opacity:.45}
+footer{padding:20px 18px 40px;font-size:12px;opacity:.6}
+</style>
+</head>
+<body>
+<div class="demo">Entwurf von Max Rathsack für Mae Lek · Fotos von mae-lek.ch</div>
+<header>
+  <img src="https://files.web.host.ch/8b/f7/8bf71c8c-11fc-4df3-89d4-416408a23b95.PNG" alt="Mae Lek" onerror="this.style.display='none'">
+  <h1>Bei Mutter Lek am Tisch.</h1>
+  <p>Thai Restaurant in Steffisburg – hausgemacht, frisch, mit Herz.</p>
+  <span class="stars">★ 4.9 auf Google</span>
+</header>
+
+<div class="tablewrap" id="tw">
+  <div class="pointer"><h2 id="pn"></h2><p id="pd"></p><span class="v" id="pv">VEGAN MÖGLICH</span></div>
+  <div class="table" id="table"></div>
+  <div class="hint">↔ TISCH DREHEN</div>
+</div>
+<button class="addbtn" id="add">+ Auf unseren Tisch</button>
+
+<div class="box">
+  <h3>Unser Tisch</h3>
+  <div class="ppl"><button id="m">−</button><b id="pp">2</b><button id="p">+</button><span>Personen</span></div>
+  <div class="seats" id="seats"></div>
+  <div class="mine" id="mine"><span class="empty">Drehen Sie den Tisch und legen Sie Gerichte darauf.</span></div>
+  <div class="row2"><input type="date" id="dt"><select id="tm"><option>11:30</option><option>12:00</option><option>12:30</option><option selected>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option><option>20:00</option></select></div>
+  <a class="send" id="send" href="#">Tisch anfragen</a>
+</div>
+
+<div class="gal" id="gal"></div>
+
+<section>
+  <span class="k">ÖFFNUNGSZEITEN</span>
+  <h2>Wir freuen uns auf Sie.</h2>
+  <div class="hours">
+    <div><span>Montag</span><span>11:30–14:00 · 18:00–21:30</span></div>
+    <div class="off"><span>Dienstag &amp; Mittwoch</span><span>geschlossen</span></div>
+    <div><span>Donnerstag–Sonntag</span><span>11:30–14:00 · 18:00–21:30</span></div>
+  </div>
+  <p style="margin-top:12px;line-height:1.6">Küche bis 20:30<br>Bernstrasse 33, 3613 Steffisburg<br><a href="tel:+41335251499" style="color:var(--terra);font-weight:800">033 525 14 99</a> · <a href="mailto:info@mae-lek.ch" style="color:var(--terra);font-weight:800">info@mae-lek.ch</a></p>
+</section>
+<footer>Entwurf von Max Rathsack · Fotos und Inhalte von mae-lek.ch</footer>
+
+<script>
+const F='https://files.web.host.ch/';
+const DISHES=[
+ {n:'Pad Kra Pao Gai',d:'Pouletbrust mit Thai-Basilikum',v:1,img:F+'fc/c3/fcc3be8d-cef0-4bde-9445-a6ede8b40d43.jpg',c:'#3d6b2f'},
+ {n:'Geng Kiew Wan Gai',d:'Grünes Curry mit Pouletbrust',v:1,img:F+'df/e8/dfe89720-f8b8-4296-b0d6-8bf6c30b0190.jpg',c:'#4f7a2a'},
+ {n:'Geng Deng Gai',d:'Rotes Curry mit Pouletbrust',v:1,img:F+'7d/25/7d25d95f-c61e-469d-935c-9eaf3ba8c65d.jpg',c:'#a8341f'},
+ {n:'Massaman Curry',d:'Das klassische Massaman Curry',v:1,img:F+'dc/41/dc41465b-3492-4244-8a65-a6bd630e93a9.jpg',c:'#b0702a'},
+ {n:'Pad Thai Gung',d:'Reisnudeln mit Crevetten, Ei und Erdnüssen',v:0,img:F+'12/af/12afbdb1-0e2d-45da-be2e-c7fd27b12bbd.jpg',c:'#c9862d'},
+ {n:'Pad Khing Gai',d:'Pouletbrust mit Ingwer und Gemüse',v:1,img:F+'12/f3/12f390f5-724e-46c5-b91e-655c13999698.jpg',c:'#a7882f'},
+ {n:'Nua Pad Naman Hoi',d:'Rind mit Gemüse an Austernsauce',v:0,img:F+'5a/89/5a89eee1-4984-4260-97b8-980ecadb22eb.jpg',c:'#6b3a22'},
+ {n:'Pad Med Mamuang',d:'Poulet mit Cashewnüssen, süss-sauer',v:1,img:F+'cc/56/cc56bc4d-e4dc-4f77-b574-f62f5dfe3c4f.jpg',c:'#b5542a'},
+ {n:'Pad Si Yu Gai',d:'Reisnudeln mit Poulet an süsser Sojasauce',v:1,img:F+'05/5c/055c503d-67c8-491c-9ef5-bb4e9e20ae9e.jpg',c:'#7a4a22'},
+ {n:'Khao Pad Gai',d:'Gebratener Reis mit Poulet und Gemüse',v:1,img:F+'9f/f9/9ff90d04-7aef-4aa5-b5b8-08d7a61d88d3.jpg',c:'#b3892f'}];
+const HERO=[F+'a9/08/a9080943-521e-4370-a031-39470e935cbc.jpg',F+'54/ad/54ad53e5-0e50-45e5-97f3-0c48ca8f7872.jpg'];
+const LOGO=F+'8b/f7/8bf71c8c-11fc-4df3-89d4-416408a23b95.PNG';
+const LUNCH={1:['Massaman Poulet','Poulet mit Thai-Basilikum und Gemüse'],4:['Rotes Curry mit Gemüse und Poulet','Poulet mit Thai-Basilikum und Gemüse'],5:['Grünes Curry mit Gemüse und Poulet','Poulet mit Thai-Basilikum und Gemüse']};
+
+const $=s=>document.querySelector(s),N=DISHES.length,step=360/N;let rot=0,target=0,sel=0,ppl=2;const mine=[];
+$('#table').innerHTML=DISHES.map((d,k)=>`<div class="d" style="background-image:url('${d.img}');transform:rotate(${k*step}deg) translateY(-215%) rotate(${-k*step}deg)"></div>`).join('');
+const ds=[...document.querySelectorAll('.table .d')];
+function upd(){const s=((Math.round(-target/step)%N)+N)%N;if(s!==sel||!$('#pn').textContent){sel=s;const d=DISHES[s];$('#pn').textContent=d.n;$('#pd').textContent=d.d;$('#pv').style.visibility=d.v?'visible':'hidden';
+  $('.pointer').animate([{opacity:.2,transform:'translate(-50%,6px)'},{opacity:1,transform:'translateX(-50%)'}],{duration:300})}
+  ds.forEach((e,k)=>e.classList.toggle('sel',k===sel))}
+function loop(){rot+=(target-rot)*.12;$('#table').style.transform=`translate(-50%,-30%) rotate(${rot}deg)`;
+  ds.forEach((e,k)=>e.style.transform=`rotate(${k*step}deg) translateY(-215%) rotate(${-k*step-rot}deg)`);requestAnimationFrame(loop)}
+loop();upd();
+let sx=null,st=0;const tw=$('#tw');
+tw.addEventListener('pointerdown',e=>{sx=e.clientX;st=target});
+addEventListener('pointermove',e=>{if(sx===null)return;target=st+(e.clientX-sx)*.35;upd()});
+addEventListener('pointerup',()=>{if(sx===null)return;sx=null;target=Math.round(target/step)*step;upd()});
+// auto-dreh bis erste Berührung
+let auto=setInterval(()=>{target-=step;upd()},2600);tw.addEventListener('pointerdown',()=>clearInterval(auto),{once:true});
+$('#add').onclick=()=>{clearInterval(auto);mine.push(sel);render();$('#mine').scrollIntoView({behavior:'smooth',block:'center'})};
+function render(){$('#pp').textContent=ppl;$('#seats').innerHTML=Array.from({length:8},(_,k)=>`<i class="${k<ppl?'on':''}"></i>`).join('');
+ $('#mine').innerHTML=mine.length?mine.map((k,n)=>`<div style="background-image:url('${DISHES[k].img}')" title="${DISHES[k].n}"><button data-n="${n}">✕</button></div>`).join(''):'<span class="empty">Drehen Sie den Tisch und legen Sie Gerichte darauf.</span>';
+ document.querySelectorAll('.mine button').forEach(b=>b.onclick=()=>{mine.splice(+b.dataset.n,1);render()});
+ const body=`Grüezi Mae Lek\n\nWir möchten gerne einen Tisch reservieren:\n${ppl} Personen, am ${$('#dt').value||'(Datum)'} um ${$('#tm').value}\n`+(mine.length?`\nWir freuen uns schon auf:\n- ${mine.map(k=>DISHES[k].n).join('\n- ')}\n`:'')+`\nName:\nTelefon:`;
+ $('#send').href=`mailto:info@mae-lek.ch?subject=${encodeURIComponent('Reservation '+ppl+' Personen')}&body=${encodeURIComponent(body)}`}
+$('#m').onclick=()=>{ppl=Math.max(1,ppl-1);render()};$('#p').onclick=()=>{ppl=Math.min(8,ppl+1);render()};
+$('#dt').onchange=$('#tm').onchange=render;render();
+// Galerie
+const imgs=[...HERO,...DISHES.map(d=>d.img)];
+$('#gal').innerHTML=imgs.map((u,k)=>`<div style="background-image:url('${u}');height:${[220,170,250,190,210,160][k%6]}px;--r:${k%2?4:-4}deg"></div>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.gal div').forEach(e=>io.observe(e));
+</script>
+</body>
+</html>

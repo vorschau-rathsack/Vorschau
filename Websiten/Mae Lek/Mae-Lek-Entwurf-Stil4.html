@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head><script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mae Lek – Entwurf Teller-Karussell</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120c09;--ink:#f6ede0;--gold:#e0a84a;--muted:#b9a690}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+.demo{background:var(--gold);color:#111;font-size:11px;font-weight:700;text-align:center;padding:5px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 18px}
+nav img{height:38px}
+nav a{color:var(--gold);border:1px solid var(--gold);padding:8px 13px;border-radius:99px;font-size:12px;font-weight:800;text-decoration:none}
+/* STAGE */
+.stage{position:relative;height:calc(100svh - 90px);min-height:560px;overflow:hidden;transition:background 1s}
+.ghost{position:absolute;top:8%;left:-4%;right:-4%;font-family:'Playfair Display',serif;font-size:min(28vw,220px);line-height:.85;font-weight:700;color:transparent;-webkit-text-stroke:1px rgba(246,237,224,.14);white-space:nowrap;text-align:center;transition:opacity .4s}
+.plate{position:absolute;left:50%;top:44%;width:min(86vw,460px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 10px rgba(246,237,224,.06),0 0 0 22px rgba(246,237,224,.03);overflow:hidden;cursor:pointer;background:#2a1a12}
+.plate div{position:absolute;inset:-6%;background:center/cover;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.plate.out{animation:out .45s cubic-bezier(.6,0,.8,.4) forwards}
+.plate.in{animation:in .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes out{to{transform:translate(-160%,-50%) rotate(-120deg) scale(.6);opacity:0}}
+@keyframes in{from{transform:translate(60%,-50%) rotate(120deg) scale(.6);opacity:0}}
+.plate.back.out{animation-name:outB}.plate.back.in{animation-name:inB}
+@keyframes outB{to{transform:translate(60%,-50%) rotate(120deg) scale(.6);opacity:0}}
+@keyframes inB{from{transform:translate(-160%,-50%) rotate(-120deg) scale(.6);opacity:0}}
+.tap{position:absolute;left:50%;top:44%;transform:translate(-50%,calc(min(43vw,230px) + 10px));font-size:11px;letter-spacing:2px;color:var(--muted)}
+.info{position:absolute;left:20px;right:20px;bottom:24px}
+.info .no{font-size:12px;letter-spacing:3px;color:var(--gold)}
+.info h1{font-family:'Playfair Display',serif;font-size:clamp(34px,9vw,60px);line-height:1;margin:6px 0}
+.info p{color:var(--muted)}
+.info .veg{display:inline-block;margin-top:8px;font-size:11px;letter-spacing:2px;border:1px solid #6fa35a;color:#9fd18a;padding:3px 8px;border-radius:99px}
+.arrows{position:absolute;right:20px;bottom:30px;display:flex;gap:10px}
+.arrows button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(246,237,224,.3);background:rgba(0,0,0,.3);color:var(--ink);font-size:20px;cursor:pointer}
+.dots{position:absolute;top:14px;left:20px;right:20px;display:flex;gap:4px}
+.dots i{flex:1;height:2px;background:rgba(246,237,224,.15)}.dots i.on{background:var(--gold)}
+/* SHEET */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#1d1410;border-radius:26px 26px 0 0;padding:14px 20px 24px;transform:translateY(105%);transition:transform .5s cubic-bezier(.2,.8,.2,1);max-height:88vh;overflow:auto;box-shadow:0 -20px 50px rgba(0,0,0,.5)}
+.sheet.open{transform:none}
+.grip{width:44px;height:4px;border-radius:4px;background:#5a4a3c;margin:0 auto 14px}
+.sheet .top{display:flex;gap:14px;align-items:center}
+.sheet .mini{width:92px;height:92px;border-radius:50%;background:center/cover;flex:none;animation:spin 14s linear infinite}
+.sheet h3{font-family:'Playfair Display',serif;font-size:26px;line-height:1.05}
+.sheet p{color:var(--muted);font-size:14px;margin-top:4px}
+.opt{margin-top:18px}.opt b{font-size:13px;letter-spacing:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button{border:1px solid #4a3a2e;background:none;color:var(--ink);padding:9px 14px;border-radius:99px;font:600 14px Manrope;cursor:pointer}
+.chips button.on{background:var(--gold);border-color:var(--gold);color:#111}
+.heat{display:flex;gap:6px;margin-top:8px}
+.heat button{flex:1;padding:10px 0;border-radius:12px;border:1px solid #4a3a2e;background:none;font-size:18px;cursor:pointer;filter:grayscale(1);opacity:.5;transition:.2s}
+.heat button.on{filter:none;opacity:1;background:rgba(224,80,40,.18);border-color:#e05028}
+.add{display:block;width:100%;margin-top:20px;padding:16px;border:0;border-radius:16px;background:var(--gold);color:#111;font:800 15px Manrope;cursor:pointer}
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;opacity:0;pointer-events:none;transition:.3s}.veil.on{opacity:1;pointer-events:auto}
+/* ZETTEL */
+.bag{position:fixed;left:12px;right:12px;bottom:12px;z-index:15;display:flex;align-items:center;gap:12px;background:var(--ink);color:#111;border-radius:18px;padding:12px 14px;transform:translateY(140%);transition:transform .5s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.bag.on{transform:none}
+body.hasbag .info{bottom:84px}body.hasbag .arrows{bottom:90px}
+.bag .cnt{width:34px;height:34px;border-radius:50%;background:#111;color:var(--gold);display:grid;place-items:center;font-weight:800}
+.bag b{flex:1}
+.bag.bump{animation:bump .4s}@keyframes bump{40%{transform:scale(1.05)}}
+.fly{position:fixed;z-index:40;border-radius:50%;background:center/cover;pointer-events:none;transition:all .7s cubic-bezier(.5,0,.6,1)}
+.list li{list-style:none;display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #3a2c22;font-size:14px}
+.list small{color:var(--muted);display:block}
+.list button{background:none;border:0;color:#e07050;font-size:18px;cursor:pointer}
+.sendrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.sendrow a{text-align:center;padding:14px;border-radius:14px;font-weight:800;text-decoration:none}
+.s1{background:var(--gold);color:#111}.s2{border:1px solid var(--gold);color:var(--gold)}
+/* below */
+section{padding:60px 20px}
+.k{font-size:12px;letter-spacing:3px;color:var(--gold)}
+h2{font-family:'Playfair Display',serif;font-size:clamp(32px,8vw,52px);margin:8px 0 14px;line-height:1.05}
+.lead{color:var(--muted);line-height:1.6;max-width:520px}
+.hours div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #2e231b}
+.off{opacity:.45}
+footer{padding:24px 20px 100px;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="demo">Entwurf von Max Rathsack für Mae Lek · Fotos von mae-lek.ch</div>
+<nav><img src="https://files.web.host.ch/8b/f7/8bf71c8c-11fc-4df3-89d4-416408a23b95.PNG" alt="Mae Lek" onerror="this.outerHTML='<b>Mae Lek</b>'"><a href="tel:+41335251499">033 525 14 99</a></nav>
+
+<div class="stage" id="stage">
+  <div class="dots" id="dots"></div>
+  <div class="ghost" id="ghost"></div>
+  <div class="plate" id="plate"><div id="pimg"></div></div>
+  <div class="tap">TELLER ANTIPPEN</div>
+  <div class="info"><div class="no" id="no"></div><h1 id="nm"></h1><p id="ds"></p><span class="veg" id="veg">VEGAN MÖGLICH</span></div>
+  <div class="arrows"><button id="prev" aria-label="zurück">←</button><button id="next" aria-label="weiter">→</button></div>
+</div>
+
+<section>
+  <span class="k">MAE LEK · STEFFISBURG</span>
+  <h2>«Mae Lek» heisst «Mutter Lek».</h2>
+  <p class="lead">Jedes Gericht wird frisch zubereitet – mild oder richtig scharf, mit Poulet, Rind, Tofu oder Jackfruit. Wischen Sie oben durch die Teller und stellen Sie sich Ihren Zettel zusammen.</p>
+</section>
+<section style="padding-top:0">
+  <span class="k">ÖFFNUNGSZEITEN</span>
+  <div class="hours" style="margin-top:12px">
+    <div><span>Montag</span><span>11:30–14:00 · 18:00–21:30</span></div>
+    <div class="off"><span>Dienstag &amp; Mittwoch</span><span>geschlossen</span></div>
+    <div><span>Donnerstag–Sonntag</span><span>11:30–14:00 · 18:00–21:30</span></div>
+  </div>
+  <p class="lead" style="margin-top:10px;font-size:13px">Küche bis 20:30 · Bernstrasse 33, 3613 Steffisburg · <a style="color:var(--gold)" href="mailto:info@mae-lek.ch">info@mae-lek.ch</a></p>
+</section>
+<footer>Entwurf von Max Rathsack · Fotos und Inhalte von mae-lek.ch</footer>
+
+<div class="veil" id="veil"></div>
+<div class="sheet" id="sheet"></div>
+<div class="bag" id="bag"><div class="cnt" id="cnt">0</div><b>Mein Zettel</b><span>ansehen →</span></div>
+
+<script>
+const F='https://files.web.host.ch/';
+const DISHES=[
+ {n:'Pad Kra Pao Gai',d:'Pouletbrust mit Thai-Basilikum',v:1,img:F+'fc/c3/fcc3be8d-cef0-4bde-9445-a6ede8b40d43.jpg',c:'#3d6b2f'},
+ {n:'Geng Kiew Wan Gai',d:'Grünes Curry mit Pouletbrust',v:1,img:F+'df/e8/dfe89720-f8b8-4296-b0d6-8bf6c30b0190.jpg',c:'#4f7a2a'},
+ {n:'Geng Deng Gai',d:'Rotes Curry mit Pouletbrust',v:1,img:F+'7d/25/7d25d95f-c61e-469d-935c-9eaf3ba8c65d.jpg',c:'#a8341f'},
+ {n:'Massaman Curry',d:'Das klassische Massaman Curry',v:1,img:F+'dc/41/dc41465b-3492-4244-8a65-a6bd630e93a9.jpg',c:'#b0702a'},
+ {n:'Pad Thai Gung',d:'Reisnudeln mit Crevetten, Ei und Erdnüssen',v:0,img:F+'12/af/12afbdb1-0e2d-45da-be2e-c7fd27b12bbd.jpg',c:'#c9862d'},
+ {n:'Pad Khing Gai',d:'Pouletbrust mit Ingwer und Gemüse',v:1,img:F+'12/f3/12f390f5-724e-46c5-b91e-655c13999698.jpg',c:'#a7882f'},
+ {n:'Nua Pad Naman Hoi',d:'Rind mit Gemüse an Austernsauce',v:0,img:F+'5a/89/5a89eee1-4984-4260-97b8-980ecadb22eb.jpg',c:'#6b3a22'},
+ {n:'Pad Med Mamuang',d:'Poulet mit Cashewnüssen, süss-sauer',v:1,img:F+'cc/56/cc56bc4d-e4dc-4f77-b574-f62f5dfe3c4f.jpg',c:'#b5542a'},
+ {n:'Pad Si Yu Gai',d:'Reisnudeln mit Poulet an süsser Sojasauce',v:1,img:F+'05/5c/055c503d-67c8-491c-9ef5-bb4e9e20ae9e.jpg',c:'#7a4a22'},
+ {n:'Khao Pad Gai',d:'Gebratener Reis mit Poulet und Gemüse',v:1,img:F+'9f/f9/9ff90d04-7aef-4aa5-b5b8-08d7a61d88d3.jpg',c:'#b3892f'}];
+const HERO=[F+'a9/08/a9080943-521e-4370-a031-39470e935cbc.jpg',F+'54/ad/54ad53e5-0e50-45e5-97f3-0c48ca8f7872.jpg'];
+const LOGO=F+'8b/f7/8bf71c8c-11fc-4df3-89d4-416408a23b95.PNG';
+const LUNCH={1:['Massaman Poulet','Poulet mit Thai-Basilikum und Gemüse'],4:['Rotes Curry mit Gemüse und Poulet','Poulet mit Thai-Basilikum und Gemüse'],5:['Grünes Curry mit Gemüse und Poulet','Poulet mit Thai-Basilikum und Gemüse']};
+
+const $=s=>document.querySelector(s);let i=0,busy=false;const bag=[];
+$('#dots').innerHTML=DISHES.map(()=>'<i></i>').join('');
+function show(k,dir){
+  if(busy)return;busy=true;const p=$('#plate');p.classList.toggle('back',dir<0);p.classList.add('out');
+  setTimeout(()=>{i=(k+DISHES.length)%DISHES.length;fill();p.classList.remove('out');p.classList.add('in');setTimeout(()=>{p.classList.remove('in');busy=false},600)},430);
+}
+function fill(){const d=DISHES[i];$('#pimg').style.backgroundImage=`url('${d.img}')`;$('#nm').textContent=d.n;$('#ds').textContent=d.d;$('#veg').style.display=d.v?'inline-block':'none';
+  $('#no').textContent=String(i+1).padStart(2,'0')+' / '+DISHES.length;$('#ghost').textContent=d.n.split(' ').slice(0,2).join(' ');
+  $('#stage').style.background=`radial-gradient(circle at 50% 42%,${d.c}55 0,transparent 60%)`;
+  document.querySelectorAll('#dots i').forEach((e,k)=>e.classList.toggle('on',k===i))}
+fill();
+$('#next').onclick=()=>show(i+1,1);$('#prev').onclick=()=>show(i-1,-1);
+let sx=null;$('#stage').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+$('#stage').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(i+(dx<0?1:-1),dx<0?1:-1);sx=null});
+// Detail
+let sel={p:'Poulet',h:2};
+function openDish(){const d=DISHES[i];sel={p:d.n.includes('Gung')?'Crevetten':d.n.includes('Nua')?'Rind':'Poulet',h:2};
+ const prots=d.v?['Poulet','Rind','Tofu','Jackfruit']:[sel.p];
+ $('#sheet').innerHTML=`<div class="grip"></div><div class="top"><div class="mini" style="background-image:url('${d.img}')"></div><div><h3>${d.n}</h3><p>${d.d}</p></div></div>
+ <div class="opt"><b>MIT</b><div class="chips" id="pc">${prots.map(x=>`<button class="${x===sel.p?'on':''}">${x}</button>`).join('')}</div></div>
+ <div class="opt"><b>SCHÄRFE</b><div class="heat" id="hc">${[1,2,3,4].map(n=>`<button data-h="${n}" class="${n<=sel.h?'on':''}">🌶️</button>`).join('')}</div><p id="hl"></p></div>
+ <button class="add" id="add">Auf meinen Zettel</button>`;
+ const hl=['','mild','mittel','scharf','Thai-scharf'];const upd=()=>{document.querySelectorAll('#hc button').forEach(b=>b.classList.toggle('on',+b.dataset.h<=sel.h));$('#hl').textContent=hl[sel.h]};upd();
+ document.querySelectorAll('#pc button').forEach(b=>b.onclick=()=>{sel.p=b.textContent;document.querySelectorAll('#pc button').forEach(x=>x.classList.toggle('on',x===b))});
+ document.querySelectorAll('#hc button').forEach(b=>b.onclick=()=>{sel.h=+b.dataset.h;upd()});
+ $('#add').onclick=()=>{bag.push({n:d.n,p:sel.p,h:hl[sel.h],img:d.img});close();flyToBag(d.img)};
+ $('#sheet').classList.add('open');$('#veil').classList.add('on')}
+function close(){$('#sheet').classList.remove('open');$('#veil').classList.remove('on')}
+$('#plate').onclick=openDish;$('#veil').onclick=close;
+function flyToBag(img){const r=$('#plate').getBoundingClientRect(),f=document.createElement('div');f.className='fly';f.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;background-image:url('${img}')`;document.body.appendChild(f);
+ $('#bag').classList.add('on');document.body.classList.add('hasbag');requestAnimationFrame(()=>{const b=$('#cnt').getBoundingClientRect();f.style.left=b.left+'px';f.style.top=b.top+'px';f.style.width=f.style.height='34px';f.style.opacity=.6});
+ setTimeout(()=>{f.remove();$('#cnt').textContent=bag.length;$('#bag').classList.remove('bump');void $('#bag').offsetWidth;$('#bag').classList.add('bump')},720)}
+$('#bag').onclick=()=>{const txt='Grüezi Mae Lek, ich möchte gerne:\n'+bag.map(b=>`- ${b.n} mit ${b.p} (${b.h})`).join('\n')+'\n\nZum Mitnehmen um: \nName:';
+ $('#sheet').innerHTML=`<div class="grip"></div><h3>Mein Zettel</h3><ul class="list" style="margin-top:10px">${bag.map((b,k)=>`<li><span>${b.n}<small>mit ${b.p} · ${b.h}</small></span><button data-k="${k}">✕</button></li>`).join('')}</ul>
+ <div class="sendrow"><a class="s1" href="tel:+41335251499">Anrufen</a><a class="s2" href="mailto:info@mae-lek.ch?subject=${encodeURIComponent('Bestellung zum Mitnehmen')}&body=${encodeURIComponent(txt)}">Per Mail</a></div>`;
+ document.querySelectorAll('.list button').forEach(b=>b.onclick=()=>{bag.splice(+b.dataset.k,1);$('#cnt').textContent=bag.length;if(!bag.length){$('#bag').classList.remove('on');document.body.classList.remove('hasbag');close()}else $('#bag').onclick()});
+ $('#sheet').classList.add('open');$('#veil').classList.add('on')};
+</script>
+</body>
+</html>
