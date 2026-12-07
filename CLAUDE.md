@@ -8,6 +8,10 @@ Pflicht für JEDE Entwurf-Seite (Websiten/<Firma>/<Firma>-Entwurf-StilX.html):
 
 Sicherheitsnetz: Die GitHub Action `.github/workflows/handyansicht.yml` ergänzt das Script nach jedem Push automatisch, falls es fehlt.
 
+## Akquise-Läufe nie abbrechen (Max' Regel, 7.12.2026)
+- Max erlaubt ausdrücklich, alle Webseiten zu öffnen. Sind Seiten durch die Netzwerk-Einstellung der Sitzung gesperrt: NICHT abbrechen, sondern mit der Websuche weiterarbeiten (E-Mail-Adressen z.B. aus Kantonslisten, Tourismus-/Hofportalen wie myfarm.ch/guidle/interlaken.swiss).
+- Nicht prüfbares als «ungeprüft» markieren (keine Kritik dazu in der Mail), statt Fotos gezeichnete SVG mit Hinweis «provisorisch». In der Nachricht an Max kurz erwähnen, welche Domains gesperrt waren.
+
 ## Pflicht-Features für JEDE Firma (ab 6.12.2026, Max' Regel)
 - Von den 3 Entwürfen hat mindestens EINER eine Scroll-Animation: eine Szene passend zur Branche baut sich beim Scrollen auf / bewegt sich mit (Beispiele: `Websiten/Spori Holzbau/…Stil1` Haus baut sich auf, `Websiten/dsBoot/…Stil4` echtes Video läuft beim Scrollen, `Websiten/Mae Lek/…Stil5` Wok).
 - Alle 3 Entwürfe sind interaktiv mit «Wow»-Effekt und Bewegung (Beispiel `Websiten/Mae Lek/…Stil4`: Gericht dreht sich gross im Bild, wischen, antippen → Detail-Fenster mit Auswahl → fliegt auf den Bestellzettel; `…Stil6`: Drehtisch).
