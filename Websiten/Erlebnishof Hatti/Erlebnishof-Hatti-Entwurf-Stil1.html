@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ein Tag auf Hatti – Erlebnishof Hatti (Entwurf)</title>
+<meta name="description" content="Entwurf: Erlebnishof Hatti in Aeschiried – Bio-Bergbauernhof, Hofladen, Schule auf dem Bauernhof und Schlafen im Stroh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --apricot:#f6a77c; --apricot-d:#e07f52; --see:#2f6f9f; --see-d:#1d4a6e; --wiese:#6fa35a; --wiese-d:#3f6b33;
+  --creme:#fff7ef; --ink:#23303b; --mut:#5d6a73;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif; --sans:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--creme);overflow-x:hidden;line-height:1.5}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+
+/* Hinweisbalken */
+.demo{background:#23303b;color:#fff;font-size:13px;padding:9px 16px;text-align:center;line-height:1.35}
+.demo b{font-weight:800}
+.demo small{display:block;opacity:.75;font-size:11.5px;margin-top:2px}
+
+/* Kopf */
+.hero{position:relative;padding:28px 20px 34px;background:linear-gradient(180deg,#ffe2cc 0%,#fff0e4 55%,var(--creme) 100%);overflow:hidden}
+.hero .ort{font-weight:800;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--apricot-d)}
+.hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(2.6rem,13vw,4.3rem);line-height:.95;margin:10px 0 12px;letter-spacing:-.02em;color:#2a2f45}
+.hero h1 em{font-style:normal;color:var(--see)}
+.hero p{font-size:1.06rem;color:#45525c;max-width:30em}
+.hero .sonne{position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#ffd29f 0%,#ffbf8c 45%,rgba(255,191,140,0) 70%);animation:atmen 6s ease-in-out infinite}
+@keyframes atmen{50%{transform:scale(1.08)}}
+.knoepfe{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 18px;border-radius:999px;font-weight:800;font-size:1rem;text-decoration:none;border:0;cursor:pointer;flex:1 1 150px;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-see{background:var(--see);color:#fff;box-shadow:0 6px 16px rgba(47,111,159,.3)}
+.btn-hell{background:#fff;color:var(--see-d);border:2px solid #cfe0ec}
+.scrollhint{display:flex;align-items:center;gap:10px;margin-top:24px;font-weight:700;color:var(--mut);font-size:.95rem}
+.scrollhint span{display:inline-block;width:26px;height:40px;border:2px solid #b9c3ca;border-radius:14px;position:relative}
+.scrollhint span::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--apricot-d);animation:rad 1.6s infinite}
+@keyframes rad{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+
+/* Tages-Szene */
+.tag{position:relative;height:560vh}
+.buehne{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;overflow:hidden;background:#1d2a52}
+.szene{position:relative;flex:1 1 auto;min-height:0}
+.szene svg{position:absolute;inset:0;width:100%;height:100%}
+.uhr{position:absolute;left:12px;right:12px;top:12px;display:flex;align-items:center;gap:10px;z-index:3}
+.uhrzeit{font-family:var(--serif);font-weight:700;font-size:1.35rem;background:rgba(255,255,255,.86);color:#24304a;border-radius:999px;padding:4px 14px 4px 10px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-variant-numeric:tabular-nums;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.uhrzeit i{width:18px;height:18px;border-radius:50%;background:#ffb25c;box-shadow:0 0 0 3px rgba(255,178,92,.3);transition:background .4s}
+.phasen{display:flex;gap:6px;margin-left:auto}
+.phasen button{font:800 11px/1 var(--sans);letter-spacing:.04em;border:0;border-radius:999px;padding:8px 9px;background:rgba(255,255,255,.55);color:#24304a;cursor:pointer;transition:background .3s,color .3s}
+.phasen button.an{background:#24304a;color:#fff}
+.karten{position:relative;flex:0 0 288px;background:var(--creme);border-radius:22px 22px 0 0;margin-top:-22px;z-index:2;box-shadow:0 -10px 30px rgba(0,0,0,.18)}
+.karte{position:absolute;inset:0;padding:20px 20px 18px;opacity:0;transform:translateX(40px);transition:opacity .45s,transform .55s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.karte.an{opacity:1;transform:none;pointer-events:auto}
+.karte.weg{transform:translateX(-40px)}
+.karte .kick{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--apricot-d)}
+.karte h2{font-family:var(--serif);font-size:clamp(1.55rem,7vw,1.95rem);line-height:1.05;margin:6px 0 8px;color:#26304a}
+.karte p{font-size:.97rem;color:#46535d}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.chips span{font-size:.82rem;font-weight:700;background:#fde3d2;color:#8a3f1d;border-radius:999px;padding:4px 10px}
+.karte .klein{font-size:.82rem;color:var(--mut);margin-top:6px}
+.karte .btn{min-height:44px;padding:9px 16px;font-size:.95rem;margin-top:10px;flex:none}
+.ph{background:#fff3b0;color:#6b5600;border-radius:6px;padding:0 5px;font-weight:700;white-space:nowrap}
+
+/* Szene-Animationen */
+.krah{opacity:0;transition:opacity .3s}
+.krah.an{opacity:1}
+.krah.an .welle{animation:kraehen .9s ease-out infinite}
+@keyframes kraehen{0%{opacity:0;transform:scale(.6)}40%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+.welle{transform-box:fill-box;transform-origin:left center}
+.laeuft .koerper,.tier.laeuft use{animation:wipp .3s ease-in-out infinite alternate}
+@keyframes wipp{to{transform:translateY(-2px)}}
+.bein,.koerper{transform-box:fill-box}
+.glitzer{animation:glitz 3s linear infinite}
+@keyframes glitz{to{stroke-dashoffset:-40}}
+.rauch circle{animation:rauch 4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.rauch circle:nth-child(2){animation-delay:1.3s}.rauch circle:nth-child(3){animation-delay:2.6s}
+@keyframes rauch{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:.7}100%{opacity:0;transform:translate(12px,-34px) scale(1.6)}}
+.tier{cursor:pointer}
+.blase{opacity:0;transition:opacity .2s}
+.blase.an{opacity:1}
+.sterne circle{animation:funkel 2.4s ease-in-out infinite alternate}
+.sterne circle:nth-child(3n){animation-delay:.8s}.sterne circle:nth-child(3n+1){animation-delay:1.6s}
+@keyframes funkel{to{opacity:.35}}
+
+/* Inhalt danach */
+section.block{padding:48px 20px}
+.block h2{font-family:var(--serif);font-size:clamp(2rem,9vw,2.7rem);line-height:1.02;letter-spacing:-.01em;color:#26304a;margin-bottom:12px}
+.block .kick{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--apricot-d);margin-bottom:6px}
+.block p{color:#46535d;font-size:1.02rem;margin-bottom:12px}
+.laden{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+.ware{background:#fff;border-radius:18px;padding:14px 12px;box-shadow:0 2px 0 #f0e2d4;display:flex;align-items:center;gap:10px;font-weight:700;font-size:.95rem;transition:transform .2s}
+.ware:active{transform:scale(.96)}
+.ware svg{width:38px;height:38px;flex:none}
+.hinweis{background:#eef5ea;border-left:4px solid var(--wiese);padding:12px 14px;border-radius:0 12px 12px 0;font-size:.95rem;color:#38503a}
+.stroh{background:linear-gradient(180deg,#16203f 0%,#22305a 100%);color:#e9eefc}
+.stroh h2{color:#fff}.stroh p{color:#c9d3ee}.stroh .kick{color:#ffc27e}
+.liste{list-style:none;margin:16px 0}
+.liste li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:1rem}
+.liste li svg{width:24px;height:24px;flex:none;margin-top:1px}
+.preis{display:inline-block;background:#ffc27e;color:#3a2410;font-weight:800;border-radius:12px;padding:8px 12px;margin:6px 0 14px}
+.preis .ph{background:#fff;color:#7a4a00}
+.anreise{background:#fff}
+.karte-ort{border-radius:20px;overflow:hidden;background:#e7f0f6;margin:16px 0}
+.kontakt{display:grid;gap:10px;margin-top:14px}
+.kontakt a{display:flex;align-items:center;gap:12px;background:#f6efe7;border-radius:16px;padding:14px 16px;text-decoration:none;font-weight:700}
+.kontakt a span{display:block;font-weight:600;font-size:.85rem;color:var(--mut)}
+.kontakt svg{width:26px;height:26px;flex:none;color:var(--see)}
+footer{background:#23303b;color:#c8d0d6;padding:28px 20px 36px;font-size:.9rem}
+footer b{color:#fff}
+
+/* PDF-Fassung */
+#pdfTag{display:none}
+html.pdf .tag{display:none}
+html.pdf #pdfTag{display:block;background:#1d2a52}
+html.pdf .scrollhint{display:none}
+.pdfbild{position:relative}
+.pdfbild svg{width:100%;height:auto;display:block}
+.pdfbild .karte{position:relative;inset:auto;opacity:1;transform:none;background:var(--creme);border-radius:22px 22px 0 0;margin-top:-22px}
+.pdfbild + .pdfbild{margin-top:0}
+html.pdf *{animation:none!important;transition:none!important}
+</style>
+</head>
+<body>
+
+<div class="demo"><b>Entwurf / Demo von Max Rathsack</b> – keine offizielle Webseite des Erlebnishofs Hatti<small>Illustrationen provisorisch – die fertige Seite zeigt echte Fotos und Videos vom Hof</small></div>
+
+<header class="hero">
+  <div class="sonne" aria-hidden="true"></div>
+  <div class="ort">Aeschiried · ca. 900 m ü. M.</div>
+  <h1>Ein Tag auf <em>Hatti</em></h1>
+  <p>Bio-Bergbauernhof der Familie Thalmann-Müller – auf der Sonnenterrasse über dem Thunersee, mit Blick auf den Niesen. Schafe, Ziegen, Hühner, Hofladen und Schlafen im Stroh.</p>
+  <div class="knoepfe">
+    <a class="btn btn-see" href="tel:0336545906"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>033 654 59 06</a>
+    <a class="btn btn-hell" href="mailto:info@erlebnishof.ch?subject=Anfrage%20Schlafen%20im%20Stroh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>E-Mail-Anfrage</a>
+  </div>
+  <div class="scrollhint"><span></span>Scrollen Sie – und erleben Sie einen ganzen Tag auf dem Hof</div>
+</header>
+
+<!-- ============ TAGES-SZENE ============ -->
+<section class="tag" id="tag" aria-label="Ein Tag auf dem Hof – Scroll-Animation">
+ <div class="buehne">
+  <div class="szene">
+   <div class="uhr">
+     <div class="uhrzeit"><i id="uhrIcon"></i><span id="uhrText">05:30</span></div>
+     <div class="phasen" id="phasen">
+       <button data-h="7">Morgen</button><button data-h="12">Mittag</button><button data-h="15.5">Nachm.</button><button data-h="21.5">Abend</button>
+     </div>
+   </div>
+   <svg id="hof" viewBox="0 0 400 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Gezeichnetes Panorama: Hof über dem Thunersee mit Niesen">
+    <defs>
+      <linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1">
+        <stop class="h-oben" offset="0" stop-color="#1d2a52"/>
+        <stop class="h-unten" offset="1" stop-color="#e88d6d"/>
+      </linearGradient>
+      <radialGradient id="sonnenglut">
+        <stop offset="0" stop-color="#fff6d8"/><stop offset=".35" stop-color="#ffd47a"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="toenungG" x1="0" y1="0" x2="0" y2="1"><stop class="t1" offset="0" stop-color="#2b2f63" stop-opacity="0"/><stop class="t2" offset=".3" stop-color="#2b2f63"/></linearGradient>
+      <radialGradient id="fensterglut">
+        <stop offset="0" stop-color="#ffd97a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb04a" stop-opacity="0"/>
+      </radialGradient>
+      <symbol id="schaf" viewBox="-16 -14 32 26" overflow="visible">
+        <g class="bein"><rect x="-9" y="3" width="2.6" height="8" rx="1" fill="#3a3330"/><rect x="5" y="3" width="2.6" height="8" rx="1" fill="#3a3330"/></g>
+        <g class="koerper">
+          <g fill="#fbf6ec" stroke="#d8cdbb" stroke-width=".8"><circle cx="-6" cy="-2" r="6"/><circle cx="1" cy="-5" r="6.4"/><circle cx="7" cy="-1" r="5.6"/><circle cx="0" cy="2" r="6.5"/><circle cx="-8" cy="3" r="4.5"/></g>
+          <ellipse cx="13" cy="-3" rx="4.2" ry="5.2" fill="#3a3330"/>
+          <ellipse cx="10" cy="-7" rx="2.6" ry="1.3" fill="#3a3330" transform="rotate(-25 10 -7)"/>
+          <circle cx="14.4" cy="-4" r=".9" fill="#fff"/>
+        </g>
+      </symbol>
+      <symbol id="ziege" viewBox="-16 -16 32 28" overflow="visible">
+        <g class="bein" fill="#5b3a24"><rect x="-8" y="2" width="2.4" height="9" rx="1"/><rect x="6" y="2" width="2.4" height="9" rx="1"/></g>
+        <g class="koerper">
+          <path d="M-11 -4 Q-10 -9 0 -8 Q9 -9 10 -4 L10 3 Q0 6 -11 3 Z" fill="#b07a4d"/>
+          <path d="M-11 -3 L-15 -7" stroke="#b07a4d" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M8 -6 L12 -13 Q16 -14 17 -10 L16 -4 Q13 -2 10 -3 Z" fill="#c18a5a"/>
+          <path d="M12 -13 Q10 -18 7 -18" stroke="#3a2a1d" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <path d="M15 -4 L15.5 0" stroke="#efe2cf" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="14" cy="-10" r=".9" fill="#1d140d"/>
+        </g>
+      </symbol>
+    </defs>
+
+    <!-- Himmel -->
+    <rect width="400" height="560" fill="url(#himmel)"/>
+    <g class="sterne" fill="#fff">
+      <circle cx="24" cy="40" r="1.3"/><circle cx="62" cy="88" r="1"/><circle cx="96" cy="30" r="1.5"/><circle cx="140" cy="70" r="1"/><circle cx="178" cy="24" r="1.2"/><circle cx="214" cy="96" r="1"/><circle cx="252" cy="46" r="1.6"/><circle cx="300" cy="80" r="1"/><circle cx="338" cy="30" r="1.2"/><circle cx="376" cy="70" r="1.4"/><circle cx="44" cy="150" r="1"/><circle cx="120" cy="130" r="1.2"/><circle cx="196" cy="160" r="1"/><circle cx="356" cy="140" r="1"/><circle cx="270" cy="128" r="1.1"/>
+      <!-- Sterne über dem Dach -->
+      <circle cx="84" cy="246" r="1.8"/><circle cx="108" cy="222" r="2.2"/><circle cx="132" cy="250" r="1.6"/><circle cx="70" cy="214" r="1.2"/><circle cx="150" cy="226" r="1.3"/>
+      <path d="M108 206 l2 6 6 2 -6 2 -2 6 -2-6 -6-2 6-2z" opacity=".95"/>
+    </g>
+    <g class="mond" transform="translate(330 120)"><circle r="24" fill="#f4f0d8" opacity=".08"/><path d="M0 -16 A16 16 0 1 0 0 16 A11 16 0 1 1 0 -16Z" fill="#f4f0d8" transform="rotate(25)"/></g>
+    <g class="sonne"><circle r="46" fill="url(#sonnenglut)"/><circle r="15" fill="#ffe08a"/></g>
+
+    <!-- ferne Alpen -->
+    <path d="M-10 338 L22 300 L40 310 L70 262 L92 290 L118 272 L150 312 L176 300 L190 330 Z" fill="#b9c7df"/>
+    <path d="M70 262 L60 278 L68 276 L74 284 L82 274 L92 290 L84 270 Z M22 300 L16 310 L26 306 L32 312 L40 310 Z M118 272 L110 284 L120 282 L128 288 Z" fill="#f4f7fc"/>
+    <!-- Niesen -->
+    <g class="niesen">
+      <path d="M168 336 Q232 248 288 168 Q342 250 410 336 Z" fill="#7f93b5"/>
+      <path d="M288 168 Q342 250 410 336 L300 336 Q296 250 288 168 Z" fill="#62769a"/>
+      <path d="M288 168 l-8 13 5-1 3 6 3-6 6 2z" fill="#eef2f8"/>
+      <path d="M252 230 q10 4 18 2 M236 260 q14 6 30 2 M310 236 q8 6 20 4 M316 272 q14 8 30 4" stroke="#6b7fa2" stroke-width="1.2" fill="none" opacity=".7"/>
+    </g>
+    <!-- See -->
+    <rect class="see" x="0" y="326" width="400" height="70" fill="#4f86b5"/>
+    <path d="M0 328 Q60 322 120 330 T240 330 T400 328 L400 336 L0 336Z" fill="#5b7f62" opacity=".85"/>
+    <g stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".45" fill="none">
+      <path class="glitzer" d="M20 352 h40 M150 362 h30 M260 350 h50 M330 372 h40 M90 380 h36" stroke-dasharray="14 10"/>
+    </g>
+    <g class="schiff" transform="translate(-60 356)">
+      <path d="M0 6 L44 6 L38 13 L5 13 Z" fill="#f7f7f2"/>
+      <rect x="9" y="-1" width="24" height="7" rx="1.5" fill="#fff"/>
+      <rect x="13" y="1" width="16" height="2.4" fill="#2f6f9f"/>
+      <rect x="18" y="-7" width="5" height="6" fill="#d24a3a"/>
+      <path d="M4 15 h36" stroke="#fff" stroke-width="1" opacity=".6"/>
+    </g>
+
+    <!-- Hügel / Wiese -->
+    <path d="M0 372 C60 352 120 350 180 364 C250 382 330 378 400 390 L400 560 L0 560Z" fill="#78ad5f"/>
+    <path d="M0 470 C90 452 210 470 400 446 L400 560 L0 560Z" fill="#669c50"/>
+    <path d="M100 474 C110 500 120 530 104 560 L136 560 C146 528 136 498 118 472Z" fill="#c9b08a" opacity=".8"/>
+    <!-- Baum -->
+    <g>
+      <rect x="366" y="392" width="7" height="34" fill="#6b4a2e"/>
+      <circle cx="369" cy="384" r="22" fill="#4f8a3f"/><circle cx="352" cy="394" r="14" fill="#5a9848"/><circle cx="386" cy="396" r="13" fill="#4a8239"/>
+      <circle cx="360" cy="380" r="2.6" fill="#d9483b"/><circle cx="377" cy="390" r="2.6" fill="#d9483b"/><circle cx="366" cy="398" r="2.4" fill="#d9483b"/>
+    </g>
+
+    <!-- Bauernhaus mit Heubühne -->
+    <g class="haus">
+      <g class="rauch" fill="#ffffff"><circle cx="146" cy="346" r="5"/><circle cx="146" cy="346" r="5"/><circle cx="146" cy="346" r="5"/></g>
+      <rect x="141" y="352" width="10" height="20" fill="#8a5a3c"/>
+      <rect x="38" y="402" width="154" height="72" fill="#e6c79b"/>
+      <g stroke="#c9a676" stroke-width="1"><path d="M38 414 H192 M38 426 H192 M38 438 H192"/></g>
+      <rect x="38" y="448" width="154" height="26" fill="#d7d0c4"/>
+      <path d="M38 448 H192" stroke="#b8ae9f" stroke-width="1.4"/>
+      <!-- Ründi / Giebel -->
+      <path d="M62 402 Q115 352 168 402 Z" fill="#f0d6ac"/>
+      <path d="M62 402 Q115 352 168 402" stroke="#b6874f" stroke-width="2.5" fill="none"/>
+      <!-- Heubühne-Fenster -->
+      <g class="fenster-glow" opacity="0"><circle cx="115" cy="388" r="34" fill="url(#fensterglut)"/></g>
+      <g class="fenster">
+        <rect class="fe" x="94" y="380" width="10" height="13" rx="1.5" fill="#4a3424"/>
+        <rect class="fe" x="110" y="376" width="10" height="17" rx="1.5" fill="#4a3424"/>
+        <rect class="fe" x="126" y="380" width="10" height="13" rx="1.5" fill="#4a3424"/>
+      </g>
+      <!-- Dach -->
+      <path d="M14 412 L115 334 L216 412 L204 414 L115 346 L26 414 Z" fill="#7a4532"/>
+      <path d="M115 334 L216 412 L204 414 L115 346Z" fill="#5f3326"/>
+      <!-- Stubenfenster mit Geranien -->
+      <g>
+        <rect x="52" y="414" width="16" height="18" fill="#7b5a3a"/><rect x="54" y="416" width="12" height="14" class="fe2" fill="#9cc3dd"/>
+        <rect x="76" y="414" width="16" height="18" fill="#7b5a3a"/><rect x="78" y="416" width="12" height="14" class="fe2" fill="#9cc3dd"/>
+        <rect x="50" y="432" width="44" height="5" fill="#6b4a2e"/>
+        <g fill="#d9373a"><circle cx="54" cy="431" r="3"/><circle cx="61" cy="430" r="3.2"/><circle cx="69" cy="431" r="3"/><circle cx="78" cy="430" r="3.2"/><circle cx="86" cy="431" r="3"/><circle cx="92" cy="430" r="2.6"/></g>
+      </g>
+      <!-- Haustür / Stalltür -->
+      <rect x="104" y="440" width="18" height="34" rx="2" fill="#8a5a3c"/>
+      <circle cx="118" cy="458" r="1.3" fill="#e8c46a"/>
+      <rect x="150" y="436" width="34" height="38" fill="#3a2a1d"/>
+      <path d="M150 436 L184 474 M184 436 L150 474" stroke="#6b4a2e" stroke-width="2"/>
+      <rect x="150" y="436" width="34" height="38" fill="none" stroke="#6b4a2e" stroke-width="3"/>
+      <circle class="lampe" cx="167" cy="430" r="3" fill="#6b5a40"/>
+    </g>
+
+    <!-- Hühnerstall + Hahn -->
+    <g>
+      <rect x="222" y="430" width="32" height="24" fill="#c0563d"/>
+      <path d="M218 432 L238 416 L258 432Z" fill="#6b3a2a"/>
+      <rect x="232" y="440" width="10" height="14" fill="#3a2a1d"/>
+      <path d="M226 454 L230 462 M250 454 L246 462" stroke="#6b4a2e" stroke-width="2"/>
+    </g>
+    <g class="hahn" transform="translate(238 414)">
+      <path d="M-7 -2 Q-12 -14 -4 -10 Q-6 -16 0 -11 Q-2 -6 -4 -2Z" fill="#2f5a3a"/>
+      <ellipse cx="0" cy="-2" rx="6" ry="5" fill="#b8452f"/>
+      <g class="kopf"><circle cx="5" cy="-9" r="3.2" fill="#c95a36"/><path d="M3 -12 q1 -3 2 0 q1 -3 2 0 q1-2 1.5 1" fill="#e0332c"/><path d="M8 -9 l3.5 1 -3.5 1z" fill="#f2b33d"/><circle cx="5.8" cy="-9.6" r=".7" fill="#111"/></g>
+      <path d="M-1 3 v5 M2 3 v5" stroke="#e7a637" stroke-width="1.2"/>
+      <g class="krah" transform="translate(13 -12)">
+        <path class="welle" d="M0 -6 q5 6 0 12" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <path class="welle" d="M5 -9 q7 9 0 18" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" style="animation-delay:.2s"/>
+        <text x="12" y="-10" font-family="Fraunces,Georgia,serif" font-weight="700" font-size="11" fill="#fff" stroke="#c0563d" stroke-width="2.6" paint-order="stroke">Kikeriki!</text>
+      </g>
+    </g>
+
+    <!-- Kind holt Eier -->
+    <g class="kind" transform="translate(114 474)">
+      <g class="koerper">
+        <circle cx="0" cy="-26" r="5" fill="#3b2a22"/>
+        <path d="M-5 -20 Q0 -22 5 -20 L6 -8 L-6 -8Z" fill="#e07f52"/>
+        <rect x="-5" y="-8" width="4" height="8" rx="1.5" fill="#2f4a6b"/><rect x="1" y="-8" width="4" height="8" rx="1.5" fill="#2f4a6b"/>
+        <path d="M5 -16 l6 6" stroke="#3b2a22" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M6 -10 h12 l-2 7 h-8z" fill="#c9a26a"/><path d="M7 -10 q5 -8 10 0" stroke="#a37d47" stroke-width="1.4" fill="none"/>
+        <g class="eierkorb" opacity="0"><ellipse cx="10" cy="-11" rx="2.2" ry="2.8" fill="#fff8ea"/><ellipse cx="14.5" cy="-11" rx="2.2" ry="2.8" fill="#f3dfc2"/></g>
+      </g>
+    </g>
+
+    <!-- Tiere -->
+    <g class="tiere">
+      <g class="tier" data-art="schaf"><use href="#schaf" width="32" height="26" x="-16" y="-14"/><g class="blase"><rect x="-18" y="-36" width="36" height="16" rx="8" fill="#fff"/><text x="0" y="-24.5" text-anchor="middle" font-size="10" font-weight="800" font-family="Nunito,sans-serif" fill="#26304a">Mäh!</text></g></g>
+      <g class="tier" data-art="ziege"><use href="#ziege" width="32" height="28" x="-16" y="-16"/><g class="blase"><rect x="-22" y="-40" width="44" height="16" rx="8" fill="#fff"/><text x="0" y="-28.5" text-anchor="middle" font-size="10" font-weight="800" font-family="Nunito,sans-serif" fill="#26304a">Meck!</text></g></g>
+      <g class="tier" data-art="schaf"><use href="#schaf" width="32" height="26" x="-16" y="-14"/><g class="blase"><rect x="-18" y="-36" width="36" height="16" rx="8" fill="#fff"/><text x="0" y="-24.5" text-anchor="middle" font-size="10" font-weight="800" font-family="Nunito,sans-serif" fill="#26304a">Mäh!</text></g></g>
+      <g class="tier" data-art="schaf"><use href="#schaf" width="32" height="26" x="-16" y="-14"/><g class="blase"><rect x="-18" y="-36" width="36" height="16" rx="8" fill="#fff"/><text x="0" y="-24.5" text-anchor="middle" font-size="10" font-weight="800" font-family="Nunito,sans-serif" fill="#26304a">Mäh!</text></g></g>
+      <g class="tier" data-art="ziege"><use href="#ziege" width="32" height="28" x="-16" y="-16"/><g class="blase"><rect x="-22" y="-40" width="44" height="16" rx="8" fill="#fff"/><text x="0" y="-28.5" text-anchor="middle" font-size="10" font-weight="800" font-family="Nunito,sans-serif" fill="#26304a">Meck!</text></g></g>
+      <g class="tier" data-art="schaf"><use href="#schaf" width="32" height="26" x="-16" y="-14"/><g class="blase"><rect x="-18" y="-36" width="36" height="16" rx="8" fill="#fff"/><text x="0" y="-24.5" text-anchor="middle" font-size="10" font-weight="800" font-family="Nunito,sans-serif" fill="#26304a">Mäh!</text></g></g>
+    </g>
+
+    <!-- Zaun vorne -->
+    <g stroke="#8a6a44" stroke-width="3" stroke-linecap="round">
+      <path d="M0 524 L180 528 M0 536 L180 540" stroke-width="2.4"/>
+      <path d="M4 516 v26 M44 517 v26 M84 518 v26 M124 519 v26 M164 520 v26"/>
+    </g>
+
+    <!-- Licht-Tönung über der Landschaft -->
+    <rect class="toenung" pointer-events="none" x="0" y="150" width="400" height="410" fill="url(#toenungG)" opacity=".4"/>
+    <!-- Lichter über der Tönung -->
+    <g class="nachtlicht" opacity="0" pointer-events="none">
+      <rect x="94" y="380" width="10" height="13" rx="1.5" fill="#ffd56b"/>
+      <rect x="110" y="376" width="10" height="17" rx="1.5" fill="#ffd56b"/>
+      <rect x="126" y="380" width="10" height="13" rx="1.5" fill="#ffd56b"/>
+      <path d="M99 380 v13 M115 376 v17 M131 380 v13" stroke="#b87a2a" stroke-width="1"/>
+      <rect x="54" y="416" width="12" height="14" fill="#ffcf6a"/><rect x="78" y="416" width="12" height="14" fill="#ffcf6a"/>
+      <circle cx="167" cy="430" r="3" fill="#ffe7a0"/><circle cx="167" cy="434" r="16" fill="url(#fensterglut)" opacity=".7"/>
+      <g fill="#ffe7a0" opacity=".8"><circle cx="20" cy="334" r="1.2"/><circle cx="60" cy="333" r="1"/><circle cx="196" cy="334" r="1.2"/><circle cx="226" cy="333" r="1"/></g>
+    </g>
+   </svg>
+  </div>
+
+  <div class="karten" id="karten">
+    <article class="karte" data-von="5" data-bis="10">
+      <div class="kick">Morgen · der Hahn ist schon wach</div>
+      <h2>Frische Eier im Hofladen</h2>
+      <div class="chips"><span>Hühnereier</span><span>Geflügel</span><span>Schweinefleisch</span><span>Lamm</span><span>Ziegenfleisch</span><span>Wurstwaren</span><span>Teemischungen</span><span>Glace</span></div>
+      <p class="klein">Bezahlen bar oder mit Twint · Öffnungszeiten: <span class="ph">[Öffnungszeiten folgen]</span></p>
+      <a class="btn btn-see" href="tel:0336545906">Anrufen: 033 654 59 06</a>
+    </article>
+    <article class="karte" data-von="10" data-bis="14">
+      <div class="kick">Mittag · raus auf die Weide</div>
+      <h2>Schafe, Ziegen – und Kinder, die mithelfen</h2>
+      <p>Auf Hatti leben Schafe und Ziegen statt Milchkühe. Kinder lernen hier die praktische Arbeit auf dem Hof kennen – füttern, misten, Eier suchen.</p>
+      <p class="klein">Tipp: Tippen Sie auf ein Tier in der Szene.</p>
+    </article>
+    <article class="karte" data-von="14" data-bis="18.5">
+      <div class="kick">Nachmittag · lernen mit allen Sinnen</div>
+      <h2>Schule auf dem Bauernhof</h2>
+      <p>Schulklassen erleben, wo Eier, Fleisch und Tee herkommen – draussen, mit den Händen, mitten auf einem kleinen Bio-Bergbauernhof.</p>
+      <p class="klein">Angebot, Dauer und Kosten: <span class="ph">[Details folgen]</span></p>
+      <a class="btn btn-hell" href="mailto:info@erlebnishof.ch?subject=Anfrage%20Schule%20auf%20dem%20Bauernhof">Klasse anmelden – per E-Mail</a>
+    </article>
+    <article class="karte" data-von="18.5" data-bis="24">
+      <div class="kick">Abend · die Lichter auf der Heubühne gehen an</div>
+      <h2>Schlafen im Stroh</h2>
+      <p>Kleine Holzhäuschen für 2–4 Personen auf der Heubühne, Allergiker-Häuschen ohne Stroh, Frühstück vom Hof. Gruppen bis ca. 25 Personen.</p>
+      <p class="klein">ab CHF 27 pro Nacht <span class="ph">[Preis provisorisch – bitte bestätigen]</span> · eigenen Schlafsack mitbringen</p>
+      <a class="btn btn-see" href="mailto:info@erlebnishof.ch?subject=Anfrage%20Schlafen%20im%20Stroh">Übernachtung anfragen</a>
+    </article>
+  </div>
+ </div>
+</section>
+
+<div id="pdfTag" aria-hidden="true"></div>
+
+<!-- ============ HOFLADEN ============ -->
+<section class="block" id="laden">
+  <div class="kick">Hofladen</div>
+  <h2>Vom Hof direkt in Ihre Küche</h2>
+  <p>Was auf Hatti wächst, gelegt und gemacht wird, gibt es im Hofladen – vom Bio-Bergbauernhof, ohne Umweg.</p>
+  <div class="laden">
+    <div class="ware"><svg viewBox="0 0 40 40"><ellipse cx="16" cy="22" rx="9" ry="11" fill="#fff8ea" stroke="#e0c9a6" stroke-width="1.5"/><ellipse cx="26" cy="24" rx="8" ry="10" fill="#f1d9b5" stroke="#d6b88c" stroke-width="1.5"/></svg>Hühnereier</div>
+    <div class="ware"><svg viewBox="0 0 40 40"><path d="M10 26 Q8 12 20 12 Q32 12 30 26 Q20 32 10 26Z" fill="#e8b98a"/><path d="M28 22 l7 -4 M29 25 l7 -1" stroke="#e8b98a" stroke-width="3" stroke-linecap="round"/><circle cx="35.5" cy="17.5" r="2.2" fill="#fff4e6"/></svg>Geflügel</div>
+    <div class="ware"><svg viewBox="0 0 40 40"><path d="M8 20 Q8 10 22 10 Q34 10 34 20 Q34 30 22 30 Q8 30 8 20Z" fill="#f2a6a0"/><ellipse cx="24" cy="20" rx="6" ry="4.5" fill="#fff0ec"/></svg>Schweinefleisch</div>
+    <div class="ware"><svg viewBox="0 0 40 40"><g fill="#fbf6ec" stroke="#d8cdbb"><circle cx="14" cy="20" r="7"/><circle cx="22" cy="16" r="7"/><circle cx="24" cy="24" r="7"/></g><ellipse cx="32" cy="18" rx="4.5" ry="5.5" fill="#3a3330"/></svg>Lammfleisch</div>
+    <div class="ware"><svg viewBox="0 0 40 40"><path d="M8 18 Q10 12 20 13 Q28 12 29 18 V25 Q19 28 8 25Z" fill="#b07a4d"/><path d="M27 15 l3 -7 q4 -1 5 3 l-1 6 q-3 2 -6 1z" fill="#c18a5a"/><path d="M30 8 q-2 -4 -5 -4" stroke="#3a2a1d" stroke-width="1.6" fill="none"/></svg>Ziegenfleisch</div>
+    <div class="ware"><svg viewBox="0 0 40 40"><rect x="6" y="15" width="28" height="11" rx="5.5" fill="#b4473c"/><g fill="#f4d5c8"><circle cx="13" cy="19" r="1.4"/><circle cx="20" cy="22" r="1.3"/><circle cx="27" cy="19" r="1.4"/></g><path d="M6 20 l-3 -3 M34 20 l3 -3" stroke="#8a6a44" stroke-width="1.5"/></svg>Wurstwaren</div>
+    <div class="ware"><svg viewBox="0 0 40 40"><path d="M10 16 h20 v12 a6 6 0 0 1 -6 6 h-8 a6 6 0 0 1 -6 -6z" fill="#7fae6a"/><path d="M30 19 h3 a3 3 0 0 1 0 6 h-3" stroke="#7fae6a" stroke-width="2.4" fill="none"/><path d="M16 12 q2 -4 0 -7 M22 12 q2 -4 0 -7" stroke="#b9c6b0" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>Teemischungen</div>
+    <div class="ware"><svg viewBox="0 0 40 40"><path d="M14 22 L20 37 L26 22Z" fill="#d9a35f"/><circle cx="16" cy="18" r="6" fill="#ffd1dc"/><circle cx="24" cy="18" r="6" fill="#fff4d6"/><circle cx="20" cy="12" r="6" fill="#f6b48f"/></svg>Glace</div>
+  </div>
+  <p class="hinweis"><b>Bezahlen:</b> bar oder mit Twint.<br>Öffnungszeiten: <span class="ph">[Öffnungszeiten folgen]</span></p>
+</section>
+
+<!-- ============ SCHLAFEN IM STROH ============ -->
+<section class="block stroh" id="stroh">
+  <div class="kick">Übernachten</div>
+  <h2>Schlafen im Stroh – unter Sternen über dem Thunersee</h2>
+  <p>Auf der Heubühne stehen kleine Holzhäuschen (Themenhütten) im duftenden Stroh. Für Allergiker gibt es Holzhäuschen ohne Stroh.</p>
+  <div class="preis">ab CHF 27 pro Nacht <span class="ph">[Preis provisorisch – bitte bestätigen]</span></div>
+  <ul class="liste">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="#ffc27e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg>Holzhäuschen für 2–4 Personen auf der Heubühne</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="#ffc27e" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M15 20c0-3 1.5-5 4-5"/></svg>Gruppen bis ca. 25 Personen</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="#ffc27e" stroke-width="2" stroke-linecap="round"><path d="M4 8h16v6a8 8 0 0 1-16 0z"/><path d="M8 4v2M12 3v3M16 4v2"/></svg>Frühstück vom Hof</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="#ffc27e" stroke-width="2" stroke-linecap="round"><rect x="4" y="6" width="16" height="12" rx="6"/><path d="M8 12h8"/></svg>Bitte eigenen Schlafsack mitbringen</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="#ffc27e" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg>Allergiker-Häuschen ohne Stroh</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="#ffc27e" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Voranfrage per E-Mail empfohlen</li>
+  </ul>
+  <p>Gästestimmen: <span class="ph">[Gästestimmen folgen]</span></p>
+  <div class="knoepfe">
+    <a class="btn btn-see" style="background:#ffc27e;color:#2a1a0a" href="mailto:info@erlebnishof.ch?subject=Anfrage%20Schlafen%20im%20Stroh">Anfrage per E-Mail</a>
+    <a class="btn btn-hell" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.35)" href="tel:0797197652">079 719 76 52</a>
+  </div>
+</section>
+
+<!-- ============ ANREISE / KONTAKT ============ -->
+<section class="block anreise" id="kontakt">
+  <div class="kick">Anreise &amp; Kontakt</div>
+  <h2>So finden Sie zu uns</h2>
+  <div class="karte-ort">
+    <svg viewBox="0 0 400 210" aria-label="Schematische Lageskizze: Aeschiried über dem Thunersee">
+      <rect width="400" height="210" fill="#e7f0f6"/>
+      <path d="M0 150 Q80 120 170 140 T400 120 V210 H0Z" fill="#9cc5e2"/>
+      <text x="300" y="178" font-family="Nunito,sans-serif" font-size="13" font-weight="800" fill="#2f6f9f">Thunersee</text>
+      <path d="M0 0 H400 V100 Q300 120 200 110 T0 120Z" fill="#d6e7c9"/>
+      <path d="M120 150 C150 120 200 100 250 70" stroke="#c9a676" stroke-width="3" stroke-dasharray="7 6" fill="none"/>
+      <circle cx="120" cy="150" r="6" fill="#fff" stroke="#2f6f9f" stroke-width="3"/>
+      <text x="64" y="172" font-family="Nunito,sans-serif" font-size="12" font-weight="700" fill="#23303b">Spiez</text>
+      <circle cx="226" cy="84" r="5" fill="#f6a77c"/>
+      <text x="168" y="78" font-family="Nunito,sans-serif" font-size="11" font-weight="700" fill="#5d6a73">Postauto</text>
+      <path d="M226 84 Q250 70 262 58" stroke="#e07f52" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round" fill="none"/>
+      <path d="M262 30 a12 12 0 0 1 12 12 c0 9 -12 20 -12 20 s-12 -11 -12 -20 a12 12 0 0 1 12 -12z" fill="#e07f52"/>
+      <circle cx="262" cy="42" r="4.5" fill="#fff"/>
+      <text x="282" y="40" font-family="Fraunces,Georgia,serif" font-size="14" font-weight="700" fill="#23303b">Erlebnishof</text>
+      <text x="282" y="56" font-family="Fraunces,Georgia,serif" font-size="14" font-weight="700" fill="#23303b">Hatti</text>
+      <text x="12" y="200" font-family="Nunito,sans-serif" font-size="10" fill="#5d6a73">Skizze, nicht massstabsgetreu</text>
+    </svg>
+  </div>
+  <p><b>Erlebnishof Hatti</b><br>Familie Stephan &amp; Christina Thalmann-Müller<br>Aeschiriedstrasse 11, 3703 Aeschi bei Spiez</p>
+  <p class="hinweis">Mit dem ÖV: ab Postauto-Haltestelle ca. 10 Minuten zu Fuss.</p>
+  <div class="kontakt">
+    <a href="tel:0336545906"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div>033 654 59 06<span>Telefon</span></div></a>
+    <a href="tel:0797197652"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><div>079 719 76 52<span>Mobile</span></div></a>
+    <a href="mailto:info@erlebnishof.ch?subject=Anfrage%20Schlafen%20im%20Stroh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div>info@erlebnishof.ch<span>E-Mail – Betreff «Anfrage Schlafen im Stroh» ist vorausgefüllt</span></div></a>
+  </div>
+</section>
+
+<footer>
+  <b>Erlebnishof Hatti</b> · Aeschiriedstrasse 11 · 3703 Aeschi bei Spiez<br>
+  Entwurf / Demo von Max Rathsack – keine offizielle Webseite. Illustrationen provisorisch.
+</footer>
+
+<script>
+(function(){
+  var tag=document.getElementById('tag'), svg=document.getElementById('hof');
+  var uhrText=document.getElementById('uhrText'), uhrIcon=document.getElementById('uhrIcon');
+  var karten=[].slice.call(document.querySelectorAll('#karten .karte'));
+  var phasenBtns=[].slice.call(document.querySelectorAll('#phasen button'));
+  var H0=5.5, H1=23.5;
+
+  function clamp(v,a,b){return v<a?a:v>b?b:v}
+  function lerp(a,b,t){return a+(b-a)*t}
+  function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+  function hex(h){h=h.replace('#','');return[parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)]}
+  function mix(a,b,t){a=hex(a);b=hex(b);return 'rgb('+Math.round(lerp(a[0],b[0],t))+','+Math.round(lerp(a[1],b[1],t))+','+Math.round(lerp(a[2],b[2],t))+')'}
+  function band(keys,h){ // keys: [[hour, ...values]]
+    for(var i=0;i<keys.length-1;i++){if(h<=keys[i+1][0]){var t=clamp((h-keys[i][0])/(keys[i+1][0]-keys[i][0]),0,1);return [keys[i],keys[i+1],t]}}
+    var k=keys[keys.length-1];return[k,k,0];
+  }
+  //            Stunde  Himmel oben  Himmel unten  See       Tönung    Deckkraft
+  var HIMMEL=[[5.5,'#1d2a52','#e88d6d','#3f5a86','#2b2f63',.42],
+              [7,  '#86acd9','#ffc89a','#7fa6c8','#ff9e6e',.14],
+              [10, '#5d9fe0','#c4e3f6','#4f8fc4','#ffffff',0],
+              [14, '#4d93dc','#bcdff4','#3f86c0','#ffffff',0],
+              [17.5,'#6c90c8','#ffd27a','#6a95bb','#ffb347',.12],
+              [19.5,'#3c4e8a','#f39a5b','#5a6f9c','#ff7a3d',.22],
+              [21, '#141c3d','#3a3f74','#24305a','#0c1438',.5],
+              [23.5,'#070b22','#1a2148','#141c3a','#050a24',.6]];
+  var POS=[[262,478],[336,470],[300,500],[214,496],[368,494],[246,506]];
+  var TUER=[167,476];
+
+  function paint(root,h){
+    var q=function(s){return root.querySelector(s)};
+    var b=band(HIMMEL,h),k0=b[0],k1=b[1],t=b[2];
+    q('.h-oben').setAttribute('stop-color',mix(k0[1],k1[1],t));
+    q('.h-unten').setAttribute('stop-color',mix(k0[2],k1[2],t));
+    q('.see').setAttribute('fill',mix(k0[3],k1[3],t));
+    var to=q('.toenung'),tc=mix(k0[4],k1[4],t);q('.t1').setAttribute('stop-color',tc);q('.t2').setAttribute('stop-color',tc);to.setAttribute('opacity',lerp(k0[5],k1[5],t).toFixed(3));
+    // Sonne im Bogen 6–20 Uhr
+    var s=(h-6)/(20-6), sonne=q('.sonne');
+    if(s>-.08&&s<1.08){var a=Math.PI*clamp(s,-.05,1.05);sonne.setAttribute('transform','translate('+(200-185*Math.cos(a)).toFixed(1)+' '+(338-262*Math.sin(a)).toFixed(1)+')');sonne.style.opacity=1}else sonne.style.opacity=0;
+    // Mond
+    var m=clamp((h-20.3)/3,0,1), mond=q('.mond');
+    mond.setAttribute('transform','translate('+lerp(380,320,m).toFixed(1)+' '+lerp(250,96,ease(m)).toFixed(1)+')');mond.style.opacity=m>0?1:0;
+    // Sterne
+    var st=Math.max(clamp((6.4-h)/0.9,0,1),clamp((h-20.2)/1.2,0,1));q('.sterne').style.opacity=st;
+    // Fenster
+    var licht=clamp((h-19.4)/0.8,0,1)*(h<5.9?0:1);if(h<6.2)licht=clamp((6.2-h)/0.7,0,1);
+    q('.nachtlicht').setAttribute('opacity',licht.toFixed(2));q('.fenster-glow').setAttribute('opacity',(licht*.9).toFixed(2));
+    // Rauch am Morgen
+    q('.rauch').style.opacity=(h>5.8&&h<10)?1:(h>18&&h<21?.6:0);
+    // Hahn kräht
+    var kr=h>5.8&&h<7.6;q('.krah').classList.toggle('an',kr);
+    q('.hahn .kopf').setAttribute('transform',kr?'rotate(-22 5 -6)':'');
+    // Schiff
+    var sp=clamp((h-9)/8,0,1);q('.schiff').setAttribute('transform','translate('+lerp(-60,440,sp).toFixed(1)+' 356)');
+    // Kind holt Eier: 7.1 hin – 8.1 am Stall – 8.6 zurück – 9.6
+    var kind=q('.kind'),kx=114,dir=1,lauf=false,korb=0;
+    if(h<7.1||h>9.7){kind.style.opacity=0}else{kind.style.opacity=1;
+      if(h<8.1){var p=ease((h-7.1)/1);kx=lerp(114,222,p);lauf=p<1}
+      else if(h<8.6){kx=222;korb=1}
+      else{var p2=ease(clamp((h-8.6)/1,0,1));kx=lerp(222,114,p2);dir=-1;lauf=p2<1;korb=1}
+    }
+    kind.setAttribute('transform','translate('+kx.toFixed(1)+' 474) scale('+dir+' 1)');
+    kind.classList.toggle('laeuft',lauf);q('.eierkorb').setAttribute('opacity',korb);
+    // Tiere: raus 10–12.5, zurück 18.4–19.8
+    var tiere=root.querySelectorAll('.tier');
+    for(var i=0;i<tiere.length;i++){
+      var el=tiere[i],ziel=POS[i],raus=ease(clamp((h-(10+i*.28))/1.2,0,1)),rein=ease(clamp((h-(18.4+i*.18))/1,0,1));
+      var x,y,d=1,moving=false,sicht=1;
+      if(rein>0){x=lerp(ziel[0],TUER[0],rein);y=lerp(ziel[1],TUER[1],rein)-Math.sin(rein*Math.PI)*-10;d=-1;moving=rein<1;if(rein>=1)sicht=0}
+      else{x=lerp(TUER[0],ziel[0],raus);y=lerp(TUER[1],ziel[1],raus)+Math.sin(raus*Math.PI)*10;moving=raus>0&&raus<1;if(raus<=0)sicht=0;
+        if(raus>=1){d=(i%2?-1:1)}}
+      var sc=1.12+(y-470)/220;
+      el.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+') scale('+(d*sc).toFixed(3)+' '+sc.toFixed(3)+')');
+      el.style.opacity=sicht;el.style.pointerEvents=sicht?'auto':'none';
+      el.classList.toggle('laeuft',moving);
+      el.querySelector('.blase').setAttribute('transform',d<0?'scale(-1 1)':'');
+    }
+  }
+  window.__paint=paint;
+
+  function stunde(){
+    var r=tag.getBoundingClientRect(),total=tag.offsetHeight-window.innerHeight;
+    var p=clamp(-r.top/Math.max(total,1),0,1);return H0+p*(H1-H0);
+  }
+  var letzte=-1,raf=0;
+  function update(){
+    raf=0;var h=stunde();if(Math.abs(h-letzte)<.004)return;letzte=h;
+    paint(svg,h);
+    var hh=Math.floor(h),mm=Math.floor((h-hh)*60/5)*5;
+    uhrText.textContent=(hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm;
+    uhrIcon.style.background=(h>6.2&&h<20.2)?'#ffb25c':'#e9e6cf';
+    var aktiv=-1;
+    karten.forEach(function(k,i){var an=h>=+k.dataset.von&&h<+k.dataset.bis;if(an)aktiv=i;k.classList.toggle('an',an);k.classList.toggle('weg',!an&&h>=+k.dataset.bis)});
+    phasenBtns.forEach(function(b,i){b.classList.toggle('an',i===aktiv)});
+  }
+  function plan(){if(!raf)raf=requestAnimationFrame(update)}
+  window.addEventListener('scroll',plan,{passive:true});window.addEventListener('resize',function(){letzte=-1;plan()});
+  update();
+
+  phasenBtns.forEach(function(b){b.addEventListener('click',function(){
+    var h=+b.dataset.h,total=tag.offsetHeight-window.innerHeight;
+    var y=tag.getBoundingClientRect().top+window.scrollY+(h-H0)/(H1-H0)*total;
+    window.scrollTo({top:y,behavior:'smooth'});
+  })});
+  // Tiere antippen
+  svg.addEventListener('click',function(e){
+    var t=e.target.closest&&e.target.closest('.tier');if(!t)return;
+    var b=t.querySelector('.blase');b.classList.add('an');
+    var u=t.querySelector('use');u.animate([{transform:'translateY(0)'},{transform:'translateY(-7px)'},{transform:'translateY(0)'}],{duration:420,easing:'ease-out'});
+    clearTimeout(b._t);b._t=setTimeout(function(){b.classList.remove('an')},1300);
+  });
+
+  // PDF-Fassung: mehrere Tageszeiten untereinander
+  function bauePdf(){
+    var box=document.getElementById('pdfTag');if(box.childElementCount)return;
+    var html=svg.outerHTML;
+    [[7.4,0],[12,1],[15.5,2],[21.5,3]].forEach(function(z,n){
+      var w=document.createElement('div');w.className='pdfbild';
+      w.innerHTML=html.replace(/id="([\w-]+)"/g,'id="$1-p'+n+'"').replace(/url\(#([\w-]+)\)/g,'url(#$1-p'+n+')').replace(/href="#([\w-]+)"/g,'href="#$1-p'+n+'"');
+      var s=w.firstChild;s.setAttribute('viewBox','0 70 400 490');s.setAttribute('preserveAspectRatio','xMidYMid meet');
+      var hh=Math.floor(z[0]),mm=Math.round((z[0]-hh)*60);
+      paint(s,z[0]);
+      var k=karten[z[1]].cloneNode(true);k.classList.add('an');
+      k.querySelector('.kick').textContent=(hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm+' Uhr · '+k.querySelector('.kick').textContent;
+      w.appendChild(k);box.appendChild(w);
+    });
+  }
+  function pruefePdf(){if(document.documentElement.classList.contains('pdf'))bauePdf()}
+  new MutationObserver(pruefePdf).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+  pruefePdf();
+})();
+</script>
+</body>
+</html>

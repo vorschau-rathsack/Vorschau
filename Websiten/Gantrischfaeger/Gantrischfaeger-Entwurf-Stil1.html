@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gantrischfäger – Durch den Kamin (Entwurf)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --russ:#111214; --schiefer:#23262c; --schiefer2:#30343c; --ziegel:#b5462f; --ziegel-d:#7d2e1f;
+  --messing:#c9a24a; --messing-h:#f0d58a; --asche:#ece6da; --grau:#9aa0a8;
+  --display:"Big Shoulders Display","Arial Narrow","Roboto Condensed",Impact,sans-serif;
+  --text:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--russ);color:var(--asche);font-family:var(--text);font-size:16px;line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+.demo{background:var(--messing);color:#1a1408;text-align:center;padding:8px 14px 7px;font-size:13px;line-height:1.35;font-weight:600}
+.demo small{display:block;font-weight:500;font-size:11.5px;opacity:.8}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:34px 20px 40px;overflow:hidden;background:
+  radial-gradient(120% 70% at 85% 0%,#2c3038 0%,transparent 60%),var(--russ)}
+.hero .ort{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--messing);font-weight:600}
+.hero h1{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.86;margin:14px 0 18px;
+  font-size:clamp(3.1rem,19vw,6.4rem);letter-spacing:.005em}
+.hero h1 span{display:block}
+.hero h1 .z{color:var(--ziegel)}
+.hero p.lead{font-size:clamp(1.02rem,4.4vw,1.2rem);max-width:25ch;margin:0 0 24px;color:#d4cfc5}
+.hero .kaminchen{position:absolute;right:-6px;top:112px;width:84px;opacity:.95;pointer-events:none}
+.knoepfe{display:flex;flex-direction:column;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:700;border-radius:14px;
+  padding:17px 18px;font-size:1.08rem;transition:transform .15s ease,background .2s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn-tel{background:var(--ziegel);color:#fff;box-shadow:0 8px 24px rgba(181,70,47,.35)}
+.btn-mail{background:transparent;color:var(--asche);border:2px solid #4a4f58}
+.scrollhint{display:flex;align-items:center;gap:10px;margin-top:28px;color:var(--grau);font-size:14px}
+.scrollhint i{width:22px;height:34px;border:2px solid #5a606a;border-radius:12px;position:relative;flex:none}
+.scrollhint i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--messing);animation:hint 1.6s infinite}
+@keyframes hint{0%{transform:translateY(0);opacity:1}80%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+
+/* ---------- Schacht (Scroll-Szene) ---------- */
+.schacht{position:relative;height:720vh;background:#15171b}
+.buehne{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#1d2128}
+.buehne svg.szene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.zug{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:15px;
+  padding:6px 12px 5px;border-radius:999px;background:rgba(17,18,20,.78);border:1.5px solid #6b2a1d;color:#f0a593;transition:all .4s}
+.zug.frei{border-color:var(--messing);color:var(--messing-h)}
+.zug b{display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:7px;vertical-align:1px}
+.marke{font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#cfc8bb;background:rgba(17,18,20,.6);padding:6px 10px 5px;border-radius:8px}
+.etagen{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;z-index:3}
+.etagen button{appearance:none;border:0;background:rgba(17,18,20,.72);color:#bfb8ab;font:600 10.5px/1 var(--text);
+  letter-spacing:.04em;width:44px;height:36px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:0;transition:background .25s,color .25s}
+.etagen button i{width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;transition:background .25s}
+.etagen button.an{background:var(--messing);color:#1a1408}
+.etagen button.an i{background:#1a1408}
+.etagen button.fertig i{background:currentColor}
+.karte{position:absolute;left:12px;right:62px;bottom:max(14px,env(safe-area-inset-bottom));z-index:2;
+  background:rgba(17,18,20,.9);border:1px solid #3a3e46;border-left:4px solid var(--messing);border-radius:14px;
+  padding:14px 16px 15px;box-shadow:0 18px 40px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.karte .etage{font-size:11.5px;text-transform:uppercase;letter-spacing:.16em;color:var(--messing);font-weight:700}
+.karte h2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(1.6rem,8vw,2.2rem);line-height:.95;margin:6px 0 7px;overflow-wrap:anywhere}
+.karte p{margin:0;font-size:14.5px;line-height:1.45;color:#d6d0c5}
+.karte .mini{display:flex;gap:8px;margin-top:12px}
+.karte .mini a{flex:1;text-align:center;text-decoration:none;font-weight:700;font-size:14px;border-radius:10px;padding:11px 6px}
+.karte .mini .t{background:var(--ziegel);color:#fff}.karte .mini .m{border:1.5px solid #555b64}
+.karte.wechsel{animation:kw .45s ease}
+@keyframes kw{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}
+.ph{color:#e9c46a;font-style:italic}
+
+/* SVG Animationen */
+.puff{transform-box:fill-box;transform-origin:center;animation:puff 4.2s linear infinite}
+.puff:nth-child(2){animation-delay:-1.05s}.puff:nth-child(3){animation-delay:-2.1s}.puff:nth-child(4){animation-delay:-3.15s}
+@keyframes puff{0%{transform:translate(0,0) scale(.45);opacity:0}12%{opacity:.95}100%{transform:translate(38px,-150px) scale(2.1);opacity:0}}
+.flamme{transform-box:fill-box;transform-origin:50% 100%;animation:fl 0.9s ease-in-out infinite alternate}
+.flamme.b{animation-duration:1.3s;animation-delay:-.4s}
+@keyframes fl{0%{transform:scaleY(.82) skewX(-4deg)}100%{transform:scaleY(1.08) skewX(5deg)}}
+.fenster{transition:fill .8s}
+.luefter{transform-box:fill-box;transform-origin:center;animation:dreh 2.4s linear infinite}
+@keyframes dreh{to{transform:rotate(360deg)}}
+
+/* ---------- Inhalt ---------- */
+section.block{padding:54px 20px;border-top:1px solid #24272d}
+.kicker{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--messing);font-weight:700;margin:0 0 8px}
+h2.gross{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(2.2rem,11vw,3.6rem);line-height:.9;margin:0 0 18px}
+.liste{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.liste li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;background:#1a1c20;border:1px solid #2a2e35;border-radius:14px;padding:12px 14px}
+.liste li svg{width:44px;height:44px}
+.liste b{display:block;font-size:1.02rem}
+.liste span{font-size:14px;color:#b3ada3}
+.konz{margin-top:22px;display:flex;gap:14px;align-items:center;padding:16px;border-radius:16px;background:linear-gradient(135deg,#2a2418,#1a1712);border:1px solid #5a4a26}
+.konz svg{width:56px;height:56px;flex:none}
+.konz p{margin:0;font-size:15px}
+.platz{border:2px dashed #4a4f58;border-radius:14px;padding:18px;color:#c9c3b8;font-size:15px}
+.platz b{color:#e9c46a;font-weight:600}
+.person{display:flex;gap:16px;align-items:center;margin-top:6px}
+.person svg{width:86px;height:86px;flex:none}
+.person p{margin:0}
+.kontakt{background:linear-gradient(180deg,#1a1c20,#111214)}
+.adresse{margin:24px 0 0;font-style:normal;display:grid;gap:4px;font-size:15.5px;color:#d6d0c5}
+.adresse strong{color:#fff;font-size:1.05rem}
+.adresse a{color:var(--messing-h);text-decoration:none}
+.uid{font-size:13px;color:#8b9098;margin-top:10px}
+footer{padding:26px 20px 40px;font-size:12.5px;color:#7d828a;border-top:1px solid #24272d}
+
+/* ---------- PDF ---------- */
+html.pdf .schacht{height:auto;background:#15171b;padding:6px 0 10px}
+html.pdf .buehne{display:none}
+html.pdf .scrollhint{display:none}
+.bildfolge{display:none}
+html.pdf .bildfolge{display:block}
+.bild{position:relative;margin:0 0 14px}
+.bild svg{display:block;width:430px;height:400px}
+.bild .karte{position:relative;left:auto;right:auto;bottom:auto;margin:-46px 12px 0;-webkit-backdrop-filter:none;backdrop-filter:none;background:#17181b}
+.bild .zug{position:absolute;top:10px;left:12px}
+html.pdf *{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.puff,.flamme,.luefter,.scrollhint i::after{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="demo">Entwurf / Demo von Max Rathsack – keine offizielle Webseite von Gantrischfäger GmbH
+  <small>Illustrationen provisorisch – die fertige Seite zeigt echte Fotos und Videos</small></div>
+
+<!-- Farbverläufe & Muster (immer sichtbar, damit auch Kopien der Szene sie finden) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-himmel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#151820"/><stop offset=".55" stop-color="#2a2f3a"/><stop offset="1" stop-color="#46434a"/>
+    </linearGradient>
+    <linearGradient id="g-himmel-frei" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2a44"/><stop offset=".6" stop-color="#4b5c7c"/><stop offset="1" stop-color="#c79a7a"/>
+    </linearGradient>
+    <pattern id="p-ziegel" width="20" height="10" patternUnits="userSpaceOnUse">
+      <rect width="20" height="10" fill="#a8432d"/>
+      <path d="M0 9.5H20M10 0V5M0 4.5H20M0 5V10M20 5V10" stroke="#7a2c1d" stroke-width="1"/>
+    </pattern>
+    <pattern id="p-schnitt" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" fill="#5c5f66"/><path d="M0 0V7" stroke="#3d4047" stroke-width="2.2"/>
+    </pattern>
+    <pattern id="p-beton" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#6f6e6a"/><circle cx="3" cy="4" r="1" fill="#5d5c58"/><circle cx="10" cy="10" r="1.3" fill="#5d5c58"/><circle cx="11" cy="3" r=".7" fill="#84837e"/>
+    </pattern>
+    <linearGradient id="g-kugel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9aa0a8"/><stop offset=".45" stop-color="#3b3f46"/><stop offset="1" stop-color="#121316"/>
+    </linearGradient>
+    <linearGradient id="g-russ" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0c0c0d"/><stop offset=".22" stop-color="#3a3632"/><stop offset=".5" stop-color="#4a4540"/><stop offset=".78" stop-color="#3a3632"/><stop offset="1" stop-color="#0c0c0d"/>
+    </linearGradient>
+    <linearGradient id="g-erde" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3027"/><stop offset="1" stop-color="#1b1612"/>
+    </linearGradient>
+    <radialGradient id="g-glut" cx=".5" cy=".9" r=".8">
+      <stop offset="0" stop-color="#ffd27a"/><stop offset=".5" stop-color="#f07a2b"/><stop offset="1" stop-color="#5a1c0c"/>
+    </radialGradient>
+    <linearGradient id="g-kessel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d8d3c8"/><stop offset=".6" stop-color="#bdb7ab"/><stop offset="1" stop-color="#9c968a"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<header class="hero">
+  <svg class="kaminchen" viewBox="0 0 120 200" aria-hidden="true">
+    <g opacity=".9">
+      <circle cx="62" cy="40" r="16" fill="#3a3d44"/><circle cx="80" cy="22" r="20" fill="#2f3238"/><circle cx="50" cy="16" r="11" fill="#3a3d44"/>
+    </g>
+    <rect x="38" y="62" width="48" height="140" fill="url(#p-ziegel)"/>
+    <rect x="30" y="54" width="64" height="12" rx="2" fill="#3a3d44"/>
+    <path d="M38 200 L120 120 V200Z" fill="#23262c"/>
+  </svg>
+  <div class="ort">Kaminfeger · Thierachern</div>
+  <h1><span>Gantrisch</span><span class="z">fäger</span></h1>
+  <p class="lead">Wir gehen durch den Kamin – vom Dach bis zur Heizung. Damit der Zug frei ist und Ihre Feuerung sicher läuft.</p>
+  <div class="knoepfe">
+    <a class="btn btn-tel" href="tel:0333450014"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>033 345 00 14 anrufen</a>
+    <a class="btn btn-mail" href="mailto:info@gantrischfaeger.ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>E-Mail schreiben</a>
+  </div>
+  <div class="scrollhint"><i></i>Scrollen – die Kugel fährt durch den Kamin</div>
+</header>
+
+<!-- ===================== SCROLL-SZENE ===================== -->
+<section class="schacht" id="schacht" aria-label="Durch den Kamin – Leistungen Stockwerk für Stockwerk">
+  <div class="buehne" id="buehne">
+    <svg class="szene" id="szene" viewBox="-40 -80 480 1180" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Haus im Querschnitt mit Kamin vom Dach bis zum Heizkeller">
+      <!-- Himmel & Landschaft -->
+      <rect x="-600" y="-700" width="1600" height="1450" fill="url(#g-himmel)"/>
+      <rect class="himmel-frei" x="-600" y="-700" width="1600" height="1450" fill="url(#g-himmel-frei)" opacity="0"/>
+      <g class="sterne" fill="#fff" opacity="0">
+        <circle cx="-120" cy="-30" r="1.6"/><circle cx="40" cy="10" r="1.2"/><circle cx="330" cy="-40" r="1.5"/><circle cx="470" cy="40" r="1.1"/><circle cx="-60" cy="120" r="1"/><circle cx="520" cy="-60" r="1.4"/><circle cx="110" cy="-60" r="1"/>
+      </g>
+      <!-- Gantrisch in der Ferne -->
+      <path d="M-600 640 L-420 560 L-330 590 L-240 500 L-170 540 L-90 470 L-20 520 L60 480 L140 540 L260 470 L330 430 L390 470 L470 420 L560 500 L660 460 L780 540 L1000 520 V760 H-600Z" fill="#2c313b"/>
+      <path d="M260 470 L330 430 L390 470 L372 466 L350 452 L330 446 L300 458Z M-90 470 L-20 520 L-40 510 L-70 492Z M470 420 L520 460 L500 455 L482 440Z" fill="#9aa3b5" opacity=".55"/>
+      <path d="M-600 700 C-450 660 -300 690 -150 670 C0 650 120 690 220 700 C380 680 560 650 1000 690 V760 H-600Z" fill="#232831"/>
+
+      <!-- Erdreich -->
+      <rect x="-600" y="744" width="1600" height="700" fill="url(#g-erde)"/>
+      <path d="M-600 744 C-400 736 -200 748 0 742 C200 736 420 748 1000 740 V752 H-600Z" fill="#3e4a37"/>
+      <g fill="#4a3d32"><ellipse cx="-80" cy="840" rx="18" ry="9"/><ellipse cx="440" cy="900" rx="22" ry="10"/><ellipse cx="-20" cy="1010" rx="14" ry="7"/><ellipse cx="480" cy="1040" rx="16" ry="8"/></g>
+
+      <!-- Dach (Schnitt) -->
+      <path d="M-6 312 L200 96 L406 312 L392 318 L200 118 L8 318Z" fill="#202329"/>
+      <path d="M-6 312 L200 96 L406 312" fill="none" stroke="#3b3f47" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M8 318 L200 118 L392 318Z" fill="#5e4a3b"/>
+      <!-- Dachstock -->
+      <g stroke="#4a3a2e" stroke-width="5" fill="none"><path d="M70 300 L200 165 L330 300"/><path d="M110 300 V258 M290 300 V258"/></g>
+      <rect x="70" y="268" width="38" height="28" fill="#8a6c4f" stroke="#5c4634" stroke-width="2"/>
+      <rect x="114" y="278" width="28" height="18" fill="#9c7b5a" stroke="#5c4634" stroke-width="2"/>
+
+      <!-- Aussenwände -->
+      <rect x="40" y="310" width="320" height="430" fill="#d9d2c5"/>
+      <rect x="40" y="531" width="320" height="209" fill="#cbbca8"/>
+      <rect x="40" y="310" width="14" height="430" fill="url(#p-schnitt)"/>
+      <rect x="346" y="310" width="14" height="430" fill="url(#p-schnitt)"/>
+      <!-- Decken -->
+      <rect x="32" y="300" width="336" height="11" fill="url(#p-beton)"/>
+      <rect x="40" y="520" width="320" height="11" fill="url(#p-beton)"/>
+      <rect x="30" y="740" width="340" height="14" fill="url(#p-beton)"/>
+
+      <!-- OG: Schlafzimmer + Lüftung -->
+      <rect class="fenster" x="40" y="380" width="14" height="74" fill="#4b5563"/>
+      <rect class="fenster" x="346" y="370" width="14" height="74" fill="#4b5563"/>
+      <g class="lueftung">
+        <rect x="-12" y="318" width="64" height="20" fill="#a9adb3"/>
+        <path d="M-26 312 h22 v32 h-22z" fill="#8b9097"/>
+        <rect x="54" y="318" width="158" height="20" fill="#c3c7cc" stroke="#8b9097" stroke-width="1.5"/>
+        <g class="staub" fill="#5b544c"><circle cx="70" cy="331" r="2.2"/><circle cx="84" cy="334" r="1.6"/><circle cx="101" cy="330" r="2.4"/><circle cx="133" cy="334" r="1.8"/><circle cx="152" cy="331" r="2.6"/><circle cx="176" cy="333" r="1.6"/><circle cx="196" cy="330" r="2"/><path d="M60 336 h150" stroke="#6d665d" stroke-width="2"/></g>
+        <rect x="112" y="338" width="34" height="10" fill="#9aa0a6"/>
+        <path d="M116 340v6M121 340v6M126 340v6M131 340v6M136 340v6M141 340v6" stroke="#5e636a" stroke-width="1.4"/>
+        <g transform="translate(-15 328)"><g class="luefter"><circle r="9" fill="#6b7077"/><path d="M0 0 L0 -8 A8 8 0 0 1 7 -4Z M0 0 L7 4 A8 8 0 0 1 -1 8Z M0 0 L-7 4 A8 8 0 0 1 -7 -4Z" fill="#cfd3d8"/></g></g>
+        <g class="luft" opacity="0" stroke="#7fb1d6" stroke-width="2" fill="none" stroke-linecap="round">
+          <path d="M118 356 q4 8 0 16 q-4 8 0 16"/><path d="M129 356 q4 8 0 16 q-4 8 0 16"/><path d="M140 356 q4 8 0 16 q-4 8 0 16"/>
+        </g>
+      </g>
+      <!-- Bett -->
+      <rect x="262" y="478" width="78" height="28" rx="4" fill="#5d7690"/>
+      <rect x="262" y="470" width="24" height="14" rx="5" fill="#eef0f2"/>
+      <rect x="258" y="456" width="6" height="56" fill="#6b5443"/>
+      <rect x="262" y="506" width="78" height="8" fill="#6b5443"/>
+      <rect x="80" y="440" width="70" height="80" fill="#b8a68f" opacity=".0"/>
+      <rect x="84" y="456" width="56" height="58" rx="3" fill="#a3896c"/><path d="M84 484 h56" stroke="#7d654d" stroke-width="2"/><circle cx="112" cy="472" r="2" fill="#5c4634"/><circle cx="112" cy="498" r="2" fill="#5c4634"/>
+
+      <!-- EG: Stube mit Schwedenofen -->
+      <rect class="fenster" x="40" y="600" width="14" height="80" fill="#4b5563"/>
+      <rect class="fenster" x="346" y="590" width="14" height="80" fill="#4b5563"/>
+      <path d="M156 642 V598 H212" fill="none" stroke="#2b2c30" stroke-width="11"/>
+      <rect x="124" y="640" width="64" height="92" rx="7" fill="#2b2c30"/>
+      <rect x="120" y="636" width="72" height="9" rx="3" fill="#3a3c41"/>
+      <rect x="134" y="656" width="44" height="40" rx="4" fill="#120f0d" stroke="#4a4c52" stroke-width="2"/>
+      <g class="feuer">
+        <path class="flamme" d="M142 694 C140 682 150 678 148 666 C156 674 160 682 156 694Z" fill="#f59a3c"/>
+        <path class="flamme b" d="M152 694 C150 680 162 676 160 662 C170 674 172 684 166 694Z" fill="#ffc861"/>
+        <path class="flamme" d="M138 694 h34" stroke="#7a3a1a" stroke-width="3"/>
+      </g>
+      <rect x="128" y="732" width="56" height="8" fill="#1f2023"/>
+      <!-- Sofa, Bild, Pflanze -->
+      <path d="M262 700 h80 v32 h-80z" fill="#9c4a3a"/><rect x="262" y="688" width="80" height="18" rx="6" fill="#b55a46"/>
+      <rect x="258" y="694" width="10" height="38" rx="4" fill="#8a3f31"/><rect x="336" y="694" width="10" height="38" rx="4" fill="#8a3f31"/>
+      <rect x="276" y="584" width="54" height="40" fill="#efe9dc" stroke="#6b5443" stroke-width="3"/>
+      <path d="M279 620 l14 -18 l9 10 l8 -14 l17 22z" fill="#6f7f96"/><path d="M302 612 l8 -14 l4 6z" fill="#fff"/>
+      <path d="M72 732 h22 l-3 -22 h-16z" fill="#a6553c"/><path d="M83 710 c-10 -14 -16 -28 -4 -40 M83 710 c6 -16 16 -24 22 -30 M83 710 c-2 -18 2 -30 0 -44" stroke="#4f7a45" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+      <!-- Keller: Heizung -->
+      <rect x="34" y="754" width="18" height="216" fill="url(#p-beton)"/>
+      <rect x="348" y="754" width="18" height="216" fill="url(#p-beton)"/>
+      <rect x="52" y="754" width="296" height="206" fill="#9d9b96"/>
+      <rect x="30" y="960" width="340" height="18" fill="url(#p-beton)"/>
+      <rect x="58" y="868" width="54" height="92" rx="14" fill="#5f7a5a"/><rect x="58" y="868" width="54" height="12" rx="6" fill="#71906b"/>
+      <text x="85" y="922" text-anchor="middle" font-family="Big Shoulders Display,Arial Narrow,sans-serif" font-weight="800" font-size="20" fill="#e6efe1">ÖL</text>
+      <path d="M112 940 H124" stroke="#4a4c52" stroke-width="5"/>
+      <path d="M176 842 V804 H212" fill="none" stroke="#56595f" stroke-width="12"/>
+      <rect x="124" y="840" width="74" height="120" rx="6" fill="url(#g-kessel)" stroke="#7b766c" stroke-width="2"/>
+      <rect x="132" y="852" width="58" height="22" rx="3" fill="#2f3136"/>
+      <circle cx="146" cy="863" r="6" fill="#e8e1d1"/><path d="M146 863 l3 -4" stroke="#b5462f" stroke-width="1.6"/>
+      <circle class="led" cx="166" cy="863" r="3" fill="#c0392b"/><circle cx="178" cy="863" r="3" fill="#6b7077"/>
+      <rect x="140" y="906" width="42" height="34" rx="3" fill="#1d1e21"/>
+      <rect x="146" y="914" width="30" height="18" rx="2" fill="url(#g-glut)" class="kesselglut" opacity=".75"/>
+      <!-- Russeimer -->
+      <path d="M266 922 h44 l-5 38 h-34z" fill="#5c6169" stroke="#3c4047" stroke-width="2"/>
+      <path d="M266 922 c0 -18 44 -18 44 0" fill="none" stroke="#3c4047" stroke-width="2.2"/>
+      <path class="haufen" d="M268 924 c8 -12 30 -12 40 0z" fill="#111" transform="translate(288 924) scale(1 0) translate(-288 -924)"/>
+
+      <!-- KAMIN -->
+      <rect x="212" y="72" width="40" height="888" fill="url(#p-ziegel)"/>
+      <rect x="212" y="72" width="40" height="888" fill="none" stroke="#6d281b" stroke-width="2"/>
+      <rect x="222" y="80" width="20" height="878" fill="#a39787"/>
+      <g class="russ">
+        <rect class="russ-schicht" x="222" y="80" width="20" height="878" fill="url(#g-russ)"/>
+      </g>
+      <rect x="204" y="64" width="56" height="12" rx="2" fill="#3a3d44"/>
+      <rect x="214" y="923" width="36" height="24" rx="2" fill="#26282c" stroke="#4a4d54" stroke-width="2"/>
+      <circle cx="243" cy="935" r="2.4" fill="#c9a24a"/>
+      <g class="flocken" fill="#0b0b0c"></g>
+
+      <!-- Kaminfeger auf dem Dach -->
+      <g class="kaminfeger">
+        <path d="M262 170 l46 46" stroke="#5d6067" stroke-width="5"/>
+        <path d="M268 176 l8 -8 M278 186 l8 -8 M288 196 l8 -8 M298 206 l8 -8" stroke="#5d6067" stroke-width="3"/>
+        <path d="M290 180 l-4 26 M300 180 l6 25" stroke="#151618" stroke-width="7" stroke-linecap="round"/>
+        <path d="M282 146 h22 l3 38 h-28z" fill="#151618"/>
+        <circle cx="290" cy="158" r="1.8" fill="#c9a24a"/><circle cx="290" cy="168" r="1.8" fill="#c9a24a"/><circle cx="296" cy="158" r="1.8" fill="#c9a24a"/><circle cx="296" cy="168" r="1.8" fill="#c9a24a"/>
+        <path class="arm" d="M286 152 L268 150" stroke="#151618" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="293" cy="134" r="9" fill="#e7c3a1"/>
+        <path d="M285 134 c3 4 13 4 16 0" stroke="#2a2a2a" stroke-width="1.2" fill="none" opacity=".5"/>
+        <rect x="284" y="104" width="18" height="24" rx="1.5" fill="#0f1012"/>
+        <rect x="279" y="125" width="28" height="4.5" rx="2" fill="#0f1012"/>
+        <rect x="284" y="119" width="18" height="3" fill="#c9a24a"/>
+        <!-- Leine über dem Schulter: Rolle -->
+        <circle cx="304" cy="176" r="7" fill="none" stroke="#b9a678" stroke-width="3"/>
+      </g>
+      <!-- Leine, Bürste, Kugel -->
+      <path class="leine" d="M268 150 L240 66 L232 70 L232 120" fill="none" stroke="#c8b98f" stroke-width="1.8"/>
+      <g class="geraet">
+        <g class="buerste">
+          <circle r="9.5" fill="#26282c"/>
+          <path d="M0 -12V12M-12 0H12M-8.5 -8.5L8.5 8.5M-8.5 8.5L8.5 -8.5M-4.6 -11L4.6 11M-11 -4.6L11 4.6M-11 4.6L11 -4.6M-4.6 11L4.6 -11" stroke="#9aa0a8" stroke-width="1.3"/>
+          <circle r="2.4" fill="#c9a24a"/>
+        </g>
+        <path d="M0 9V17" stroke="#c8b98f" stroke-width="1.6"/>
+        <circle cy="24" r="7.5" fill="url(#g-kugel)"/>
+        <circle cx="-2.5" cy="21.5" r="2" fill="#e9eef3" opacity=".7"/>
+      </g>
+      <!-- Rauch -->
+      <g class="rauch" fill="#3a3a3c">
+        <circle class="puff" cx="232" cy="50" r="12"/><circle class="puff" cx="236" cy="48" r="14"/><circle class="puff" cx="228" cy="52" r="11"/><circle class="puff" cx="234" cy="46" r="13"/>
+      </g>
+      <!-- Etagen-Beschriftung -->
+      <g font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="#4b4f57" letter-spacing="1.5">
+        <text x="262" y="358" textLength="76" lengthAdjust="spacingAndGlyphs" font-size="10">OBERGESCHOSS</text><text x="262" y="552" textLength="72" lengthAdjust="spacingAndGlyphs" font-size="10">ERDGESCHOSS</text><text x="62" y="780" fill="#3f4249">HEIZKELLER</text>
+      </g>
+    </svg>
+
+    <div class="hud"><span class="zug" id="zug"><b></b>Zug: blockiert</span><span class="marke">Gantrischfäger</span></div>
+    <nav class="etagen" id="etagen" aria-label="Zu einem Stockwerk springen"></nav>
+    <div class="karte" id="karte" aria-live="polite"></div>
+  </div>
+  <div class="bildfolge" id="bildfolge"></div>
+</section>
+
+<!-- ===================== Inhalt ===================== -->
+<section class="block" id="leistungen">
+  <p class="kicker">Leistungen</p>
+  <h2 class="gross">Alles, was zieht und heizt</h2>
+  <ul class="liste">
+    <li><svg viewBox="0 0 44 44"><rect x="15" y="6" width="14" height="32" fill="#a8432d"/><rect x="12" y="4" width="20" height="5" rx="1" fill="#3a3d44"/><circle cx="22" cy="24" r="5" fill="#26282c" stroke="#9aa0a8"/></svg><div><b>Kaminfegerarbeiten</b><span>Kamine und Abgasleitungen reinigen</span></div></li>
+    <li><svg viewBox="0 0 44 44"><rect x="4" y="16" width="36" height="12" rx="2" fill="#c3c7cc"/><path d="M14 30q3 4 0 8M22 30q3 4 0 8M30 30q3 4 0 8" stroke="#7fb1d6" stroke-width="2" fill="none"/></svg><div><b>Lüftungsreinigung</b><span>Lüftungsleitungen sauber halten</span></div></li>
+    <li><svg viewBox="0 0 44 44"><rect x="10" y="10" width="24" height="28" rx="4" fill="#2b2c30"/><rect x="15" y="16" width="14" height="12" rx="2" fill="#120f0d"/><path d="M19 28c-1-5 3-6 2-10 4 4 5 7 3 10z" fill="#f59a3c"/></svg><div><b>Feuerungskontrolle Holz</b><span>Konzessioniert vom Kanton Bern</span></div></li>
+    <li><svg viewBox="0 0 44 44"><rect x="10" y="6" width="24" height="34" rx="3" fill="#cfc9bd"/><rect x="14" y="10" width="16" height="7" rx="1" fill="#2f3136"/><circle cx="22" cy="27" r="5" fill="none" stroke="#b5462f" stroke-width="2"/></svg><div><b>Feuerungskontrolle Öl/Gas</b><span>Konzessioniert vom Kanton Bern</span></div></li>
+    <li><svg viewBox="0 0 44 44"><path d="M8 34V14h6v20M18 34V14h6v20M28 34V14h6v20" stroke="#c9a24a" stroke-width="3" fill="none"/><path d="M6 34h32" stroke="#9aa0a8" stroke-width="3"/></svg><div><b>Heizungen</b><span class="ph">[Angebot im Detail – bitte ergänzen]</span></div></li>
+  </ul>
+  <div class="konz">
+    <svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="24" fill="#c9a24a"/><circle cx="28" cy="28" r="18" fill="none" stroke="#7a5c1c" stroke-width="2"/><path d="M28 14c-6 8-7 13-3 18-5-2-7 3-4 7 3 3 10 3 13-1 3-5 0-10-3-12 2 4-1 6-3 5 3-5 2-11 0-17z" fill="#7a2c1d"/></svg>
+    <p><b>Vom Kanton Bern konzessioniert</b> für Feuerungskontrollen Öl/Gas und Holz.</p>
+  </div>
+</section>
+
+<section class="block">
+  <p class="kicker">Der Betrieb</p>
+  <h2 class="gross">Aus Thierachern, mit Blick zum Gantrisch</h2>
+  <div class="person">
+    <svg viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="42" fill="#23262c"/><rect x="28" y="12" width="30" height="22" rx="2" fill="#0f1012"/><rect x="22" y="31" width="42" height="5" rx="2" fill="#0f1012"/><rect x="28" y="27" width="30" height="3" fill="#c9a24a"/><circle cx="43" cy="46" r="11" fill="#e7c3a1"/><path d="M20 84c2-16 12-24 23-24s21 8 23 24z" fill="#151618"/><circle cx="40" cy="70" r="1.8" fill="#c9a24a"/><circle cx="46" cy="70" r="1.8" fill="#c9a24a"/><circle cx="40" cy="78" r="1.8" fill="#c9a24a"/><circle cx="46" cy="78" r="1.8" fill="#c9a24a"/></svg>
+    <p>Die <b>Gantrischfäger GmbH</b> betreibt ein Kaminfegergeschäft und führt Feuerungskontrollen durch. Geschäftsführer ist <b>Stefan Morgenegg</b>.</p>
+  </div>
+  <div class="platz" style="margin-top:22px"><b>Einsatzgebiet</b><br>[Einsatzgebiet – bitte ergänzen]</div>
+  <div class="platz" style="margin-top:12px"><b>Kundenstimmen</b><br>[Kundenstimmen folgen]</div>
+</section>
+
+<section class="block kontakt" id="kontakt">
+  <p class="kicker">Kontakt</p>
+  <h2 class="gross">Termin für den Kamin?</h2>
+  <div class="knoepfe">
+    <a class="btn btn-tel" href="tel:0333450014"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>033 345 00 14 anrufen</a>
+    <a class="btn btn-mail" href="mailto:info@gantrischfaeger.ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>info@gantrischfaeger.ch</a>
+  </div>
+  <address class="adresse">
+    <strong>Gantrischfäger GmbH</strong>
+    <span>Steghaltenstrasse 6</span>
+    <span>3634 Thierachern</span>
+    <a href="tel:0333450014">033 345 00 14</a>
+    <a href="mailto:info@gantrischfaeger.ch">info@gantrischfaeger.ch</a>
+    <span class="ph">[Öffnungszeiten – bitte ergänzen]</span>
+  </address>
+  <p class="uid">UID CHE-131.088.959</p>
+</section>
+<footer>Entwurf von Max Rathsack für Gantrischfäger GmbH · Illustrationen provisorisch, die fertige Seite zeigt echte Fotos und Videos.</footer>
+
+<script>
+(function(){
+  var STUFEN=[
+    {k:"Start",kurz:"Start",t:"Bereit zum Fegen",p:"Langsam scrollen: Die Kugel mit der Bürste fährt durch den Kamin – vom Dach bis in den Heizkeller."},
+    {k:"Dach · 1 / 5",kurz:"Dach",t:"Kaminfeger­arbeiten",p:"Kamine und Abgasleitungen reinigen: Russ und Ablagerungen kommen raus, damit der Rauch sauber abziehen kann."},
+    {k:"Obergeschoss · 2 / 5",kurz:"OG",t:"Lüftungs­reinigung",p:"Auch Lüftungsleitungen sammeln mit der Zeit Staub. Saubere Leitungen – frische Luft im ganzen Haus."},
+    {k:"Erdgeschoss · 3 / 5",kurz:"EG",t:"Feuerungs­kontrolle Holz",p:"Cheminée, Schwedenofen, Holzheizung: Gantrischfäger ist vom Kanton Bern für Feuerungskontrollen Holz konzessioniert."},
+    {k:"Heizkeller · 4 / 5",kurz:"Keller",t:"Feuerungs­kontrolle Öl/Gas",p:"Ebenfalls vom Kanton Bern konzessioniert: Feuerungskontrollen für Öl- und Gasfeuerungen."},
+    {k:"Heizkeller · 5 / 5",kurz:"Heizg.",t:"Heizungen",p:"Arbeiten rund um Ihre Heizung. <span class='ph'>[Angebot im Detail – bitte ergänzen]</span>"},
+    {k:"Geschafft",kurz:"Frei",t:"Zug frei.",p:"Der Kamin ist sauber, der Rauch zieht hell und dünn ab. Termin vereinbaren:",kontakt:true}
+  ];
+  // p -> Kugel-y (mit Halt an jedem Stockwerk)
+  var KF=[[0,44],[0.07,44],[0.13,170],[0.22,170],[0.30,420],[0.39,420],[0.47,612],[0.56,612],[0.64,830],[0.72,830],[0.79,908],[1,908]];
+  var GRENZE=[0.08,0.26,0.43,0.60,0.755,0.87]; // ab hier Stufe 1..6
+  var MITTE=[0.0,0.18,0.35,0.52,0.68,0.82,1.0];
+  function cl(v,a,b){return v<a?a:v>b?b:v}
+  function sm(t){t=cl(t,0,1);return t*t*(3-2*t)}
+  function lerp(a,b,t){return a+(b-a)*t}
+  function kugelY(p){for(var i=1;i<KF.length;i++){if(p<=KF[i][0]){var a=KF[i-1],b=KF[i];return lerp(a[1],b[1],sm((p-a[0])/(b[0]-a[0]||1)))}}return KF[KF.length-1][1]}
+  function stufe(p){var s=0;for(var i=0;i<GRENZE.length;i++)if(p>=GRENZE[i])s=i+1;return s}
+  function mix(c1,c2,t){var a=parseInt(c1.slice(1),16),b=parseInt(c2.slice(1),16);
+    var r=Math.round(lerp(a>>16,b>>16,t)),g=Math.round(lerp(a>>8&255,b>>8&255,t)),bl=Math.round(lerp(a&255,b&255,t));
+    return "rgb("+r+","+g+","+bl+")"}
+
+  // Szene in einen Zustand setzen (funktioniert auch für Kopien im PDF)
+  function zeichne(svg,p,W,H){
+    var y=kugelY(p), sauber=cl((y-44)/(908-44),0,1);
+    var q=svg.querySelector.bind(svg);
+    q('.geraet').setAttribute('transform','translate(232 '+(y-26).toFixed(1)+')');
+    q('.buerste').setAttribute('transform','rotate('+(y*2.2).toFixed(1)+')');
+    q('.leine').setAttribute('d','M268 150 L240 66 L232 70 L232 '+(y-36).toFixed(1));
+    var rs=q('.russ-schicht'); var top=Math.max(80,y-10); rs.setAttribute('y',top.toFixed(1)); rs.setAttribute('height',Math.max(0,958-top).toFixed(1));
+    q('.rauch').setAttribute('fill',mix('#2e2e30','#eef1f5',sauber));
+    q('.rauch').setAttribute('opacity',(0.95-0.3*sauber).toFixed(2));
+    q('.rauch').setAttribute('transform','translate(232 50) scale('+(1-0.35*sauber).toFixed(2)+') translate(-232 -50)');
+    var og=cl((y-380)/40,0,1);
+    q('.staub').setAttribute('opacity',(1-og).toFixed(2));
+    q('.luft').setAttribute('opacity',og.toFixed(2));
+    var keller=cl((y-780)/60,0,1);
+    q('.led').setAttribute('fill',keller>0.9?'#3fae5a':'#c0392b');
+    q('.haufen').setAttribute('transform','translate(288 924) scale(1 '+(cl((y-860)/48,0,1)*1.4).toFixed(2)+') translate(-288 -924)');
+    var ende=sm((p-0.86)/0.08);
+    q('.himmel-frei').setAttribute('opacity',(ende*0.9).toFixed(2));
+    q('.sterne').setAttribute('opacity',ende.toFixed(2));
+    var fen=svg.querySelectorAll('.fenster');
+    for(var i=0;i<fen.length;i++)fen[i].setAttribute('fill',ende>0.5?'#ffcf7a':'#4b5563');
+    // Kamera
+    var z = p<0.07 ? sm(p/0.07) : (p>0.86 ? 1-sm((p-0.86)/0.09) : 1);
+    var asp=W/H;
+    var fw=440, fh=fw/asp; var fx=-20, fy=y-fh*0.38;
+    fy=cl(fy,-90,1000-fh*0.62);
+    var oh=1420, ow=oh*asp; if(ow<480){ow=480;oh=ow/asp} var ox=200-ow/2, oy=-70;
+    svg.setAttribute('viewBox',[lerp(ox,fx,z),lerp(oy,fy,z),lerp(ow,fw,z),lerp(oh,fh,z)].map(function(v){return v.toFixed(1)}).join(' '));
+    return {y:y,sauber:sauber,ende:ende};
+  }
+  function karteHTML(s){
+    var d=STUFEN[s];
+    var h='<div class="etage">'+d.k+'</div><h2>'+d.t+'</h2><p>'+d.p+'</p>';
+    if(d.kontakt)h+='<div class="mini"><a class="t" href="tel:0333450014">Anrufen</a><a class="m" href="mailto:info@gantrischfaeger.ch">E-Mail</a></div>';
+    return h;
+  }
+
+  var schacht=document.getElementById('schacht'), szene=document.getElementById('szene'),
+      karte=document.getElementById('karte'), zug=document.getElementById('zug'), nav=document.getElementById('etagen'),
+      flockenG=szene.querySelector('.flocken');
+  var btns=[];
+  STUFEN.slice(1).forEach(function(s,i){
+    var b=document.createElement('button');b.type='button';b.innerHTML='<i></i>'+s.kurz;b.setAttribute('aria-label','Zu '+s.k.split(' ·')[0]);
+    b.addEventListener('click',function(){
+      var r=schacht.getBoundingClientRect(), top=window.scrollY+r.top, len=schacht.offsetHeight-window.innerHeight;
+      window.scrollTo({top:top+MITTE[i+1]*len,behavior:'smooth'});
+    });
+    nav.appendChild(b);btns.push(b);
+  });
+
+  var NS='http://www.w3.org/2000/svg', flocken=[], letzteY=null, aktStufe=-1, ziel=0, aktuell=0, laeuft=false;
+  function progress(){var r=schacht.getBoundingClientRect();var len=schacht.offsetHeight-window.innerHeight;return cl(-r.top/len,0,1)}
+  function neueFlocke(y){
+    var c=document.createElementNS(NS,'circle');
+    c.setAttribute('r',(0.9+Math.random()*1.6).toFixed(2));
+    flockenG.appendChild(c);
+    flocken.push({el:c,x:224+Math.random()*16,y:y+4+Math.random()*10,v:1.2+Math.random()*2.4,dx:(Math.random()-.5)*0.5,life:0});
+  }
+  function frame(){
+    aktuell+= (ziel-aktuell)*0.18;
+    if(Math.abs(ziel-aktuell)<0.0004)aktuell=ziel;
+    var st=document.getElementById('buehne');
+    var res=zeichne(szene,aktuell,st.clientWidth,st.clientHeight);
+    // Russflocken
+    if(letzteY!==null && res.y>letzteY+0.3 && res.y<905){var n=Math.min(4,Math.ceil((res.y-letzteY)/4));for(var i=0;i<n;i++)neueFlocke(res.y)}
+    letzteY=res.y;
+    for(var j=flocken.length-1;j>=0;j--){var f=flocken[j];f.y+=f.v;f.x=cl(f.x+f.dx,223,241);f.life++;
+      f.el.setAttribute('cx',f.x.toFixed(1));f.el.setAttribute('cy',f.y.toFixed(1));
+      f.el.setAttribute('opacity',Math.max(0,1-f.life/70).toFixed(2));
+      if(f.life>70||f.y>955){f.el.remove();flocken.splice(j,1)}}
+    // Karte & Navigation
+    var s=stufe(aktuell);
+    if(s!==aktStufe){aktStufe=s;karte.innerHTML=karteHTML(s);karte.classList.remove('wechsel');void karte.offsetWidth;karte.classList.add('wechsel');
+      btns.forEach(function(b,i){b.classList.toggle('an',i+1===s);b.classList.toggle('fertig',i+1<s)});}
+    var frei=res.sauber>0.98;
+    zug.classList.toggle('frei',frei);
+    zug.lastChild.nodeValue=frei?'Zug: frei':(res.sauber>0.02?'Zug: wird frei …':'Zug: blockiert');
+    if(aktuell!==ziel||flocken.length){requestAnimationFrame(frame)}else{laeuft=false}
+  }
+  function anstossen(){ziel=progress();if(!laeuft){laeuft=true;requestAnimationFrame(frame)}}
+  window.addEventListener('scroll',anstossen,{passive:true});
+  window.addEventListener('resize',anstossen);
+  anstossen();
+
+  // PDF: Zustände untereinander als Bildfolge
+  window.pdfModus=function(){
+    var ziel=document.getElementById('bildfolge'); ziel.innerHTML='';
+    [0,0.18,0.35,0.52,0.68,0.82,1].forEach(function(p,i){
+      var d=document.createElement('div');d.className='bild';
+      var k=szene.cloneNode(true);k.removeAttribute('id');k.querySelector('.flocken').innerHTML='';
+      var s=stufe(p); var r=zeichne(k,p,430,400);
+      // ein paar ruhende Russflocken unter der Kugel
+      if(r.y<900){for(var n=0;n<9;n++){var c=document.createElementNS(NS,'circle');c.setAttribute('cx',(224+((n*7)%16)).toFixed(1));c.setAttribute('cy',(r.y+6+n*9).toFixed(1));c.setAttribute('r',(1+(n%3)*0.6).toFixed(1));c.setAttribute('fill','#0b0b0c');k.querySelector('.flocken').appendChild(c)}}
+      var z=document.createElement('span');z.className='zug'+(r.sauber>0.98?' frei':'');z.innerHTML='<b></b>'+(r.sauber>0.98?'Zug: frei':(r.sauber>0.02?'Zug: wird frei …':'Zug: blockiert'));
+      var kt=document.createElement('div');kt.className='karte';kt.innerHTML=karteHTML(s);
+      d.appendChild(k);d.appendChild(z);d.appendChild(kt);ziel.appendChild(d);
+    });
+  };
+})();
+</script>
+</body>
+</html>

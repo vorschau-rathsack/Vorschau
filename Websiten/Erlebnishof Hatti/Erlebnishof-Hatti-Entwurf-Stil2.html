@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Eiersuche – Erlebnishof Hatti (Entwurf)</title>
+<meta name="description" content="Entwurf: Eiersuche auf dem Erlebnishof Hatti in Aeschiried – Hofladen, Tiere, Schule auf dem Bauernhof und Schlafen im Stroh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Baloo+2:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --stroh:#f6c945; --stroh-h:#fde89a; --rot:#c4392b; --rot-d:#93261c; --himmel:#8fd2f6; --himmel-d:#2f86b8;
+  --schale:#fbf3e3; --ink:#3a2a1f; --mut:#7a6656; --gruen:#86c25a;
+  --rund:"Fredoka","Baloo 2","Arial Rounded MT Bold",system-ui,sans-serif; --text:"Baloo 2","Fredoka",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--text);color:var(--ink);background:var(--schale);overflow-x:hidden;line-height:1.45;padding-bottom:92px;-webkit-tap-highlight-color:transparent}
+svg{display:block;max-width:100%}
+.demo{background:var(--rot-d);color:#fff;font-size:13px;padding:9px 16px;text-align:center;line-height:1.35}
+.demo small{display:block;opacity:.8;font-size:11.5px;margin-top:2px}
+
+header{padding:22px 18px 6px;text-align:center;position:relative}
+.wimpel{display:flex;justify-content:center;gap:0;margin:-22px -18px 14px;height:26px;overflow:hidden}
+.wimpel i{width:30px;height:26px;clip-path:polygon(0 0,100% 0,50% 100%);flex:none;animation:flattern 2.4s ease-in-out infinite;transform-origin:top center}
+.wimpel i:nth-child(4n+1){background:var(--rot)}.wimpel i:nth-child(4n+2){background:var(--stroh)}.wimpel i:nth-child(4n+3){background:var(--himmel)}.wimpel i:nth-child(4n){background:var(--gruen)}
+.wimpel i:nth-child(odd){animation-delay:-1.2s}
+@keyframes flattern{50%{transform:rotate(5deg) scaleY(.92)}}
+.hofname{font-family:var(--rund);font-weight:600;color:var(--rot);font-size:1rem;letter-spacing:.06em}
+h1{font-family:var(--rund);font-weight:700;font-size:clamp(2.5rem,12.5vw,3.9rem);line-height:.98;margin:4px 0 8px;color:var(--ink)}
+h1 span{display:inline-block;color:var(--rot);animation:hopsen 2.8s ease-in-out infinite}
+@keyframes hopsen{0%,70%,100%{transform:translateY(0) rotate(0)}78%{transform:translateY(-10px) rotate(-6deg)}86%{transform:translateY(0) rotate(3deg)}}
+.lead{font-size:1.08rem;color:#5d4a3c;max-width:24em;margin:0 auto}
+.lead b{color:var(--rot)}
+.mini{display:flex;gap:8px;justify-content:center;margin:14px 0 4px;flex-wrap:wrap}
+.mini a{display:inline-flex;align-items:center;gap:6px;font-family:var(--rund);font-weight:600;font-size:.95rem;text-decoration:none;color:var(--ink);background:#fff;border:2px solid #efdcb9;border-radius:999px;padding:8px 14px;min-height:44px}
+.mini svg{width:18px;height:18px}
+
+/* Spielfeld */
+.platz{position:relative;margin:10px 10px 0;border-radius:26px;overflow:hidden;box-shadow:0 0 0 4px #fff,0 0 0 7px #efdcb9,0 10px 24px rgba(120,80,30,.18);background:var(--himmel)}
+.platz svg{width:100%;height:auto;touch-action:manipulation}
+.versteck{cursor:pointer;transform-box:fill-box;outline:none}
+.versteck:focus-visible .ring{opacity:1}
+.versteck.wink{animation:wink .7s ease-in-out}
+@keyframes wink{20%{transform:rotate(-3deg)}40%{transform:rotate(3deg)}60%{transform:rotate(-2deg)}80%{transform:rotate(1deg)}}
+.ring{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:6 6;opacity:0;pointer-events:none}
+.tipp-an .versteck:not(.offen) .ring{opacity:1;animation:ring 1s linear infinite}
+@keyframes ring{to{stroke-dashoffset:-24}}
+/* Aufdeck-Bewegungen */
+#v1,#v2,#v3,#v4,#v5,#v6,.tuer,.scheit,.rad{transform-box:fill-box;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+#v1{transform-origin:50% 100%}
+#v1.offen{transform:translate(-44px,6px) rotate(-130deg)}
+#v2.offen{animation:wackel .6s ease-in-out}
+@keyframes wackel{20%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}80%{transform:rotate(-2deg)}}
+#v3 .scheit{transform-origin:50% 50%}
+#v3.offen .scheit.a{transform:translate(-36px,48px) rotate(-140deg)}
+#v3.offen .scheit.b{transform:translate(-14px,52px) rotate(-90deg)}
+#v4.offen{transform:translateX(58px)}
+#v4 .rad{transform-origin:50% 50%}
+#v4.offen .rad{transform:rotate(300deg)}
+#v5 .tuer{transform-origin:0% 50%}
+#v5.offen .tuer{transform:scaleX(.18) skewY(-6deg)}
+#v6{transform-origin:85% 90%}
+#v6.offen{transform:translateX(-22px) rotate(-16deg)}
+.ei{transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .3s;transform-box:fill-box;transform-origin:50% 100%}
+.ei.raus{transform:translateY(-26px) scale(1.25)}
+.ei.weg{opacity:0}
+.wasser{stroke-dasharray:4 6;animation:fliessen .5s linear infinite}
+@keyframes fliessen{to{stroke-dashoffset:-10}}
+.huhn{transform-box:fill-box;transform-origin:50% 100%}
+.huhn .pick{transform-box:fill-box;transform-origin:20% 80%;animation:picken 1.6s ease-in-out infinite}
+@keyframes picken{0%,55%,100%{transform:rotate(0)}65%,80%{transform:rotate(38deg)}}
+.huhn.laufen{animation:gackern 9s ease-in-out infinite alternate}
+@keyframes gackern{0%{transform:translateX(0) scaleX(1)}45%{transform:translateX(70px) scaleX(1)}50%{transform:translateX(70px) scaleX(-1)}95%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(0) scaleX(1)}}
+.wolke{animation:ziehen 40s linear infinite}
+@keyframes ziehen{from{transform:translateX(-120px)}to{transform:translateX(460px)}}
+
+/* fliegendes Ei */
+.flugei{position:fixed;left:0;top:0;width:30px;height:38px;z-index:60;pointer-events:none;filter:drop-shadow(0 4px 4px rgba(0,0,0,.2))}
+
+/* Korbleiste */
+.korbleiste{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:3px solid #efdcb9;box-shadow:0 -6px 20px rgba(120,80,30,.12)}
+.korb{width:78px;height:60px;flex:none}
+.korb.bump{animation:bump .45s cubic-bezier(.3,1.8,.5,1)}
+@keyframes bump{40%{transform:scale(1.15) rotate(-4deg)}}
+.korbei{opacity:0;transform:translateY(-14px);transition:opacity .2s,transform .4s cubic-bezier(.3,1.8,.5,1);transform-box:fill-box}
+.korbei.drin{opacity:1;transform:none}
+.zaehler{font-family:var(--rund);font-weight:700;font-size:1.25rem;line-height:1.1}
+.zaehler small{display:block;font-family:var(--text);font-weight:500;font-size:.85rem;color:var(--mut)}
+.tippknopf{margin-left:auto;font-family:var(--rund);font-weight:600;font-size:.95rem;border:0;border-radius:999px;background:var(--himmel);color:#0e3b57;padding:10px 14px;min-height:44px;cursor:pointer}
+.tippknopf:active{transform:scale(.95)}
+
+/* Kärtchen-Fenster */
+.schleier{position:fixed;inset:0;background:rgba(58,42,31,.45);z-index:70;opacity:0;pointer-events:none;transition:opacity .25s}
+.schleier.an{opacity:1;pointer-events:auto}
+.blatt{position:fixed;left:10px;right:10px;bottom:10px;z-index:80;background:var(--schale);border-radius:28px;padding:22px 20px 18px;transform:translateY(120%) rotate(4deg);transition:transform .5s cubic-bezier(.3,1.3,.5,1);box-shadow:0 20px 50px rgba(0,0,0,.25);max-height:86vh;overflow:auto}
+.blatt.an{transform:none}
+.blatt .eikopf{width:54px;height:68px;margin:-50px auto 6px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.15))}
+.blatt h3,.fund h3{font-family:var(--rund);font-weight:700;font-size:1.6rem;line-height:1.1;margin-bottom:6px;text-align:center}
+.blatt .nr{text-align:center;font-family:var(--rund);font-weight:600;color:var(--rot);font-size:.9rem}
+.inhalt p{margin:6px 0}
+.inhalt ul{margin:8px 0 8px 0;padding-left:0;list-style:none}
+.inhalt li{padding:3px 0 3px 26px;position:relative}
+.inhalt li::before{content:"";position:absolute;left:4px;top:10px;width:12px;height:15px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--stroh)}
+.ph{background:#fff1a8;color:#6b5400;border-radius:6px;padding:0 5px;font-weight:600;white-space:nowrap}
+.knopf{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin-top:10px;border:0;border-radius:18px;font-family:var(--rund);font-weight:600;font-size:1.05rem;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.knopf:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.knopf.rot{background:var(--rot);color:#fff}
+.knopf.gelb{background:var(--stroh);color:var(--ink)}
+.knopf.blau{background:var(--himmel);color:#0e3b57}
+.knopf svg{width:20px;height:20px}
+
+/* Fundstücke */
+section{padding:34px 16px 10px}
+h2{font-family:var(--rund);font-weight:700;font-size:clamp(1.9rem,8.5vw,2.5rem);line-height:1.05;margin-bottom:6px}
+.unter{color:var(--mut);margin-bottom:16px}
+.funde{display:grid;gap:14px}
+.fund{background:#fff;border-radius:22px;padding:18px 16px 16px;position:relative;border:3px dashed #ecd9b6;transition:border-color .3s}
+.fund h3{text-align:left;font-size:1.35rem;display:flex;align-items:center;gap:10px}
+.fund h3 svg{width:26px;height:32px;flex:none}
+.fund .inhalt{display:none}
+.fund .zu{color:var(--mut);font-size:.95rem}
+.fund.gefunden{border:3px solid var(--stroh);animation:auftauchen .6s cubic-bezier(.3,1.5,.5,1)}
+.fund.gefunden .inhalt{display:block}
+.fund.gefunden .zu{display:none}
+@keyframes auftauchen{from{transform:scale(.9);opacity:.4}}
+.fund:not(.gefunden) h3 .titel{filter:blur(5px);user-select:none}
+
+/* Finale */
+.finale{display:none;margin:20px 0 0;background:var(--stroh);border-radius:26px;padding:22px 18px;text-align:center}
+.finale.an{display:block;animation:auftauchen .7s cubic-bezier(.3,1.5,.5,1)}
+.finale h2{font-size:clamp(1.8rem,8vw,2.3rem)}
+.halm{position:fixed;top:-30px;width:4px;height:26px;border-radius:2px;z-index:90;pointer-events:none}
+
+/* Info & Kontakt */
+.kasten{background:#fff;border-radius:22px;padding:18px;margin-bottom:14px}
+.kasten h3{font-family:var(--rund);font-size:1.3rem;margin-bottom:4px}
+footer{margin-top:30px;padding:24px 18px;background:var(--ink);color:#e9dccb;font-size:.92rem;text-align:center}
+footer b{color:#fff}
+
+/* PDF-Fassung */
+html.pdf body{padding-bottom:0}
+html.pdf .korbleiste{position:relative;margin:14px 10px 0;border-radius:20px;border:3px solid #efdcb9}
+html.pdf .tippknopf{display:none}
+html.pdf .schleier,html.pdf .blatt{display:none}
+html.pdf *{animation:none!important;transition:none!important}
+</style>
+</head>
+<body>
+
+<div class="demo"><b>Entwurf / Demo von Max Rathsack</b> – keine offizielle Webseite des Erlebnishofs Hatti<small>Illustrationen provisorisch – die fertige Seite zeigt echte Fotos und Videos vom Hof</small></div>
+
+<header>
+  <div class="wimpel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="hofname">Erlebnishof Hatti · Aeschiried</div>
+  <h1>Grosse <span style="animation:none;color:inherit;white-space:nowrap"><span>Eier</span>suche!</span></h1>
+  <p class="lead">Die Hühner haben <b>6 Eier</b> auf dem Hofplatz versteckt. Tippen Sie auf Heuballen, Brunnen, Holzbeige &amp; Co. – jedes Ei verrät etwas über den Hof.</p>
+  <div class="mini">
+    <a href="tel:0336545906"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Anrufen</a>
+    <a href="mailto:info@erlebnishof.ch?subject=Anfrage%20Schlafen%20im%20Stroh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>E-Mail</a>
+  </div>
+</header>
+
+<div class="platz" id="platz">
+<svg id="hof" viewBox="0 0 400 480" role="img" aria-label="Gezeichneter Hofplatz mit versteckten Eiern">
+  <defs>
+    <linearGradient id="himmel2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc8f2"/><stop offset="1" stop-color="#c9ecfb"/></linearGradient>
+    <symbol id="eiform" viewBox="0 0 30 38"><path d="M15 1 C24 1 29 14 29 23 C29 32 23 37 15 37 C7 37 1 32 1 23 C1 14 6 1 15 1Z"/></symbol>
+  </defs>
+  <rect width="400" height="480" fill="url(#himmel2)"/>
+  <!-- Wolken -->
+  <g class="wolke" fill="#fff" opacity=".9"><ellipse cx="60" cy="40" rx="30" ry="11"/><ellipse cx="80" cy="33" rx="20" ry="12"/></g>
+  <g class="wolke" fill="#fff" opacity=".8" style="animation-delay:-22s"><ellipse cx="40" cy="70" rx="24" ry="9"/><ellipse cx="56" cy="64" rx="15" ry="9"/></g>
+  <!-- Niesen + Thunersee -->
+  <path d="M200 160 L300 58 L400 160Z" fill="#a9bdd8"/><path d="M300 58 L400 160 L318 160Z" fill="#91a8c8"/>
+  <path d="M300 58 l-8 9 5 -1 3 5 3-5 5 1z" fill="#fff"/>
+  <rect x="0" y="150" width="400" height="22" fill="#5fa7d6"/>
+  <path d="M20 160 h30 M140 164 h24 M260 158 h40" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+  <!-- Boden -->
+  <path d="M0 176 Q100 164 200 172 T400 168 V480 H0Z" fill="var(--gruen)"/>
+  <path d="M0 270 Q120 250 230 266 T400 258 V480 H0Z" fill="#e8cf95"/>
+  <g fill="#d9bb78"><ellipse cx="160" cy="300" rx="6" ry="2.5"/><ellipse cx="330" cy="330" rx="8" ry="3"/><ellipse cx="60" cy="440" rx="7" ry="2.5"/><ellipse cx="250" cy="460" rx="6" ry="2"/><ellipse cx="190" cy="400" rx="5" ry="2"/></g>
+
+  <!-- Zaun hinten -->
+  <g stroke="#a3713f" stroke-width="5" stroke-linecap="round">
+    <path d="M196 206 H400 M196 226 H400" stroke-width="4"/>
+    <path d="M204 196 v44 M244 196 v44 M284 196 v44 M324 196 v44 M364 196 v44 M398 196 v44"/>
+  </g>
+
+  <!-- Ei 5: im Stall -->
+  <g class="ei" id="e5"><use href="#eiform" x="86" y="214" width="20" height="26" fill="#f4dfc2" stroke="#c9a77a" stroke-width="1.4"/></g>
+  <!-- Versteck 5: Stall -->
+  <g class="versteck" id="v5" data-i="5" role="button" aria-label="Stalltür öffnen">
+    <rect x="22" y="104" width="160" height="148" fill="var(--rot)"/>
+    <g stroke="#a62d21" stroke-width="2"><path d="M22 130 H182 M22 156 H182 M22 182 H182 M22 208 H182 M22 234 H182"/></g>
+    <path d="M8 112 L102 46 L196 112 L184 116 L102 60 L20 116Z" fill="#6b3524"/>
+    <path d="M30 108 L102 58 L174 108Z" fill="#e2c58f"/>
+    <circle cx="102" cy="90" r="12" fill="#fff8e5" stroke="#6b3524" stroke-width="3"/><path d="M102 82 V98 M94 90 H110" stroke="#6b3524" stroke-width="2"/>
+    <rect x="36" y="142" width="26" height="22" fill="#fff8e5"/><path d="M49 142 v22 M36 153 h26" stroke="#6b3524" stroke-width="2"/>
+    <rect x="144" y="142" width="26" height="22" fill="#fff8e5"/><path d="M157 142 v22 M144 153 h26" stroke="#6b3524" stroke-width="2"/>
+    <rect x="70" y="176" width="64" height="76" fill="#3c2418"/>
+    <ellipse cx="96" cy="250" rx="22" ry="4" fill="#e8cf95" opacity=".8"/>
+    <g class="tuer"><rect x="70" y="176" width="64" height="76" fill="#f3e2bf" stroke="#6b3524" stroke-width="3"/><path d="M72 178 L132 250 M132 178 L72 250" stroke="#6b3524" stroke-width="3"/><circle cx="126" cy="214" r="3" fill="#6b3524"/></g>
+    <ellipse class="ring" cx="102" cy="214" rx="46" ry="48"/>
+  </g>
+
+  <!-- Ei 3 hinter der Holzbeige -->
+  <g class="ei" id="e3"><use href="#eiform" x="352" y="236" width="20" height="26" fill="#fff8ec" stroke="#cdb898" stroke-width="1.4"/></g>
+  <g class="versteck" id="v3" data-i="3" role="button" aria-label="Holzbeige anschauen">
+    <path d="M262 214 L328 196 L394 214Z" fill="#7a4a30"/>
+    <rect x="268" y="214" width="120" height="50" fill="#5b3a24"/>
+    <g fill="#d9a36a" stroke="#8a5a34" stroke-width="2">
+      <circle cx="280" cy="256" r="9"/><circle cx="298" cy="256" r="9"/><circle cx="316" cy="256" r="9"/><circle cx="334" cy="256" r="9"/><circle cx="352" cy="256" r="9"/><circle cx="370" cy="256" r="9"/>
+      <circle cx="289" cy="240" r="9"/><circle cx="307" cy="240" r="9"/><circle cx="325" cy="240" r="9"/><circle cx="343" cy="240" r="9"/><circle cx="361" cy="240" r="9"/><circle cx="379" cy="240" r="9"/>
+      <circle cx="298" cy="224" r="9"/><circle cx="316" cy="224" r="9"/><circle cx="334" cy="224" r="9"/>
+      <circle class="scheit a" cx="352" cy="224" r="9"/><circle class="scheit b" cx="370" cy="224" r="9"/>
+    </g>
+    <g stroke="#b07a48" stroke-width="1" fill="none"><circle cx="280" cy="256" r="4"/><circle cx="316" cy="256" r="4"/><circle cx="352" cy="256" r="4"/><circle cx="307" cy="240" r="4"/><circle cx="343" cy="240" r="4"/><circle cx="316" cy="224" r="4"/></g>
+    <ellipse class="ring" cx="328" cy="236" rx="70" ry="40"/>
+  </g>
+
+  <!-- Hühner -->
+  <g transform="translate(150 290)">
+    <g class="huhn laufen">
+      <path d="M-12 -4 Q-16 -18 -6 -14Z" fill="#7a4a2a"/>
+      <ellipse cx="0" cy="-6" rx="11" ry="8" fill="#b4693a"/>
+      <g class="pick"><circle cx="9" cy="-15" r="5" fill="#c27a44"/><path d="M7 -20 q2 -4 3 0 q2 -4 3 1" fill="#d8302a"/><path d="M13.5 -15 l5 1.5 -5 1.5z" fill="#efb233"/><circle cx="10.5" cy="-16" r="1" fill="#111"/></g>
+      <path d="M-2 2 v6 M3 2 v6" stroke="#e7a637" stroke-width="1.6"/>
+    </g>
+  </g>
+
+  <!-- Ei 2 hinter dem Brunnen -->
+  <g class="ei" id="e2"><use href="#eiform" x="224" y="302" width="20" height="26" fill="#eecfa6" stroke="#c49a66" stroke-width="1.4"/></g>
+  <g class="versteck" id="v2" data-i="2" role="button" aria-label="Brunnen anschauen" style="transform-origin:50% 100%">
+    <rect x="280" y="274" width="12" height="58" rx="3" fill="#8a5a34"/>
+    <path d="M286 286 h-24" stroke="#6b6b6b" stroke-width="4" stroke-linecap="round"/>
+    <path class="wasser" d="M262 288 Q258 300 258 316" stroke="#bfe7fb" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M206 312 H296 L290 348 H212Z" fill="#9b6a3f"/>
+    <rect x="206" y="310" width="90" height="8" rx="3" fill="#b8814d"/>
+    <ellipse cx="251" cy="314" rx="40" ry="3" fill="#8fd2f6"/>
+    <g stroke="#7d5230" stroke-width="2"><path d="M214 326 H290 M216 338 H288"/></g>
+    <ellipse class="ring" cx="250" cy="318" rx="58" ry="40"/>
+  </g>
+
+  <!-- Ei 1 hinter dem Heuballen -->
+  <g class="ei" id="e1"><use href="#eiform" x="112" y="356" width="20" height="26" fill="#fff8ec" stroke="#cdb898" stroke-width="1.4"/></g>
+  <g class="versteck" id="v1" data-i="1" role="button" aria-label="Heuballen wegrollen">
+    <circle cx="86" cy="342" r="46" fill="#f2c75a"/>
+    <circle cx="86" cy="342" r="46" fill="none" stroke="#d9a637" stroke-width="3"/>
+    <path d="M86 342 m0 -6 a6 6 0 1 1 -6 6 a12 12 0 1 1 12 12 a18 18 0 1 1 -18 -18 a26 26 0 1 1 26 26 a34 34 0 1 1 -34 -34" fill="none" stroke="#cf9a2e" stroke-width="2.4"/>
+    <g stroke="#fde89a" stroke-width="2" stroke-linecap="round"><path d="M50 320 l-8 -4 M120 316 l8 -6 M128 350 l9 2 M60 376 l-6 6"/></g>
+    <ellipse class="ring" cx="86" cy="342" rx="54" ry="54"/>
+  </g>
+
+  <!-- Ei 4 unter dem Leiterwagen -->
+  <g class="ei" id="e4"><use href="#eiform" x="300" y="408" width="20" height="26" fill="#f4dfc2" stroke="#c9a77a" stroke-width="1.4"/></g>
+  <g class="versteck" id="v4" data-i="4" role="button" aria-label="Leiterwagen schieben">
+    <path d="M196 404 L178 388" stroke="#7a4a30" stroke-width="5" stroke-linecap="round"/>
+    <rect x="196" y="392" width="164" height="16" rx="3" fill="#a3713f"/>
+    <g stroke="#7a4a30" stroke-width="4" stroke-linecap="round">
+      <path d="M204 392 L196 360 M352 392 L362 360 M196 360 L362 360"/>
+      <path d="M220 392 L214 362 M240 392 L236 362 M260 392 L258 362 M280 392 L280 362 M300 392 L302 362 M320 392 L324 362 M340 392 L344 362"/>
+    </g>
+    <path d="M206 392 Q280 372 352 392Z" fill="#f2c75a"/>
+    <g class="rad"><circle cx="222" cy="420" r="18" fill="none" stroke="#5b3a24" stroke-width="5"/><path d="M222 402 V438 M204 420 H240 M209 407 L235 433 M235 407 L209 433" stroke="#5b3a24" stroke-width="2.5"/><circle cx="222" cy="420" r="4" fill="#5b3a24"/></g>
+    <g class="rad"><circle cx="334" cy="420" r="18" fill="none" stroke="#5b3a24" stroke-width="5"/><path d="M334 402 V438 M316 420 H352 M321 407 L347 433 M347 407 L321 433" stroke="#5b3a24" stroke-width="2.5"/><circle cx="334" cy="420" r="4" fill="#5b3a24"/></g>
+    <ellipse class="ring" cx="278" cy="404" rx="96" ry="46"/>
+  </g>
+
+  <!-- Ei 6 hinter der Schubkarre -->
+  <g class="ei" id="e6"><use href="#eiform" x="54" y="436" width="20" height="26" fill="#fff8ec" stroke="#cdb898" stroke-width="1.4"/></g>
+  <g class="versteck" id="v6" data-i="6" role="button" aria-label="Schubkarre kippen">
+    <path d="M30 420 L150 420 L134 452 L46 452Z" fill="#4f8a9e"/>
+    <path d="M30 420 L150 420" stroke="#3b6e80" stroke-width="4" stroke-linecap="round"/>
+    <path d="M40 420 Q90 396 140 420Z" fill="#f2c75a"/>
+    <g stroke="#fde89a" stroke-width="2" stroke-linecap="round"><path d="M60 414 l-6 -8 M90 408 l2 -10 M118 412 l8 -7"/></g>
+    <path d="M134 452 L170 464 M46 452 L26 470" stroke="#7a4a30" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="146" cy="462" r="11" fill="#3c2418"/><circle cx="146" cy="462" r="4" fill="#a3713f"/>
+    <ellipse class="ring" cx="94" cy="440" rx="72" ry="34"/>
+  </g>
+
+  <!-- Huhn vorne -->
+  <g class="huhn" transform="translate(186 452)">
+    <path d="M-12 -4 Q-16 -18 -6 -14Z" fill="#e9e2d4"/>
+    <ellipse cx="0" cy="-6" rx="11" ry="8" fill="#fbf6ec" stroke="#d8cdbb"/>
+    <g class="pick" style="animation-delay:-.7s"><circle cx="9" cy="-15" r="5" fill="#fbf6ec" stroke="#d8cdbb"/><path d="M7 -20 q2 -4 3 0 q2 -4 3 1" fill="#d8302a"/><path d="M13.5 -15 l5 1.5 -5 1.5z" fill="#efb233"/><circle cx="10.5" cy="-16" r="1" fill="#111"/></g>
+    <path d="M-2 2 v6 M3 2 v6" stroke="#e7a637" stroke-width="1.6"/>
+  </g>
+</svg>
+</div>
+
+<div class="korbleiste" id="leiste">
+  <svg class="korb" id="korb" viewBox="0 0 80 62" aria-hidden="true">
+    <path d="M14 26 Q40 -6 66 26" stroke="#a3713f" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g id="korbeier">
+      <use class="korbei" href="#eiform" x="17" y="16" width="14" height="18" fill="#fff8ec" stroke="#cdb898"/>
+      <use class="korbei" href="#eiform" x="49" y="16" width="14" height="18" fill="#f4dfc2" stroke="#c9a77a"/>
+      <use class="korbei" href="#eiform" x="33" y="13" width="14" height="18" fill="#eecfa6" stroke="#c49a66"/>
+      <use class="korbei" href="#eiform" x="25" y="9" width="14" height="18" fill="#f4dfc2" stroke="#c9a77a"/>
+      <use class="korbei" href="#eiform" x="41" y="9" width="14" height="18" fill="#fff8ec" stroke="#cdb898"/>
+      <use class="korbei" href="#eiform" x="33" y="4" width="14" height="18" fill="#fff8ec" stroke="#cdb898"/>
+    </g>
+    <path d="M8 28 H72 L64 58 H16Z" fill="#d9a35f"/>
+    <g stroke="#b07a3a" stroke-width="2"><path d="M10 36 H70 M12 44 H68 M14 52 H66"/><path d="M24 28 L26 58 M40 28 V58 M56 28 L54 58" stroke-width="1.5"/></g>
+    <rect x="6" y="25" width="68" height="6" rx="3" fill="#c48a48"/>
+  </svg>
+  <div class="zaehler"><span id="zahl">0 von 6</span> Eiern<small id="zaehlTipp">Tippen Sie auf ein Versteck</small></div>
+  <button class="tippknopf" id="tipp" type="button">Tipp?</button>
+</div>
+
+<section id="fundstuecke">
+  <h2>Ihre Fundstücke</h2>
+  <p class="unter">Jedes gefundene Ei öffnet hier ein Kärtchen – und bleibt zum Nachlesen offen.</p>
+  <div class="funde" id="funde">
+    <article class="fund" data-i="1">
+      <h3><svg viewBox="0 0 30 38"><use href="#eiform" fill="#f6c945"/></svg><span class="titel">Schlafen im Stroh</span></h3>
+      <p class="zu">Noch versteckt – hinter dem Heuballen?</p>
+      <div class="inhalt">
+        <p>Auf der Heubühne stehen kleine Holzhäuschen (Themenhütten) im Stroh – gemütlich für 2–4 Personen.</p>
+        <ul><li>Allergiker-Häuschen ohne Stroh</li><li>Frühstück vom Hof</li><li>Gruppen bis ca. 25 Personen</li><li>Eigenen Schlafsack mitbringen</li><li>ab CHF 27 pro Nacht <span class="ph">[Preis provisorisch – bitte bestätigen]</span></li></ul>
+        <a class="knopf rot" href="mailto:info@erlebnishof.ch?subject=Anfrage%20Schlafen%20im%20Stroh">Übernachtung anfragen</a>
+      </div>
+    </article>
+    <article class="fund" data-i="2">
+      <h3><svg viewBox="0 0 30 38"><use href="#eiform" fill="#f6c945"/></svg><span class="titel">Die Tiere vom Hof</span></h3>
+      <p class="zu">Noch versteckt – beim Brunnen?</p>
+      <div class="inhalt">
+        <p>Auf Hatti leben <b>Schafe und Ziegen statt Milchkühe</b> – und natürlich die Hühner, die diese Eier gelegt haben.</p>
+        <p>Wie die Tiere heissen? <span class="ph">[Namen der Tiere folgen]</span></p>
+      </div>
+    </article>
+    <article class="fund" data-i="3">
+      <h3><svg viewBox="0 0 30 38"><use href="#eiform" fill="#f6c945"/></svg><span class="titel">Schule auf dem Bauernhof</span></h3>
+      <p class="zu">Noch versteckt – bei der Holzbeige?</p>
+      <div class="inhalt">
+        <p>Kinder lernen hier die praktische Arbeit auf einem kleinen Bio-Bergbauernhof kennen – auch als Klasse im Angebot «Schule auf dem Bauernhof».</p>
+        <p>Ablauf &amp; Kosten: <span class="ph">[Details folgen]</span></p>
+        <a class="knopf blau" href="mailto:info@erlebnishof.ch?subject=Anfrage%20Schule%20auf%20dem%20Bauernhof">Schulklasse anfragen</a>
+      </div>
+    </article>
+    <article class="fund" data-i="4">
+      <h3><svg viewBox="0 0 30 38"><use href="#eiform" fill="#f6c945"/></svg><span class="titel">So kommen Sie hin</span></h3>
+      <p class="zu">Noch versteckt – unter dem Leiterwagen?</p>
+      <div class="inhalt">
+        <p><b>Aeschiriedstrasse 11, 3703 Aeschi bei Spiez</b> – auf ca. 900 m ü. M., auf der Sonnenterrasse über dem Thunersee.</p>
+        <ul><li>Mit dem ÖV: ab Postauto-Haltestelle ca. 10 Minuten zu Fuss</li><li>Blick auf Thunersee und Niesen inklusive</li></ul>
+      </div>
+    </article>
+    <article class="fund" data-i="5">
+      <h3><svg viewBox="0 0 30 38"><use href="#eiform" fill="#f6c945"/></svg><span class="titel">Der Hofladen</span></h3>
+      <p class="zu">Noch versteckt – im Stall?</p>
+      <div class="inhalt">
+        <ul><li>Hühnereier</li><li>Geflügel</li><li>Schweinefleisch</li><li>Lamm- und Ziegenfleisch</li><li>Wurstwaren</li><li>Teemischungen</li><li>Glace</li></ul>
+        <p>Bezahlen bar oder mit Twint. Öffnungszeiten: <span class="ph">[Öffnungszeiten folgen]</span></p>
+      </div>
+    </article>
+    <article class="fund" data-i="6">
+      <h3><svg viewBox="0 0 30 38"><use href="#eiform" fill="#f6c945"/></svg><span class="titel">Familie Thalmann-Müller</span></h3>
+      <p class="zu">Noch versteckt – in der Schubkarre?</p>
+      <div class="inhalt">
+        <p>Stephan &amp; Christina Thalmann-Müller freuen sich auf Ihren Anruf oder Ihre E-Mail.</p>
+        <a class="knopf rot" href="tel:0336545906"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>033 654 59 06</a>
+        <a class="knopf gelb" href="tel:0797197652">Mobile 079 719 76 52</a>
+        <a class="knopf blau" href="mailto:info@erlebnishof.ch?subject=Anfrage%20Schlafen%20im%20Stroh">info@erlebnishof.ch</a>
+      </div>
+    </article>
+  </div>
+
+  <div class="finale" id="finale">
+    <h2>Bravo – alle 6 Eier im Korb!</h2>
+    <p>Echte Eier gibt’s im Hofladen auf Hatti. Und wer noch länger bleiben will: einmal im Stroh übernachten.</p>
+    <a class="knopf rot" href="mailto:info@erlebnishof.ch?subject=Anfrage%20Schlafen%20im%20Stroh">Schlafen im Stroh anfragen</a>
+    <a class="knopf blau" href="tel:0336545906">Hofladen anrufen: 033 654 59 06</a>
+    <button class="knopf gelb" id="nochmal" type="button" style="background:#fff">Nochmals suchen</button>
+  </div>
+</section>
+
+<section>
+  <h2>Kurz &amp; bündig</h2>
+  <div class="kasten"><h3>Erlebnishof Hatti</h3><p>Kleiner Bio-Bergbauernhof der Familie Stephan &amp; Christina Thalmann-Müller in Aeschiried, ca. 900 m ü. M., mit Blick auf Thunersee und Niesen.</p></div>
+  <div class="kasten"><h3>Gästestimmen</h3><p><span class="ph">[Gästestimmen folgen]</span></p></div>
+  <div class="kasten"><h3>Kontakt</h3><p>Aeschiriedstrasse 11, 3703 Aeschi bei Spiez<br>Telefon 033 654 59 06 · Mobile 079 719 76 52<br>info@erlebnishof.ch</p>
+    <a class="knopf rot" href="tel:0336545906">Jetzt anrufen</a>
+    <a class="knopf gelb" href="mailto:info@erlebnishof.ch?subject=Anfrage%20Schlafen%20im%20Stroh">E-Mail: Anfrage Schlafen im Stroh</a>
+  </div>
+</section>
+
+<footer><b>Erlebnishof Hatti</b> · Aeschiriedstrasse 11 · 3703 Aeschi bei Spiez<br>Entwurf / Demo von Max Rathsack – keine offizielle Webseite. Illustrationen provisorisch.</footer>
+
+<div class="schleier" id="schleier"></div>
+<div class="blatt" id="blatt" role="dialog" aria-modal="true" aria-labelledby="blattTitel">
+  <svg class="eikopf" viewBox="0 0 30 38"><use href="#eiform" fill="#f6c945" stroke="#d9a637" stroke-width="1"/></svg>
+  <div class="nr" id="blattNr">Ei 1 von 6</div>
+  <h3 id="blattTitel"></h3>
+  <div class="inhalt" id="blattInhalt"></div>
+  <button class="knopf gelb" id="weiter" type="button">Weitersuchen</button>
+</div>
+
+<script>
+(function(){
+  var gefunden={},anzahl=0,beschaeftigt=false;
+  var zahl=document.getElementById('zahl'),tippTxt=document.getElementById('zaehlTipp');
+  var korb=document.getElementById('korb'),korbeier=[].slice.call(document.querySelectorAll('#korbeier .korbei'));
+  var platz=document.getElementById('platz'),blatt=document.getElementById('blatt'),schleier=document.getElementById('schleier');
+  var EIFARBE={1:'#fff8ec',2:'#eecfa6',3:'#fff8ec',4:'#f4dfc2',5:'#f4dfc2',6:'#fff8ec'};
+
+  function fund(i){return document.querySelector('.fund[data-i="'+i+'"]')}
+  function zeigeBlatt(i){
+    var f=fund(i);
+    document.getElementById('blattNr').textContent='Ei '+(Object.keys(gefunden).indexOf(String(i))+1)+' von 6';
+    document.getElementById('blattTitel').textContent=f.querySelector('.titel').textContent;
+    document.getElementById('blattInhalt').innerHTML=f.querySelector('.inhalt').innerHTML;
+    blatt.classList.add('an');schleier.classList.add('an');
+    setTimeout(function(){document.getElementById('weiter').focus({preventScroll:true})},350);
+  }
+  function schliesse(){
+    blatt.classList.remove('an');schleier.classList.remove('an');
+    if(anzahl===6&&!document.getElementById('finale').classList.contains('an'))finale();
+  }
+  document.getElementById('weiter').addEventListener('click',schliesse);
+  schleier.addEventListener('click',schliesse);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')schliesse()});
+
+  function zaehlen(){
+    zahl.textContent=anzahl+' von 6';
+    tippTxt.textContent=anzahl===6?'Korb voll – super!':anzahl===0?'Tippen Sie auf ein Versteck':'Noch '+(6-anzahl)+' versteckt';
+    korbeier.forEach(function(e,k){e.classList.toggle('drin',k<anzahl)});
+  }
+
+  function fliegen(i,fertig){
+    var ei=document.getElementById('e'+i),r=ei.getBoundingClientRect(),k=korb.getBoundingClientRect();
+    var d=document.createElement('div');d.className='flugei';
+    d.innerHTML='<svg viewBox="0 0 30 38"><use href="#eiform" fill="'+EIFARBE[i]+'" stroke="#b9996c" stroke-width="1.2"/></svg>';
+    document.body.appendChild(d);
+    var x0=r.left+r.width/2-15,y0=r.top+r.height/2-19,x1=k.left+k.width/2-15,y1=k.top+6;
+    var mx=(x0+x1)/2,my=Math.min(y0,y1)-140;
+    ei.classList.add('weg');
+    var a=d.animate([
+      {transform:'translate('+x0+'px,'+y0+'px) scale(1.2) rotate(0deg)'},
+      {transform:'translate('+mx+'px,'+my+'px) scale(1.6) rotate(200deg)',offset:.45},
+      {transform:'translate('+x1+'px,'+y1+'px) scale(.6) rotate(360deg)'}
+    ],{duration:900,easing:'cubic-bezier(.4,0,.4,1)'});
+    a.onfinish=function(){d.remove();fertig()};
+  }
+
+  function aufdecken(v){
+    var i=+v.dataset.i;
+    if(gefunden[i]){zeigeBlatt(i);return}
+    if(beschaeftigt)return;beschaeftigt=true;
+    platz.querySelector('svg').classList.remove('tipp-an');
+    v.classList.add('offen');
+    var ei=document.getElementById('e'+i);
+    setTimeout(function(){ei.classList.add('raus')},350);
+    setTimeout(function(){
+      fliegen(i,function(){
+        gefunden[i]=1;anzahl++;zaehlen();
+        korb.classList.remove('bump');void korb.getBoundingClientRect();korb.classList.add('bump');
+        fund(i).classList.add('gefunden');
+        beschaeftigt=false;zeigeBlatt(i);
+      });
+    },850);
+  }
+  [].forEach.call(document.querySelectorAll('.versteck'),function(v){
+    v.addEventListener('click',function(){aufdecken(v)});
+    v.setAttribute('tabindex','0');
+    v.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();aufdecken(v)}});
+  });
+  // Fundstück-Karten öffnen das Kärtchen erneut
+  [].forEach.call(document.querySelectorAll('.fund'),function(f){
+    f.addEventListener('click',function(e){if(e.target.closest('a'))return;if(f.classList.contains('gefunden'))return;
+      document.getElementById('platz').scrollIntoView({behavior:'smooth',block:'center'})});
+  });
+
+  // Tipp
+  document.getElementById('tipp').addEventListener('click',function(){
+    var s=platz.querySelector('svg');s.classList.add('tipp-an');
+    platz.scrollIntoView({behavior:'smooth',block:'center'});
+    clearTimeout(s._t);s._t=setTimeout(function(){s.classList.remove('tipp-an')},2600);
+  });
+  // ab und zu wackelt ein Versteck
+  setInterval(function(){
+    if(document.hidden||beschaeftigt)return;
+    var offen=[].filter.call(document.querySelectorAll('.versteck'),function(v){return !v.classList.contains('offen')});
+    if(!offen.length)return;var v=offen[Math.floor(Math.random()*offen.length)];
+    v.classList.remove('wink');void v.getBoundingClientRect();v.classList.add('wink');
+  },3200);
+
+  // Finale: Strohhalm-Konfetti
+  function finale(){
+    var f=document.getElementById('finale');f.classList.add('an');
+    setTimeout(function(){f.scrollIntoView({behavior:'smooth',block:'center'})},200);
+    var farben=['#f6c945','#e8b730','#fde89a','#d9a637','#f2d06b'];
+    for(var n=0;n<70;n++){(function(n){
+      var h=document.createElement('i');h.className='halm';
+      h.style.left=(Math.random()*100)+'vw';h.style.background=farben[n%5];h.style.height=(16+Math.random()*20)+'px';
+      document.body.appendChild(h);
+      var dx=(Math.random()-.5)*160,rot=(Math.random()-.5)*900;
+      h.animate([{transform:'translate(0,0) rotate(0deg)',opacity:1},{transform:'translate('+dx+'px,'+(window.innerHeight+60)+'px) rotate('+rot+'deg)',opacity:.9}],
+        {duration:1800+Math.random()*1600,delay:Math.random()*500,easing:'cubic-bezier(.2,.6,.4,1)'}).onfinish=function(){h.remove()};
+    })(n)}
+  }
+  document.getElementById('nochmal').addEventListener('click',function(){
+    gefunden={};anzahl=0;zaehlen();
+    [].forEach.call(document.querySelectorAll('.versteck'),function(v){v.classList.remove('offen')});
+    [].forEach.call(document.querySelectorAll('.ei'),function(e){e.classList.remove('raus','weg')});
+    [].forEach.call(document.querySelectorAll('.fund'),function(f){f.classList.remove('gefunden')});
+    document.getElementById('finale').classList.remove('an');
+    platz.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+
+  // PDF-Fassung: alles gefunden
+  function pdf(){
+    if(!document.documentElement.classList.contains('pdf'))return;
+    [1,2,3,4,5,6].forEach(function(i){gefunden[i]=1;fund(i).classList.add('gefunden');document.getElementById('v'+i).classList.add('offen');document.getElementById('e'+i).classList.add('weg')});
+    anzahl=6;zaehlen();document.getElementById('finale').classList.add('an');
+  }
+  new MutationObserver(pdf).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+  zaehlen();pdf();
+})();
+</script>
+</body>
+</html>
