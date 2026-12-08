@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Reitschule Voegeli – Remise 1880 (Entwurf)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--lack:#121013;--lack2:#1C181B;--bord:#6E1F2E;--bord2:#8E2B3D;--messing:#BE9A55;--messing2:#E2C68A;--perg:#EFE3C8;--grau:#A89F92}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#070607}
+body{background:var(--lack);color:#E9E0CF;font-family:Jost,system-ui,sans-serif;font-weight:300;max-width:430px;margin:0 auto;line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}
+.demo{background:var(--messing);color:var(--lack);font-size:12.5px;text-align:center;padding:7px 12px;font-weight:500}
+h1,h2,h3{font-family:Cormorant,Georgia,serif;font-weight:700;line-height:1.02;word-break:keep-all;hyphens:none}
+
+/* REMISE-TOR */
+.lintel{background:linear-gradient(#3a2618,#2a1a10);border-bottom:3px solid #120b07;padding:12px 10px 10px;text-align:center;position:relative}
+.lintel span{font-family:Cormorant;font-weight:700;letter-spacing:.32em;color:var(--messing2);font-size:14px;text-shadow:0 1px 0 #000}
+.lintel svg{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px}
+.gatewrap{position:relative;height:min(118vw,520px);overflow:hidden;perspective:900px;background:#000}
+.inside{position:absolute;inset:0}
+.inside img{width:100%;height:100%;object-fit:cover}
+.inside::after{content:"";position:absolute;inset:0;background:rgba(10,8,10,.36);pointer-events:none}
+.inside .t{z-index:1}
+.inside .t{position:absolute;left:0;right:0;bottom:0;padding:22px 20px 24px;background:linear-gradient(transparent,rgba(10,8,10,.92) 45%)}
+.inside h1{font-size:clamp(46px,15vw,66px);color:#fff}
+.inside h1 small{display:block;font-family:Jost;font-weight:400;font-size:13px;letter-spacing:.28em;color:var(--messing2);text-transform:uppercase;margin-bottom:8px}
+.inside p{font-size:15.5px;margin-top:8px;color:#e8dcc6}
+.cap{font-size:11px;color:#bdb3a3;position:absolute;top:8px;right:10px;background:rgba(0,0,0,.45);padding:2px 7px;border-radius:9px}
+.gate{position:absolute;top:0;bottom:0;width:50%;transition:transform 1.9s cubic-bezier(.55,.05,.25,1);transform-style:preserve-3d;cursor:pointer;z-index:3}
+.gate svg{width:100%;height:100%;display:block}
+.gate.l{left:0;transform-origin:left center}
+.gate.r{right:0;transform-origin:right center}
+.open .gate.l{transform:rotateY(-104deg)}
+.open .gate.r{transform:rotateY(104deg)}
+.knock{position:absolute;z-index:4;left:50%;bottom:22px;transform:translateX(-50%);background:var(--messing);color:var(--lack);font-weight:500;border:1px solid var(--messing);padding:9px 18px;border-radius:99px;font-size:14px;font-family:Jost;letter-spacing:.06em;transition:opacity .6s}
+.open .knock{opacity:0;pointer-events:none}
+
+.intro{padding:28px 20px 8px}
+.intro p{font-size:16.5px}
+.btns{display:grid;gap:10px;margin:20px 0 4px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:4px;font-family:Jost;font-weight:500;font-size:17px;text-decoration:none;letter-spacing:.02em}
+.btn.b{background:var(--bord);color:#fff;border:1px solid var(--messing)}
+.btn.o{border:1px solid var(--messing);color:var(--messing2)}
+.btn svg{width:20px;height:20px}
+
+.head{padding:34px 20px 14px}
+.kicker{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--messing);font-weight:500;margin-bottom:6px}
+.head h2,.sec h2{font-size:clamp(36px,11vw,48px);color:#fff}
+.head p{color:#cfc4b2;margin-top:8px}
+
+/* KARUSSELL */
+.rail{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 10px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.slide{flex:0 0 calc(100% - 26px);scroll-snap-align:center;background:var(--lack2);border:1px solid #3a3034;border-radius:6px;overflow:hidden}
+.stage{display:block;width:100%;height:auto;background:#1a1210}
+.slide .lab{padding:14px 16px 4px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.slide h3{font-size:clamp(26px,8vw,32px);color:#fff}
+.slide .no{font-family:Cormorant;font-style:italic;color:var(--messing);font-size:18px;white-space:nowrap}
+.slide .sub{padding:0 16px;color:#bfb4a2;font-size:14.5px}
+.hitch{margin:14px 16px 16px;width:calc(100% - 32px);min-height:52px;border-radius:4px;border:1px solid var(--messing);background:linear-gradient(#2a1f1a,#1a1311);color:var(--messing2);font-family:Jost;font-size:16px;letter-spacing:.08em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+.hitch:disabled{opacity:.55}
+.dots{display:flex;justify-content:center;gap:8px;padding:6px 0 4px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#4a4044;transition:.3s}
+.dots i.on{background:var(--messing);width:22px;border-radius:4px}
+.swipe{text-align:center;font-size:13px;color:var(--grau);padding-bottom:6px}
+
+/* Pferde + Geschirr */
+.pair{transition:transform 1.7s cubic-bezier(.2,.6,.3,1);transform:translateX(300px)}
+.in .pair{transform:translateX(0)}
+.face{transform-box:fill-box;transform-origin:center;transform:scaleX(-1);transition:transform .55s ease-in-out}
+.turned .face{transform:scaleX(1)}
+.hz path{stroke-dasharray:160;stroke-dashoffset:160;transition:stroke-dashoffset .9s ease}
+.hitched .hz path{stroke-dashoffset:0}
+.single .back{display:none}
+
+/* Fahrkarte rollt auf */
+.roll{max-height:0;overflow:hidden;transition:max-height 1.1s cubic-bezier(.3,.7,.2,1)}
+.unrolled .roll{max-height:900px}
+.ticket{margin:0 12px 14px;background:var(--perg);color:#2a1d18;border-radius:2px;position:relative;padding:18px 16px 16px;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.ticket::before,.ticket::after{content:"";position:absolute;left:-4px;right:-4px;height:12px;border-radius:6px;background:linear-gradient(#d9c79f,#b79e6d,#d9c79f)}
+.ticket::before{top:-6px}.ticket::after{bottom:-6px}
+.ticket h4{font-family:Cormorant;font-size:24px;line-height:1.1;margin-bottom:8px;color:var(--bord)}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14.5px;font-weight:400}
+.ticket dt{font-weight:600;color:#6b5240;text-transform:uppercase;font-size:11.5px;letter-spacing:.12em;padding-top:3px}
+.ticket .price{margin-top:12px;font-family:Cormorant;font-size:22px;font-weight:700;color:var(--bord);border-top:1px dashed #b49d76;padding-top:8px}
+.ticket img{width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:12px;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.ticket .ph{aspect-ratio:16/9;margin-bottom:12px;border:2px dashed #b49d76;display:flex;align-items:center;justify-content:center;text-align:center;color:#7a6550;font-size:13.5px;padding:10px}
+.ticket a{display:flex;justify-content:center;align-items:center;min-height:50px;margin-top:12px;background:var(--bord);color:#fff;text-decoration:none;border-radius:3px;font-weight:500}
+
+/* ZEITACHSE */
+.sec{padding:40px 20px}
+.time{position:relative;margin-top:22px;padding-left:58px}
+.time .line{position:absolute;left:23px;top:8px;bottom:8px;width:2px;background:#3a3034}
+.time .line b{position:absolute;inset:0;background:linear-gradient(var(--messing2),var(--messing));transform-origin:top;transform:scaleY(var(--grow,0))}
+.gen{position:relative;margin-bottom:30px;opacity:.25;transform:translateX(12px);transition:opacity .8s,transform .8s}
+.gen.seen{opacity:1;transform:none}
+.gen .medal{position:absolute;left:-58px;top:-4px;width:48px;height:48px;border-radius:50%;background:var(--lack);border:1.5px solid var(--messing);display:flex;align-items:center;justify-content:center}
+.gen .medal svg{width:30px;height:30px}
+.gen .yr{font-family:Cormorant;font-style:italic;color:var(--messing2);font-size:19px}
+.gen h3{font-size:28px;color:#fff;margin:2px 0 6px}
+.gen p{color:#cfc4b2;font-size:15px}
+.quote{font-family:Cormorant;font-style:italic;font-size:21px;line-height:1.35;color:#f1e7d2;border-top:1px solid var(--messing);border-bottom:1px solid var(--messing);padding:14px 0;margin-top:14px}
+
+.bord{background:linear-gradient(180deg,#5A1826,#3c0f19)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.split img{aspect-ratio:1;object-fit:cover;border:1px solid var(--messing)}
+.lst{list-style:none;display:grid;gap:8px;margin-top:14px}
+.lst li{padding-left:22px;position:relative}
+.lst li::before{content:"";position:absolute;left:0;top:10px;width:12px;height:1px;background:var(--messing)}
+.mini{display:grid;gap:0;margin-top:16px;border-top:1px solid rgba(226,198,138,.35)}
+.mini div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(226,198,138,.35);font-size:15px}
+.mini b{font-weight:500;color:var(--messing2);white-space:nowrap}
+.note{font-size:12.5px;color:#d9c2b5;margin-top:8px}
+.rev{border:1px dashed var(--messing);padding:22px;text-align:center;color:#cfc4b2;margin-top:14px}
+.rev b{display:block;font-family:Cormorant;font-size:26px;color:#5b5054;letter-spacing:6px}
+.kontakt .btn{margin-top:10px}
+.addr{margin-top:18px}
+footer{border-top:1px solid #3a3034;padding:24px 20px 34px;font-size:13px;color:#9c9285}
+footer b{color:var(--messing2);font-weight:500}
+
+/* PDF / ruhige Darstellung */
+.flat .gate,.flat .knock{display:none}
+.flat .rail{flex-direction:column;overflow:visible;padding:6px 16px}
+.flat .slide{flex:none;width:100%}
+.flat .dots,.flat .swipe,.flat .hitch{display:none}
+.flat .roll{max-height:none}
+.flat .gen{opacity:1;transform:none}
+.flat .time .line b{transform:none}
+.flat *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.gate,.pair,.face,.roll,.gen{transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="demo">Entwurf / Demo von Max Rathsack – keine offizielle Webseite der Reitschule Voegeli</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <!-- Torflügel: Bretter, Z-Strebe, Beschläge -->
+  <symbol id="panel" viewBox="0 0 215 520" preserveAspectRatio="none">
+   <rect width="215" height="520" fill="#4A2E1C"/>
+   <g fill="#5C3A23" stroke="#2A190E" stroke-width="2">
+    <rect x="2" y="0" width="34" height="520"/><rect x="38" y="0" width="34" height="520"/><rect x="74" y="0" width="34" height="520"/><rect x="110" y="0" width="34" height="520"/><rect x="146" y="0" width="34" height="520"/><rect x="182" y="0" width="31" height="520"/>
+   </g>
+   <g stroke="#6E472B" stroke-width="1" opacity=".7"><path d="M12,40 C16,140 10,260 15,400 M50,20 C54,160 48,300 52,500 M88,60 C84,180 92,320 86,470 M122,30 C126,200 118,330 124,500 M160,50 C156,190 164,300 158,460 M196,20 C200,170 192,330 198,500"/></g>
+   <g fill="#6A4328" stroke="#24150b" stroke-width="2"><rect x="0" y="70" width="215" height="34"/><rect x="0" y="416" width="215" height="34"/><path d="M0,416 L183,104 L215,104 L32,416Z"/></g>
+   <g fill="#1d1712"><path d="M215,78 H70 C62,78 58,82 58,87 C58,92 62,96 70,96 H215Z"/><path d="M215,424 H70 C62,424 58,428 58,433 C58,438 62,442 70,442 H215Z"/>
+    <circle cx="90" cy="87" r="3.6" fill="#BE9A55"/><circle cx="130" cy="87" r="3.6" fill="#BE9A55"/><circle cx="170" cy="87" r="3.6" fill="#BE9A55"/><circle cx="90" cy="433" r="3.6" fill="#BE9A55"/><circle cx="130" cy="433" r="3.6" fill="#BE9A55"/><circle cx="170" cy="433" r="3.6" fill="#BE9A55"/></g>
+   <g transform="translate(28,260)"><circle r="15" fill="none" stroke="#BE9A55" stroke-width="5"/><circle cy="-15" r="5" fill="#8a6d36"/></g>
+  </symbol>
+  <!-- Kopfsteinpflaster -->
+  <pattern id="cobble" width="28" height="12" patternUnits="userSpaceOnUse"><rect width="28" height="12" fill="#2c2420"/><rect x="1" y="1" width="12" height="10" rx="4" fill="#3d332d"/><rect x="15" y="1" width="12" height="10" rx="4" fill="#383029"/></pattern>
+  <!-- Rückwand der Remise -->
+  <symbol id="wall" viewBox="0 0 400 220">
+   <rect width="400" height="220" fill="#2a1c15"/>
+   <g stroke="#1c120d" stroke-width="2"><path d="M40,0V176 M90,0V176 M140,0V176 M190,0V176 M240,0V176 M290,0V176 M340,0V176 M390,0V176"/></g>
+   <rect x="0" y="22" width="400" height="12" fill="#3b271b"/>
+   <path d="M0,34 L60,0 M400,34 L340,0" stroke="#3b271b" stroke-width="9"/>
+   <!-- Kummet an der Wand -->
+   <g transform="translate(352,62)"><ellipse rx="18" ry="24" fill="none" stroke="#5a3a22" stroke-width="7"/><ellipse rx="18" ry="24" fill="none" stroke="#BE9A55" stroke-width="1.2"/><circle cy="-30" r="2.4" fill="#888"/></g>
+   <!-- Hufeisen -->
+   <path d="M30,52 C18,52 16,74 22,84 M30,52 C42,52 44,74 38,84" stroke="#9a8f7e" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <rect y="176" width="400" height="44" fill="url(#cobble)"/>
+   <rect y="174" width="400" height="3" fill="#120b07"/>
+  </symbol>
+  <!-- Speichenrad -->
+  <symbol id="wheel" viewBox="-32 -32 64 64" overflow="visible">
+   <circle r="29" fill="none" stroke="#0d0b0c" stroke-width="5"/><circle r="25.5" fill="none" stroke="#BE9A55" stroke-width="1.3"/>
+   <g stroke="#6E1F2E" stroke-width="2.4"><path d="M0,-26V26 M-26,0H26 M-18.4,-18.4L18.4,18.4 M-18.4,18.4L18.4,-18.4 M-10,-24L10,24 M-24,-10L24,10 M-24,10L24,-10 M-10,24L10,-24"/></g>
+   <circle r="5.5" fill="#BE9A55" stroke="#0d0b0c" stroke-width="1.5"/>
+  </symbol>
+  <!-- Kutscher -->
+  <symbol id="coach" viewBox="0 0 30 60" overflow="visible">
+   <path d="M6,58 L8,24 C8,20 22,20 22,24 L24,58Z" fill="#1d2a22"/>
+   <path d="M8,30 L22,30" stroke="#BE9A55" stroke-width="1"/>
+   <circle cx="15" cy="15" r="6.5" fill="#DDB590"/>
+   <rect x="8.5" y="-6" width="13" height="15" fill="#0d0b0c"/><rect x="4.5" y="7" width="21" height="3" fill="#0d0b0c"/><rect x="8.5" y="4" width="13" height="2.2" fill="#6E1F2E"/>
+  </symbol>
+  <!-- Brauner (Pferd) – Beine per CSS im Trab -->
+  <symbol id="bay" viewBox="-10 -20 130 120" overflow="visible">
+   <g style="animation-play-state:var(--run,paused)">
+    <g class="lg hf"><path d="M-4.5,-6 L4.5,-6 L3,20 L-3,20Z" transform="translate(25,52)"/><path d="M-2.8,0 L2.8,0 L2.3,17 L-2.3,17Z M-3.5,17 L4,17 L4.2,21 L-3.5,21Z" transform="translate(25,72)" fill="#120a07"/></g>
+    <g class="lg ff"><path d="M-4,-6 L4,-6 L3,20 L-3,20Z" transform="translate(77,50)"/><path d="M-2.8,0 L2.8,0 L2.3,17 L-2.3,17Z M-3.5,17 L4,17 L4.2,21 L-3.5,21Z" transform="translate(77,70)" fill="#120a07"/></g>
+   </g>
+   <path d="M8,38 C-4,42 -8,58 -4,74 C0,64 2,54 10,46Z" fill="#140c08"/>
+   <path d="M8,46 C4,34 12,26 28,26 C44,27 58,25 70,22 C74,12 80,2 90,-6 C95,-10 101,-9 104,-4 L112,8 C114,12 111,15 107,13 L99,10 C95,16 90,26 86,36 C84,48 80,56 70,57 C56,59 38,59 24,57 C12,55 9,52 8,46Z" fill="var(--coat,#6b3a20)" stroke="#BE9A55" stroke-width=".8"/>
+   <path d="M30,32 C44,34 60,32 72,28 M74,36 C78,44 76,52 72,56 M20,40 C24,48 22,54 20,56" stroke="rgba(0,0,0,.25)" stroke-width="1.3" fill="none"/>
+   <path d="M72,22 C76,12 82,3 90,-6 L93,-3 C87,6 81,16 79,26Z" fill="#140c08"/>
+   <path d="M95,-7 L96,-16 L100,-8Z" fill="var(--coat,#6b3a20)" stroke="#BE9A55" stroke-width=".6"/>
+   <circle cx="101" cy="-1" r="1.6" fill="#000"/>
+   <path d="M104,-2 L108,6" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+   <!-- Kummet und Zaumzeug -->
+   <path d="M80,20 C88,26 90,36 86,44" stroke="#0d0b0c" stroke-width="6" fill="none" stroke-linecap="round"/>
+   <path d="M80,20 C88,26 90,36 86,44" stroke="#BE9A55" stroke-width="1.4" fill="none"/>
+   <path d="M94,-6 L110,10 M98,6 L110,4" stroke="#0d0b0c" stroke-width="1.6"/>
+   <path d="M40,27 C38,36 40,50 42,58" stroke="#0d0b0c" stroke-width="3" fill="none"/>
+   <g style="animation-play-state:var(--run,paused)">
+    <g class="lg hn"><path d="M-4.5,-6 L4.5,-6 L3,20 L-3,20Z" transform="translate(20,52)" fill="var(--coat,#6b3a20)"/><path d="M-2.8,0 L2.8,0 L2.3,17 L-2.3,17Z" transform="translate(20,72)" fill="#1a0f0a"/><path d="M-2.8,12 L2.6,12 L2.3,17 L-2.3,17Z" transform="translate(20,72)" fill="#efe6d6"/><path d="M-3.5,17 L4,17 L4.2,21 L-3.5,21Z" transform="translate(20,72)" fill="#0d0b0c"/></g>
+    <g class="lg fn"><path d="M-4,-6 L4,-6 L3,20 L-3,20Z" transform="translate(72,52)" fill="var(--coat,#6b3a20)"/><path d="M-2.8,0 L2.8,0 L2.3,17 L-2.3,17Z" transform="translate(72,72)" fill="#1a0f0a"/><path d="M-3.5,17 L4,17 L4.2,21 L-3.5,21Z" transform="translate(72,72)" fill="#0d0b0c"/></g>
+   </g>
+  </symbol>
+ </defs>
+</svg>
+<style>
+/* Trab: diagonale Beinpaare (Paar A: vorne nah + hinten fern, Paar B: vorne fern + hinten nah) */
+.lg{transform-box:fill-box;transform-origin:50% 0;animation:trotA .46s linear infinite;animation-play-state:inherit}
+.lg.ff,.lg.hn{animation-name:trotB}
+@keyframes trotA{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(18deg)}}
+@keyframes trotB{0%,100%{transform:rotate(18deg)}50%{transform:rotate(-20deg)}}
+.flat .lg{animation:none}
+</style>
+
+<header>
+ <div class="lintel">
+  <svg style="left:14px" viewBox="0 0 30 30"><path d="M15,4 C6,4 4,16 7,26 M15,4 C24,4 26,16 23,26" stroke="#BE9A55" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+  <span>REMISE · VOEGELI · 1880</span>
+  <svg style="right:14px" viewBox="0 0 30 30"><path d="M15,4 C6,4 4,16 7,26 M15,4 C24,4 26,16 23,26" stroke="#BE9A55" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+ </div>
+ <div class="gatewrap" id="gw">
+  <div class="inside">
+   <img src="https://reitschulevoegeli.ch/images/2903/reitschulevoegeli-kutschenfahrten-08.jpg" alt="Kutschenremise der Reitschule Voegeli">
+   <span class="cap">Foto provisorisch von reitschulevoegeli.ch</span>
+   <div class="t">
+    <h1><small>Reitschule Voegeli · Interlaken</small>Remise 1880</h1>
+    <p>Historische Kutschen aus den Jahren 1880–1900, liebevoll restauriert – und die Pferde, die sie ziehen. Seit 1983 in dritter Generation.</p>
+   </div>
+  </div>
+  <div class="gate l" aria-hidden="true"><svg viewBox="0 0 215 520" preserveAspectRatio="none"><use href="#panel"/></svg></div>
+  <div class="gate r" aria-hidden="true"><svg viewBox="0 0 215 520" preserveAspectRatio="none" style="transform:scaleX(-1)"><use href="#panel"/></svg></div>
+  <button class="knock" id="knock">Tor öffnen</button>
+ </div>
+</header>
+
+<div class="intro">
+ <p>Hinter diesem Tor warten Landauer-Zeiten: Kutschen für Ihre Hochzeit, das Bödelitram für Gruppen, der bunte Tatzelwurm, die Gastro-Kutsche und die Panoramawagen am Ballenberg.</p>
+ <div class="btns">
+  <a class="btn b" href="tel:+41338227416"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>033 822 74 16</a>
+  <a class="btn o" href="mailto:info@reitschulevoegeli.ch?subject=Anfrage%20Kutschenfahrt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg>E-Mail schreiben</a>
+ </div>
+</div>
+
+<div class="head" id="wagen">
+ <div class="kicker">Die Wagen</div>
+ <h2>Wählen Sie Ihren Wagen</h2>
+ <p>Wischen Sie durch die Remise und tippen Sie auf «Anspannen» – die Pferde holen den Wagen für Sie ab.</p>
+</div>
+
+<div class="rail" id="rail">
+
+ <!-- 1 Historische Kutsche -->
+ <article class="slide" data-subj="Hochzeitskutsche">
+  <svg class="stage" viewBox="0 0 400 220">
+   <use href="#wall" width="400" height="220"/>
+   <g>
+    <path d="M206,150 L248,146" stroke="#0d0b0c" stroke-width="4"/>
+    <path d="M58,122 C40,126 40,146 56,150 M182,130 C200,132 202,148 188,152" stroke="#0d0b0c" stroke-width="3.5" fill="none"/>
+    <use href="#wheel" x="40" y="130" width="64" height="64"/>
+    <path d="M42,108 C32,90 40,62 72,56 C82,74 94,92 102,104Z" fill="#0d0b0c"/>
+    <path d="M50,100 C46,86 52,72 66,66 M62,104 C58,90 64,80 76,74 M74,104 C72,94 78,86 86,84" stroke="#BE9A55" stroke-width="1" fill="none"/>
+    <path d="M40,108 C36,130 46,148 72,150 L168,150 C186,150 196,140 200,124 L206,106 L182,106 L170,120 L104,120 L96,104Z" fill="#6E1F2E" stroke="#0d0b0c" stroke-width="2"/>
+    <path d="M46,128 C50,140 58,145 74,145 L166,145 C180,145 190,138 194,126" stroke="#BE9A55" stroke-width="1.8" fill="none"/>
+    <path d="M104,120 C104,110 112,104 120,104 L160,104 C166,104 170,110 170,120" fill="#8E2B3D"/>
+    <path d="M186,106 L222,106 L216,94 L192,94Z" fill="#0d0b0c"/><path d="M196,106 L192,124 M214,106 L210,122" stroke="#0d0b0c" stroke-width="3"/>
+    <use href="#coach" x="190" y="38" width="30" height="60"/>
+    <use href="#wheel" x="168" y="146" width="44" height="44"/>
+   </g>
+   <g class="hz" fill="none" stroke-linecap="round"><path d="M214,128 C260,124 296,122 340,118" stroke="#0d0b0c" stroke-width="2.6"/><path d="M214,74 C260,70 320,70 368,86" stroke="#c9b08a" stroke-width="1.2"/><path d="M216,134 C262,130 300,128 348,112" stroke="#BE9A55" stroke-width="1.4"/></g>
+   <g class="pair"><g class="face">
+    <g class="back"><use href="#bay" x="244" y="46" width="156" height="144" style="--coat:#4a2716"/></g>
+    <use href="#bay" x="230" y="54" width="156" height="144" style="--coat:#7a4022"/>
+   </g></g>
+  </svg>
+  <div class="lab"><h3>Historische Kutsche</h3><span class="no">1880–1900</span></div>
+  <p class="sub">Liebevoll restauriert – für Hochzeiten, Feiern und Rundfahrten.</p>
+  <button class="hitch">Anspannen</button>
+  <div class="roll"><div class="ticket">
+   <img src="https://reitschulevoegeli.ch/images/2891/reitschulevoegeli-kutschenfahrten-01.jpg" alt="Schimmel-Zweispänner am Brunnen">
+   <h4>Historische Kutsche</h4>
+   <dl><dt>Anlass</dt><dd>Hochzeiten, Familienfeiern, Kongresse/Incentives, Hotel-Shuttle</dd>
+   <dt>Fahrten</dt><dd>Rundfahrten ab Zentrum (½ Std. / 1 Std.), zum Golfplatz Neuhaus, nach Wilderswil, Bahnhof/Schiff zu den Hotels</dd>
+   <dt>Plätze</dt><dd>[Anzahl Plätze folgt]</dd></dl>
+   <div class="price">Preis auf Anfrage</div>
+   <a href="mailto:info@reitschulevoegeli.ch?subject=Anfrage%20historische%20Kutsche">Diese Kutsche anfragen</a>
+  </div></div>
+ </article>
+
+ <!-- 2 Bödelitram -->
+ <article class="slide" data-subj="Bödelitram">
+  <svg class="stage" viewBox="0 0 400 220">
+   <use href="#wall" width="400" height="220"/>
+   <g>
+    <path d="M222,150 L250,146" stroke="#0d0b0c" stroke-width="4"/>
+    <rect x="18" y="64" width="206" height="8" rx="3" fill="#E9E2D2" stroke="#0d0b0c" stroke-width="1.5"/>
+    <path d="M16,64 L226,64 L218,56 L24,56Z" fill="#2F5FA8" stroke="#0d0b0c" stroke-width="1.5"/>
+    <g stroke="#0d0b0c" stroke-width="3"><path d="M26,72V138 M74,72V138 M122,72V138 M170,72V138 M218,72V138"/></g>
+    <g fill="#6E4A30" stroke="#0d0b0c" stroke-width="1"><rect x="32" y="100" width="36" height="6"/><rect x="80" y="100" width="36" height="6"/><rect x="128" y="100" width="36" height="6"/><rect x="176" y="100" width="36" height="6"/><rect x="32" y="84" width="4" height="22"/><rect x="80" y="84" width="4" height="22"/><rect x="128" y="84" width="4" height="22"/><rect x="176" y="84" width="4" height="22"/></g>
+    <rect x="18" y="110" width="208" height="34" rx="2" fill="#2F5FA8" stroke="#0d0b0c" stroke-width="2"/>
+    <path d="M22,116 H222" stroke="#E9E2D2" stroke-width="1.5"/>
+    <text x="122" y="135" text-anchor="middle" font-family="Cormorant" font-weight="700" font-size="15" letter-spacing="3" fill="#E9E2D2">BÖDELITRAM</text>
+    <use href="#coach" x="206" y="66" width="22" height="44"/>
+    <use href="#wheel" x="36" y="148" width="40" height="40"/><use href="#wheel" x="80" y="148" width="40" height="40"/><use href="#wheel" x="138" y="148" width="40" height="40"/><use href="#wheel" x="182" y="148" width="40" height="40"/>
+   </g>
+   <g class="hz" fill="none" stroke-linecap="round"><path d="M222,130 C262,126 296,122 340,118" stroke="#0d0b0c" stroke-width="2.6"/><path d="M226,92 C270,84 320,80 368,86" stroke="#c9b08a" stroke-width="1.2"/><path d="M222,136 C262,132 300,128 348,112" stroke="#BE9A55" stroke-width="1.4"/></g>
+   <g class="pair"><g class="face">
+    <g class="back"><use href="#bay" x="244" y="46" width="156" height="144" style="--coat:#d8d4cc"/></g>
+    <use href="#bay" x="230" y="54" width="156" height="144" style="--coat:#efebe3"/>
+   </g></g>
+  </svg>
+  <div class="lab"><h3>Bödelitram</h3><span class="no">15 Plätze</span></div>
+  <p class="sub">Zweispännig durch das Bödeli – Mai bis Oktober.</p>
+  <button class="hitch">Anspannen</button>
+  <div class="roll"><div class="ticket">
+   <img src="https://reitschulevoegeli.ch/images/2921/reitschulevoegeli-tram-02.jpg" alt="Bödelitram mit Schimmeln">
+   <h4>Bödelitram</h4>
+   <dl><dt>Gespann</dt><dd>zweispännig</dd><dt>Plätze</dt><dd>15</dd><dt>Saison</dt><dd>Mai–Oktober, täglich auf Anfrage</dd></dl>
+   <div class="price">Preis auf Anfrage</div>
+   <a href="mailto:info@reitschulevoegeli.ch?subject=Anfrage%20B%C3%B6delitram">Bödelitram anfragen</a>
+  </div></div>
+ </article>
+
+ <!-- 3 Tatzelwurm -->
+ <article class="slide single" data-subj="Tatzelwurm">
+  <svg class="stage" viewBox="0 0 400 220">
+   <use href="#wall" width="400" height="220"/>
+   <g>
+    <path d="M226,158 L252,150" stroke="#0d0b0c" stroke-width="3.5"/>
+    <g stroke="#0d0b0c" stroke-width="1.6">
+     <rect x="14" y="132" width="44" height="26" rx="4" fill="#D9473C"/><rect x="66" y="132" width="44" height="26" rx="4" fill="#E7C43C"/><rect x="118" y="132" width="44" height="26" rx="4" fill="#E05A9A"/><rect x="170" y="132" width="50" height="26" rx="4" fill="#3E78B5"/>
+     <path d="M58,150 H66 M110,150 H118 M162,150 H170" stroke-width="3"/>
+     <rect x="18" y="124" width="36" height="5" fill="#6E4A30"/><rect x="70" y="124" width="36" height="5" fill="#6E4A30"/><rect x="122" y="124" width="36" height="5" fill="#6E4A30"/><rect x="176" y="124" width="36" height="5" fill="#6E4A30"/>
+    </g>
+    <g fill="#E9E2D2" opacity=".9"><circle cx="24" cy="145" r="2"/><circle cx="36" cy="145" r="2"/><circle cx="48" cy="145" r="2"/><circle cx="128" cy="145" r="2"/><circle cx="140" cy="145" r="2"/><circle cx="152" cy="145" r="2"/></g>
+    <path d="M76,140 h24 M76,146 h24" stroke="#0d0b0c" stroke-width="1"/>
+    <use href="#coach" x="190" y="88" width="20" height="40"/>
+    <g><use href="#wheel" x="16" y="152" width="22" height="22"/><use href="#wheel" x="36" y="152" width="22" height="22"/><use href="#wheel" x="68" y="152" width="22" height="22"/><use href="#wheel" x="88" y="152" width="22" height="22"/><use href="#wheel" x="120" y="152" width="22" height="22"/><use href="#wheel" x="140" y="152" width="22" height="22"/><use href="#wheel" x="172" y="152" width="22" height="22"/><use href="#wheel" x="196" y="152" width="22" height="22"/></g>
+   </g>
+   <g class="hz" fill="none" stroke-linecap="round"><path d="M220,146 C262,138 296,128 340,118" stroke="#0d0b0c" stroke-width="2.6"/><path d="M208,104 C260,90 320,80 368,86" stroke="#c9b08a" stroke-width="1.2"/></g>
+   <g class="pair"><g class="face">
+    <g class="back"></g>
+    <use href="#bay" x="230" y="54" width="156" height="144" style="--coat:#8a4a26"/>
+   </g></g>
+  </svg>
+  <div class="lab"><h3>Tatzelwurm</h3><span class="no">bunte Wagen</span></div>
+  <p class="sub">Die fröhliche Wagenschlange für kleinere Gruppen.</p>
+  <button class="hitch">Anspannen</button>
+  <div class="roll"><div class="ticket">
+   <img src="https://reitschulevoegeli.ch/images/2931/tatzelwurm-reitschulevoegeli-01.jpg" alt="Tatzelwurm mit bunten Wagen">
+   <h4>Tatzelwurm</h4>
+   <dl><dt>Für</dt><dd>kleinere Gruppen, Familien, Kinder</dd><dt>Wagen</dt><dd>mehrere bunte Wägeli hintereinander</dd><dt>Plätze</dt><dd>[Anzahl Plätze folgt]</dd></dl>
+   <div class="price">Preis auf Anfrage</div>
+   <a href="mailto:info@reitschulevoegeli.ch?subject=Anfrage%20Tatzelwurm">Tatzelwurm anfragen</a>
+  </div></div>
+ </article>
+
+ <!-- 4 Gesellschaftswagen Ballenberg -->
+ <article class="slide" data-subj="Ballenberg">
+  <svg class="stage" viewBox="0 0 400 220">
+   <use href="#wall" width="400" height="220"/>
+   <g>
+    <path d="M224,148 L250,146" stroke="#0d0b0c" stroke-width="4"/>
+    <path d="M28,74 C28,58 40,50 60,50 L200,50 C216,50 226,58 226,74Z" fill="#9fc6dc" stroke="#0d0b0c" stroke-width="2"/>
+    <path d="M44,70 C46,60 54,56 66,56 L110,56 M150,56 L196,56" stroke="#fff" stroke-width="2.4" opacity=".75" fill="none"/>
+    <g stroke="#0d0b0c" stroke-width="1.5"><path d="M70,50 V74 M110,50 V74 M150,50 V74 M190,50 V74"/></g>
+    <rect x="24" y="74" width="206" height="72" rx="4" fill="#2E4A3A" stroke="#0d0b0c" stroke-width="2"/>
+    <g fill="#9fc6dc" stroke="#0d0b0c" stroke-width="1.5"><rect x="34" y="82" width="38" height="30" rx="3"/><rect x="78" y="82" width="38" height="30" rx="3"/><rect x="122" y="82" width="38" height="30" rx="3"/><rect x="166" y="82" width="38" height="30" rx="3"/></g>
+    <g fill="#E3BD98"><circle cx="46" cy="100" r="5"/><circle cx="62" cy="102" r="5"/><circle cx="98" cy="100" r="5"/><circle cx="140" cy="101" r="5"/><circle cx="182" cy="100" r="5"/></g>
+    <path d="M24,124 H230" stroke="#BE9A55" stroke-width="2"/>
+    <text x="127" y="140" text-anchor="middle" font-family="Jost" font-size="10" letter-spacing="2" fill="#E2C68A">10 · 12 PLÄTZE</text>
+    <use href="#coach" x="206" y="76" width="22" height="44"/>
+    <use href="#wheel" x="44" y="136" width="52" height="52"/><use href="#wheel" x="168" y="142" width="44" height="44"/>
+   </g>
+   <g class="hz" fill="none" stroke-linecap="round"><path d="M226,130 C262,126 296,122 340,118" stroke="#0d0b0c" stroke-width="2.6"/><path d="M226,96 C270,86 320,80 368,86" stroke="#c9b08a" stroke-width="1.2"/><path d="M226,136 C262,132 300,128 348,112" stroke="#BE9A55" stroke-width="1.4"/></g>
+   <g class="pair"><g class="face">
+    <g class="back"><use href="#bay" x="244" y="46" width="156" height="144" style="--coat:#3e2414"/></g>
+    <use href="#bay" x="230" y="54" width="156" height="144" style="--coat:#5e331b"/>
+   </g></g>
+  </svg>
+  <div class="lab"><h3>Panoramawagen</h3><span class="no">Ballenberg</span></div>
+  <p class="sub">Neue, grosse Gesellschaftswagen mit Panoramadach.</p>
+  <button class="hitch">Anspannen</button>
+  <div class="roll"><div class="ticket">
+   <div class="ph">[Foto Gesellschaftswagen am Ballenberg folgt]</div>
+   <h4>Gesellschaftswagen Ballenberg</h4>
+   <dl><dt>Wo</dt><dd>Freilichtmuseum Ballenberg bei Brienz</dd><dt>Plätze</dt><dd>10 und 12 Plätze</dd><dt>Extra</dt><dd>Panoramadach</dd></dl>
+   <div class="price">Preis auf Anfrage</div>
+   <a href="mailto:info@reitschulevoegeli.ch?subject=Anfrage%20Kutschenfahrt%20Ballenberg">Ballenberg-Fahrt anfragen</a>
+  </div></div>
+ </article>
+
+ <!-- 5 Gastro-Kutsche -->
+ <article class="slide" data-subj="Gastro-Kutsche">
+  <svg class="stage" viewBox="0 0 400 220">
+   <use href="#wall" width="400" height="220"/>
+   <g>
+    <path d="M222,150 L250,146" stroke="#0d0b0c" stroke-width="4"/>
+    <path d="M20,66 C70,58 170,58 226,66" stroke="#BE9A55" stroke-width="1.2" fill="none"/>
+    <g fill="#6E1F2E"><path d="M30,64 l8,0 l-4,9z"/><path d="M58,62 l8,0 l-4,9z"/><path d="M86,61 l8,0 l-4,9z"/><path d="M114,60 l8,0 l-4,9z"/><path d="M142,60 l8,0 l-4,9z"/><path d="M170,61 l8,0 l-4,9z"/><path d="M198,63 l8,0 l-4,9z"/></g>
+    <g stroke="#0d0b0c" stroke-width="3"><path d="M22,64 V120 M224,64 V120"/></g>
+    <rect x="18" y="118" width="210" height="28" rx="3" fill="#7A4A2A" stroke="#0d0b0c" stroke-width="2"/>
+    <path d="M22,124 H224" stroke="#BE9A55" stroke-width="1.4"/>
+    <rect x="70" y="100" width="100" height="5" fill="#E9E2D2" stroke="#0d0b0c"/>
+    <path d="M120,105 V118" stroke="#0d0b0c" stroke-width="3"/>
+    <g stroke="#0d0b0c" stroke-width="1"><path d="M84,100 v-16 h6 v16z" fill="#2E4A3A"/><path d="M86,84 v-5 h2 v5" fill="#2E4A3A"/><path d="M100,100 l-3,-10 h8 l-3,10z M101,100 v-2" fill="#f3e3b0"/><path d="M118,100 l-3,-10 h8 l-3,10z" fill="#e8b4c0"/><path d="M136,100 l-3,-10 h8 l-3,10z" fill="#f3e3b0"/><ellipse cx="156" cy="98" rx="9" ry="3" fill="#E9E2D2"/></g>
+    <g fill="#6E4A30" stroke="#0d0b0c"><rect x="28" y="106" width="34" height="6"/><rect x="178" y="106" width="34" height="6"/></g>
+    <circle cx="160" cy="94" r="2" fill="#D9473C"/><circle cx="154" cy="95" r="2" fill="#E7C43C"/>
+    <text x="123" y="139" text-anchor="middle" font-family="Cormorant" font-style="italic" font-size="13" fill="#E2C68A">Apéro</text>
+    <use href="#coach" x="206" y="70" width="22" height="44"/>
+    <use href="#wheel" x="36" y="140" width="48" height="48"/><use href="#wheel" x="168" y="144" width="42" height="42"/>
+   </g>
+   <g class="hz" fill="none" stroke-linecap="round"><path d="M222,132 C262,126 296,122 340,118" stroke="#0d0b0c" stroke-width="2.6"/><path d="M226,96 C270,86 320,80 368,86" stroke="#c9b08a" stroke-width="1.2"/><path d="M222,138 C262,132 300,128 348,112" stroke="#BE9A55" stroke-width="1.4"/></g>
+   <g class="pair"><g class="face">
+    <g class="back"><use href="#bay" x="244" y="46" width="156" height="144" style="--coat:#2d1a10"/></g>
+    <use href="#bay" x="230" y="54" width="156" height="144" style="--coat:#4d2a17"/>
+   </g></g>
+  </svg>
+  <div class="lab"><h3>Gastro-Kutsche</h3><span class="no">10–14 Pers.</span></div>
+  <p class="sub">Apéro auf Rädern – und im Advent durch Interlaken.</p>
+  <button class="hitch">Anspannen</button>
+  <div class="roll"><div class="ticket">
+   <div class="ph">[Foto Gastro-Kutsche folgt]</div>
+   <h4>Gastro-Kutsche</h4>
+   <dl><dt>Dauer</dt><dd>1,5–2 Stunden</dd><dt>Plätze</dt><dd>10–14 Personen</dd><dt>Inklusive</dt><dd>Apéro-Häppchen und Getränke, eigene Musik erlaubt</dd><dt>Im Advent</dt><dd>Advents-Kutschenfahrt durch Interlaken</dd></dl>
+   <div class="price">Preis auf Anfrage</div>
+   <a href="mailto:info@reitschulevoegeli.ch?subject=Anfrage%20Gastro-Kutsche">Gastro-Kutsche anfragen</a>
+  </div></div>
+ </article>
+</div>
+<div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+<div class="swipe">← wischen →</div>
+
+<section class="sec" id="familie">
+ <div class="kicker">Familiengeschichte</div>
+ <h2>Drei Generationen</h2>
+ <p class="quote">«Grossvater Voegeli legte in Unterseen-Interlaken den Grundstein des heutigen Betriebes.»</p>
+ <div class="time" id="time">
+  <div class="line"><b></b></div>
+  <div class="gen">
+   <div class="medal"><svg viewBox="0 0 30 30"><path d="M15,4 C6,4 4,16 7,26 M15,4 C24,4 26,16 23,26" stroke="#BE9A55" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="8" cy="12" r="1" fill="#BE9A55"/><circle cx="22" cy="12" r="1" fill="#BE9A55"/></svg></div>
+   <div class="yr">Erste Generation</div><h3>Grossvater Voegeli</h3>
+   <p>Legt in Unterseen-Interlaken den Grundstein des Betriebes – bekannt als Fuhrhalter und Lieferant von Militärpferden.</p>
+  </div>
+  <div class="gen">
+   <div class="medal"><svg viewBox="0 0 30 30"><path d="M5,24 C8,14 12,10 18,8 L22,4 L24,9 C26,12 24,14 22,13 L19,13 C17,18 15,22 15,26" stroke="#BE9A55" stroke-width="2" fill="none" stroke-linejoin="round"/></svg></div>
+   <div class="yr">Zweite Generation</div><h3>Sohn Ernst</h3>
+   <p>Führt die Tradition weiter – ebenfalls als Fuhrhalter und Lieferant von Militärpferden bekannt.</p>
+  </div>
+  <div class="gen">
+   <div class="medal"><svg viewBox="-16 -16 32 32"><circle r="11" fill="none" stroke="#BE9A55" stroke-width="2"/><path d="M0,-11V11 M-11,0H11 M-7.8,-7.8L7.8,7.8 M-7.8,7.8L7.8,-7.8" stroke="#BE9A55" stroke-width="1.2"/><circle r="2.5" fill="#BE9A55"/></svg></div>
+   <div class="yr">Seit 1983 · dritte Generation</div><h3>Ernst &amp; Erica Voegeli</h3>
+   <p>Bestimmen heute den Lauf der Dinge: Reitschule, Ausbildungs- und Pensionsstall, Lehrbetrieb für Pferdefachleute, Pferdehandel, Reiterboutique und Kutschenbetrieb in Interlaken und am Ballenberg.</p>
+  </div>
+ </div>
+</section>
+
+<section class="sec bord" id="reiten">
+ <div class="kicker">Reitschule</div>
+ <h2>Im Sattel</h2>
+ <p>Rund 30 betriebseigene Pferde und Ponies, Unterricht mit den Reitlehrerinnen Sonia Anderegg und Larissa Schmocker.</p>
+ <div class="split">
+  <img src="https://reitschulevoegeli.ch/images/2877/reitschulevoegeli-unterricht-13.jpg" alt="Reitgruppe vor den Bergen">
+  <img src="https://reitschulevoegeli.ch/images/2883/reitschulevoegeli-unterricht-16.jpg" alt="Kind mit Pferd">
+ </div>
+ <div class="mini">
+  <div><span>Longe ½ Std.</span><b>CHF 60</b></div>
+  <div><span>Dressur privat</span><b>CHF 90</b></div>
+  <div><span>Springen privat</span><b>CHF 95</b></div>
+  <div><span>Geführter Ausritt 1½ Std.</span><b>CHF 100 / Pferd</b></div>
+ </div>
+ <p class="note">Preise gemäss aktueller Liste [zu bestätigen] · Lektionen mindestens 50 Minuten · Bezahlung bar</p>
+ <ul class="lst">
+  <li>Ferienreitkurse Mo–Fr, 9–17 Uhr</li>
+  <li>Dressur-, Spring-, Brevet-, Silber- und Goldtestkurse</li>
+  <li>Pension: tierschutzkonforme Boxen, Sandplatz 20 × 40 m, Aussenreitplatz 25 × 120 m, Sommerweiden</li>
+ </ul>
+</section>
+
+<section class="sec">
+ <div class="kicker">Gästebuch</div>
+ <h2>Stimmen</h2>
+ <div class="rev"><b>★★★★★</b>Hier erscheinen Ihre Google-Bewertungen.</div>
+</section>
+
+<section class="sec kontakt" id="kontakt">
+ <div class="kicker">Kontakt</div>
+ <h2>Vorfahren lassen</h2>
+ <a class="btn b" href="tel:+41338227416">033 822 74 16 anrufen</a>
+ <a class="btn o" href="tel:+41792188458">Erica · 079 218 84 58</a>
+ <a class="btn o" href="tel:+41793545289">Ernst · 079 354 52 89</a>
+ <a class="btn o" href="mailto:info@reitschulevoegeli.ch">info@reitschulevoegeli.ch</a>
+ <p class="addr">Reitschule Voegeli<br>Scheidgasse 66, 3800 Unterseen (Interlaken)<br>Bezahlung nur bar</p>
+</section>
+
+<footer>
+ <b>Reitschule u. Kutschenbetriebe, Inhaberin Erica Vögeli</b><br>
+ Scheidgasse 66 · 3800 Unterseen · CHE-110.013.861<br><br>
+ Entwurf von Max Rathsack · Fotos provisorisch von reitschulevoegeli.ch · Wagen-Zeichnungen sind Illustrationen
+</footer>
+
+<script>
+(function(){
+ var root=document.documentElement;
+ if(location.hash==='#pdf')root.classList.add('pdf');
+ var flat=root.classList.contains('pdf');
+ if(flat)root.classList.add('flat');
+ var gw=document.getElementById('gw');
+ function toggleGate(){gw.classList.toggle('open');}
+ document.getElementById('knock').addEventListener('click',toggleGate);
+ [].forEach.call(document.querySelectorAll('.gate'),function(g){g.addEventListener('click',toggleGate)});
+ if(!flat)setTimeout(function(){gw.classList.add("open")},1600);
+
+ /* Anspannen: Pferde traben herein, wenden, Geschirr zeichnet sich, Fahrkarte rollt auf */
+ function hitch(slide,instant){
+  var btn=slide.querySelector('.hitch'),uses=slide.querySelectorAll('.pair use');
+  if(slide.classList.contains('in'))return;
+  btn.disabled=true;btn.textContent='Die Pferde kommen …';
+  function run(on){[].forEach.call(uses,function(u){u.style.setProperty('--run',on?'running':'paused')});}
+  if(instant){slide.classList.add('in','turned','hitched','unrolled');btn.textContent='Angespannt';return;}
+  run(true);slide.classList.add('in');
+  setTimeout(function(){run(false);slide.classList.add('turned');btn.textContent='Wird angespannt …';},1750);
+  setTimeout(function(){slide.classList.add('hitched');},2350);
+  setTimeout(function(){slide.classList.add('unrolled');btn.textContent='✓ Angespannt';},3200);
+ }
+ var slides=[].slice.call(document.querySelectorAll('.slide'));
+ slides.forEach(function(s){s.querySelector('.hitch').addEventListener('click',function(){hitch(s)})});
+ if(flat)hitch(slides[0],true);
+
+ var rail=document.getElementById('rail'),dots=[].slice.call(document.querySelectorAll('#dots i'));
+ rail.addEventListener('scroll',function(){
+  var w=slides[0].offsetWidth+12,i=Math.round(rail.scrollLeft/w);
+  dots.forEach(function(d,j){d.classList.toggle('on',j===i)});
+ },{passive:true});
+
+ /* Zeitachse wächst beim Scrollen */
+ var time=document.getElementById('time'),gens=[].slice.call(time.querySelectorAll('.gen')),bar=time.querySelector('.line b');
+ function tl(){
+  var r=time.getBoundingClientRect(),v=(innerHeight*.75-r.top)/r.height;v=Math.max(0,Math.min(1,v));
+  bar.style.setProperty('--grow',v);
+  gens.forEach(function(g){if(g.getBoundingClientRect().top<innerHeight*.8)g.classList.add('seen')});
+ }
+ if(!flat){addEventListener('scroll',tl,{passive:true});tl();}
+})();
+</script>
+</body>
+</html>

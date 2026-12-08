@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Reitschule Voegeli – Schritt, Trab, Galopp (Entwurf)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--sand:#F6EBD4;--sand2:#EBD9B4;--heu:#F4C34F;--sattel:#8B5A2B;--sattel-d:#5E3A19;--rot:#D7263D;--ink:#2A1C12;--wiese:#7FAE5B;--himmel:#CFE6F2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#e7d6b2}
+body{background:var(--sand);color:var(--ink);font-family:Nunito,system-ui,sans-serif;max-width:430px;margin:0 auto;line-height:1.5;overflow-x:clip}
+img{display:block;max-width:100%}
+.demo{background:var(--ink);color:#fff;font-size:12.5px;text-align:center;padding:7px 12px}
+.demo b{color:var(--heu)}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1;letter-spacing:-.01em;word-break:keep-all;hyphens:none}
+
+/* HERO */
+.hero{padding:20px 18px 8px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top img{width:104px}
+.top a{font-weight:800;font-size:14px;color:var(--ink);text-decoration:none;background:var(--heu);padding:8px 14px;border-radius:99px;border:2px solid var(--ink)}
+.hero h1{font-size:clamp(44px,13.4vw,60px);font-weight:800;margin:18px 0 10px}
+.hero h1 span{display:block}
+.hero h1 .a{color:var(--sattel)}.hero h1 .b{color:var(--rot)}.hero h1 .c{color:var(--ink)}
+.hero p{font-size:17px;max-width:30ch}
+.blob{position:relative;margin:20px 0 0}
+.blob::before{content:"";position:absolute;inset:14px -8px -10px 18px;background:var(--heu);border-radius:46% 54% 42% 58%/55% 45% 55% 45%;border:2px solid var(--ink)}
+.blob img{position:relative;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:40% 60% 46% 54%/52% 44% 56% 48%;border:3px solid var(--ink)}
+.cap{font-size:11.5px;color:#8a7552;margin-top:12px;text-align:right}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 6px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;border-radius:16px;font-weight:800;font-size:16.5px;text-decoration:none;border:2.5px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+.btn.r{background:var(--rot);color:#fff}.btn.y{background:#fff;color:var(--ink)}
+.btn svg{width:20px;height:20px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+
+/* GANGARTEN */
+.gang{margin-top:26px;background:var(--himmel);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:22px 0 18px}
+.gang .hd{padding:0 18px}
+.kick{display:inline-block;font-weight:800;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--heu);padding:3px 10px;border-radius:6px;margin-bottom:8px}
+.gang h2,.sec h2{font-size:clamp(32px,9.6vw,42px);font-weight:800}
+.gang .hd p{margin-top:6px}
+#arena{width:100%;height:auto;display:block;margin-top:8px}
+.gaits{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 14px}
+.gaits button{font-family:"Bricolage Grotesque";font-weight:800;font-size:19px;min-height:62px;border-radius:16px;border:2.5px solid var(--ink);background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--ink);cursor:pointer;line-height:1.05}
+.gaits button small{display:block;font-family:Nunito;font-weight:600;font-size:11.5px;color:#6b5a48}
+.gaits button.on{background:var(--heu)}
+.gaits button.on[data-g="trab"]{background:#F79A5B}
+.gaits button.on[data-g="galopp"]{background:var(--rot);color:#fff}
+.gaits button.on[data-g="galopp"] small{color:#ffe1e5}
+.beat{margin:14px 14px 0;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.hooves{display:grid;grid-template-columns:repeat(2,30px);gap:4px}
+.hooves i{width:30px;height:24px;border-radius:12px 12px 6px 6px;border:2px solid var(--ink);background:var(--sand2);font-style:normal;font-size:9.5px;font-weight:800;display:flex;align-items:center;justify-content:center;transition:background .08s}
+.hooves i.hit{background:var(--rot);color:#fff}
+.takt{flex:1;min-width:0}
+.takt b{display:block;font-family:"Bricolage Grotesque";font-size:15px}
+.counts{display:flex;gap:6px;margin-top:3px;flex-wrap:wrap}
+.counts span{min-width:30px;height:30px;padding:0 6px;border-radius:15px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;transition:transform .1s,background .1s}
+.counts span.hit{background:var(--heu);transform:scale(1.18)}
+.counts span.air{font-size:11px;border-style:dashed}
+.sound{border:2px solid var(--ink);border-radius:12px;background:var(--sand);font-weight:800;font-size:12px;padding:6px 8px;cursor:pointer;font-family:Nunito}
+.sound.on{background:var(--ink);color:var(--heu)}
+.offer{margin:14px 14px 0;display:none}
+.offer.on{display:block;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.offer h3{font-size:24px;margin-bottom:4px}
+.offer > p{font-size:15px;margin-bottom:10px}
+.pc{background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:0 4px 0 var(--ink)}
+.pc .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pc h4{font-family:"Bricolage Grotesque";font-size:18px}
+.pc .p{font-family:"Bricolage Grotesque";font-weight:800;font-size:22px;color:var(--rot);white-space:nowrap}
+.pc .s{font-size:14px;color:#5d4c3c;margin-top:2px}
+.note{font-size:12.5px;color:#5d4c3c;margin:4px 2px 0}
+
+/* ROSETTEN */
+.sec{padding:38px 18px}
+.band{position:sticky;top:0;z-index:5;background:var(--sand);padding:10px 0 10px;margin:12px -18px 0;padding-left:18px;padding-right:18px;border-bottom:2px dashed var(--sattel)}
+.band .rib{display:flex;align-items:center;gap:10px;background:repeating-linear-gradient(90deg,#1F5FA8 0 14px,#2A6FBE 14px 28px);border:2.5px solid var(--ink);border-radius:10px;padding:6px 10px;color:#fff}
+.band .rib b{font-family:"Bricolage Grotesque";font-size:14px;flex:1;line-height:1.1}
+.slot{width:46px;height:58px;border-radius:50%;border:2px dashed rgba(255,255,255,.7);display:flex;align-items:flex-start;justify-content:center;flex:none}
+.slot svg{width:46px;height:58px;transform:scale(0) rotate(-90deg);transition:transform .6s cubic-bezier(.3,1.7,.5,1)}
+.slot.got{border-color:transparent}
+.slot.got svg{transform:none}
+.course{background:#fff;border:2.5px solid var(--ink);border-radius:20px;padding:18px 16px;margin-top:22px;position:relative;box-shadow:0 5px 0 var(--ink)}
+.course .ros{position:absolute;right:12px;top:-22px;width:58px;height:74px;transition:opacity .3s}
+.course.taken .ros{opacity:.18}
+.course small{font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:12px;color:var(--sattel)}
+.course h3{font-size:27px;margin:2px 0 6px}
+.course p{font-size:15px}
+.done{margin-top:20px;text-align:center;font-family:"Bricolage Grotesque";font-size:20px;opacity:0;transition:opacity .5s}
+.done.on{opacity:1}
+.fly{position:fixed;z-index:50;pointer-events:none;width:58px;height:74px}
+
+/* PENSION */
+.plan{background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:12px;margin-top:14px}
+.plan svg{width:100%;height:auto;display:block}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.facts div{background:var(--sand2);border-radius:14px;padding:10px 12px;font-size:14px;border:2px solid var(--ink)}
+.facts b{display:block;font-family:"Bricolage Grotesque";font-size:17px}
+
+.team{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.team div{background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:12px;text-align:center}
+.team svg{width:54px;height:54px;margin:0 auto 4px;display:block}
+.team b{font-family:"Bricolage Grotesque";display:block;font-size:16px;line-height:1.1}
+.team span{font-size:12.5px}
+.wide{margin-top:16px;border:2.5px solid var(--ink);border-radius:16px;overflow:hidden}
+.wide img{width:100%;height:150px;object-fit:cover}
+.rev{border:2.5px dashed var(--sattel);border-radius:18px;padding:22px;text-align:center;background:#fff8ea;margin-top:12px}
+.rev b{display:block;color:#d9c49b;font-size:26px;letter-spacing:5px}
+.contact .btn{margin-top:12px;width:100%}
+.addr{margin-top:18px;font-size:15.5px}
+.story{background:var(--sattel);color:#fff3df;border-radius:20px;padding:18px;margin-top:14px;border:2.5px solid var(--ink)}
+.story q{font-style:italic}
+footer{background:var(--ink);color:#e5d6bd;padding:24px 18px 32px;font-size:13px}
+footer b{color:var(--heu)}
+
+/* PDF / ruhig */
+.flat .offer{display:block;animation:none}
+.flat .band{position:static}
+.flat .slot svg{transform:none;transition:none}
+.flat .slot{border-color:transparent}
+.flat .course .ros{opacity:1}
+.flat .done{opacity:1}
+.flat .gaits,.flat .sound{display:none}
+@media (prefers-reduced-motion:reduce){.offer.on{animation:none}}
+</style>
+</head>
+<body>
+<div class="demo">Entwurf / Demo von <b>Max Rathsack</b> – keine offizielle Webseite der Reitschule Voegeli</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <!-- Rosette: Faltenkranz per Strichmuster, Bänder -->
+  <symbol id="ros" viewBox="0 0 58 74">
+   <path d="M20,38 L12,72 L19,66 L24,73 L28,40Z" fill="var(--rb)" stroke="#2A1C12" stroke-width="1.5"/>
+   <path d="M38,38 L46,72 L39,66 L34,73 L30,40Z" fill="var(--rb)" stroke="#2A1C12" stroke-width="1.5"/>
+   <circle cx="29" cy="28" r="22" fill="var(--rc)" stroke="#2A1C12" stroke-width="1.5"/>
+   <circle cx="29" cy="28" r="17" fill="none" stroke="var(--rb)" stroke-width="9" stroke-dasharray="3 2.4"/>
+   <circle cx="29" cy="28" r="10.5" fill="#fff" stroke="#2A1C12" stroke-width="1.5"/>
+   <path d="M25.5,33 C22.5,25 25,21.5 29,21.5 C33,21.5 35.5,25 32.5,33" stroke="#2A1C12" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  </symbol>
+ </defs>
+</svg>
+
+<header class="hero">
+ <div class="top">
+  <img src="https://reitschulevoegeli.ch/images/2835/home-logo-transp.png" alt="Logo Voegeli Interlaken">
+  <a href="tel:+41338227416">033 822 74 16</a>
+ </div>
+ <h1><span class="a">Schritt,</span><span class="b">Trab,</span><span class="c">Galopp.</span></h1>
+ <p>Reiten lernen bei der Reitschule Voegeli in Unterseen – mit rund 30 eigenen Pferden und Ponies, vom ersten Mal an der Longe bis zum Goldtest.</p>
+ <div class="blob"><img src="https://reitschulevoegeli.ch/images/2883/reitschulevoegeli-unterricht-16.jpg" alt="Junge Reiterin mit ihrem Pferd"></div>
+ <div class="cap">Fotos provisorisch von reitschulevoegeli.ch</div>
+ <div class="cta">
+  <a class="btn r" href="tel:+41338227416"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>Anrufen</a>
+  <a class="btn y" href="mailto:info@reitschulevoegeli.ch?subject=Anfrage%20Reitstunde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>E-Mail</a>
+ </div>
+</header>
+
+<section class="gang" id="gang">
+ <div class="hd">
+  <span class="kick">Probieren Sie es aus</span>
+  <h2>Welche Gangart passt zu Ihnen?</h2>
+  <p>Tippen Sie auf eine Gangart – das Pferd zeigt den echten Rhythmus, und darunter erscheinen die passenden Angebote.</p>
+ </div>
+
+ <svg id="arena" viewBox="0 0 420 270" aria-label="Gezeichnetes Pferd in der Reithalle">
+  <rect width="420" height="270" fill="#CFE6F2"/>
+  <path d="M0,150 C60,128 120,140 170,118 C220,96 270,120 320,104 C360,92 390,104 420,98 V200 H0Z" fill="#A8C98A"/>
+  <path d="M0,170 C80,150 160,170 240,150 C310,134 370,150 420,140 V200 H0Z" fill="#8DB86C"/>
+  <rect y="196" width="420" height="74" fill="#E9D3A6"/>
+  <path d="M0,196 H420" stroke="#C9AE78" stroke-width="2"/>
+  <!-- Zaun läuft mit -->
+  <g id="fence">
+   <path d="M-60,168 H500 M-60,184 H500" stroke="#fff" stroke-width="5"/>
+   <g fill="#fff" stroke="#2A1C12" stroke-width="1.5">
+    <rect x="-56" y="158" width="9" height="40" rx="2"/><rect x="-4" y="158" width="9" height="40" rx="2"/><rect x="48" y="158" width="9" height="40" rx="2"/><rect x="100" y="158" width="9" height="40" rx="2"/><rect x="152" y="158" width="9" height="40" rx="2"/><rect x="204" y="158" width="9" height="40" rx="2"/><rect x="256" y="158" width="9" height="40" rx="2"/><rect x="308" y="158" width="9" height="40" rx="2"/><rect x="360" y="158" width="9" height="40" rx="2"/><rect x="412" y="158" width="9" height="40" rx="2"/><rect x="464" y="158" width="9" height="40" rx="2"/>
+   </g>
+  </g>
+  <g id="hoofprints" fill="#cdb07a"></g>
+  <ellipse cx="215" cy="246" rx="120" ry="9" fill="#cdb07a" id="shadow"/>
+
+  <g id="horse" transform="translate(0,0)">
+   <!-- ferne Beine (rechts) -->
+   <g transform="translate(150,150)"><g id="RH" fill="#6E4422"><path d="M-15,-18 L13,-18 L8,40 L-8,40Z"/><g transform="translate(0,40)"><g class="lo"><path d="M-6,0 L6,0 L5,30 L-5,30Z"/><path d="M-7,30 L8,30 L9,38 L-7,38Z" fill="#2A1C12"/></g></g></g></g>
+   <g transform="translate(300,152)"><g id="RF" fill="#6E4422"><path d="M-11,-14 L11,-14 L7,40 L-7,40Z"/><g transform="translate(0,40)"><g class="lo"><path d="M-6,0 L6,0 L5,30 L-5,30Z"/><path d="M-7,30 L8,30 L9,38 L-7,38Z" fill="#2A1C12"/></g></g></g></g>
+   <g id="torso">
+    <!-- Schweif -->
+    <path id="tail" d="M112,118 C92,124 84,150 88,190 C96,176 100,160 116,134Z" fill="#3B2412" stroke="#2A1C12" stroke-width="2"/>
+    <!-- Körper -->
+    <path d="M118,116 C134,100 176,106 210,110 C244,112 266,106 282,98 C292,80 306,62 324,48 C336,38 352,36 362,44 L392,74 C398,82 394,92 382,89 L364,84 C354,96 342,112 332,128 C326,150 316,170 292,176 C262,182 200,182 160,178 C132,175 112,166 106,148 C102,134 108,122 118,116Z" fill="#9A6234" stroke="#2A1C12" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M300,120 C310,136 312,152 306,166 M150,124 C136,134 132,150 138,164" stroke="#7A4A22" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- Mähne -->
+    <path d="M282,98 C292,80 306,62 324,48 C330,42 338,38 346,38 C340,46 326,54 318,70 C312,82 304,96 296,108Z" fill="#3B2412"/>
+    <path d="M342,38 C346,30 354,30 356,38 C350,36 346,40 342,44Z" fill="#3B2412"/>
+    <!-- Ohren -->
+    <path d="M346,42 L344,24 L356,38Z" fill="#9A6234" stroke="#2A1C12" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Blesse, Auge, Nüstern -->
+    <path d="M366,52 L388,76 C390,80 388,84 384,84 L362,60Z" fill="#fff"/>
+    <circle cx="358" cy="60" r="5" fill="#2A1C12"/><circle cx="359.5" cy="58.5" r="1.6" fill="#fff"/>
+    <circle cx="386" cy="80" r="2.2" fill="#2A1C12"/>
+    <path d="M378,88 C382,92 388,92 390,88" stroke="#2A1C12" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <!-- Zaum -->
+    <path d="M344,44 L374,90 M350,70 L384,66" stroke="#2A1C12" stroke-width="3" fill="none"/>
+    <path d="M374,90 C340,100 300,110 262,112" stroke="#2A1C12" stroke-width="2" fill="none"/>
+    <!-- Satteldecke, Sattel, Gurt, Bügel -->
+    <path d="M182,108 C206,108 240,108 262,104 L270,154 C240,160 204,160 178,156Z" fill="#D7263D" stroke="#2A1C12" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M186,114 C206,114 238,114 258,110 L264,148 C238,153 206,153 183,150Z" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M188,104 C196,88 214,96 226,100 C238,102 250,90 260,96 C262,106 256,118 242,120 L200,120 C190,120 186,114 188,104Z" fill="#5E3A19" stroke="#2A1C12" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M232,120 L234,178" stroke="#2A1C12" stroke-width="7"/>
+    <path d="M218,122 L218,160" stroke="#2A1C12" stroke-width="2"/>
+    <path d="M210,160 H226 L224,168 H212Z" fill="#C9CED3" stroke="#2A1C12" stroke-width="2"/>
+   </g>
+   <!-- nahe Beine (links) -->
+   <g transform="translate(138,152)"><g id="LH" fill="#9A6234" stroke="#2A1C12" stroke-width="2.2" stroke-linejoin="round"><path d="M-16,-20 L14,-20 L8,40 L-8,40Z"/><g transform="translate(0,40)"><g class="lo"><path d="M-6,0 L6,0 L5,30 L-5,30Z"/><path d="M-6,16 L5.5,16 L5,30 L-5,30Z" fill="#fff" stroke="none"/><path d="M-7,30 L8,30 L9,38 L-7,38Z" fill="#2A1C12"/></g></g></g></g>
+   <g transform="translate(292,156)"><g id="LF" fill="#9A6234" stroke="#2A1C12" stroke-width="2.2" stroke-linejoin="round"><path d="M-12,-16 L11,-16 L7,40 L-7,40Z"/><g transform="translate(0,40)"><g class="lo"><path d="M-6,0 L6,0 L5,30 L-5,30Z"/><path d="M-7,30 L8,30 L9,38 L-7,38Z" fill="#2A1C12"/></g></g></g></g>
+  </g>
+  <g id="puffs"></g>
+ </svg>
+
+ <div class="gaits" role="group" aria-label="Gangart wählen">
+  <button data-g="schritt" class="on">Schritt<small>4-Takt</small></button>
+  <button data-g="trab">Trab<small>2-Takt</small></button>
+  <button data-g="galopp">Galopp<small>3-Takt</small></button>
+ </div>
+
+ <div class="beat">
+  <div class="hooves" aria-hidden="true"><i data-l="LF">VL</i><i data-l="RF">VR</i><i data-l="LH">HL</i><i data-l="RH">HR</i></div>
+  <div class="takt"><b id="taktName">Schritt – vier Hufschläge</b><div class="counts" id="counts"></div></div>
+  <button class="sound" id="sound" aria-pressed="false">♪ Ton</button>
+ </div>
+
+ <div class="offer on" data-o="schritt">
+  <h3>Schritt: der sichere Einstieg</h3>
+  <p>Für Kinder und Einsteiger: An der Longe gewöhnen Sie sich in Ruhe an Pferd und Bewegung.</p>
+  <div class="pc"><div class="t"><h4>Longe ½ Std.</h4><span class="p">CHF 60</span></div><div class="s">Kinder CHF 50 · 10er-Abo CHF 400</div></div>
+  <div class="pc"><div class="t"><h4>Ponies &amp; Pferde</h4><span class="p">ca. 30</span></div><div class="s">betriebseigene Pferde und Ponies – für jede Grösse das passende</div></div>
+ </div>
+ <div class="offer" data-o="trab">
+  <h3>Trab: Lektionen</h3>
+  <p>Dressur und Springen, privat oder in der Klasse – Lektionen dauern mindestens 50 Minuten.</p>
+  <div class="pc"><div class="t"><h4>Dressur privat</h4><span class="p">CHF 90</span></div><div class="s">Kinder CHF 85 · Abo CHF 800</div></div>
+  <div class="pc"><div class="t"><h4>Dressur halbprivat</h4><span class="p">CHF 60</span></div><div class="s">pro Reiterin / Reiter</div></div>
+  <div class="pc"><div class="t"><h4>Springen in der Klasse</h4><span class="p">CHF 60</span></div><div class="s">min. 4 Reiter · Abo CHF 550 · Kinder CHF 45 / Abo 420</div></div>
+  <div class="pc"><div class="t"><h4>Springen privat</h4><span class="p">CHF 95</span></div><div class="s">Abo CHF 920</div></div>
+ </div>
+ <div class="offer" data-o="galopp">
+  <h3>Galopp: raus und weiter</h3>
+  <p>Ausreiten vor der Bergkulisse, ganze Ferienwochen im Stall und Prüfungen zum Brevet, Silber- und Goldtest.</p>
+  <div class="pc"><div class="t"><h4>Geführter Ausritt 1½ Std.</h4><span class="p">CHF 100</span></div><div class="s">pro Pferd</div></div>
+  <div class="pc"><div class="t"><h4>Ferienreitkurse</h4><span class="p">Mo–Fr</span></div><div class="s">9–17 Uhr · [Daten und Preis folgen]</div></div>
+  <div class="pc"><div class="t"><h4>Kurse</h4><span class="p">5 Arten</span></div><div class="s">Dressur-, Spring-, Brevet-, Silber- und Goldtestkurse</div></div>
+ </div>
+ <p class="note" style="margin:6px 16px 0">Preise gemäss aktueller Liste [zu bestätigen] · Bezahlung bar</p>
+</section>
+
+<section class="sec" id="kurse">
+ <span class="kick">Kursstufen</span>
+ <h2>Sammeln Sie die Rosetten</h2>
+ <p>Lesen Sie sich durch die Stufen – für jede gibt es eine Rosette ans Band.</p>
+ <div class="band" id="band"><div class="rib">
+  <b>Mein Rosetten-Band</b>
+  <span class="slot" data-s="0"><svg style="--rc:#D7263D;--rb:#B01C30"><use href="#ros"/></svg></span>
+  <span class="slot" data-s="1"><svg style="--rc:#C9CED3;--rb:#9BA3AB"><use href="#ros"/></svg></span>
+  <span class="slot" data-s="2"><svg style="--rc:#F4C34F;--rb:#D49B1E"><use href="#ros"/></svg></span>
+ </div></div>
+
+ <div class="course" data-c="0">
+  <svg class="ros" style="--rc:#D7263D;--rb:#B01C30"><use href="#ros"/></svg>
+  <small>Stufe 1</small><h3>Brevet</h3>
+  <p>Der Einstieg in den Pferdesport: Grundlagen im Sattel und rund ums Pferd, gut vorbereitet im Brevetkurs.</p>
+  <p class="note">[Kursdaten folgen]</p>
+ </div>
+ <div class="course" data-c="1">
+  <svg class="ros" style="--rc:#C9CED3;--rb:#9BA3AB"><use href="#ros"/></svg>
+  <small>Stufe 2</small><h3>Silbertest</h3>
+  <p>Für alle, die mehr wollen: sicherer sitzen, feiner einwirken – im Silbertestkurs.</p>
+  <p class="note">[Kursdaten folgen]</p>
+ </div>
+ <div class="course" data-c="2">
+  <svg class="ros" style="--rc:#F4C34F;--rb:#D49B1E"><use href="#ros"/></svg>
+  <small>Stufe 3</small><h3>Goldtest</h3>
+  <p>Die Königsdisziplin: Vorbereitung auf den Goldtest. Dazu Dressur- und Springkurse für jedes Niveau.</p>
+  <p class="note">[Kursdaten folgen]</p>
+ </div>
+ <div class="done" id="done">Alle drei Rosetten gesammelt – bis bald im Stall!</div>
+
+ <div class="team">
+  <div><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="26" fill="#F4C34F" stroke="#2A1C12" stroke-width="2"/><circle cx="27" cy="24" r="9" fill="#F1CBA8" stroke="#2A1C12" stroke-width="2"/><path d="M16,22 C16,10 38,10 38,22Z" fill="#2A1C12"/><path d="M12,46 C14,36 40,36 42,46" fill="#D7263D" stroke="#2A1C12" stroke-width="2"/></svg><b>Sonia Anderegg</b><span>Reitlehrerin</span></div>
+  <div><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="26" fill="#A8C98A" stroke="#2A1C12" stroke-width="2"/><circle cx="27" cy="24" r="9" fill="#F1CBA8" stroke="#2A1C12" stroke-width="2"/><path d="M16,22 C16,10 38,10 38,22Z" fill="#2A1C12"/><path d="M12,46 C14,36 40,36 42,46" fill="#1F5FA8" stroke="#2A1C12" stroke-width="2"/></svg><b>Larissa Schmocker</b><span>Reitlehrerin</span></div>
+ </div>
+ <div class="wide"><img src="https://reitschulevoegeli.ch/image.php?id=2853" alt="Ausritt vor den Bergen"></div>
+</section>
+
+<section class="sec" id="pension" style="background:#fff8ea;border-top:3px solid var(--ink)">
+ <span class="kick">Pension &amp; Plätze</span>
+ <h2>Platz zum Austoben</h2>
+ <p>Ausbildungs- und Pensionsstall mit tierschutzkonformen Boxen und Sommerweiden. Die Reitplätze im richtigen Grössenverhältnis:</p>
+ <div class="plan">
+  <svg viewBox="0 0 380 200" aria-label="Reitplätze im Massstab">
+   <!-- Massstab 3 px = 1 m -->
+   <rect x="10" y="20" width="360" height="75" rx="3" fill="#A8C98A" stroke="#2A1C12" stroke-width="2.5"/>
+   <path id="track1" d="M22,32 H358 V83 H22Z" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 5"/>
+   <text x="190" y="62" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="15" fill="#2A1C12">Aussenreitplatz 25 × 120 m</text>
+   <rect x="10" y="114" width="120" height="60" rx="3" fill="#E9D3A6" stroke="#2A1C12" stroke-width="2.5"/>
+   <path id="track2" d="M20,124 H120 V164 H20Z" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 5"/>
+   <g font-family="Nunito" font-weight="800" font-size="8" fill="#8B5A2B" text-anchor="middle"><text x="5" y="147">A</text><text x="135" y="147">C</text><text x="70" y="111">E</text><text x="70" y="184">B</text></g>
+   <text x="148" y="140" font-family="Bricolage Grotesque" font-weight="800" font-size="15" fill="#2A1C12">Sandplatz</text>
+   <text x="148" y="158" font-family="Nunito" font-size="13" fill="#2A1C12">20 × 40 m</text>
+   <g transform="translate(270,140)"><path d="M0,0 H90" stroke="#2A1C12" stroke-width="2"/><path d="M0,-5 V5 M30,-3 V3 M60,-3 V3 M90,-5 V5" stroke="#2A1C12" stroke-width="2"/><text x="45" y="18" text-anchor="middle" font-family="Nunito" font-size="11" fill="#2A1C12">30 m</text></g>
+   <!-- kleine Pferde drehen ihre Runden -->
+   <circle r="4" fill="#D7263D" stroke="#2A1C12" stroke-width="1.2"><animateMotion dur="14s" repeatCount="indefinite"><mpath href="#track1"/></animateMotion></circle>
+   <circle r="4" fill="#1F5FA8" stroke="#2A1C12" stroke-width="1.2"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#track2"/></animateMotion></circle>
+  </svg>
+ </div>
+ <div class="facts">
+  <div><b>Boxen</b>tierschutzkonform</div>
+  <div><b>Sommerweiden</b>für die Pensionspferde</div>
+  <div><b>Lehrbetrieb</b>für Pferdefachleute</div>
+  <div><b>Boutique</b>Reiterbedarf vor Ort</div>
+ </div>
+ <div class="story">
+  <b style="font-family:'Bricolage Grotesque';font-size:19px">Seit 1983 in dritter Generation</b>
+  <p style="margin-top:6px"><q>Grossvater Voegeli legte in Unterseen-Interlaken den Grundstein des heutigen Betriebes.</q> Heute führen Ernst und Erica Voegeli die Reitschule – mit Pferdehandel, Reiterboutique und Kutschenbetrieb in Interlaken und am Ballenberg.</p>
+ </div>
+</section>
+
+<section class="sec">
+ <span class="kick">Bewertungen</span>
+ <h2>Was Reitschüler sagen</h2>
+ <div class="rev"><b>★★★★★</b>Hier erscheinen Ihre Google-Bewertungen.</div>
+</section>
+
+<section class="sec contact" id="kontakt">
+ <span class="kick">Kontakt</span>
+ <h2>Probestunde anfragen</h2>
+ <a class="btn r" href="tel:+41338227416">Stall · 033 822 74 16</a>
+ <a class="btn y" href="tel:+41792188458">Erica · 079 218 84 58</a>
+ <a class="btn y" href="tel:+41793545289">Ernst · 079 354 52 89</a>
+ <a class="btn y" href="mailto:info@reitschulevoegeli.ch?subject=Anfrage%20Reitstunde">info@reitschulevoegeli.ch</a>
+ <p class="addr"><b>Reitschule Voegeli</b><br>Scheidgasse 66, 3800 Unterseen (Interlaken)<br>Bezahlung nur bar</p>
+</section>
+
+<footer>
+ <b>Reitschule u. Kutschenbetriebe, Inhaberin Erica Vögeli</b><br>
+ Scheidgasse 66 · 3800 Unterseen · CHE-110.013.861<br><br>
+ Entwurf von Max Rathsack · Fotos provisorisch von reitschulevoegeli.ch
+</footer>
+
+<script>
+(function(){
+ var root=document.documentElement;if(location.hash==='#pdf')root.classList.add('pdf');var pdf=root.classList.contains('pdf');
+ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(pdf)root.classList.add('flat');
+
+ /* ---------- Gangarten ----------
+   Fussungszeitpunkte im Bewegungszyklus (0..1) und Stützphase (Anteil am Boden):
+   Schritt 4-Takt: HL, VL, HR, VR je ¼ versetzt
+   Trab 2-Takt: diagonale Paare VL+HR, VR+HL
+   Galopp 3-Takt (Rechtsgalopp): HL – HR+VL – VR – Schwebephase */
+ var G={
+  schritt:{T:1.15,duty:.64,A:17,K:38,speed:55,bob:1.2,rock:0,name:'Schritt – vier Hufschläge',
+    off:{LH:0,LF:.25,RH:.5,RF:.75},beats:[[0,['LH']],[.25,['LF']],[.5,['RH']],[.75,['RF']]],labels:['1','2','3','4']},
+  trab:{T:.66,duty:.5,A:22,K:62,speed:120,bob:3.5,rock:0,name:'Trab – zwei Hufschläge, diagonal',
+    off:{LF:0,RH:0,RF:.5,LH:.5},beats:[[0,['LF','RH']],[.5,['RF','LH']]],labels:['1','2']},
+  galopp:{T:.6,duty:.38,A:30,K:72,speed:210,bob:5,rock:3.2,name:'Galopp – drei Hufschläge + Schwebe',
+    off:{LH:0,RH:.25,LF:.25,RF:.5},beats:[[0,['LH']],[.25,['RH','LF']],[.5,['RF']],[.89,[]]],labels:['1','2','3','~']}
+ };
+ var legs={},lows={};
+ ['LF','RF','LH','RH'].forEach(function(k){legs[k]=document.getElementById(k);lows[k]=legs[k].querySelector('.lo');});
+ var torso=document.getElementById('torso'),horse=document.getElementById('horse'),fence=document.getElementById('fence'),puffs=document.getElementById('puffs'),shadow=document.getElementById('shadow');
+ var counts=document.getElementById('counts'),taktName=document.getElementById('taktName');
+ var hoofEls={};[].forEach.call(document.querySelectorAll('.hooves i'),function(i){hoofEls[i.dataset.l]=i});
+ var cur='schritt',phase=0,last=null,fx=0,ctx=null,soundOn=false;
+
+ function setCounts(){
+  var g=G[cur];counts.innerHTML='';
+  g.labels.forEach(function(l){var s=document.createElement('span');s.textContent=l==='~'?'Schwebe':l;if(l==='~')s.className='air';counts.appendChild(s);});
+  taktName.textContent=g.name;
+ }
+ function pose(g,ph){
+  ['LF','RF','LH','RH'].forEach(function(k){
+   var p=((ph-g.off[k])%1+1)%1,th,kn=0,hind=k.charAt(1)==='H';
+   if(p<g.duty){var u=p/g.duty;th=g.A*(1-2*u);}
+   else{var v=(p-g.duty)/(1-g.duty);th=-g.A+2*g.A*(.5-.5*Math.cos(Math.PI*v));kn=Math.sin(Math.PI*v)*g.K;}
+   legs[k].setAttribute('transform','rotate('+(-th*(hind?.8:1)).toFixed(2)+')');
+   lows[k].setAttribute('transform','rotate('+(hind?kn*.7:kn).toFixed(2)+')');
+  });
+  var y=0,r=0;
+  if(cur==='schritt')y=-Math.abs(Math.sin(ph*Math.PI*4))*g.bob;
+  else if(cur==='trab')y=-Math.abs(Math.sin(ph*Math.PI*2))*g.bob;
+  else{y=-Math.sin(ph*Math.PI*2-1)*g.bob-(ph>.86?4:0);r=Math.sin(ph*Math.PI*2+1.2)*g.rock;}
+  horse.setAttribute('transform','translate(0,'+y.toFixed(2)+') rotate('+r.toFixed(2)+' 215 150)');
+  shadow.setAttribute('rx',(120+y*2).toFixed(1));
+ }
+ function hit(legsHit,idx){
+  var spans=counts.children;
+  [].forEach.call(spans,function(s,i){s.classList.toggle('hit',i===idx)});
+  legsHit.forEach(function(k){var e=hoofEls[k];e.classList.add('hit');setTimeout(function(){e.classList.remove('hit')},140);
+   var x=k.charAt(1)==='F'?296:144,c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+   c.setAttribute('cx',x);c.setAttribute('cy',240);c.setAttribute('r',6);c.setAttribute('fill','#E3C68F');
+   c.style.transition='all .6s ease-out';puffs.appendChild(c);
+   requestAnimationFrame(function(){requestAnimationFrame(function(){c.setAttribute('r',16);c.setAttribute('cx',x-30);c.setAttribute('cy',232);c.style.opacity=0;})});
+   setTimeout(function(){c.remove()},700);});
+  if(soundOn&&legsHit.length)click(legsHit.length);
+ }
+ function click(n){
+  try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+   var o=ctx.createOscillator(),gn=ctx.createGain(),t=ctx.currentTime;
+   o.type='triangle';o.frequency.setValueAtTime(n>1?150:190,t);o.frequency.exponentialRampToValueAtTime(60,t+.08);
+   gn.gain.setValueAtTime(.5,t);gn.gain.exponentialRampToValueAtTime(.001,t+.1);
+   o.connect(gn);gn.connect(ctx.destination);o.start(t);o.stop(t+.12);}catch(e){}
+ }
+ function frame(ts){
+  var g=G[cur];
+  if(last===null)last=ts;var dt=Math.min(.05,(ts-last)/1000);last=ts;
+  var prev=phase;phase=(phase+dt/g.T)%1;
+  g.beats.forEach(function(b,i){var t=b[0];var crossed=prev<=phase?(prev<t&&t<=phase):(t>prev||t<=phase);if(crossed)hit(b[1],i);});
+  pose(g,phase);
+  fx=(fx+dt*g.speed)%52;fence.setAttribute('transform','translate('+(-fx).toFixed(1)+',0)');
+  requestAnimationFrame(frame);
+ }
+ var buttons=[].slice.call(document.querySelectorAll('.gaits button')),offers=[].slice.call(document.querySelectorAll('.offer'));
+ buttons.forEach(function(b){b.addEventListener('click',function(){
+  cur=b.dataset.g;buttons.forEach(function(x){x.classList.toggle('on',x===b)});
+  offers.forEach(function(o){o.classList.toggle('on',o.dataset.o===cur)});setCounts();
+ })});
+ document.getElementById('sound').addEventListener('click',function(){soundOn=!soundOn;this.classList.toggle('on',soundOn);this.setAttribute('aria-pressed',soundOn);if(soundOn)click(1);});
+ setCounts();
+ if(pdf||reduce){cur='trab';setCounts();pose(G.trab,.12);if(pdf)taktName.textContent='Schritt · Trab · Galopp – drei Gangarten';}
+ else requestAnimationFrame(frame);
+
+ /* ---------- Rosetten-Sammelband ---------- */
+ var slots=[].slice.call(document.querySelectorAll('.slot')),courses=[].slice.call(document.querySelectorAll('.course')),done=document.getElementById('done'),got=0;
+ function award(c){
+  if(c.classList.contains('taken'))return;c.classList.add('taken');
+  var i=+c.dataset.c,slot=slots[i],src=c.querySelector('.ros').getBoundingClientRect(),dst=slot.getBoundingClientRect();
+  var f=c.querySelector('.ros').cloneNode(true);f.setAttribute('class','fly');f.style.left=src.left+'px';f.style.top=src.top+'px';document.body.appendChild(f);
+  var dx=dst.left+dst.width/2-(src.left+src.width/2),dy=dst.top-src.top;
+  var an=f.animate([{transform:'translate(0,0) scale(1) rotate(0)'},{transform:'translate('+dx*.5+'px,'+(dy-60)+'px) scale(1.3) rotate(200deg)',offset:.55},{transform:'translate('+dx+'px,'+dy+'px) scale(.8) rotate(360deg)'}],{duration:900,easing:'cubic-bezier(.4,0,.3,1)'});
+  an.onfinish=function(){f.remove();slot.classList.add('got');got++;if(got===3)done.classList.add('on');};
+ }
+ if(pdf){slots.forEach(function(s){s.classList.add('got')});}
+ else if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){award(e.target);io.unobserve(e.target);}})},{threshold:.85});
+  courses.forEach(function(c){io.observe(c)});
+ }
+})();
+</script>
+</body>
+</html>
