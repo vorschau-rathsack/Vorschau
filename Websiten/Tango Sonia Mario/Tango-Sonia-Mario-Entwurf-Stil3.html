@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Abrazo – Entwurf für Tango Argentino Sonia &amp; Mario</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@700;800&family=Nothing+You+Could+Do&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--papier:#f4efe4;--petrol:#0e4f55;--petrol-tief:#08353a;--koralle:#ff6b57;--koralle-tief:#d94a39;--tinte:#1b2a2c;--senf:#f2b544;--leise:#4f5f60}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#e6dfd0;color:var(--tinte);font-family:"Work Sans",system-ui,sans-serif;font-size:17px;line-height:1.5;overflow-x:hidden}
+.seite{max-width:430px;margin:0 auto;background:var(--papier);overflow-x:clip}
+a{color:inherit}
+.demo{background:var(--tinte);color:#f4efe4;font-size:13px;line-height:1.35;text-align:center;padding:8px 14px}
+.gross{font-family:"Big Shoulders","Big Shoulders Display",Impact,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.01em;line-height:.9}
+.schrift{font-family:"Nothing You Could Do",cursive}
+
+/* Plakat */
+.plakat{position:relative;padding:30px 22px 34px;overflow:hidden;min-height:560px}
+.plakat .kreis{position:absolute;right:-70px;top:40px;width:260px;height:260px;border-radius:50%;background:var(--koralle)}
+.plakat .halb{position:absolute;left:-40px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:var(--petrol)}
+.plakat .streifen{position:absolute;left:0;right:0;top:330px;height:16px;background:repeating-linear-gradient(90deg,var(--tinte) 0 16px,transparent 16px 32px);opacity:.9}
+.plakat > *{position:relative}
+.plakat .ort{display:inline-block;background:var(--tinte);color:var(--papier);font-size:13px;letter-spacing:.2em;text-transform:uppercase;padding:5px 10px;font-weight:600}
+.plakat h1{font-size:clamp(5.2rem,30vw,8.5rem);color:var(--petrol-tief);margin:16px 0 0;mix-blend-mode:multiply}
+.plakat .argentino{font-size:clamp(2.4rem,13vw,3.6rem);color:var(--tinte)}
+.plakat .schrift.wer{font-size:clamp(2rem,10vw,2.8rem);color:var(--koralle-tief);transform:rotate(-5deg);display:inline-block;margin:10px 0 0 6px;line-height:1.1}
+.plakat .satz{max-width:220px;margin-top:40px;font-weight:600;font-size:18px;color:#fff;background:var(--petrol);padding:12px 14px;box-shadow:6px 6px 0 var(--tinte)}
+.knoepfe{display:flex;gap:10px;margin-top:26px}
+.knopf{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:600;font-size:17px;padding:14px 10px;border:2px solid var(--tinte)}
+.knopf.k{background:var(--koralle);color:var(--tinte);box-shadow:4px 4px 0 var(--tinte)}
+.knopf.w{background:var(--papier);box-shadow:4px 4px 0 var(--tinte)}
+.knopf svg{width:18px;height:18px}
+
+section{padding:42px 22px;position:relative}
+.nummer{font-family:"Big Shoulders",Impact,sans-serif;font-weight:800;font-size:15px;letter-spacing:.18em;color:var(--koralle-tief)}
+h2{font-size:clamp(2.6rem,13vw,3.6rem);margin:6px 0 10px}
+h2 .schrift{display:block;font-size:.55em;text-transform:none;color:var(--koralle-tief);font-weight:400;letter-spacing:0;margin-top:4px}
+.text{color:var(--leise)}
+
+/* Umarmung */
+.abrazo{background:var(--petrol);color:var(--papier)}
+.abrazo h2{color:var(--papier)}
+.abrazo .text{color:#cfe2df}
+.abrazo h2 .schrift{color:#ff9a88}
+.zusammen .zieh{visibility:hidden}
+.buehne{margin:18px -22px 0;position:relative}
+.buehne svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.figur{cursor:grab}
+.figur:active{cursor:grabbing}
+#paar{transform-box:view-box;transform-origin:200px 150px}
+#paar.dreht{animation:dreh 2.4s cubic-bezier(.45,.05,.3,1) 1}
+@keyframes dreh{0%{transform:scaleX(1)}25%{transform:scaleX(-1)}50%{transform:scaleX(1)}75%{transform:scaleX(-1)}100%{transform:scaleX(1)}}
+.lose{transition:opacity .35s}
+.umarmt-arme{opacity:0;transition:opacity .45s .15s}
+.zusammen .lose{opacity:0}
+.zusammen .umarmt-arme{opacity:1}
+.pfeil{transition:opacity .3s}
+.zusammen .pfeil{opacity:0}
+.zitat{min-height:96px;text-align:center;padding:4px 10px 0}
+.zitat p{font-family:"Nothing You Could Do",cursive;font-size:clamp(1.5rem,7vw,1.9rem);line-height:1.25;color:var(--senf);opacity:0;transform:translateY(10px);transition:all .6s .5s}
+.zusammen-text p{opacity:1;transform:none}
+.zitat button{margin-top:10px;background:none;border:1.5px solid var(--papier);color:var(--papier);font:600 14px "Work Sans",sans-serif;padding:7px 16px;cursor:pointer;opacity:0;transition:opacity .4s 1s}
+.zusammen-text button{opacity:1}
+.zieh{font-size:14px;color:#cfe2df;text-align:center;margin-top:4px}
+
+/* Erster Schritt */
+.schritt-feld{margin:18px 0 0;background:var(--papier);border:2px solid var(--tinte);box-shadow:6px 6px 0 var(--tinte);position:relative}
+.schritt-feld svg{display:block;width:100%;height:auto;cursor:pointer}
+.fuss{transition:opacity .4s, transform .4s}
+.fuss.weg{opacity:0}
+.fuss.alt{opacity:.28}
+.anzeige{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:2px solid var(--tinte);background:#fff}
+.anzeige .zahl{font-family:"Big Shoulders",Impact,sans-serif;font-weight:800;font-size:44px;line-height:1;color:var(--koralle-tief);min-width:34px;text-align:center}
+.anzeige .was{font-weight:600;font-size:16px;line-height:1.3}
+.anzeige .was small{display:block;font-weight:400;color:var(--leise);font-size:13px}
+.schritt-knoepfe{display:flex;gap:10px;margin-top:16px}
+.schritt-knoepfe button{flex:1;font:600 16px "Work Sans",sans-serif;padding:12px;border:2px solid var(--tinte);background:var(--senf);cursor:pointer;box-shadow:3px 3px 0 var(--tinte)}
+.schritt-knoepfe button.neu{background:var(--papier)}
+.fertig{display:none;margin-top:16px;background:var(--koralle);padding:14px 16px;border:2px solid var(--tinte)}
+.fertig.da{display:block}
+.fertig a{font-weight:600}
+.legende{font-size:13px;color:var(--leise);margin-top:10px}
+.schritt-liste{display:none}
+
+/* Kursfinder */
+.finder{background:#fff;border-top:2px solid var(--tinte);border-bottom:2px solid var(--tinte)}
+.wahl{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--tinte);margin-top:16px}
+.wahl button{font:800 22px "Big Shoulders",Impact,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:10px;background:var(--papier);border:0;cursor:pointer}
+.wahl button+button{border-left:2px solid var(--tinte)}
+.wahl button[aria-pressed="true"]{background:var(--petrol);color:var(--papier)}
+.woche{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
+.woche button{font:800 22px "Big Shoulders",Impact,sans-serif;padding:12px 0;border:2px solid var(--tinte);background:var(--papier);cursor:pointer}
+.woche button[aria-pressed="true"]{background:var(--koralle)}
+.woche button:disabled{opacity:.3;cursor:default;text-decoration:line-through}
+.treffer{margin-top:16px;display:grid;gap:10px}
+.kurs{display:grid;grid-template-columns:78px 1fr;border:2px solid var(--tinte);animation:rein .35s ease-out both}
+.kurs .zeit{background:var(--tinte);color:var(--papier);font:800 26px "Big Shoulders",Impact,sans-serif;display:flex;align-items:center;justify-content:center}
+.kurs .name{padding:10px 12px}
+.kurs .name b{display:block;font-size:17px}
+.kurs .name small{color:var(--leise);font-size:13px}
+@keyframes rein{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.notiz{margin-top:16px;font-size:15px;padding:10px 12px;background:var(--papier);border-left:4px solid var(--senf)}
+
+/* Grundkurs */
+.grundkurs{background:var(--koralle)}
+.grundkurs h2{color:var(--tinte)}
+.daten{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.daten div{background:var(--papier);border:2px solid var(--tinte);padding:12px;text-align:center}
+.daten b{display:block;font:800 clamp(1.8rem,9vw,2.3rem)/1 "Big Shoulders",Impact,sans-serif}
+.daten span{font-size:14px}
+.gross-knopf{display:block;text-align:center;background:var(--tinte);color:var(--papier);text-decoration:none;font-weight:600;padding:15px;font-size:18px;box-shadow:4px 4px 0 var(--petrol-tief)}
+.platz{display:inline-block;background:#fff3c4;border:1.5px dashed #a07a12;color:#5a4508;font-size:14px;padding:1px 7px}
+
+/* Über uns */
+.duo{position:relative;margin:18px 0 10px;background:var(--koralle);border:2px solid var(--tinte)}
+.duo img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply}
+.duo .stempel{position:absolute;right:10px;bottom:10px;background:var(--tinte);color:var(--papier);font:800 18px "Big Shoulders",Impact,sans-serif;letter-spacing:.06em;padding:6px 10px;text-transform:uppercase}
+.foto-hinweis{font-size:12px;color:var(--leise)}
+.punkte{margin-top:16px;display:grid;gap:10px}
+.punkte div{display:grid;grid-template-columns:70px 1fr;gap:12px;align-items:baseline}
+.punkte b{font:800 30px/1 "Big Shoulders",Impact,sans-serif;color:var(--petrol)}
+
+/* Firmen */
+.firmen{background:var(--tinte);color:var(--papier)}
+.firmen h2{color:var(--papier)}
+.firmen .text{color:#c9d3d2}
+.firm-liste{margin-top:16px}
+.firm-liste div{border-top:1px solid #3d4d4f;padding:12px 0}
+.firm-liste b{font:800 24px/1.05 "Big Shoulders",Impact,sans-serif;text-transform:uppercase;color:var(--senf);display:block}
+.logos{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.logos span{border:1.5px solid var(--papier);padding:4px 9px;font-size:13px}
+.firmen .gross-knopf{background:var(--koralle);color:var(--tinte);margin-top:20px;box-shadow:4px 4px 0 #000}
+
+.stimmen{text-align:center}
+.stimmen .sterne{font:800 34px "Big Shoulders",sans-serif;color:var(--koralle-tief);letter-spacing:.1em}
+.stimmen blockquote{font-family:"Nothing You Could Do",cursive;font-size:24px;line-height:1.35;margin:16px 0;color:var(--petrol-tief)}
+.kontakt{background:var(--petrol);color:var(--papier)}
+.kontakt h2{color:var(--papier)}
+.adressen{display:grid;gap:10px;margin:16px 0 20px}
+.adressen div{border:2px solid var(--papier);padding:12px 14px}
+.adressen b{font:800 26px/1 "Big Shoulders",Impact,sans-serif;text-transform:uppercase;display:block;color:var(--senf)}
+.kontakt .knoepfe{flex-direction:column}
+.kontakt .knopf.w{background:var(--papier);color:var(--tinte)}
+footer{font-size:12px;color:var(--leise);text-align:center;padding:16px 22px 28px}
+
+html.pdf .kurs{animation:none}
+html.pdf #paar.dreht{animation:none}
+html.pdf .zitat p,html.pdf .zitat button{transition:none}
+html.pdf .zitat button,html.pdf .schritt-knoepfe,html.pdf .zieh{display:none}
+html.pdf .fuss{transition:none}
+html.pdf .schritt-liste{display:block;margin-top:12px;font-size:14px;columns:2;column-gap:14px}
+html.pdf .schritt-liste li{list-style:none;padding:3px 0}
+html.pdf .schritt-liste b{color:var(--koralle-tief)}
+</style>
+</head>
+<body>
+<div class="seite">
+<div class="demo">Entwurf / Demo von Max Rathsack – keine offizielle Webseite von Tango Argentino Sonia &amp; Mario</div>
+
+<header class="plakat">
+  <div class="kreis"></div><div class="halb"></div><div class="streifen"></div>
+  <span class="ort">Thun · Bern · seit 2008</span>
+  <h1 class="gross">Tango</h1>
+  <div class="gross argentino">Argentino</div>
+  <span class="schrift wer">mit Sonia &amp; Mario</span>
+  <p class="satz">Tango ist getanzte Umarmung und Poesie.</p>
+  <div class="knoepfe">
+    <a class="knopf k" href="tel:+41786904286"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>Anrufen</a>
+    <a class="knopf w" href="mailto:tango@soniaundmario.ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14"/><path d="m3 7 9 6 9-6"/></svg>E-Mail</a>
+  </div>
+</header>
+
+<section class="abrazo" id="abrazo">
+  <div class="nummer" style="color:var(--senf)">01 — ABRAZO</div>
+  <h2 class="gross">Die Umarmung<span class="schrift">beginnt mit einem Schritt aufeinander zu</span></h2>
+  <p class="text">Zieh die beiden zueinander.</p>
+  <div class="buehne" id="buehne">
+    <svg id="abrazo-svg" viewBox="0 0 400 290" role="img" aria-label="Zwei Figuren, die man zueinander ziehen kann, bis sie sich umarmen">
+      <rect x="0" y="250" width="400" height="40" fill="#08353a"/>
+      <path d="M0 250h400" stroke="#f2b544" stroke-width="2" stroke-dasharray="8 8"/>
+      <circle cx="200" cy="120" r="96" fill="#12626a"/>
+      <g class="pfeil"><path d="M140 30 h120" stroke="#f2b544" stroke-width="2.5" stroke-linecap="round"/><path d="M140 30 l10 -7 M140 30 l10 7 M260 30 l-10 -7 M260 30 l-10 7" stroke="#f2b544" stroke-width="2.5" stroke-linecap="round"/></g>
+      <g id="paar">
+        <g class="umarmt-arme"><path d="M208 96 C 186 86 160 66 130 56" stroke="#d94a39" stroke-width="9" stroke-linecap="round" fill="none"/></g>
+        <!-- Er -->
+        <g class="figur" id="er" transform="translate(70 0)">
+          <ellipse cx="0" cy="251" rx="30" ry="5" fill="#000" opacity=".25"/>
+          <path d="M-14 168 L-4 168 L-6 248 L-16 248Z M4 168 L14 168 L16 248 L6 248Z" fill="#1b2a2c"/>
+          <path d="M-18 248h14M6 248h14" stroke="#1b2a2c" stroke-width="6" stroke-linecap="round"/>
+          <path d="M-23 86 L23 86 L17 172 L-17 172 Z" fill="#f4efe4"/>
+          <path d="M-6 86 L0 120 L6 86Z" fill="#ff6b57"/>
+          <g class="lose"><path d="M-22 92 L-29 160 M22 92 L29 160" stroke="#f4efe4" stroke-width="11" stroke-linecap="round"/></g>
+          <circle cx="0" cy="62" r="17" fill="#1b2a2c"/>
+        </g>
+        <!-- Sie -->
+        <g class="figur" id="sie" transform="translate(330 0)">
+          <ellipse cx="0" cy="251" rx="30" ry="5" fill="#000" opacity=".25"/>
+          <path d="M-8 230 L-8 248 M12 230 L14 248" stroke="#1b2a2c" stroke-width="6" stroke-linecap="round"/>
+          <path d="M-12 248h8M12 248h8" stroke="#1b2a2c" stroke-width="5" stroke-linecap="round"/>
+          <path d="M-17 88 L17 88 L13 140 L36 234 L-30 234 L-12 140 Z" fill="#ff6b57"/>
+          <path d="M13 140 L36 234 L18 234Z" fill="#d94a39"/>
+          <g class="lose"><path d="M-17 93 L-25 150 M17 93 L25 150" stroke="#ff6b57" stroke-width="9" stroke-linecap="round"/></g>
+          <circle cx="0" cy="66" r="15" fill="#1b2a2c"/>
+          <circle cx="11" cy="57" r="8" fill="#1b2a2c"/>
+        </g>
+        <!-- Arme in der Umarmung (er bei 178, sie bei 222) -->
+        <g class="umarmt-arme">
+          <path d="M158 92 C 140 82 128 70 126 54" stroke="#f4efe4" stroke-width="11" stroke-linecap="round" fill="none"/>
+          <path d="M208 90 C 200 84 192 84 186 88" stroke="#ff6b57" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <path d="M196 94 C 214 104 232 106 240 100" stroke="#f4efe4" stroke-width="11" stroke-linecap="round" fill="none"/>
+          <circle cx="126" cy="53" r="7" fill="#f2b544"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <p class="zieh" id="zieh">← Figuren antippen oder ziehen →</p>
+  <div class="zitat" id="zitat"><p>«Tango ist getanzte Umarmung und Poesie.»</p><button type="button" id="nochmals">Nochmals</button></div>
+</section>
+
+<section id="schritt">
+  <div class="nummer">02 — DEIN ERSTER SCHRITT</div>
+  <h2 class="gross">Tipp dich durch<span class="schrift">einen Grundschritt</span></h2>
+  <p class="text">Ein allgemein bekannter Tango-Grundschritt (Basico) aus Sicht der führenden Person, zum Ausprobieren im Wohnzimmer. Richtig lernst du ihn im Grundkurs.</p>
+  <div class="schritt-feld">
+    <svg id="boden" viewBox="0 0 300 300" role="img" aria-label="Bodenraster mit Fussabdrücken – antippen für den nächsten Schritt">
+      <defs>
+        <pattern id="raster" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#0e4f55" stroke-opacity=".22" stroke-width="1"/></pattern>
+        <g id="schuh"><path d="M0 -15 C 7 -15 8 -6 7 0 C 6 6 5 9 4 12 L -4 12 C -5 9 -6 6 -7 0 C -8 -6 -7 -15 0 -15Z"/><rect x="-4.5" y="13.5" width="9" height="6" rx="2"/></g>
+      </defs>
+      <rect width="300" height="300" fill="url(#raster)"/>
+      <text x="150" y="22" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="11" fill="#4f5f60" letter-spacing="2">VORNE ↑</text>
+      <g id="fuesse"></g>
+    </svg>
+    <div class="anzeige" aria-live="polite"><div class="zahl" id="zahl">0</div><div class="was" id="was">Füsse zusammen, Gewicht links<small>Tippe aufs Feld oder auf «Nächster Schritt»</small></div></div>
+  </div>
+  <div class="schritt-knoepfe"><button type="button" id="weiter">Nächster Schritt →</button><button type="button" class="neu" id="neu">Von vorn</button></div>
+  <p class="legende"><span style="color:#0e4f55;font-weight:600">■ links</span> &nbsp; <span style="color:#d94a39;font-weight:600">■ rechts</span> &nbsp; Vereinfachte Darstellung</p>
+  <ol class="schritt-liste" id="schritt-liste"></ol>
+  <div class="fertig" id="fertig"><b>Geschafft – das war ein Basico!</b><br>Wie es sich mit Musik und Umarmung anfühlt, zeigen dir Sonia &amp; Mario im Grundkurs. <a href="#grundkurs">Zum Grundkurs ↓</a></div>
+</section>
+
+<section class="finder" id="finder">
+  <div class="nummer">03 — KURSFINDER</div>
+  <h2 class="gross">Wann hast du Zeit?</h2>
+  <div class="wahl" role="group" aria-label="Kursort"><button type="button" data-ort="thun" aria-pressed="true">Thun</button><button type="button" data-ort="bern" aria-pressed="false">Bern</button></div>
+  <div class="woche" id="woche"></div>
+  <div class="treffer" id="treffer"></div>
+  <p class="notiz">Jeden Mittwoch 20.15–22.15: Praktika <b>«Encuentro»</b> – üben und tanzen.</p>
+</section>
+
+<section class="grundkurs" id="grundkurs">
+  <div class="nummer" style="color:var(--tinte)">04 — GRUNDKURS</div>
+  <h2 class="gross">12 Wochen.<br>24 Lektionen.<span class="schrift" style="color:var(--tinte)">«… der Tango wartet auf Dich …»</span></h2>
+  <div class="daten">
+    <div><span>Thun</span><b>Do 25.2.</b><span>2027 · 18.30</span></div>
+    <div><span>Bern</span><b>Fr 26.2.</b><span>2027 · 18.30</span></div>
+  </div>
+  <p style="margin-bottom:14px;font-size:15px">Kursgeld: <span class="platz">[Preis auf Anfrage]</span></p>
+  <a class="gross-knopf" href="mailto:tango@soniaundmario.ch?subject=Anmeldung%20Grundkurs%20Februar%202027">Jetzt per E-Mail anmelden</a>
+</section>
+
+<section id="uns">
+  <div class="nummer">05 — SONIA &amp; MARIO</div>
+  <h2 class="gross">Von Buenos Aires<span class="schrift">nach Thun und Bern</span></h2>
+  <div class="duo"><img src="https://soniaundmario.ch/wp-content/uploads/2019/03/SuM-Show.jpg" alt="Sonia und Mario Labrunie tanzen auf der Bühne" width="665" height="665" loading="lazy"><span class="stempel">seit 2008</span></div>
+  <p class="foto-hinweis">Foto provisorisch von soniaundmario.ch</p>
+  <div class="punkte">
+    <div><b>1978</b><span>Mario wird in Buenos Aires geboren, tanzt seit er 17 ist – im Caminito, in Theatern, im TV, auf Kreuzfahrtschiffen.</span></div>
+    <div><b>2006</b><span>Sonia, ursprünglich Volksschullehrerin, entdeckt den Tango in Buenos Aires.</span></div>
+    <div><b>2008</b><span>Die eigene Tangoschule startet.</span></div>
+    <div><b>2024</b><span>Anerkennung des argentinischen Botschafters für Marios künstlerische Karriere.</span></div>
+    <div><b>18</b><span>Jahre Tango Argentino Sonia &amp; Mario – gefeiert im November 2026.</span></div>
+  </div>
+</section>
+
+<section class="firmen">
+  <div class="nummer" style="color:var(--senf)">06 — FIRMENANLÄSSE</div>
+  <h2 class="gross">Show, Theater, Team</h2>
+  <p class="text">Tango für Ihren Anlass – auf der Bühne oder mit Ihren Mitarbeitenden.</p>
+  <div class="firm-liste">
+    <div><b>Tango-Show</b>mit oder ohne Orchester</div>
+    <div><b>Tango-Kommunikationskurs</b>als Teambuilding</div>
+    <div><b>«Kriminal Tango»</b>Tanzstück, ca. 40 Minuten</div>
+    <div><b>«La Historia del Tango»</b>Tanzstück, ca. 40 Minuten</div>
+    <div><b>«Una historia de amor en Buenos Aires»</b>Tanztheater mit dem Orchester SONDER, Alte Oele Thun</div>
+  </div>
+  <div class="logos"><span>Flughafen Zürich</span><span>Grand Prix d'Horlogerie de Genève</span><span>Argentinische Botschaft</span><span>PostFinance</span><span>SBB</span><span>Edelweiss</span><span>Bundesanwaltschaft</span><span>Schweizerischer Schachbund / FIDE</span></div>
+  <a class="gross-knopf" href="mailto:tango@soniaundmario.ch?subject=Anfrage%20Firmenanlass">Anlass anfragen</a>
+</section>
+
+<section class="stimmen">
+  <div class="sterne">★★★★★ 5.0</div>
+  <p style="font-size:14px;color:var(--leise)">local.ch · 2 Bewertungen</p>
+  <blockquote>«hervorragende Lehrer, stimmungsvolle, familienfreundliche Milongas»</blockquote>
+  <blockquote>«Excellent ambience, very professional…»</blockquote>
+  <span class="platz">[weitere Kundenstimmen von der Webseite]</span>
+</section>
+
+<section class="kontakt">
+  <div class="nummer" style="color:var(--senf)">07 — KONTAKT</div>
+  <h2 class="gross">Komm vorbei</h2>
+  <div class="adressen">
+    <div><b>Thun</b>Im Baumgarten 10, 3600 Thun</div>
+    <div><b>Bern</b>Viento Sur, Lerchenweg 33, 3012 Bern</div>
+  </div>
+  <div class="knoepfe">
+    <a class="knopf k" href="tel:+41786904286">078 690 42 86</a>
+    <a class="knopf w" href="mailto:tango@soniaundmario.ch">tango@soniaundmario.ch</a>
+  </div>
+</section>
+<footer>Tangoschule Mario Labrunie · CHE-487.276.316 · Entwurf von Max Rathsack</footer>
+</div>
+
+<script>
+(function(){
+  /* ---------- Abrazo: zusammenziehen ---------- */
+  var svg=document.getElementById("abrazo-svg"), er=document.getElementById("er"), sie=document.getElementById("sie");
+  var paar=document.getElementById("paar"), sek=document.getElementById("abrazo"), zitat=document.getElementById("zitat");
+  var pos={er:70,sie:330}, ziel={er:178,sie:222}, umarmt=false, zug=null;
+  function setze(){ er.setAttribute("transform","translate("+pos.er.toFixed(1)+" 0)"); sie.setAttribute("transform","translate("+pos.sie.toFixed(1)+" 0)"); }
+  function svgX(e){ var pt=svg.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()).x; }
+  function gleite(zielEr,zielSie,dauer,fertig){
+    var a={er:pos.er,sie:pos.sie}, t0=null;
+    function s(ts){ if(!t0)t0=ts; var u=Math.min(1,(ts-t0)/dauer), e=1-Math.pow(1-u,3);
+      pos.er=a.er+(zielEr-a.er)*e; pos.sie=a.sie+(zielSie-a.sie)*e; setze();
+      if(u<1) requestAnimationFrame(s); else if(fertig) fertig(); }
+    requestAnimationFrame(s);
+  }
+  function umarme(sofort){
+    if(umarmt) return; umarmt=true;
+    function zu(){ sek.classList.add("zusammen"); zitat.classList.add("zusammen-text"); if(!sofort){ paar.classList.remove("dreht"); void paar.getBBox(); paar.classList.add("dreht"); } }
+    if(sofort){ pos.er=ziel.er; pos.sie=ziel.sie; setze(); zu(); } else gleite(ziel.er,ziel.sie,380,zu);
+  }
+  function pruefe(){ if(pos.sie-pos.er<92) umarme(false); }
+  [["er",er],["sie",sie]].forEach(function(f){
+    var name=f[0], el=f[1], startX=0, startPos=0, bewegt=false;
+    el.addEventListener("pointerdown",function(e){ if(umarmt) return; e.preventDefault(); zug=name; startX=svgX(e); startPos=pos[name]; bewegt=false; try{el.setPointerCapture(e.pointerId);}catch(_){} });
+    el.addEventListener("pointermove",function(e){
+      if(zug!==name) return; var dx=svgX(e)-startX; if(Math.abs(dx)>3) bewegt=true;
+      if(name==="er") pos.er=Math.max(40,Math.min(pos.sie-60,startPos+dx)); else pos.sie=Math.min(360,Math.max(pos.er+60,startPos+dx));
+      setze(); pruefe();
+    });
+    function los(){ if(zug!==name) return; zug=null;
+      if(!bewegt && !umarmt){ // antippen: ein Schritt aufeinander zu
+        if(name==="er") gleite(Math.min(pos.er+60,pos.sie-80),pos.sie,350,pruefe); else gleite(pos.er,Math.max(pos.sie-60,pos.er+80),350,pruefe);
+      }
+    }
+    el.addEventListener("pointerup",los); el.addEventListener("pointercancel",los);
+  });
+  document.getElementById("nochmals").addEventListener("click",function(){
+    sek.classList.remove("zusammen"); zitat.classList.remove("zusammen-text"); paar.classList.remove("dreht"); umarmt=false;
+    gleite(70,330,600);
+  });
+
+  /* ---------- Erster Schritt (Basico, vereinfacht) ---------- */
+  var E=30, OX=150, OY=118; // Rastereinheit / Ursprung
+  var START={L:[-1,1.6],R:[1,1.6]};
+  var SCHRITTE=[
+    ["R",[1,3.1],"Rechts zurück","Gewicht auf rechts"],
+    ["L",[-2.8,3.1],"Links zur Seite","seitlicher Schritt"],
+    ["R",[1.2,1.4],"Rechts vor","aussen vorbei"],
+    ["L",[-1,-0.2],"Links vor","weiter nach vorne"],
+    ["R",[1,-0.2],"Rechts schliessen","Füsse zusammen – Gewicht wechseln"],
+    ["L",[-1,-1.9],"Links vor","ein Schritt nach vorne"],
+    ["R",[2.6,-1.9],"Rechts zur Seite","seitlicher Schritt"],
+    ["L",[0.6,-1.9],"Links schliessen","Füsse zusammen – fertig"]
+  ];
+  var fuesse=document.getElementById("fuesse"), NS="http://www.w3.org/2000/svg", stand=0, elemente=[];
+  function fussEl(seite,p,nr,klasse){
+    var g=document.createElementNS(NS,"g");
+    g.setAttribute("class","fuss "+(klasse||""));
+    var x=OX+p[0]*E, y=OY+p[1]*E;
+    g.setAttribute("transform","translate("+x+" "+y+") rotate("+(seite==="L"?-6:6)+")");
+    var u=document.createElementNS(NS,"use"); u.setAttribute("href","#schuh");
+    u.setAttribute("fill",seite==="L"?"#0e4f55":"#d94a39");
+    g.appendChild(u);
+    if(nr){ var c=document.createElementNS(NS,"circle"); c.setAttribute("cx",seite==="L"?-17:17); c.setAttribute("cy",-10); c.setAttribute("r",9); c.setAttribute("fill","#f2b544"); c.setAttribute("stroke","#1b2a2c"); c.setAttribute("stroke-width","1.5");
+      var t=document.createElementNS(NS,"text"); t.setAttribute("x",seite==="L"?-17:17); t.setAttribute("y",-6); t.setAttribute("text-anchor","middle"); t.setAttribute("font-family","Big Shoulders, Impact, sans-serif"); t.setAttribute("font-weight","800"); t.setAttribute("font-size","13"); t.setAttribute("fill","#1b2a2c"); t.textContent=nr;
+      g.appendChild(c); g.appendChild(t); }
+    fuesse.appendChild(g); return g;
+  }
+  function aufbauen(){
+    fuesse.innerHTML=""; elemente=[];
+    fussEl("L",START.L,0,"start"); fussEl("R",START.R,0,"start");
+    SCHRITTE.forEach(function(s,i){ elemente.push(fussEl(s[0],s[1],i+1,"weg")); });
+  }
+  function zeige(n){
+    stand=n;
+    elemente.forEach(function(el,i){ el.classList.toggle("weg",i>=n); el.classList.toggle("alt",i<n-1); });
+    [].forEach.call(fuesse.querySelectorAll(".start"),function(el){ el.classList.toggle("alt",n>0); });
+    var z=document.getElementById("zahl"), w=document.getElementById("was");
+    if(n===0){ z.textContent="0"; w.innerHTML="Füsse zusammen, Gewicht links<small>Tippe aufs Feld oder auf «Nächster Schritt»</small>"; }
+    else { var s=SCHRITTE[n-1]; z.textContent=n; w.innerHTML=s[2]+"<small>"+s[3]+"</small>"; }
+    document.getElementById("fertig").classList.toggle("da",n===SCHRITTE.length);
+  }
+  function weiter(){ zeige(stand>=SCHRITTE.length?0:stand+1); }
+  aufbauen(); zeige(0);
+  document.getElementById("boden").addEventListener("click",weiter);
+  document.getElementById("weiter").addEventListener("click",weiter);
+  document.getElementById("neu").addEventListener("click",function(){ zeige(0); });
+  document.getElementById("schritt-liste").innerHTML=SCHRITTE.map(function(s,i){return "<li><b>"+(i+1)+"</b> "+s[2]+"</li>";}).join("");
+
+  /* ---------- Kursfinder ---------- */
+  var PLAN={
+    thun:{Mo:[["18.30","Mittelstufe"],["19.30","Fortgeschrittene"]],Mi:[["10.15","Geniesser-Kurs (Senioren)"]],Do:[["18.30","Grundkurs – Start 25.2.2027"],["19.30","Mittelstufe"],["20.30","Fortgeschrittene"]]},
+    bern:{Di:[["18.30","Mittelstufe"],["19.30","Fortgeschrittene"],["20.30","«Fantasie Tango» – Showtango für Junge"]],Fr:[["18.30","Grundkurs – Start 26.2.2027"],["19.30","Mittelstufe"],["20.30","Fortgeschrittene"]]}
+  };
+  var ORTNAME={thun:"Im Baumgarten 10, Thun",bern:"Viento Sur, Lerchenweg 33, Bern"};
+  var ort="thun", tag=null, woche=document.getElementById("woche"), treffer=document.getElementById("treffer");
+  function zeichneWoche(){
+    woche.innerHTML="";
+    ["Mo","Di","Mi","Do","Fr"].forEach(function(t){
+      var b=document.createElement("button"); b.type="button"; b.textContent=t;
+      b.disabled=!PLAN[ort][t]; b.setAttribute("aria-pressed",t===tag);
+      b.addEventListener("click",function(){ tag=t; zeichneWoche(); });
+      woche.appendChild(b);
+    });
+    var tage=tag?[tag]:Object.keys(PLAN[ort]);
+    treffer.innerHTML="";
+    tage.forEach(function(t,ti){
+      PLAN[ort][t].forEach(function(k,i){
+        var d=document.createElement("div"); d.className="kurs"; d.style.animationDelay=(ti*3+i)*60+"ms";
+        d.innerHTML='<div class="zeit">'+t+'<br>'+k[0]+'</div><div class="name"><b>'+k[1]+'</b><small>'+ORTNAME[ort]+'</small></div>';
+        treffer.appendChild(d);
+      });
+    });
+  }
+  [].forEach.call(document.querySelectorAll(".wahl button"),function(b){
+    b.addEventListener("click",function(){ ort=b.dataset.ort; tag=null;
+      [].forEach.call(document.querySelectorAll(".wahl button"),function(x){x.setAttribute("aria-pressed",x===b);}); zeichneWoche(); });
+  });
+  zeichneWoche();
+
+  window.__pdfFertig=function(){ umarme(true); zeige(SCHRITTE.length); };
+})();
+</script>
+</body>
+</html>

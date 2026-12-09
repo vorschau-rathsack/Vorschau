@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bandoneón – Entwurf für Tango Argentino Sonia &amp; Mario</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Instrument+Sans:wght@400;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nacht:#0c090a; --nacht2:#161012; --rot:#b5141f; --rot-tief:#6b0a12; --elfenbein:#f1e6d0;
+  --gold:#c9a24a; --gold-hell:#e6c77d; --grau:#a89a8a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#050404;color:var(--elfenbein);font-family:"Instrument Sans",system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:hidden}
+.seite{max-width:430px;margin:0 auto;background:var(--nacht);overflow-x:clip;position:relative}
+a{color:inherit}
+.demo{background:var(--rot);color:#fff3e3;font-size:13px;line-height:1.35;text-align:center;padding:8px 14px}
+.titel{font-family:Italiana,serif;font-weight:400;letter-spacing:.02em}
+.akzent{font-family:"Instrument Serif",serif;font-style:italic}
+
+/* Kopf mit Fileteado-Rahmen */
+.kopf{position:relative;padding:62px 26px 74px;text-align:center}
+.rahmen{position:absolute;inset:12px;pointer-events:none}
+.rahmen svg{position:absolute;width:74px;height:74px}
+.rahmen .o-l{left:0;top:0}
+.rahmen .o-r{right:0;top:0;transform:scaleX(-1)}
+.rahmen .u-l{left:0;bottom:0;transform:scaleY(-1)}
+.rahmen .u-r{right:0;bottom:0;transform:scale(-1,-1)}
+.rahmen::before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,162,74,.45);border-radius:6px}
+.oben{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(3rem,16vw,4.5rem);line-height:.95;margin:16px 0 4px;color:var(--elfenbein)}
+h1 span{display:block;color:var(--rot);font-size:.5em;margin:4px 0}
+.unterzeile{font-size:22px;color:var(--gold-hell)}
+.bild{width:250px;margin:24px auto 6px;position:relative}
+.bild .bogen{width:250px;height:300px;border-radius:125px 125px 10px 10px;overflow:hidden;border:2px solid var(--gold);box-shadow:0 0 0 6px var(--nacht),0 0 0 7px rgba(201,162,74,.5),0 20px 50px rgba(181,20,31,.35)}
+.bild img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.bild small{display:block;font-size:12px;color:var(--grau);margin-top:12px}
+.knoepfe{display:flex;gap:10px;justify-content:center;margin-top:22px}
+.knopf{flex:1;max-width:180px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:600;font-size:16px;padding:13px 10px;border-radius:4px;border:1px solid var(--gold)}
+.knopf.rot{background:var(--rot);border-color:var(--rot);color:#fff}
+.knopf.gold{color:var(--gold-hell)}
+.knopf svg{width:18px;height:18px}
+
+/* Abschnitte */
+section{padding:44px 22px;position:relative}
+.kapitel-marke{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.kapitel-marke::before,.kapitel-marke::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+h2{font-size:clamp(2.3rem,11vw,3.1rem);line-height:1;margin:14px 0 12px;text-align:center}
+.einleitung{text-align:center;color:#d8ccb7;max-width:350px;margin:0 auto}
+
+/* Bandoneon */
+.instrument{background:radial-gradient(ellipse at 50% 30%,#2a1216 0%,var(--nacht) 70%)}
+.stadt{display:flex;justify-content:center;gap:0;margin:22px auto 8px;border:1px solid var(--gold);border-radius:999px;width:max-content;overflow:hidden}
+.stadt button{background:none;border:0;color:var(--gold-hell);font:600 15px "Instrument Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:9px 24px;cursor:pointer}
+.stadt button[aria-pressed="true"]{background:var(--gold);color:var(--nacht)}
+.ton{display:block;margin:0 auto 12px;background:none;border:0;color:var(--grau);font:14px "Instrument Sans",sans-serif;cursor:pointer;padding:6px 10px}
+.ton svg{width:16px;height:16px;vertical-align:-3px;margin-right:4px}
+.bando{width:318px;margin:6px auto 0;position:relative;user-select:none;-webkit-user-select:none}
+.kasten{display:block;width:318px;height:auto}
+.kasten .knopf-b{cursor:pointer;transition:transform .12s}
+.kasten .knopf-b:active,.kasten .knopf-b.gedrueckt{transform:translateY(1.5px)}
+.balg{position:relative;margin:0 9px}
+.falte{position:relative;height:var(--h,7px);overflow:hidden;cursor:pointer;
+  background:linear-gradient(180deg,#3a2a2e 0%,#261b1e 76%,#0f0a0b 82%,#1d1416 100%);
+  border-left:3px solid var(--gold);border-right:3px solid var(--gold)}
+.falte::before{content:"";position:absolute;left:0;right:0;top:79%;height:1px;background:var(--rot);opacity:.9}
+.falte::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:repeating-linear-gradient(90deg,var(--elfenbein) 0 6px,var(--rot) 6px 12px);opacity:.55}
+.falte .inhalt{position:absolute;inset:0 0 22% 0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;opacity:var(--o,0);font-size:15px}
+.falte .inhalt b{font-family:Italiana,serif;font-weight:400;font-size:22px;color:var(--gold-hell);min-width:86px}
+.falte .inhalt span{text-align:right;color:var(--elfenbein)}
+.falte.gewaehlt{background:linear-gradient(180deg,#7d0f18 0%,#5a0a11 76%,#2b0508 82%,#4a0910 100%)}
+.griff{touch-action:none;cursor:grab}
+.griff:active{cursor:grabbing}
+.zieh-hinweis{text-align:center;color:var(--gold-hell);font-size:15px;margin-top:10px;animation:hin 1.6s ease-in-out infinite}
+@keyframes hin{50%{transform:translateY(5px);opacity:.6}}
+.detail{margin:18px auto 0;max-width:340px;border:1px solid rgba(201,162,74,.5);border-radius:6px;padding:16px 18px;text-align:center;background:rgba(255,255,255,.02);min-height:150px}
+.detail .klein{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.detail h3{font-family:Italiana,serif;font-weight:400;font-size:30px;line-height:1.1;margin:6px 0}
+.detail p{color:#d8ccb7;font-size:15px}
+.detail a{display:inline-block;margin-top:10px;color:var(--gold-hell);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold)}
+
+/* Grundkurs-Billett */
+.billett{margin:24px auto 0;max-width:360px;background:var(--elfenbein);color:var(--nacht);border-radius:8px;position:relative;padding:22px 22px 20px;
+  -webkit-mask:radial-gradient(circle 12px at 0 62%,transparent 98%,#000) ,radial-gradient(circle 12px at 100% 62%,transparent 98%,#000);
+  -webkit-mask-composite:source-in;mask-composite:intersect;
+  mask:radial-gradient(circle 12px at 0 62%,transparent 98%,#000) ,radial-gradient(circle 12px at 100% 62%,transparent 98%,#000)}
+.billett .kopfzeile{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--rot);text-align:center}
+.billett h3{font-family:Italiana,serif;font-weight:400;font-size:clamp(2.2rem,11vw,2.8rem);text-align:center;line-height:1;margin:6px 0}
+.billett .zahl{text-align:center;font-size:15px;color:#4b3c36;margin-bottom:14px}
+.billett .trenn{border-top:2px dashed #c7b79c;margin:12px -6px}
+.termin{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0}
+.termin b{font-family:Italiana,serif;font-weight:400;font-size:24px}
+.termin span{font-size:14px;color:#5a4a42}
+.preis{display:inline-block;background:#fff3c4;border:1px dashed #b88a14;color:#5f4708;font-size:14px;padding:1px 8px;border-radius:3px}
+.billett .los{display:block;text-align:center;margin-top:14px;background:var(--rot);color:#fff;text-decoration:none;font-weight:600;padding:13px;border-radius:4px}
+
+/* Nächte */
+.naechte{background:var(--nacht2)}
+.nacht-karte{border-left:2px solid var(--rot);padding:4px 0 4px 16px;margin:22px 0}
+.nacht-karte .wann{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.nacht-karte h3{font-family:Italiana,serif;font-weight:400;font-size:28px;line-height:1.1;margin:4px 0}
+.nacht-karte p{color:#d8ccb7;font-size:15px}
+.liste{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+.liste span{border:1px solid rgba(201,162,74,.4);padding:10px 12px;font-size:15px;border-radius:3px;color:var(--elfenbein)}
+
+/* Bühne */
+.marquee{overflow:hidden;border-top:1px solid rgba(201,162,74,.4);border-bottom:1px solid rgba(201,162,74,.4);margin:26px -22px 0;padding:12px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:lauf 30s linear infinite;font-family:Italiana,serif;font-size:24px;color:var(--gold-hell)}
+.marquee i{color:var(--rot);font-style:normal;margin:0 14px}
+@keyframes lauf{to{transform:translateX(-50%)}}
+.angebot{margin-top:22px}
+.angebot div{display:grid;grid-template-columns:36px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid rgba(241,230,208,.12)}
+.angebot svg{width:36px;height:36px}
+.angebot h3{font-size:18px;font-weight:600}
+.angebot p{color:#cbbfa9;font-size:15px}
+.anfrage{display:block;text-align:center;margin-top:22px;border:1px solid var(--gold);color:var(--gold-hell);text-decoration:none;font-weight:600;padding:13px;border-radius:4px}
+
+/* Geschichte */
+.zeit{margin-top:22px;position:relative;padding-left:26px}
+.zeit::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:var(--gold)}
+.zeit div{position:relative;margin-bottom:18px}
+.zeit div::before{content:"";position:absolute;left:-24px;top:8px;width:11px;height:11px;border:2px solid var(--gold);background:var(--nacht);transform:rotate(45deg)}
+.zeit b{font-family:Italiana,serif;font-weight:400;font-size:26px;color:var(--rot);display:block;line-height:1.1}
+.zeit p{color:#d8ccb7;font-size:15px}
+
+.stimmen{background:var(--rot);color:#fff3e3;text-align:center}
+.stimmen .sterne{font-size:22px;letter-spacing:.25em;color:#ffd98a}
+.stimmen blockquote{font-family:"Instrument Serif",serif;font-style:italic;font-size:25px;line-height:1.25;margin:18px 0}
+.stimmen small{display:block;font-size:13px;opacity:.85}
+.stimmen .preis{margin-top:14px}
+
+.kontakt{text-align:center}
+.orte{display:grid;gap:12px;margin:22px 0}
+.orte div{border:1px solid rgba(201,162,74,.45);padding:14px;border-radius:4px}
+.orte b{font-family:Italiana,serif;font-weight:400;font-size:26px;color:var(--gold-hell);display:block}
+.kontakt .knoepfe{flex-direction:column;align-items:center}
+.kontakt .knopf{max-width:none;width:100%}
+footer{font-size:12px;color:var(--grau);text-align:center;padding:18px 22px 30px;border-top:1px solid rgba(201,162,74,.25)}
+
+html.pdf .zieh-hinweis{display:none}
+html.pdf .marquee{white-space:normal;text-align:center;padding:12px 16px}
+html.pdf .marquee div{animation:none;display:block;white-space:normal;line-height:1.5}
+html.pdf .marquee .doppel{display:none}
+html.pdf .ton{display:none}
+@media (prefers-reduced-motion:reduce){.marquee div,.zieh-hinweis{animation:none}}
+</style>
+</head>
+<body>
+<div class="seite">
+<div class="demo">Entwurf / Demo von Max Rathsack – keine offizielle Webseite von Tango Argentino Sonia &amp; Mario</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="filete" viewBox="0 0 96 96">
+      <path d="M8 88 C8 40 30 10 78 8" fill="none" stroke="#c9a24a" stroke-width="2"/>
+      <path d="M14 70 C10 46 24 26 44 22 C58 19 66 30 60 40 C55 48 44 46 44 38 C44 33 50 31 53 35" fill="none" stroke="#e6c77d" stroke-width="2" stroke-linecap="round"/>
+      <path d="M44 22 C52 12 66 10 74 16 C64 16 58 22 56 28" fill="#b5141f"/>
+      <path d="M14 70 C6 62 6 52 12 46 C14 54 18 60 24 62" fill="#b5141f"/>
+      <path d="M30 44 C24 36 26 30 32 28" fill="none" stroke="#f1e6d0" stroke-width="1.4" stroke-linecap="round"/>
+      <circle cx="22" cy="80" r="3" fill="#f1e6d0"/><circle cx="80" cy="22" r="3" fill="#f1e6d0"/>
+      <circle cx="53" cy="35" r="1.8" fill="#e6c77d"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="kopf">
+  <div class="rahmen"><svg class="o-l"><use href="#filete"/></svg><svg class="o-r"><use href="#filete"/></svg><svg class="u-l"><use href="#filete"/></svg><svg class="u-r"><use href="#filete"/></svg></div>
+  <div class="oben">Tango Argentino · Thun &amp; Bern</div>
+  <h1 class="titel">Sonia<span class="akzent">&amp;</span>Mario</h1>
+  <p class="unterzeile akzent">«… der Tango wartet auf Dich …»</p>
+  <div class="bild">
+    <div class="bogen"><img src="https://soniaundmario.ch/wp-content/uploads/2019/03/SuM-Show.jpg" alt="Sonia und Mario Labrunie bei einer Tango-Show" width="665" height="665"></div>
+    <small>Foto provisorisch von soniaundmario.ch</small>
+  </div>
+  <div class="knoepfe">
+    <a class="knopf rot" href="tel:+41786904286"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>Anrufen</a>
+    <a class="knopf gold" href="mailto:tango@soniaundmario.ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>E-Mail</a>
+  </div>
+</header>
+
+<section class="instrument" id="plan">
+  <div class="kapitel-marke">Der Wochenplan</div>
+  <h2 class="titel">Zieh das Bandoneon auf</h2>
+  <p class="einleitung">Jede Falte im Balg ist ein Kurs. Zieh den unteren Teil nach unten – oder tippe auf die Knöpfe und hör, wie es klingt.</p>
+  <div class="stadt" role="group" aria-label="Kursort wählen">
+    <button type="button" data-stadt="thun" aria-pressed="true">Thun</button>
+    <button type="button" data-stadt="bern" aria-pressed="false">Bern</button>
+  </div>
+  <button class="ton" id="ton" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="welle" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span>Ton an</span></button>
+
+  <div class="bando" id="bando">
+    <!-- oberer Kasten -->
+    <svg class="kasten" id="kasten-oben" viewBox="0 0 318 118" aria-label="Oberer Teil des Bandoneons mit Knöpfen">
+      <defs>
+        <linearGradient id="lack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2023"/><stop offset="1" stop-color="#0b0708"/></linearGradient>
+        <radialGradient id="perle" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#d9caa8"/></radialGradient>
+      </defs>
+      <rect x="2" y="8" width="314" height="108" rx="10" fill="url(#lack)" stroke="#c9a24a" stroke-width="2"/>
+      <rect x="12" y="18" width="294" height="88" rx="6" fill="none" stroke="#6b0a12" stroke-width="1.5"/>
+      <path d="M24 26 C40 22 50 30 60 26 M258 26 C268 30 278 22 294 26 M24 98 C40 102 50 94 60 98 M258 98 C268 94 278 102 294 98" stroke="#c9a24a" stroke-width="1.2" fill="none"/>
+      <rect x="120" y="0" width="78" height="12" rx="4" fill="#2b2023" stroke="#c9a24a"/>
+      <g id="knoepfe-oben"></g>
+    </svg>
+    <div class="balg" id="balg"></div>
+    <!-- unterer Kasten mit Griff -->
+    <svg class="kasten griff" id="griff" viewBox="0 0 318 128" aria-label="Unteren Teil nach unten ziehen">
+      <rect x="2" y="2" width="314" height="108" rx="10" fill="url(#lack)" stroke="#c9a24a" stroke-width="2"/>
+      <rect x="12" y="12" width="294" height="88" rx="6" fill="none" stroke="#6b0a12" stroke-width="1.5"/>
+      <g id="knoepfe-unten"></g>
+      <path d="M60 110 C60 126 258 126 258 110" fill="none" stroke="#7a4b2a" stroke-width="9" stroke-linecap="round"/>
+      <path d="M60 110 C60 126 258 126 258 110" fill="none" stroke="#a36a3f" stroke-width="2" stroke-dasharray="4 4"/>
+    </svg>
+    <p class="zieh-hinweis" id="zieh-hinweis">↓ hier unten anfassen und ziehen ↓</p>
+  </div>
+
+  <div class="detail" id="detail" aria-live="polite">
+    <div class="klein">Gewählter Kurs</div>
+    <h3>Zieh auf &amp; tippe eine Falte an</h3>
+    <p>Dann erscheinen hier Tag, Zeit und Kursort.</p>
+  </div>
+</section>
+
+<section id="grundkurs">
+  <div class="kapitel-marke">Für Einsteiger</div>
+  <h2 class="titel">Dein erster Abend</h2>
+  <p class="einleitung">«TANGO – eine unglaublich schöne Sprache lernen». Der Grundkurs ist der Anfang.</p>
+  <div class="billett">
+    <div class="kopfzeile">Billett · Grundkurs</div>
+    <h3>Grundkurs</h3>
+    <div class="zahl">12 Wochen · 24 Lektionen</div>
+    <div class="termin"><b>Do 25.2.2027</b><span>18.30 · Thun</span></div>
+    <div class="termin"><b>Fr 26.2.2027</b><span>18.30 · Bern</span></div>
+    <div class="trenn"></div>
+    <div class="termin"><span>Kursgeld</span><span class="preis">[Preis auf Anfrage]</span></div>
+    <a class="los" href="mailto:tango@soniaundmario.ch?subject=Anmeldung%20Grundkurs%20Februar%202027">Per E-Mail anmelden</a>
+  </div>
+</section>
+
+<section class="naechte">
+  <div class="kapitel-marke">Wenn es Nacht wird</div>
+  <h2 class="titel">Milongas &amp; Encuentro</h2>
+  <div class="nacht-karte"><div class="wann">Jeden Mittwoch · 20.15–22.15</div><h3>Praktika «Encuentro»</h3><p>Üben, tanzen, sich begegnen.</p></div>
+  <div class="nacht-karte"><div class="wann">Milonga</div><h3>Spaghetti-Milonga</h3><p>Daten: <span class="preis">[Termine ergänzen]</span></p></div>
+  <div class="nacht-karte"><div class="wann">Besonderer Abend</div><h3>Tanzen im Schloss</h3><p><span class="preis">[Datum &amp; Ort ergänzen]</span></p></div>
+  <div class="liste"><span>Privatstunden</span><span>Frauentechnik</span><span>Milongakurse</span><span>Workshops im Januar</span><span>Geschenk-Gutschein</span><span>Senioren-«Geniesser-Kurs»</span></div>
+</section>
+
+<section id="buehne">
+  <div class="kapitel-marke">Für Firmen</div>
+  <h2 class="titel">Tango auf Ihrer Bühne</h2>
+  <p class="einleitung">Show, Theater oder Teambuilding – für Ihren Firmenanlass.</p>
+  <div class="marquee" aria-label="Referenzen"><div>Flughafen Zürich<i>✦</i> Grand Prix d'Horlogerie de Genève<i>✦</i> Argentinische Botschaft<i>✦</i> PostFinance<i>✦</i> SBB<i>✦</i> Edelweiss<i>✦</i> Bundesanwaltschaft<i>✦</i> Schweizerischer Schachbund / FIDE<i>✦</i> <span class="doppel">Flughafen Zürich<i>✦</i> Grand Prix d'Horlogerie de Genève<i>✦</i> Argentinische Botschaft<i>✦</i> PostFinance<i>✦</i> SBB<i>✦</i> Edelweiss<i>✦</i> Bundesanwaltschaft<i>✦</i> Schweizerischer Schachbund / FIDE<i>✦</i> </span></div></div>
+  <div class="angebot">
+    <div><svg viewBox="0 0 36 36"><path d="M6 30h24M10 30V12l8-6 8 6v18" fill="none" stroke="#c9a24a" stroke-width="1.6"/><path d="M14 30v-9h8v9" fill="#b5141f"/></svg><span><h3>Tango-Show</h3><p>Mit oder ohne Orchester.</p></span></div>
+    <div><svg viewBox="0 0 36 36"><circle cx="12" cy="12" r="4" fill="none" stroke="#c9a24a" stroke-width="1.6"/><circle cx="24" cy="12" r="4" fill="none" stroke="#c9a24a" stroke-width="1.6"/><path d="M5 30c0-7 3-11 7-11 3 0 5 2 6 4 1-2 3-4 6-4 4 0 7 4 7 11" fill="none" stroke="#b5141f" stroke-width="1.6"/></svg><span><h3>Tango-Kommunikationskurs</h3><p>Als Teambuilding für Ihre Mitarbeitenden.</p></span></div>
+    <div><svg viewBox="0 0 36 36"><path d="M18 6c-6 6-6 18 0 24M18 6c6 6 6 18 0 24" fill="none" stroke="#c9a24a" stroke-width="1.6"/><circle cx="18" cy="18" r="3" fill="#b5141f"/></svg><span><h3>«Kriminal Tango»</h3><p>Tanzstück, ca. 40 Minuten.</p></span></div>
+    <div><svg viewBox="0 0 36 36"><path d="M8 28h20M10 28l2-18h12l2 18" fill="none" stroke="#c9a24a" stroke-width="1.6"/><path d="M14 16h8" stroke="#b5141f" stroke-width="1.6"/></svg><span><h3>«La Historia del Tango»</h3><p>Tanzstück, ca. 40 Minuten.</p></span></div>
+    <div><svg viewBox="0 0 36 36"><path d="M6 24c4-10 20-10 24 0" fill="none" stroke="#c9a24a" stroke-width="1.6"/><path d="M12 24v6M24 24v6M18 18v12" stroke="#b5141f" stroke-width="1.6"/></svg><span><h3>«Una historia de amor en Buenos Aires»</h3><p>Tanztheater mit dem Orchester SONDER, Alte Oele Thun.</p></span></div>
+  </div>
+  <a class="anfrage" href="mailto:tango@soniaundmario.ch?subject=Anfrage%20Firmenanlass">Firmenanlass anfragen</a>
+</section>
+
+<section class="naechte">
+  <div class="kapitel-marke">Von Buenos Aires nach Thun</div>
+  <h2 class="titel">Unsere Geschichte</h2>
+  <div class="zeit">
+    <div><b>1978</b><p>Mario wird in Buenos Aires geboren. Mit 17 beginnt er zu tanzen – später Auftritte im Caminito, in Theatern, im TV und auf Kreuzfahrtschiffen; er unterrichtete u.a. bei Mayoral &amp; Elsa Maria.</p></div>
+    <div><b>2006</b><p>Sonia, damals Volksschullehrerin, entdeckt in Buenos Aires den Tango.</p></div>
+    <div><b>2008</b><p>Die eigene Tangoschule entsteht – heute mit Kursen in Thun und Bern.</p></div>
+    <div><b>2024</b><p>Anerkennung des argentinischen Botschafters für Marios künstlerische Karriere.</p></div>
+    <div><b>2026</b><p>18 Jahre Tango Argentino Sonia &amp; Mario – gefeiert im November.</p></div>
+  </div>
+</section>
+
+<section class="stimmen">
+  <div class="sterne">★★★★★</div>
+  <small>5.0 auf local.ch · 2 Bewertungen</small>
+  <blockquote>«hervorragende Lehrer, stimmungsvolle, familienfreundliche Milongas»</blockquote>
+  <blockquote>«Excellent ambience, very professional…»</blockquote>
+  <span class="preis">[Kundenstimmen von der Webseite einfügen]</span>
+</section>
+
+<section class="kontakt">
+  <div class="kapitel-marke">Kontakt</div>
+  <h2 class="titel">Tango ist getanzte Umarmung</h2>
+  <div class="orte">
+    <div><b>Thun</b>Im Baumgarten 10, 3600 Thun</div>
+    <div><b>Bern</b>Viento Sur, Lerchenweg 33, 3012 Bern</div>
+  </div>
+  <div class="knoepfe">
+    <a class="knopf rot" href="tel:+41786904286">078 690 42 86</a>
+    <a class="knopf gold" href="mailto:tango@soniaundmario.ch">tango@soniaundmario.ch</a>
+  </div>
+</section>
+<footer>Tangoschule Mario Labrunie · CHE-487.276.316<br>Entwurf von Max Rathsack · Foto provisorisch von soniaundmario.ch</footer>
+</div>
+
+<script>
+(function(){
+  var NS="http://www.w3.org/2000/svg";
+  var KURSE={
+    thun:[
+      ["Mo","18.30","Mittelstufe","Im Baumgarten 10, Thun"],
+      ["Mo","19.30","Fortgeschrittene","Im Baumgarten 10, Thun"],
+      ["Mi","10.15","Geniesser-Kurs","Für Senioren · Im Baumgarten 10, Thun"],
+      ["Do","18.30","Grundkurs","Start Do 25.2.2027 · 12 Wochen / 24 Lektionen"],
+      ["Do","19.30","Mittelstufe","Im Baumgarten 10, Thun"],
+      ["Do","20.30","Fortgeschrittene","Im Baumgarten 10, Thun"]
+    ],
+    bern:[
+      ["Di","18.30","Mittelstufe","Viento Sur, Lerchenweg 33, Bern"],
+      ["Di","19.30","Fortgeschrittene","Viento Sur, Lerchenweg 33, Bern"],
+      ["Di","20.30","Fantasie Tango","Showtango für Junge · Viento Sur, Bern"],
+      ["Fr","18.30","Grundkurs","Start Fr 26.2.2027 · 12 Wochen / 24 Lektionen"],
+      ["Fr","19.30","Mittelstufe","Viento Sur, Lerchenweg 33, Bern"],
+      ["Fr","20.30","Fortgeschrittene","Viento Sur, Lerchenweg 33, Bern"]
+    ]
+  };
+  var TOENE=[220,261.63,329.63,392,440,523.25];
+  var stadt="thun", offen=0, FMIN=7, FMAX=58, gewaehlt=-1;
+  var balg=document.getElementById("balg"), detail=document.getElementById("detail");
+
+  // Knöpfe auf den Kästen (Perlmutt)
+  function knoepfe(gid, y0, reihen){
+    var g=document.getElementById(gid), n=0;
+    reihen.forEach(function(r,ri){
+      for(var i=0;i<r.anz;i++){
+        var c=document.createElementNS(NS,"circle");
+        c.setAttribute("cx",r.x+i*22); c.setAttribute("cy",y0+ri*20); c.setAttribute("r",7.2);
+        c.setAttribute("fill","url(#perle)"); c.setAttribute("stroke","#8a6d2f"); c.setAttribute("stroke-width","1");
+        c.setAttribute("class","knopf-b"); c.dataset.ton=String(196*Math.pow(2,(n%12)/12)*(ri%2?1.5:1));
+        g.appendChild(c); n++;
+      }
+    });
+  }
+  knoepfe("knoepfe-oben",42,[{x:60,anz:10},{x:71,anz:9},{x:60,anz:10}]);
+  knoepfe("knoepfe-unten",36,[{x:82,anz:8},{x:93,anz:7},{x:82,anz:8}]);
+
+  // Ton (WebAudio, erst nach Berührung)
+  var ctx=null, tonAn=true;
+  function klang(f,dauer){
+    if(!tonAn) return;
+    try{
+      if(!ctx){ var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return; ctx=new AC(); }
+      if(ctx.state==="suspended") ctx.resume();
+      var t=ctx.currentTime, d=dauer||.55;
+      var filt=ctx.createBiquadFilter(); filt.type="lowpass"; filt.frequency.value=1700; filt.Q.value=2;
+      var g=ctx.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.16,t+.05); g.gain.setValueAtTime(.16,t+d*.6); g.gain.exponentialRampToValueAtTime(.001,t+d);
+      [[ "sawtooth",-7],["sawtooth",7],["square",0]].forEach(function(o,i){
+        var os=ctx.createOscillator(); os.type=o[0]; os.frequency.value=i===2?f/2:f; os.detune.value=o[1];
+        var og=ctx.createGain(); og.gain.value=i===2?.35:.5; os.connect(og); og.connect(filt);
+        os.start(t); os.stop(t+d+.05);
+      });
+      filt.connect(g); g.connect(ctx.destination);
+    }catch(e){}
+  }
+  var tonKnopf=document.getElementById("ton");
+  tonKnopf.addEventListener("click",function(){
+    tonAn=!tonAn; tonKnopf.setAttribute("aria-pressed",tonAn);
+    tonKnopf.querySelector("span").textContent=tonAn?"Ton an":"Ton aus";
+    document.getElementById("welle").style.display=tonAn?"":"none";
+  });
+
+  [].forEach.call(document.querySelectorAll(".knopf-b"),function(k){
+    k.addEventListener("pointerdown",function(e){
+      e.stopPropagation(); klang(+k.dataset.ton,.45);
+      k.classList.add("gedrueckt"); setTimeout(function(){k.classList.remove("gedrueckt");},140);
+      if(offen<.25){ oeffnen(.25+Math.random()*.1,true); }
+    });
+  });
+
+  // Balg bauen
+  var falten=[], sichtbar=[];
+  function baueBalg(){
+    balg.innerHTML=""; falten=[]; sichtbar=[];
+    KURSE[stadt].forEach(function(k,i){
+      var f=document.createElement("div"); f.className="falte";
+      f.innerHTML='<div class="inhalt"><b>'+k[0]+' '+k[1]+'</b><span>'+k[2]+'</span></div>';
+      f.addEventListener("click",function(){ waehle(i); });
+      balg.appendChild(f); falten.push(f); sichtbar.push(false);
+    });
+    zeichne(false);
+  }
+  function zeichne(mitTon){
+    var h=FMIN+(FMAX-FMIN)*offen;
+    falten.forEach(function(f,i){
+      f.style.setProperty("--h",h.toFixed(1)+"px");
+      var o=Math.max(0,Math.min(1,(h-30)/20));
+      f.style.setProperty("--o",o.toFixed(2));
+      f.classList.toggle("gewaehlt",i===gewaehlt);
+      var jetzt=o>.6;
+      if(jetzt && !sichtbar[i] && mitTon){ setTimeout(function(){klang(TOENE[i],.5);}, i*70); }
+      sichtbar[i]=jetzt;
+    });
+  }
+  function waehle(i){
+    if(offen<.5) return;
+    gewaehlt=i; var k=KURSE[stadt][i];
+    klang(TOENE[i]*2,.6);
+    var betreff=encodeURIComponent("Anfrage "+k[2]+" "+k[0]+" "+k[1]+" ("+(stadt==="thun"?"Thun":"Bern")+")");
+    detail.innerHTML='<div class="klein">'+(stadt==="thun"?"Thun":"Bern")+'</div><h3>'+k[2]+'</h3><p>'+({Mo:"Montag",Di:"Dienstag",Mi:"Mittwoch",Do:"Donnerstag",Fr:"Freitag"})[k[0]]+', '+k[1]+' Uhr<br>'+k[3]+'</p><a href="mailto:tango@soniaundmario.ch?subject='+betreff+'">Anfrage per E-Mail</a>';
+    zeichne(false);
+  }
+
+  // Ziehen am unteren Kasten
+  var griff=document.getElementById("griff"), start=null, startOffen=0;
+  griff.addEventListener("pointerdown",function(e){
+    e.preventDefault(); start=e.clientY; startOffen=offen; try{griff.setPointerCapture(e.pointerId);}catch(_){}
+    document.getElementById("zieh-hinweis").style.display="none";
+    animiert=false;
+  });
+  griff.addEventListener("pointermove",function(e){
+    if(start===null) return;
+    offen=Math.max(0,Math.min(1,startOffen+(e.clientY-start)/((FMAX-FMIN)*6)));
+    zeichne(true);
+  });
+  function los(){ start=null; }
+  griff.addEventListener("pointerup",los); griff.addEventListener("pointercancel",los);
+  // Tippen auf den Griff ohne Ziehen: auf/zu
+  griff.addEventListener("click",function(e){
+    if(Math.abs(offen-startOffen)<.03) oeffnen(offen>.5?0:1,true);
+  });
+
+  var animiert=false;
+  function oeffnen(ziel,mitTon){
+    var von=offen, t0=null; animiert=true;
+    function s(ts){
+      if(!animiert) return;
+      if(!t0) t0=ts; var u=Math.min(1,(ts-t0)/700), e=1-Math.pow(1-u,3);
+      offen=von+(ziel-von)*e; zeichne(mitTon);
+      if(u<1) requestAnimationFrame(s); else animiert=false;
+    }
+    requestAnimationFrame(s);
+  }
+
+  // Stadt wechseln
+  [].forEach.call(document.querySelectorAll(".stadt button"),function(b){
+    b.addEventListener("click",function(){
+      stadt=b.dataset.stadt; gewaehlt=-1;
+      [].forEach.call(document.querySelectorAll(".stadt button"),function(x){x.setAttribute("aria-pressed",x===b);});
+      baueBalg();
+      if(offen>.5){ var o=offen; offen=0; zeichne(false); oeffnen(o,true); }
+    });
+  });
+
+  baueBalg();
+
+  // Atmen, bis jemand es anfasst
+  var atmet=true;
+  (function atem(ts){
+    if(!atmet || start!==null || animiert || document.documentElement.classList.contains("pdf")) return;
+    if(offen<.2){ offen=.06+.06*(1+Math.sin((ts||0)/500)); zeichne(false); }
+    requestAnimationFrame(atem);
+  })();
+  document.getElementById("bando").addEventListener("pointerdown",function(){ atmet=false; },true);
+
+  window.__pdfFertig=function(){ atmet=false; offen=1; zeichne(false); waehle(3); };
+})();
+</script>
+</body>
+</html>

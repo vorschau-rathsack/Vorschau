@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vom Hof – Traditions Metzgerei Zürcher, Spiez (Entwurf)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@700;800;900&family=Alegreya:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--creme:#f4ecdc;--papier:#fbf6ea;--rot:#a51424;--rotdunkel:#7d0f1b;--tanne:#23412f;--ink:#2a1f1a;--holz:#8a5a34;--leise:#6b5d50}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Alegreya,Georgia,serif;background:var(--creme);color:var(--ink);font-size:18px;line-height:1.5;overflow-x:hidden}
+.wrap{max-width:430px;margin:0 auto;position:relative}
+.demo{background:var(--ink);color:#f4ecdc;font-size:13px;line-height:1.35;text-align:center;padding:8px 14px}
+h1,h2,h3{font-family:"Alegreya SC",Georgia,serif;font-weight:800;line-height:1.05;hyphens:manual;overflow-wrap:normal;word-break:normal}
+a{color:inherit}
+
+/* Kopf */
+.kopf{display:flex;align-items:center;gap:12px;padding:16px 18px 10px}
+.kopf svg{flex:0 0 58px}
+.kopf .name{font-family:"Alegreya SC",serif;font-weight:800;font-size:15px;letter-spacing:.06em;line-height:1.15;color:var(--rot)}
+.kopf .name small{display:block;color:var(--leise);font-family:Alegreya,serif;font-weight:400;letter-spacing:.02em;font-size:13px}
+
+.held{padding:8px 18px 26px}
+.held .ueber{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--tanne);font-weight:700;margin-bottom:8px}
+.held h1{font-size:clamp(2.3rem,11.5vw,3.25rem);color:var(--ink);margin-bottom:14px}
+.held h1 em{font-style:normal;color:var(--rot)}
+.held p{font-size:18px;margin-bottom:18px}
+.knoepfe{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.knopf{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;background:var(--papier);border:2px solid var(--ink);border-radius:10px;padding:10px 4px 8px;font-weight:700;font-size:15px;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.knopf:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.knopf.rot{background:var(--rot);color:#fff}
+.knopf svg{width:24px;height:24px}
+.scrollhin{margin-top:22px;text-align:center;font-size:15px;color:var(--leise)}
+.scrollhin span{display:inline-block;animation:hupf 1.6s ease-in-out infinite}
+@keyframes hupf{50%{transform:translateY(6px)}}
+
+/* Geschichte (Scroll-Animation) */
+.geschichte{height:560vh;position:relative}
+.buehne{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;overflow:hidden;background:var(--papier);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.etappen{display:flex;justify-content:space-between;padding:8px 12px 6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9b8b7a;background:var(--papier);border-bottom:2px solid var(--ink)}
+.etappen span{position:relative;transition:color .3s}
+.etappen span.an{color:var(--rot)}
+.etappen span.an::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:3px;background:var(--rot)}
+.szene{flex:1;min-height:0;width:100%;display:block}
+.texte{position:relative;height:196px;background:var(--creme);border-top:2px solid var(--ink)}
+.kapitel{position:absolute;inset:0;padding:14px 18px;opacity:0;transform:translateY(16px);transition:opacity .45s,transform .45s;pointer-events:none}
+.kapitel.an{opacity:1;transform:none;pointer-events:auto}
+.kapitel .nr{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--rot);text-transform:uppercase}
+.kapitel h2{font-size:clamp(1.6rem,7.6vw,2.05rem);margin:2px 0 6px}
+.kapitel p{font-size:16.5px;line-height:1.42}
+.tipp{position:absolute;right:12px;top:-36px;font-size:12px;background:var(--ink);color:var(--creme);padding:3px 8px;border-radius:20px;opacity:.85}
+
+/* SVG Holzschnitt */
+.i{stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.schwanz{transform-origin:58px -18px;animation:wedel 1.8s ease-in-out infinite}
+@keyframes wedel{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(14deg)}}
+.rauch circle{animation:steig 4.2s linear infinite;transform-box:fill-box;transform-origin:center}
+.rauch circle:nth-child(2){animation-delay:-1.4s}.rauch circle:nth-child(3){animation-delay:-2.8s}
+.rauch circle:nth-child(4){animation-delay:-.7s}.rauch circle:nth-child(5){animation-delay:-2.1s}.rauch circle:nth-child(6){animation-delay:-3.5s}
+@keyframes steig{0%{transform:translate(0,0) scale(.5);opacity:0}15%{opacity:.85}100%{transform:translate(18px,-90px) scale(1.7);opacity:0}}
+.muh{opacity:0;transition:opacity .25s}
+.muh.an{opacity:1}
+.kuhtipp{cursor:pointer}
+
+/* Inhalte */
+section.block{padding:38px 18px}
+.block h2{font-size:clamp(1.9rem,9vw,2.45rem);margin-bottom:10px}
+.block .ueber{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--rot);margin-bottom:4px}
+.block > p{margin-bottom:14px}
+.angebote{display:grid;gap:14px;margin-top:16px}
+.angebot{background:var(--papier);border:2px solid var(--ink);border-radius:12px;padding:14px 14px 14px 86px;position:relative;min-height:94px}
+.angebot svg{position:absolute;left:12px;top:14px;width:62px;height:62px}
+.angebot h3{font-size:21px;margin-bottom:3px;color:var(--tanne)}
+.angebot p{font-size:16px;line-height:1.4}
+
+.grun{background:var(--tanne);color:var(--creme)}
+.grun .ueber{color:#f2c9a0}
+.grun .zeile,.grun .knopf{color:var(--ink)}
+.grun .knopf.rot{color:#fff}
+details{background:var(--papier);color:var(--ink);border:2px solid var(--ink);border-radius:12px;margin-top:12px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:14px 16px;font-family:"Alegreya SC",serif;font-weight:800;font-size:20px;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--rot);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+.preise{list-style:none;padding:0 16px 12px}
+.preise li{display:flex;align-items:baseline;gap:8px;padding:6px 0;border-top:1px dashed #c9b9a3;font-size:17px}
+.preise li .punkte{flex:1;border-bottom:2px dotted #b9a68e;transform:translateY(-4px)}
+.preise li b{font-variant-numeric:tabular-nums}
+.klein{font-size:14px;opacity:.85;margin-top:12px}
+
+.zwei{display:grid;gap:14px;margin-top:14px}
+.karte{border:2px solid var(--ink);border-radius:12px;padding:16px;background:var(--papier)}
+.karte h3{font-size:22px;color:var(--rot);margin-bottom:6px}
+.karte ul{padding-left:18px;font-size:16.5px}
+.karte li{margin:3px 0}
+
+.platzhalter{border:2px dashed #a8957d;border-radius:12px;padding:18px;text-align:center;color:var(--leise);font-size:16px;background:rgba(255,255,255,.4)}
+.abholen{display:grid;gap:10px;margin-top:10px;font-size:17px}
+.abholen .zeile{display:flex;gap:12px;align-items:flex-start;background:var(--papier);border:2px solid var(--ink);border-radius:12px;padding:12px 14px}
+.abholen .zeile b{display:block;font-family:"Alegreya SC",serif;font-size:19px}
+.hinweisz{margin:24px 18px 0;font-size:14px;background:#efe3cc;border-left:4px solid var(--rot);padding:10px 12px}
+footer{padding:26px 18px 40px;font-size:14px;color:var(--leise);text-align:center;line-height:1.55}
+
+/* PDF: statische Etappen statt Sticky-Bühne */
+.pdfreihe{display:none}
+html.pdf .geschichte{display:none}
+html.pdf .pdfreihe{display:block;border-top:3px solid var(--ink)}
+html.pdf .pdfbild{border-bottom:3px solid var(--ink);background:var(--papier)}
+html.pdf .pdfbild svg{display:block;width:100%;height:auto}
+html.pdf .pdfbild .kapitel{position:static;opacity:1;transform:none;border-top:2px solid var(--ink);background:var(--creme)}
+html.pdf .scrollhin span,html.pdf .rauch circle,html.pdf .schwanz{animation:none}
+html.pdf .rauch circle{opacity:.7}
+html.pdf .rauch circle:nth-child(1){transform:translate(4px,-14px) scale(.8)}
+html.pdf .rauch circle:nth-child(2){transform:translate(8px,-36px) scale(1.1)}
+html.pdf .rauch circle:nth-child(3){transform:translate(12px,-60px) scale(1.4);opacity:.45}
+html.pdf .rauch circle:nth-child(4){transform:translate(3px,-22px) scale(.9)}
+html.pdf .rauch circle:nth-child(5){transform:translate(10px,-48px) scale(1.2);opacity:.5}
+html.pdf .rauch circle:nth-child(6){transform:translate(15px,-74px) scale(1.5);opacity:.3}
+html.pdf .tipp{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="demo">Entwurf / Demo von Max Rathsack – keine offizielle Webseite der Traditions Metzgerei Zürcher</div>
+
+<header class="kopf">
+  <svg viewBox="0 0 60 60" aria-label="Logo Traditions Metzgerei Zürcher (nachgezeichnet)">
+    <circle cx="30" cy="30" r="28" fill="#a51424" stroke="#2a1f1a" stroke-width="2"/>
+    <circle cx="30" cy="30" r="23" fill="none" stroke="#fbf6ea" stroke-width="1.2"/>
+    <g fill="#fbf6ea">
+      <path d="M17 22 Q14 16 18 14 Q19 18 22 19Z"/><path d="M43 22 Q46 16 42 14 Q41 18 38 19Z"/>
+      <path d="M21 20 Q30 15 39 20 Q42 26 38 33 Q36 40 30 41 Q24 40 22 33 Q18 26 21 20Z"/>
+      <path d="M14 24 Q18 22 21 24 Q19 28 14 27Z"/><path d="M46 24 Q42 22 39 24 Q41 28 46 27Z"/>
+    </g>
+    <ellipse cx="30" cy="36" rx="6" ry="4" fill="#e9a7a0"/>
+    <circle cx="26" cy="26" r="1.6" fill="#2a1f1a"/><circle cx="34" cy="26" r="1.6" fill="#2a1f1a"/>
+    <text x="30" y="51" text-anchor="middle" font-size="7" font-family="Alegreya SC, serif" font-weight="800" fill="#fbf6ea" letter-spacing=".5">SEIT 2024</text>
+  </svg>
+  <div class="name">Traditions Metzgerei Zürcher<small>Spiez · Berner Oberland</small></div>
+</header>
+
+<section class="held">
+  <div class="ueber">Im Herzen des Berner Oberlands</div>
+  <h1>Traditionelles Handwerk mit <em>Herzblut</em></h1>
+  <p>Wir bewahren echtes Handwerk und arbeiten nach alten Rezepturen – möglichst ohne Konservierungsmittel, E-Nummern oder fertige Gewürzmischungen.</p>
+  <div class="knoepfe">
+    <a class="knopf rot" href="tel:+41782474271"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Anrufen</a>
+    <a class="knopf" href="https://wa.me/41782474271"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z" fill="currentColor" stroke="none"/></svg>WhatsApp</a>
+    <a class="knopf" href="mailto:traditionsmetzgereizurcher@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>E-Mail</a>
+  </div>
+  <div class="scrollhin">Scrollen Sie mit – vom Hof bis zur Abholung <span>↓</span></div>
+</section>
+
+<!-- Scroll-Geschichte -->
+<section class="geschichte" id="geschichte">
+  <div class="buehne">
+    <div class="etappen"><span class="an">Hof</span><span>Werkstatt</span><span>Rauch</span><span>Brett</span><span>Abholen</span></div>
+    <svg class="szene" id="szene" viewBox="0 0 430 520" preserveAspectRatio="xMidYMax slice" aria-label="Gezeichnete Szene: vom Bauernhof bis zur Abholung">
+      <defs>
+        <linearGradient id="horizont" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fbf6ea" stop-opacity="0"/>
+          <stop offset="1" stop-color="#fbf1dc" stop-opacity=".9"/>
+        </linearGradient>
+        <clipPath id="kammer"><rect x="1012" y="372" width="146" height="98"/></clipPath>
+      </defs>
+      <rect class="himmel" x="0" y="0" width="430" height="300" fill="#f3c98f"/>
+      <rect class="horizontglanz" x="0" y="120" width="430" height="180" fill="url(#horizont)"/>
+      <g class="sterne" opacity="0" fill="#fbf6ea">
+        <circle cx="40" cy="40" r="1.6"/><circle cx="110" cy="70" r="1.2"/><circle cx="190" cy="30" r="1.8"/><circle cx="260" cy="80" r="1.1"/><circle cx="330" cy="38" r="1.5"/><circle cx="395" cy="90" r="1.3"/><circle cx="300" cy="120" r="1"/><circle cx="70" cy="120" r="1.2"/>
+      </g>
+      <g class="sonne"><circle r="24" fill="#f6b44a" class="i"/><circle r="15" fill="#fbd27a"/></g>
+
+      <!-- ferne Kette mit Schnee -->
+      <g class="fern">
+        <path class="i" d="M170 258 L240 176 L278 196 L326 118 L356 152 L388 108 L420 142 L456 98 L494 146 L532 122 L580 166 L640 150 L660 258Z" fill="#a9b9ae"/>
+        <g fill="#fbf6ea" class="i" stroke-width="1.5">
+          <path d="M314 138 L326 118 L340 140 L333 135 L326 143 L320 134Z"/>
+          <path d="M378 124 L388 108 L400 126 L394 122 L388 129 L383 122Z"/>
+          <path d="M444 116 L456 98 L470 118 L463 114 L456 121 L450 113Z"/>
+          <path d="M522 138 L532 122 L544 140 L538 136 L532 142 L527 136Z"/>
+        </g>
+        <!-- Niesen -->
+        <path class="i" d="M-20 258 L54 204 L100 146 L138 92 L178 146 L222 204 L280 258Z" fill="#2f5240"/>
+        <g stroke="#6f8f78" stroke-width="1.6" fill="none">
+          <path d="M140 100 L160 150"/><path d="M146 116 L176 170"/><path d="M152 136 L196 196"/><path d="M162 160 L214 222"/><path d="M176 186 L230 240"/>
+        </g>
+      </g>
+      <!-- Thunersee -->
+      <rect x="0" y="252" width="430" height="44" fill="#86a9b4"/>
+      <g stroke="#d8e7ea" stroke-width="2" stroke-linecap="round" opacity=".8">
+        <path d="M20 264 h36"/><path d="M90 276 h50"/><path d="M200 266 h30"/><path d="M260 284 h46"/><path d="M340 270 h40"/><path d="M40 288 h28"/>
+      </g>
+      <g class="boot"><path class="i" d="M-14 0 L14 0 L9 6 L-9 6Z" fill="#8a5a34"/><path class="i" d="M0 0 L0 -24 L13 -3Z" fill="#fbf6ea"/></g>
+
+      <!-- nahe Hügel mit Tannen -->
+      <g class="nah">
+        <path class="i" d="M-10 300 C60 274 140 286 200 276 C270 264 330 286 400 272 C470 260 560 284 660 268 L660 340 L-10 340Z" fill="#5d8a55"/>
+        <g fill="#23412f" class="i" stroke-width="1.5">
+          <path d="M40 290 l9 -26 l9 26z"/><path d="M58 292 l7 -20 l7 20z"/><path d="M228 280 l9 -28 l9 28z"/><path d="M246 282 l7 -20 l7 20z"/><path d="M420 276 l9 -26 l9 26z"/><path d="M520 278 l8 -24 l8 24z"/><path d="M590 276 l9 -28 l9 28z"/>
+        </g>
+      </g>
+
+      <!-- Etappen-Streifen -->
+      <g class="streifen">
+        <rect x="-20" y="296" width="2200" height="230" fill="#7aa35c"/>
+        <path d="M-20 478 C300 468 600 488 900 476 S1500 470 2200 480 L2200 500 L-20 500Z" fill="#e2cfa4" class="i" stroke-width="1.5"/>
+        <g stroke="#4f7a43" stroke-width="2" stroke-linecap="round">
+          <path d="M20 330 l4 -8"/><path d="M80 350 l3 -7"/><path d="M300 330 l4 -8"/><path d="M400 352 l-3 -7"/><path d="M470 336 l4 -8"/><path d="M640 322 l3 -7"/><path d="M820 340 l4 -8"/><path d="M960 330 l-3 -8"/><path d="M1220 340 l4 -8"/><path d="M1400 332 l3 -7"/><path d="M1600 344 l4 -8"/><path d="M1760 334 l4 -8"/><path d="M2000 330 l3 -7"/><path d="M2100 350 l4 -8"/>
+        </g>
+
+        <!-- 1 Hof -->
+        <g>
+          <path class="i" d="M6 384 L118 304 L232 384Z" fill="#6b3f22"/>
+          <rect class="i" x="30" y="380" width="178" height="80" fill="#a8703f"/>
+          <path class="i" d="M62 384 Q118 336 176 384Z" fill="#c9915a"/>
+          <g class="i" fill="#fbf1dc" stroke-width="1.6">
+            <rect x="46" y="398" width="22" height="20"/><rect x="82" y="398" width="22" height="20"/><rect x="134" y="398" width="22" height="20"/><rect x="170" y="398" width="22" height="20"/>
+            <rect x="104" y="356" width="30" height="20"/>
+          </g>
+          <g stroke="#2a1f1a" stroke-width="1.2"><path d="M57 398v20M46 408h22M93 398v20M82 408h22M145 398v20M134 408h22M181 398v20M170 408h22M119 356v20"/></g>
+          <g>
+            <rect class="i" x="44" y="418" width="26" height="7" fill="#7a4a26" stroke-width="1.4"/><rect class="i" x="80" y="418" width="26" height="7" fill="#7a4a26" stroke-width="1.4"/><rect class="i" x="132" y="418" width="26" height="7" fill="#7a4a26" stroke-width="1.4"/><rect class="i" x="168" y="418" width="26" height="7" fill="#7a4a26" stroke-width="1.4"/>
+            <g fill="#c8202f"><circle cx="49" cy="416" r="3.5"/><circle cx="57" cy="415" r="3.5"/><circle cx="65" cy="416" r="3.5"/><circle cx="85" cy="416" r="3.5"/><circle cx="93" cy="415" r="3.5"/><circle cx="101" cy="416" r="3.5"/><circle cx="137" cy="416" r="3.5"/><circle cx="145" cy="415" r="3.5"/><circle cx="153" cy="416" r="3.5"/><circle cx="173" cy="416" r="3.5"/><circle cx="181" cy="415" r="3.5"/><circle cx="189" cy="416" r="3.5"/></g>
+          </g>
+          <rect class="i" x="108" y="426" width="22" height="34" fill="#6b3f22"/>
+          <g class="i" fill="#e7d3ad" stroke-width="1.5">
+            <rect x="236" y="440" width="5" height="30"/><rect x="290" y="440" width="5" height="30"/><rect x="344" y="440" width="5" height="30"/><rect x="398" y="440" width="5" height="30"/>
+            <rect x="232" y="446" width="176" height="5"/><rect x="232" y="458" width="176" height="5"/>
+          </g>
+          <g class="kuh kuhtipp" transform="translate(320 414)">
+            <path class="i schwanz" d="M58 -18 C70 -10 72 8 66 22" fill="none" stroke-width="3"/>
+            <g class="i" fill="#fbf6ea"><rect x="-40" y="-2" width="11" height="30" rx="3"/><rect x="-24" y="-2" width="11" height="30" rx="3"/><rect x="28" y="-2" width="11" height="30" rx="3"/><rect x="43" y="-2" width="11" height="30" rx="3"/></g>
+            <rect class="i" x="-50" y="-36" width="112" height="46" rx="20" fill="#fbf6ea"/>
+            <path d="M-14 -36 Q6 -24 -4 -6 Q16 -2 26 -18 Q30 -34 20 -36Z" fill="#a0522d"/>
+            <path d="M34 -14 Q46 -22 58 -10 Q56 6 42 6 Q32 2 34 -14Z" fill="#a0522d"/>
+            <ellipse cx="18" cy="11" rx="10" ry="5" fill="#eaa7a0" class="i" stroke-width="1.4"/>
+            <circle cx="66" cy="22" r="5" fill="#2a1f1a"/>
+            <g transform="translate(-58 -32)">
+              <path class="i" d="M-8 -14 Q-16 -22 -10 -26" fill="none" stroke="#e7d3ad" stroke-width="3"/>
+              <path class="i" d="M8 -14 Q16 -22 10 -26" fill="none"/>
+              <ellipse class="i" cx="-14" cy="-8" rx="8" ry="4" fill="#a0522d"/>
+              <ellipse class="i" cx="14" cy="-8" rx="8" ry="4" fill="#a0522d" transform="rotate(10 14 -8)"/>
+              <path class="i" d="M-11 -14 Q0 -20 11 -14 Q14 4 9 14 Q0 20 -9 14 Q-14 4 -11 -14Z" fill="#a0522d"/>
+              <path d="M-4 -15 Q0 -4 0 4 Q2 -4 4 -15Z" fill="#fbf6ea"/>
+              <ellipse class="i" cx="0" cy="13" rx="10" ry="7" fill="#eaa7a0"/>
+              <circle cx="-4" cy="13" r="1.5" fill="#2a1f1a"/><circle cx="4" cy="13" r="1.5" fill="#2a1f1a"/>
+              <circle cx="-6" cy="-4" r="2" fill="#2a1f1a"/><circle cx="6" cy="-4" r="2" fill="#2a1f1a"/>
+              <path class="i" d="M-6 22 h12" stroke="#c8202f" stroke-width="3"/>
+              <path class="i" d="M-6 22 L-8 34 L8 34 L6 22Z" fill="#d9a521"/>
+            </g>
+            <g class="muh"><rect class="i" x="-118" y="-96" width="66" height="34" rx="14" fill="#fbf6ea"/><path class="i" d="M-72 -62 l8 12 l2 -12" fill="#fbf6ea"/><text x="-85" y="-73" text-anchor="middle" font-family="Alegreya SC,serif" font-weight="800" font-size="17" fill="#a51424">Muuh!</text></g>
+          </g>
+        </g>
+
+        <!-- 2 Werkstatt -->
+        <g transform="translate(430 0)">
+          <path class="i" d="M24 346 L215 300 L406 346Z" fill="#6b3f22"/>
+          <rect class="i" x="40" y="344" width="350" height="126" fill="#f2f0ea"/>
+          <g stroke="#cfd6d6" stroke-width="1.2"><path d="M40 368h350M40 392h350M40 416h350"/><path d="M80 344v94M120 344v94M160 344v94M200 344v94M240 344v94M280 344v94M320 344v94M360 344v94"/></g>
+          <rect class="i" x="40" y="344" width="350" height="126" fill="none" stroke-width="4"/>
+          <!-- Haken + Schürze -->
+          <path class="i" d="M76 352 v8 q0 6 6 6" fill="none" stroke-width="2.5"/>
+          <path class="i" d="M70 366 h24 l4 10 q10 40 2 64 h-36 q-8 -24 2 -64z" fill="#a51424"/>
+          <path d="M72 380 h26" stroke="#fbf6ea" stroke-width="2"/><rect x="76" y="404" width="18" height="12" fill="none" stroke="#fbf6ea" stroke-width="1.6"/>
+          <!-- Messerleiste -->
+          <rect class="i" x="126" y="356" width="88" height="7" fill="#8a5a34"/>
+          <g class="i" stroke-width="1.5">
+            <path d="M138 363 v34 l6 -6 v-28z" fill="#d9dfe2"/><rect x="136" y="350" width="8" height="10" fill="#2a1f1a"/>
+            <path d="M164 363 v42 l8 -10 v-32z" fill="#d9dfe2"/><rect x="163" y="350" width="9" height="10" fill="#2a1f1a"/>
+            <path d="M192 363 v28 l5 -5 v-23z" fill="#d9dfe2"/><rect x="191" y="350" width="7" height="10" fill="#2a1f1a"/>
+          </g>
+          <!-- Tisch -->
+          <rect class="i" x="110" y="438" width="270" height="10" fill="#c7ccce"/>
+          <rect class="i" x="120" y="448" width="8" height="22" fill="#9aa1a4"/><rect class="i" x="362" y="448" width="8" height="22" fill="#9aa1a4"/>
+          <!-- Wurstfüller -->
+          <rect class="i" x="292" y="370" width="40" height="64" rx="5" fill="#bcc4c7"/>
+          <rect class="i" x="288" y="364" width="48" height="10" rx="3" fill="#9aa1a4"/>
+          <path d="M300 380v46M312 380v46M324 380v46" stroke="#8f989b" stroke-width="1.5"/>
+          <path class="i" d="M292 420 h-26 l-6 4 l6 4 h26z" fill="#bcc4c7"/>
+          <g class="kurbel" transform="translate(344 382)">
+            <circle class="i" r="14" fill="none" stroke-width="3"/>
+            <path class="i" d="M0 0 L14 0" stroke-width="4"/><path class="i" d="M14 0 v-10" stroke-width="5"/>
+            <circle r="3" fill="#2a1f1a"/>
+          </g>
+          <path class="wurst" d="M258 424 C230 424 220 430 200 432 C176 434 150 434 140 428 C128 420 146 410 170 412 C196 414 214 414 232 410" fill="none" stroke="#2a1f1a" stroke-width="13" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" opacity=".9"/>
+          <path class="wurst" d="M258 424 C230 424 220 430 200 432 C176 434 150 434 140 428 C128 420 146 410 170 412 C196 414 214 414 232 410" fill="none" stroke="#b5543a" stroke-width="9" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+        </g>
+
+        <!-- 3 Räucherkammer -->
+        <g>
+          <path class="i" d="M992 360 L1085 312 L1178 360Z" fill="#6b3f22"/>
+          <rect class="i" x="1132" y="306" width="18" height="38" fill="#8d8478"/>
+          <g class="rauch" transform="translate(1141 304)" fill="#d9d4cc"><circle r="9"/><circle r="11"/><circle r="8"/><circle r="10"/><circle r="9"/><circle r="12"/></g>
+          <rect class="i" x="1000" y="358" width="170" height="112" fill="#9c8f80"/>
+          <g stroke="#7a6f62" stroke-width="1.5"><path d="M1000 384h12M1158 384h12M1000 410h12M1158 410h12M1000 436h12M1158 436h12"/></g>
+          <rect class="i" x="1012" y="372" width="146" height="98" fill="#3a2a22"/>
+          <g clip-path="url(#kammer)">
+            <g class="dunst" opacity="0" fill="#7d7066"><ellipse cx="1050" cy="400" rx="40" ry="12"/><ellipse cx="1120" cy="420" rx="46" ry="14"/><ellipse cx="1080" cy="450" rx="50" ry="12"/></g>
+            <path d="M1012 384 h146" stroke="#b39b7a" stroke-width="4"/>
+            <g class="haeng" data-i="0"><path d="M1030 384v8" stroke="#e7d3ad" stroke-width="1.6"/><rect class="i" x="1024" y="390" width="13" height="46" rx="6" fill="#8b3b26"/></g>
+            <g class="haeng" data-i="1"><path d="M1052 384v8" stroke="#e7d3ad" stroke-width="1.6"/><path class="i" d="M1040 392 h26 q8 26 -2 50 q-12 10 -22 0 q-10 -24 -2 -50z" fill="#b5543a"/><path d="M1047 404 q6 4 12 0M1046 418 q7 4 14 0" stroke="#f0c7b6" stroke-width="1.6" fill="none"/></g>
+            <g class="haeng" data-i="2"><path d="M1084 384v8" stroke="#e7d3ad" stroke-width="1.6"/><rect class="i" x="1076" y="390" width="16" height="30" rx="7" fill="#9b4a2c"/><rect class="i" x="1076" y="422" width="16" height="28" rx="7" fill="#9b4a2c"/></g>
+            <g class="haeng" data-i="3"><path d="M1112 384v8" stroke="#e7d3ad" stroke-width="1.6"/><rect class="i" x="1100" y="390" width="26" height="38" rx="3" fill="#c97b5c"/><path d="M1100 400h26M1100 410h26" stroke="#f3dcc8" stroke-width="3"/></g>
+            <g class="haeng" data-i="4"><path d="M1142 384v8" stroke="#e7d3ad" stroke-width="1.6"/><rect class="i" x="1136" y="390" width="12" height="52" rx="6" fill="#7a2f1e"/></g>
+          </g>
+          <g class="i" fill="#6b3f22"><rect x="1190" y="438" width="60" height="32"/></g>
+          <g fill="#a8703f" class="i" stroke-width="1.4"><rect x="1196" y="430" width="48" height="8"/><rect x="1200" y="422" width="40" height="8"/></g>
+        </g>
+
+        <!-- 4 Brett -->
+        <g>
+          <g class="i" fill="#6b3f22"><rect x="1350" y="430" width="8" height="44"/><rect x="1640" y="430" width="8" height="44"/></g>
+          <rect class="i" x="1330" y="420" width="340" height="14" fill="#8a5a34"/>
+          <path class="i" d="M1360 420 Q1360 372 1420 370 H1600 Q1650 372 1650 404 L1650 420Z" fill="#c9915a"/>
+          <rect class="i" x="1650" y="394" width="26" height="12" rx="6" fill="#c9915a"/><circle cx="1668" cy="400" r="3" fill="#6b3f22"/>
+          <path d="M1390 396 C1450 392 1550 398 1630 394" stroke="#a8703f" stroke-width="1.5" fill="none"/>
+          <g class="brett">
+            <g data-i="0"><circle class="i" cx="1400" cy="398" r="13" fill="#9b2c25"/><g fill="#f3dcc8"><circle cx="1396" cy="394" r="2"/><circle cx="1405" cy="401" r="2"/><circle cx="1398" cy="404" r="1.6"/></g></g>
+            <g data-i="1"><circle class="i" cx="1420" cy="404" r="13" fill="#9b2c25"/><g fill="#f3dcc8"><circle cx="1416" cy="400" r="2"/><circle cx="1424" cy="407" r="2"/><circle cx="1422" cy="398" r="1.6"/></g></g>
+            <g data-i="2"><circle class="i" cx="1442" cy="398" r="13" fill="#9b2c25"/><g fill="#f3dcc8"><circle cx="1438" cy="394" r="2"/><circle cx="1447" cy="401" r="2"/><circle cx="1440" cy="404" r="1.6"/></g></g>
+            <g data-i="3"><path class="i" d="M1466 410 q8 -26 22 -22 q-10 8 2 14 q-10 8 2 14 q-14 2 -26 -6z" fill="#e69a8d"/></g>
+            <g data-i="4"><path class="i" d="M1490 412 q8 -28 24 -24 q-10 8 2 14 q-10 8 2 14 q-16 2 -28 -4z" fill="#e69a8d"/></g>
+            <g data-i="5"><rect class="i" x="1528" y="386" width="40" height="9" rx="3" fill="#c97b5c"/><path d="M1530 389h36" stroke="#f3dcc8" stroke-width="2"/></g>
+            <g data-i="6"><rect class="i" x="1530" y="399" width="40" height="9" rx="3" fill="#c97b5c"/><path d="M1532 402h36" stroke="#f3dcc8" stroke-width="2"/></g>
+            <g data-i="7"><ellipse class="i" cx="1596" cy="396" rx="16" ry="11" fill="#e8b98c"/><ellipse class="i" cx="1612" cy="406" rx="16" ry="11" fill="#e8b98c"/><path d="M1588 394 q8 -4 16 0M1604 404 q8 -4 16 0" stroke="#b07a4a" stroke-width="1.4" fill="none"/></g>
+            <g data-i="8"><path class="i" d="M1626 392 v-28" stroke-width="1.6"/><rect class="i" x="1626" y="362" width="16" height="11" fill="#c8202f" stroke-width="1.2"/><path d="M1634 364.5v6M1631 367.5h6" stroke="#fff" stroke-width="2"/></g>
+          </g>
+        </g>
+
+        <!-- 5 Abholen -->
+        <g>
+          <path class="i" d="M1748 352 L1935 296 L2122 352Z" fill="#6b3f22"/>
+          <rect class="i" x="1764" y="350" width="342" height="122" fill="#e7d3ad"/>
+          <rect class="i" x="1800" y="358" width="270" height="34" fill="#a51424"/>
+          <text x="1935" y="381" text-anchor="middle" font-family="Alegreya SC,serif" font-weight="800" font-size="17" fill="#fbf6ea" letter-spacing=".5">Traditions Metzgerei Zürcher</text>
+          <rect class="i" x="1906" y="404" width="56" height="68" fill="#6b3f22"/>
+          <rect class="i licht" x="1914" y="412" width="40" height="26" fill="#3a2a22"/>
+          <rect class="i licht" x="1800" y="406" width="76" height="44" fill="#3a2a22"/>
+          <rect class="i licht" x="1994" y="406" width="76" height="44" fill="#3a2a22"/>
+          <path d="M1838 406v44M1800 428h76M2032 406v44M1994 428h76" stroke="#2a1f1a" stroke-width="2"/>
+          <g class="i" fill="#fbf6ea" stroke-width="1.6"><rect x="1994" y="452" width="76" height="0.1"/></g>
+          <rect class="i" x="1800" y="460" width="76" height="10" fill="#8a5a34"/>
+          <text x="1838" y="430" text-anchor="middle" font-family="Alegreya SC,serif" font-weight="800" font-size="12.5" fill="#f6c86a" class="lichttext" opacity="0">Do &amp; Fr</text>
+          <text x="1838" y="445" text-anchor="middle" font-family="Alegreya SC,serif" font-weight="800" font-size="12.5" fill="#f6c86a" class="lichttext" opacity="0">16–19 Uhr</text>
+          <path class="i" d="M2006 442 l-6 30 h38 l-6 -30z" fill="#e2cfa4"/>
+          <rect class="i" x="2010" y="432" width="7" height="16" rx="3" fill="#9b4a2c" transform="rotate(-12 2013 440)"/>
+          <rect class="i" x="2018" y="430" width="7" height="18" rx="3" fill="#b5543a" transform="rotate(8 2021 440)"/>
+          <g class="lampe"><path d="M1966 404 h10" stroke="#2a1f1a" stroke-width="2"/><circle class="schein" cx="1978" cy="412" r="22" fill="#f6c86a" opacity="0"/><circle class="i licht" cx="1978" cy="410" r="6" fill="#3a2a22"/></g>
+        </g>
+      </g>
+    </svg>
+    <div class="texte">
+      <span class="tipp" id="kuhtipp">Tipp: Kuh antippen</span>
+      <article class="kapitel an"><div class="nr">1 · Morgen auf dem Hof</div><h2>Vom Bauernhof …</h2><p>Unser Handwerk beginnt beim Bauern. Für Landwirte übernehmen wir die Lohnschlachtung – und verarbeiten ihr Fleisch zu Wurst, Schinken und mehr.</p></article>
+      <article class="kapitel"><div class="nr">2 · In der Werkstatt</div><h2>Nach alten Rezepturen</h2><p>Schürze an, Messer bereit, der Wurstfüller dreht: Wir würzen selbst – möglichst ohne Konservierungsmittel, E-Nummern oder fertige Gewürzmischungen.</p></article>
+      <article class="kapitel"><div class="nr">3 · Rauch &amp; Zeit</div><h2>Hängen, räuchern, reifen</h2><p>Rohschinken, Coppa, Speck, Trockenfleisch und Rauchwurst brauchen vor allem eines: Zeit. Genau die nehmen wir uns.</p></article>
+      <article class="kapitel"><div class="nr">4 · Angerichtet</div><h2>… bis zum Genuss</h2><p>Auf dem Brett, beim Apéro oder am Grill-Buffet: Mit unserem Partyservice kommt das Handwerk direkt auf Ihren Tisch.</p></article>
+      <article class="kapitel"><div class="nr">5 · Abholen in Spiez</div><h2>Do &amp; Fr, 16–19 Uhr</h2><p>Bestellen per Telefon, WhatsApp oder E-Mail – abholen am Dürrenbühlweg 31 in Spiez. <a href="tel:+41782474271"><b>078 247 42 71</b></a></p></article>
+    </div>
+  </div>
+</section>
+<div class="pdfreihe" id="pdfreihe"></div>
+
+<section class="block" id="angebot">
+  <div class="ueber">Unser Angebot</div>
+  <h2>Was wir für Sie machen</h2>
+  <div class="angebote">
+    <div class="angebot">
+      <svg viewBox="0 0 62 62"><circle cx="31" cy="31" r="29" fill="#e7d3ad" stroke="#2a1f1a" stroke-width="2"/><path d="M14 40 L22 24 L31 32 L40 20 L50 40Z" fill="#23412f" stroke="#2a1f1a" stroke-width="2" stroke-linejoin="round"/><path d="M12 42 h38" stroke="#2a1f1a" stroke-width="2"/><path d="M24 30 h10 v10 h-10z M22 30 l7 -6 l7 6" fill="#a51424" stroke="#2a1f1a" stroke-width="1.6"/></svg>
+      <h3>Lohnschlachtung</h3><p>Für Landwirte: Wir schlachten und verarbeiten Ihre Tiere – auf Wunsch bis zur fertigen Wurst.</p>
+    </div>
+    <div class="angebot">
+      <svg viewBox="0 0 62 62"><circle cx="31" cy="31" r="29" fill="#e7d3ad" stroke="#2a1f1a" stroke-width="2"/><path d="M18 26 h26 l-3 22 h-20z" fill="#fbf6ea" stroke="#2a1f1a" stroke-width="2" stroke-linejoin="round"/><rect x="24" y="15" width="7" height="16" rx="3" fill="#9b4a2c" stroke="#2a1f1a" stroke-width="1.6" transform="rotate(-10 27 23)"/><rect x="32" y="14" width="7" height="17" rx="3" fill="#b5543a" stroke="#2a1f1a" stroke-width="1.6" transform="rotate(8 35 22)"/></svg>
+      <h3>Direktverkauf auf Bestellung</h3><p>Bestellen per Telefon, WhatsApp oder E-Mail, abholen am Donnerstag oder Freitag.</p>
+    </div>
+    <div class="angebot">
+      <svg viewBox="0 0 62 62"><circle cx="31" cy="31" r="29" fill="#e7d3ad" stroke="#2a1f1a" stroke-width="2"/><path d="M14 30 h34 v14 h-34z" fill="#6b3f22" stroke="#2a1f1a" stroke-width="2"/><path d="M14 30 q4 -6 8 0 q4 -6 9 0 q4 -6 8 0 q5 -6 9 0" fill="#fbf6ea" stroke="#2a1f1a" stroke-width="1.6"/><circle cx="31" cy="20" r="4" fill="#a51424" stroke="#2a1f1a" stroke-width="1.6"/><path d="M14 37 h34" stroke="#f3dcc8" stroke-width="2"/></svg>
+      <h3>Patisserie</h3><p>Torten, Holzofen-Züpfe am Samstag, Brioche, Pasticcini italiani und Mini-Tartelettes.</p>
+    </div>
+    <div class="angebot">
+      <svg viewBox="0 0 62 62"><circle cx="31" cy="31" r="29" fill="#e7d3ad" stroke="#2a1f1a" stroke-width="2"/><path d="M12 36 h38 v6 h-38z" fill="#8a5a34" stroke="#2a1f1a" stroke-width="2"/><circle cx="22" cy="31" r="6" fill="#9b2c25" stroke="#2a1f1a" stroke-width="1.6"/><path d="M30 34 q4 -12 12 -10 q-5 4 1 7 q-5 4 1 6z" fill="#e69a8d" stroke="#2a1f1a" stroke-width="1.6"/></svg>
+      <h3>Partyservice</h3><p>Grill-Buffet, einfacher Apéro, Apéro riche und Deluxe – für Feste, Firmen und Vereine.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block grun" id="preise">
+  <div class="ueber">Direktverkauf</div>
+  <h2>Richtpreise pro Kilo</h2>
+  <p>Unverbindliche Richtpreise in CHF pro kg. Tippen Sie auf eine Gruppe, um sie zu öffnen.</p>
+  <details open>
+    <summary>Rohpökelware</summary>
+    <ul class="preise">
+      <li>Coppa<span class="punkte"></span><b>75.–</b></li>
+      <li>Guanciale<span class="punkte"></span><b>85.–</b></li>
+      <li>Rohschinken<span class="punkte"></span><b>75.–</b></li>
+      <li>Rohessspeck<span class="punkte"></span><b>65.–</b></li>
+      <li>Trockenfleisch<span class="punkte"></span><b>85.–</b></li>
+      <li>Indianerfleisch<span class="punkte"></span><b>100.–</b></li>
+    </ul>
+  </details>
+  <details>
+    <summary>Wurstwaren</summary>
+    <ul class="preise">
+      <li>Huuswurst<span class="punkte"></span><b>48.–</b></li>
+      <li>Rauchwurst<span class="punkte"></span><b>30.–</b></li>
+      <li>Käsewürstli<span class="punkte"></span><b>35.–</b></li>
+      <li>Saucisson<span class="punkte"></span><b>27.–</b></li>
+      <li>Fleischkäse<span class="punkte"></span><b>25.–</b></li>
+      <li>Cervelat<span class="punkte"></span><b>25.–</b></li>
+      <li>Bauernbratwurst<span class="punkte"></span><b>22.–</b></li>
+      <li>Kalbsbratwurst<span class="punkte"></span><b>30.–</b></li>
+    </ul>
+  </details>
+  <details>
+    <summary>Kochpökelware &amp; Fertiges</summary>
+    <ul class="preise">
+      <li>Vorderschinken<span class="punkte"></span><b>40.–</b></li>
+      <li>Hinterschinken<span class="punkte"></span><b>45.–</b></li>
+      <li>Bolognese<span class="punkte"></span><b>39.–</b></li>
+      <li>Lasagne (tiefgekühlt)<span class="punkte"></span><b>35.–</b></li>
+      <li>Fleischvögel<span class="punkte"></span><b>35.–</b></li>
+      <li>Hamburger<span class="punkte"></span><b>25.–</b></li>
+      <li>Cordon bleu<span class="punkte"></span><b>je nach Sorte</b></li>
+    </ul>
+  </details>
+  <p class="klein">Alle Preise unverbindlich. Aktuelle Preise und Verfügbarkeit bei der Bestellung.</p>
+</section>
+
+<section class="block" id="fest">
+  <div class="ueber">Patisserie &amp; Partyservice</div>
+  <h2>Für den süssen und den grossen Tisch</h2>
+  <div class="zwei">
+    <div class="karte">
+      <h3>Patisserie</h3>
+      <ul>
+        <li>Torten, 24 cm – CHF&nbsp;60: z. B. Schoko-Trüffel, Chai Latte, Ovomaltine, Schwarzwälder, Vermicelles</li>
+        <li>Holzofen-Züpfe, samstags – CHF 16 / kg</li>
+        <li>Brioche – CHF 3.50</li>
+        <li>Pasticcini italiani und Mini-Tartelettes – je CHF&nbsp;2.90</li>
+      </ul>
+    </div>
+    <div class="karte">
+      <h3>Partyservice</h3>
+      <ul>
+        <li>Grill-Buffet mit 3 Salaten, 3 Fleischsorten und 3 Saucen – Beispielmenü CHF 35 pro Person</li>
+        <li>Einfacher Apéro ab ca. CHF 16.50 pro Person</li>
+        <li>Apéro riche und Deluxe nach Absprache</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="platzhalter">[Platz für Ihre Google-Bewertungen]</div>
+</section>
+
+<section class="block grun" id="kontakt">
+  <div class="ueber">Bestellen &amp; abholen</div>
+  <h2>So kommen Sie zu Ihrer Bestellung</h2>
+  <div class="abholen">
+    <div class="zeile"><div><b>1. Bestellen</b>Per Telefon, WhatsApp oder E-Mail – Direktverkauf auf Bestellung.</div></div>
+    <div class="zeile"><div><b>2. Abholen</b>Donnerstag und Freitag, 16–19 Uhr</div></div>
+    <div class="zeile"><div><b>Adresse</b>Dürrenbühlweg 31, 3700 Spiez</div></div>
+  </div>
+  <div class="knoepfe" style="margin-top:16px">
+    <a class="knopf rot" href="tel:+41782474271"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Anrufen</a>
+    <a class="knopf" href="https://wa.me/41782474271"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/></svg>WhatsApp</a>
+    <a class="knopf" href="mailto:traditionsmetzgereizurcher@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>E-Mail</a>
+  </div>
+  <div class="platzhalter" style="margin-top:16px;color:#e7d3ad;border-color:#8fae95;background:transparent">[Karte folgt]</div>
+</section>
+
+<p class="hinweisz">Zeichnungen provisorisch – die fertige Seite zeigt echte Fotos Ihrer Produkte.</p>
+<footer>
+  Traditions Metzgerei Zürcher · Inhaber Patric Zürcher<br>
+  Dürrenbühlweg 31 · 3700 Spiez<br>
+  traditionsmetzgereizurcher@gmail.com<br>
+  UID CHE-338.988.925
+</footer>
+</div>
+
+<script>
+(function(){
+  var W=430;
+  function k(v){return v<0?0:v>1?1:v}
+  function glatt(t){t=k(t);return t*t*(3-2*t)}
+  function hex(h){return[parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)]}
+  function misch(a,b,t){a=hex(a);b=hex(b);return'rgb('+a.map(function(x,i){return Math.round(x+(b[i]-x)*t)}).join(',')+')'}
+  var himmel=[[0,'#f3c98f'],[.3,'#bfdbe6'],[.62,'#cfe3e8'],[.82,'#eab37f'],[1,'#41506f']];
+  function himmelFarbe(p){for(var i=1;i<himmel.length;i++){if(p<=himmel[i][0]){var a=himmel[i-1],b=himmel[i];return misch(a[1],b[1],(p-a[0])/(b[0]-a[0]))}}return himmel[himmel.length-1][1]}
+
+  // Szene für Fortschritt p (0..1) auf eine SVG-Wurzel anwenden
+  function zeichne(svg,p){
+    var pos=p*4, ganz=Math.min(3,Math.floor(pos)), rest=pos-ganz;
+    var kam=(ganz+glatt((rest-.38)/.3))*W; // Kamera hält bei jeder Etappe kurz an
+    if(p>=1)kam=4*W;
+    svg.querySelector('.streifen').setAttribute('transform','translate('+(-kam)+' 0)');
+    svg.querySelector('.nah').setAttribute('transform','translate('+(-kam*.1)+' 0)');
+    svg.querySelector('.fern').setAttribute('transform','translate('+(-kam*.05)+' 0)');
+    svg.querySelector('.himmel').setAttribute('fill',himmelFarbe(p));
+    svg.querySelector('.horizontglanz').setAttribute('opacity',(1-glatt((p-.85)/.15)*.8).toFixed(2));
+    var sx=350-p*240, sy=150-Math.sin(Math.min(p,.92)/.92*Math.PI)*90+glatt((p-.78)/.22)*110;
+    svg.querySelector('.sonne').setAttribute('transform','translate('+sx.toFixed(1)+' '+sy.toFixed(1)+')');
+    svg.querySelector('.sonne').setAttribute('opacity',(1-glatt((p-.9)/.1)).toFixed(2));
+    svg.querySelector('.sterne').setAttribute('opacity',glatt((p-.88)/.12).toFixed(2));
+    svg.querySelector('.boot').setAttribute('transform','translate('+(40+p*330).toFixed(1)+' 272)');
+    function lok(i){return k((pos-i+.62)/.9)}
+    // 1 Hof: Kuh spaziert ins Bild
+    var l0=k(pos/.35+.15);
+    svg.querySelector('.kuh').setAttribute('transform','translate('+(400-glatt(l0)*90).toFixed(1)+' 414)');
+    // 2 Werkstatt: Kurbel dreht, Wurst wächst
+    var l1=lok(1);
+    svg.querySelector('.kurbel').setAttribute('transform','translate(344 382) rotate('+(l1*900).toFixed(0)+')');
+    svg.querySelectorAll('.wurst').forEach(function(w){w.setAttribute('stroke-dashoffset',(100-l1*100).toFixed(1))});
+    // 3 Räucherkammer: Ware hängt sich ein, Dunst
+    var l2=lok(2);
+    svg.querySelectorAll('.haeng').forEach(function(g){var i=+g.dataset.i;var t=glatt((l2-i*.12)/.42);var y=(1-t)*-110;var wipp=t>0&&t<1?0:0;g.setAttribute('transform','translate(0 '+y.toFixed(1)+')')});
+    svg.querySelector('.dunst').setAttribute('opacity',(glatt((l2-.5)/.4)*.55).toFixed(2));
+    svg.querySelector('.rauch').setAttribute('opacity',glatt(l2/.3).toFixed(2));
+    // 4 Brett: Platte wird angerichtet
+    var l3=lok(3);
+    svg.querySelectorAll('.brett > g').forEach(function(g){var i=+g.dataset.i;var t=glatt((l3-i*.08)/.3);g.setAttribute('opacity',t.toFixed(2));g.setAttribute('transform','translate(0 '+((1-t)*-30).toFixed(1)+')')});
+    // 5 Abholen: Licht geht an
+    var l4=k((pos-3.55)/.4);
+    svg.querySelectorAll('.licht').forEach(function(r){r.setAttribute('fill',misch('#3a2a22','#f6dc8e',l4))});
+    svg.querySelectorAll('.lichttext').forEach(function(t){t.setAttribute('opacity',l4>0.6?1:0);t.setAttribute('fill','#7d0f1b')});
+    svg.querySelector('.schein').setAttribute('opacity',(l4*.45).toFixed(2));
+    return Math.round(pos);
+  }
+
+  var geschichte=document.getElementById('geschichte'), svg=document.getElementById('szene');
+  var kap=document.querySelectorAll('.buehne .kapitel'), etappen=document.querySelectorAll('.etappen span');
+  var aktiv=-1, wartet=false;
+  function aufScroll(){
+    wartet=false;
+    var r=geschichte.getBoundingClientRect(), weg=r.height-window.innerHeight;
+    var p=k(-r.top/weg);
+    var n=zeichne(svg,p);
+    if(n!==aktiv){aktiv=n;kap.forEach(function(a,i){a.classList.toggle('an',i===n)});etappen.forEach(function(e,i){e.classList.toggle('an',i===n)});document.getElementById('kuhtipp').style.display=n===0?'':'none'}
+  }
+  window.addEventListener('scroll',function(){if(!wartet){wartet=true;requestAnimationFrame(aufScroll)}},{passive:true});
+  window.addEventListener('resize',aufScroll);
+  aufScroll();
+
+  // Kuh antippen
+  var kuh=svg.querySelector('.kuh'), muh=svg.querySelector('.muh'), zeit;
+  kuh.addEventListener('click',function(){muh.classList.add('an');clearTimeout(zeit);zeit=setTimeout(function(){muh.classList.remove('an')},1400)});
+
+  // PDF: fünf Standbilder statt Sticky-Bühne
+  window.pdfModus=function(){
+    var reihe=document.getElementById('pdfreihe'); if(reihe.childElementCount)return;
+    var stufen=[.04,.32,.57,.82,1];
+    stufen.forEach(function(p,i){
+      var box=document.createElement('div');box.className='pdfbild';
+      var kopie=svg.cloneNode(true);kopie.removeAttribute('id');kopie.setAttribute('preserveAspectRatio','xMidYMid meet');
+      kopie.setAttribute('viewBox','0 110 430 410');
+      zeichne(kopie,p);
+      kopie.querySelectorAll('.muh').forEach(function(m){m.remove()});
+      box.appendChild(kopie);
+      var text=kap[i].cloneNode(true);text.classList.add('an');box.appendChild(text);
+      reihe.appendChild(box);
+    });
+    document.querySelectorAll('details').forEach(function(d){d.open=true});
+  };
+  if(document.documentElement.classList.contains('pdf'))window.pdfModus();
+})();
+</script>
+</body>
+</html>

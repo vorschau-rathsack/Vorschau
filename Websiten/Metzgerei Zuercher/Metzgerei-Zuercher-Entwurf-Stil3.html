@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Festtafel – Traditions Metzgerei Zürcher, Spiez (Entwurf)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--nacht:#1c1b1a;--kohle:#26231f;--kohle2:#302b26;--holz:#8a5a34;--holzhell:#b07a48;--gold:#c99a3e;--goldhell:#e2c27a;--rot:#a51424;--creme:#efe6d4;--leise:#b3a690}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Josefin Sans",Helvetica,Arial,sans-serif;font-weight:300;background:var(--nacht);color:var(--creme);font-size:17px;line-height:1.55;overflow-x:hidden}
+.wrap{max-width:430px;margin:0 auto;background:var(--kohle);position:relative}
+.demo{background:#000;color:var(--goldhell);font-size:12.5px;line-height:1.35;text-align:center;padding:8px 14px;letter-spacing:.02em}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;hyphens:manual;word-break:normal;overflow-wrap:normal}
+a{color:inherit}
+.marke{text-align:center;padding:26px 18px 0}
+.marke .linie{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--gold);font-size:11px;letter-spacing:.34em;text-transform:uppercase;font-weight:600}
+.marke .linie::before,.marke .linie::after{content:"";height:1px;width:46px;background:var(--gold)}
+.marke .nm{font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:600;margin-top:8px;letter-spacing:.04em}
+.held{padding:22px 22px 28px;text-align:center}
+.held h1{font-size:clamp(2.6rem,13vw,3.6rem);font-weight:500;margin-bottom:14px}
+.held h1 i{color:var(--gold);font-weight:600}
+.held p{color:#d8ccb6;font-size:17px;margin-bottom:20px}
+.pillen{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pille{display:inline-flex;align-items:center;gap:7px;padding:11px 16px;border:1px solid var(--gold);border-radius:40px;text-decoration:none;color:var(--goldhell);font-weight:400;font-size:15px;letter-spacing:.04em}
+.pille.voll{background:var(--gold);color:var(--nacht);font-weight:600}
+.pille svg{width:18px;height:18px}
+
+.trenner{display:block;margin:0 auto;width:120px;height:18px}
+section.akt{padding:36px 18px}
+.akt .kl{text-align:center;color:var(--gold);font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;font-weight:600;margin-bottom:8px}
+.akt h2{text-align:center;font-size:clamp(2rem,9.6vw,2.7rem);font-weight:500;margin-bottom:10px}
+.akt h2 i{color:var(--gold)}
+.akt .lead{text-align:center;color:#d8ccb6;margin-bottom:18px}
+
+/* Brett */
+.brettbox{position:relative;touch-action:pan-y}
+.brett{display:block;width:100%;height:auto}
+.scheibe{transition:transform .7s cubic-bezier(.2,1.25,.4,1),opacity .4s;transform-box:view-box}
+.vorrat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+.zutat{background:var(--kohle2);border:1px solid #4a4239;border-radius:14px;padding:8px 4px 9px;text-align:center;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;color:var(--creme);font:inherit;font-size:14px;line-height:1.2;position:relative;transition:border-color .2s,transform .15s}
+.zutat:active{transform:scale(.96)}
+.zutat.drauf{border-color:var(--gold)}
+.zutat.drauf::after{content:"✓";position:absolute;top:4px;right:8px;color:var(--gold);font-size:13px}
+.zutat svg{width:46px;height:34px;display:block;margin:0 auto 3px}
+.geist{position:fixed;left:0;top:0;width:64px;height:48px;pointer-events:none;z-index:60;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.tipp{text-align:center;font-size:13.5px;color:var(--leise);margin-top:10px}
+.gaeste{margin-top:24px;background:var(--kohle2);border:1px solid #4a4239;border-radius:16px;padding:16px}
+.gaeste label{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--leise)}
+.gaeste label b{font-family:"Cormorant Garamond",serif;font-size:34px;color:var(--goldhell);font-weight:600;text-transform:none;letter-spacing:0}
+input[type=range]{width:100%;margin:12px 0 14px;-webkit-appearance:none;appearance:none;height:4px;background:linear-gradient(90deg,var(--gold) var(--f,20%),#4a4239 var(--f,20%));border-radius:4px;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--creme);border:4px solid var(--gold);box-shadow:0 2px 6px rgba(0,0,0,.4);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--creme);border:4px solid var(--gold)}
+.richt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.richt div{border:1px solid #4a4239;border-radius:12px;padding:10px 10px 12px}
+.richt small{display:block;font-size:12.5px;color:var(--leise);line-height:1.35}
+.richt b{display:block;font-family:"Cormorant Garamond",serif;font-size:27px;font-weight:600;color:var(--goldhell);line-height:1.1;margin:4px 0 2px;transition:color .3s}
+.fein{font-size:12.5px;color:var(--leise);margin-top:10px;line-height:1.4}
+.anfrage{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.anfrage a{text-align:center;padding:13px 6px;border-radius:40px;text-decoration:none;font-weight:600;font-size:14.5px;border:1px solid var(--gold);color:var(--goldhell)}
+.anfrage a:first-child{background:var(--gold);color:var(--nacht)}
+
+/* 3x3x3 */
+.drei{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;border-top:1px solid #4a4239;border-bottom:1px solid #4a4239;margin:6px 0 14px}
+.drei div{padding:16px 4px}
+.drei div+div{border-left:1px solid #4a4239}
+.drei b{display:block;font-family:"Cormorant Garamond",serif;font-size:46px;line-height:1;color:var(--gold);font-weight:500}
+.drei span{font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.menu{list-style:none}
+.menu li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid #3d362f;font-size:16px}
+.menu li b{font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:600;color:var(--goldhell);white-space:nowrap}
+
+/* Torte */
+.tortenbox{position:relative;width:100%;max-width:320px;margin:0 auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.torte{display:block;width:100%;height:auto}
+.dreh{transform-origin:150px 150px;animation:drehen 22s linear infinite}
+.tortenbox.stop .dreh{animation-play-state:paused}
+@keyframes drehen{to{transform:rotate(360deg)}}
+.stueck{transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.tortenbox.stop .stueck{transform:translate(0,-20px)}
+.torte{overflow:visible}
+.messer{position:absolute;left:50%;top:-6px;width:28px;margin-left:-14px;opacity:0;transform:translateY(-30px);transition:opacity .3s,transform .4s;pointer-events:none}
+.tortenbox.schnitt .messer{opacity:1;transform:translateY(40px)}
+.sorte{min-height:150px;margin-top:10px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center;background:var(--kohle2);border:1px solid #4a4239;border-radius:16px;padding:12px 14px;opacity:.35;transition:opacity .4s}
+.sorte.an{opacity:1}
+.sorte svg{width:110px;height:auto}
+.sorte h3{font-size:28px;color:var(--goldhell);font-weight:600;margin-bottom:2px}
+.sorte p{font-size:14.5px;color:#d8ccb6;line-height:1.4}
+.punkte{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.punkte i{width:8px;height:8px;border-radius:50%;background:#4a4239;transition:background .3s}
+.punkte i.an{background:var(--gold)}
+
+.holz{background:linear-gradient(180deg,#5a3a22,#4a2f1b);color:var(--creme)}
+.holz .kl{color:var(--goldhell)}
+.hof{display:grid;gap:10px;margin-top:6px}
+.hof div{background:rgba(0,0,0,.18);border:1px solid rgba(226,194,122,.35);border-radius:12px;padding:12px 14px;font-size:16px}
+.hof b{font-family:"Cormorant Garamond",serif;font-size:21px;color:var(--goldhell);display:block;font-weight:600}
+details{border:1px solid #4a4239;border-radius:14px;margin-top:10px;background:var(--kohle2)}
+summary{cursor:pointer;list-style:none;padding:14px 16px;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";color:var(--gold);font-family:"Josefin Sans";font-size:18px}
+details[open] summary::after{content:"－"}
+details .menu{padding:0 16px 10px}
+.platz{border:1px dashed #6b5f50;border-radius:14px;padding:18px;text-align:center;color:var(--leise)}
+.kontakt{text-align:center}
+.kontakt .zeit{font-family:"Cormorant Garamond",serif;font-size:clamp(1.8rem,8.4vw,2.3rem);color:var(--goldhell);margin:6px 0}
+.hinweisz{margin:10px 18px 0;font-size:13.5px;border-left:2px solid var(--gold);padding:8px 12px;color:#d8ccb6}
+footer{padding:24px 18px 90px;font-size:13px;color:var(--leise);text-align:center;line-height:1.6}
+.schwebe{position:fixed;right:max(14px,calc(50% - 201px));bottom:16px;width:58px;height:58px;border-radius:50%;background:var(--gold);color:var(--nacht);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.5);z-index:40}
+.schwebe svg{width:28px;height:28px}
+
+html.pdf .schwebe{display:none}
+html.pdf footer{padding-bottom:30px}
+html.pdf .dreh{animation:none}
+html.pdf .scheibe{transition:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="demo">Entwurf / Demo von Max Rathsack – keine offizielle Webseite der Traditions Metzgerei Zürcher</div>
+
+<div class="marke">
+  <div class="linie">Spiez · seit 2024</div>
+  <div class="nm">Traditions Metzgerei Zürcher</div>
+</div>
+
+<section class="held">
+  <h1>Für Ihren Anlass <i>angerichtet</i></h1>
+  <p>Partyservice, Patisserie und Fleischwaren nach alten Rezepturen – traditionelles Handwerk mit Herzblut, im Herzen des Berner Oberlands.</p>
+  <div class="pillen">
+    <a class="pille voll" href="tel:+41782474271"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Anrufen</a>
+    <a class="pille" href="https://wa.me/41782474271"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/></svg>WhatsApp</a>
+    <a class="pille" href="mailto:traditionsmetzgereizurcher@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>E-Mail</a>
+  </div>
+</section>
+
+<svg class="trenner" viewBox="0 0 120 18"><path d="M0 9h44M76 9h44" stroke="#c99a3e"/><path d="M60 2l7 7-7 7-7-7z" fill="none" stroke="#c99a3e"/></svg>
+
+<!-- Brett -->
+<section class="akt" id="brett">
+  <div class="kl">Apéro &amp; Partyservice</div>
+  <h2>Legen Sie Ihr <i>Brett</i></h2>
+  <p class="lead">Ziehen oder tippen Sie Wurst, Schinken und mehr auf das Holzbrett – alles legt sich von selbst in Fächerform.</p>
+  <div class="brettbox" id="brettbox">
+    <svg class="brett" id="brettSvg" viewBox="0 0 400 300" aria-label="Gezeichnetes Holzbrett von oben">
+      <g id="teller"></g>
+      <path d="M34 60 Q30 38 56 36 L330 32 Q356 32 358 56 L362 112 Q376 116 392 120 Q398 150 392 180 Q376 184 362 188 L360 246 Q358 266 334 266 L60 270 Q34 270 32 246 Z" fill="#9a6538" stroke="#2a1d12" stroke-width="2.5"/>
+      <path d="M44 62 Q42 48 60 46 L326 42 Q346 42 348 60 L350 244 Q348 256 332 256 L62 260 Q44 260 42 244 Z" fill="#ad7745"/>
+      <g stroke="#94603a" stroke-width="1.6" fill="none" stroke-linecap="round">
+        <path d="M54 80 C120 72 200 90 338 76"/><path d="M52 112 C140 104 220 122 340 110"/><path d="M54 150 C110 142 190 160 340 146"/><path d="M50 190 C150 182 230 198 342 186"/><path d="M54 226 C120 220 220 236 340 224"/>
+        <path d="M160 128 q20 -10 40 0 q-20 10 -40 0z" stroke-width="1.3"/>
+      </g>
+      <circle cx="380" cy="150" r="7" fill="#2a1d12"/>
+      <g id="belag"></g>
+      <text id="leerText" x="196" y="156" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="21" fill="#5e3a1e">Ihr Brett ist noch leer</text>
+    </svg>
+  </div>
+  <div class="vorrat" id="vorrat"></div>
+  <p class="tipp">Nochmals antippen entfernt die Sorte wieder vom Brett. Die Teller rund ums Brett zeigen Ihre Gäste (1 Teller = 10 Gäste).</p>
+
+  <div class="gaeste">
+    <label for="gaeste">Anzahl Gäste <b id="gaesteZahl">30</b></label>
+    <input type="range" id="gaeste" min="10" max="120" step="5" value="30">
+    <div class="richt">
+      <div><small>Einfacher Apéro<br>ab ca. CHF 16.50 p. P.</small><b id="apero">CHF 495.–</b><small>Richtwert</small></div>
+      <div><small>Grill-Buffet, Beispielmenü<br>CHF 35.– p. P.</small><b id="grill">CHF 1'050.–</b><small>Richtwert</small></div>
+    </div>
+    <p class="fein">Unverbindliche Richtwerte = Preis pro Person × Gäste. Apéro riche und Deluxe nach Absprache – wir machen Ihnen gerne ein Angebot.</p>
+    <div class="anfrage">
+      <a id="anfrageMail" href="mailto:traditionsmetzgereizurcher@gmail.com">Anfrage per E-Mail</a>
+      <a id="anfrageWa" href="https://wa.me/41782474271">per WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="akt" style="padding-top:8px">
+  <div class="kl">Grill-Buffet</div>
+  <h2>Drei mal <i>drei</i></h2>
+  <div class="drei"><div><b>3</b><span>Salate</span></div><div><b>3</b><span>Fleischsorten</span></div><div><b>3</b><span>Saucen</span></div></div>
+  <ul class="menu">
+    <li><span>Grill-Buffet, Beispielmenü</span><b>CHF 35.– p. P.</b></li>
+    <li><span>Einfacher Apéro</span><b>ab ca. 16.50 p. P.</b></li>
+    <li><span>Apéro riche / Deluxe</span><b>nach Absprache</b></li>
+  </ul>
+</section>
+
+<svg class="trenner" viewBox="0 0 120 18"><path d="M0 9h44M76 9h44" stroke="#c99a3e"/><path d="M60 2l7 7-7 7-7-7z" fill="none" stroke="#c99a3e"/></svg>
+
+<!-- Torte -->
+<section class="akt" id="patisserie">
+  <div class="kl">Patisserie</div>
+  <h2>Ein Stück <i>gefällig?</i></h2>
+  <p class="lead">Die Torte dreht sich – tippen Sie darauf, und wir schneiden Ihnen ein Stück an. Nochmals tippen zeigt die nächste Sorte.</p>
+  <div class="tortenbox" id="tortenbox" role="button" tabindex="0" aria-label="Torte antippen, um ein Stück anzuschneiden">
+    <svg class="messer" viewBox="0 0 28 120"><path d="M11 0 h6 v40 h-6z" fill="#2a1d12" stroke="#c99a3e"/><path d="M10 40 h8 l2 70 l-6 10 l-6 -10z" fill="#d9dfe2" stroke="#1c1b1a"/></svg>
+    <svg class="torte" viewBox="0 0 300 300">
+      <defs>
+        <clipPath id="restClip"><path d="M150 150 L195.3 22.4 A136 136 0 1 1 104.7 22.4 Z"/></clipPath>
+        <clipPath id="stueckClip"><path d="M150 150 L104.7 22.4 A136 136 0 0 1 195.3 22.4 Z"/></clipPath>
+        <g id="kuchen"></g>
+      </defs>
+      <circle cx="150" cy="150" r="146" fill="#e9e2d2"/>
+      <circle cx="150" cy="150" r="146" fill="none" stroke="#c99a3e" stroke-width="3"/>
+      <circle cx="150" cy="150" r="137" fill="none" stroke="#c99a3e" stroke-width="1" stroke-dasharray="2 5"/>
+      <g class="dreh">
+        <g clip-path="url(#restClip)"><use href="#kuchen"/></g>
+        <g class="stueck"><g clip-path="url(#stueckClip)"><use href="#kuchen"/></g><path d="M150 150 L104.7 22.4 A136 136 0 0 1 195.3 22.4 Z" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/></g>
+      </g>
+    </svg>
+  </div>
+  <div class="sorte" id="sorte">
+    <svg id="schnitt" viewBox="0 0 110 90"></svg>
+    <div><h3 id="sorteName">Tippen Sie auf die Torte</h3><p id="sorteText">Torten mit 24 cm Durchmesser für CHF 60.–</p></div>
+  </div>
+  <div class="punkte" id="punkte"><i></i><i></i><i></i><i></i><i></i></div>
+
+  <ul class="menu" style="margin-top:22px">
+    <li><span>Torte, 24 cm</span><b>CHF 60.–</b></li>
+    <li><span>Holzofen-Züpfe, samstags</span><b>CHF 16.– / kg</b></li>
+    <li><span>Brioche</span><b>CHF 3.50</b></li>
+    <li><span>Pasticcini italiani</span><b>je CHF 2.90</b></li>
+    <li><span>Mini-Tartelettes</span><b>je CHF 2.90</b></li>
+  </ul>
+</section>
+
+<!-- Lohnschlachtung -->
+<section class="akt holz" id="lohnschlachtung">
+  <div class="kl">Für Landwirte</div>
+  <h2>Lohn&shy;schlachtung</h2>
+  <p class="lead" style="color:#eadcc2">Vom Bauernhof bis zum fertigen Genuss: Wir übernehmen die Lohnschlachtung Ihrer Tiere – mit Handwerk nach alten Rezepturen.</p>
+  <div class="hof">
+    <div><b>Anfragen</b>Per Telefon, WhatsApp oder E-Mail – wir besprechen Termin und Wünsche persönlich.</div>
+    <div><b>Ablauf &amp; Tierarten</b>[Details folgen – bitte ergänzen]</div>
+    <div><b>Verarbeitung</b>[Angebot zur Weiterverarbeitung folgt – bitte ergänzen]</div>
+  </div>
+</section>
+
+<!-- Direktverkauf -->
+<section class="akt" id="direktverkauf">
+  <div class="kl">Direktverkauf auf Bestellung</div>
+  <h2>Aus unserer <i>Werkstatt</i></h2>
+  <p class="lead">Möglichst ohne Konservierungsmittel, E-Nummern oder fertige Gewürzmischungen. Unverbindliche Richtpreise pro kg:</p>
+  <details>
+    <summary>Rohpökelware</summary>
+    <ul class="menu"><li><span>Coppa</span><b>75.–</b></li><li><span>Guanciale</span><b>85.–</b></li><li><span>Rohschinken</span><b>75.–</b></li><li><span>Rohessspeck</span><b>65.–</b></li><li><span>Trockenfleisch</span><b>85.–</b></li><li><span>Indianerfleisch</span><b>100.–</b></li></ul>
+  </details>
+  <details>
+    <summary>Wurstwaren</summary>
+    <ul class="menu"><li><span>Huuswurst</span><b>48.–</b></li><li><span>Rauchwurst</span><b>30.–</b></li><li><span>Käsewürstli</span><b>35.–</b></li><li><span>Saucisson</span><b>27.–</b></li><li><span>Fleischkäse</span><b>25.–</b></li><li><span>Cervelat</span><b>25.–</b></li><li><span>Bauernbratwurst</span><b>22.–</b></li><li><span>Kalbsbratwurst</span><b>30.–</b></li></ul>
+  </details>
+  <details>
+    <summary>Kochpökelware &amp; Fertiges</summary>
+    <ul class="menu"><li><span>Vorderschinken</span><b>40.–</b></li><li><span>Hinterschinken</span><b>45.–</b></li><li><span>Bolognese</span><b>39.–</b></li><li><span>Lasagne (tiefgekühlt)</span><b>35.–</b></li><li><span>Fleischvögel</span><b>35.–</b></li><li><span>Hamburger</span><b>25.–</b></li><li><span>Cordon bleu</span><b>je nach Sorte</b></li></ul>
+  </details>
+</section>
+
+<section class="akt" style="padding-top:0">
+  <div class="platz">[Platz für Ihre Google-Bewertungen]</div>
+</section>
+
+<section class="akt kontakt" style="padding-top:0">
+  <div class="kl">Abholung in Spiez</div>
+  <div class="zeit">Do &amp; Fr, 16–19 Uhr</div>
+  <p style="color:#d8ccb6;margin-bottom:16px">Dürrenbühlweg 31, 3700 Spiez</p>
+  <div class="pillen">
+    <a class="pille voll" href="tel:+41782474271">078 247 42 71</a>
+    <a class="pille" href="mailto:traditionsmetzgereizurcher@gmail.com">E-Mail schreiben</a>
+  </div>
+</section>
+
+<p class="hinweisz">Zeichnungen provisorisch – die fertige Seite zeigt echte Fotos Ihrer Produkte.</p>
+<footer>Traditions Metzgerei Zürcher · Inhaber Patric Zürcher<br>Dürrenbühlweg 31 · 3700 Spiez<br>traditionsmetzgereizurcher@gmail.com · UID CHE-338.988.925</footer>
+<a class="schwebe" href="https://wa.me/41782474271" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/><path d="M9 9c0 3 3 6 6 6" /></svg></a>
+</div>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  /* ---------- Brett ---------- */
+  var SORTEN=[
+    {n:'Saucisson',s:'<circle r="13" fill="#8f2a22" stroke="#4a130e" stroke-width="2"/><circle cx="-4" cy="-4" r="1.8" fill="#f3d6c6"/><circle cx="4" cy="1" r="1.8" fill="#f3d6c6"/><circle cx="-2" cy="5" r="1.4" fill="#f3d6c6"/><circle cx="5" cy="-5" r="1.2" fill="#f3d6c6"/>',d:13},
+    {n:'Rohschinken',s:'<path d="M-16 6 Q-14 -12 0 -10 Q-6 -4 2 0 Q-6 4 2 9 Q-8 14 -16 6Z" fill="#d97b6c" stroke="#8a3a30" stroke-width="1.4"/><path d="M-16 6 Q-14 -12 0 -10" stroke="#f6e2d4" stroke-width="3" fill="none"/>',d:12},
+    {n:'Käsewürstli',s:'<circle r="10" fill="#c46a45" stroke="#6b2f1a" stroke-width="2"/><circle cx="-3" cy="-2" r="2.2" fill="#f2c94c"/><circle cx="3" cy="3" r="2" fill="#f2c94c"/>',d:11},
+    {n:'Trockenfleisch',s:'<ellipse rx="17" ry="9" fill="#6e2620" stroke="#3c120e" stroke-width="1.5"/><path d="M-10 -2 Q0 -6 10 -2" stroke="#8f3a30" stroke-width="1.5" fill="none"/>',d:10},
+    {n:'Coppa',s:'<ellipse rx="14" ry="12" fill="#a8423a" stroke="#5c1913" stroke-width="1.6"/><path d="M-8 -4 Q-2 2 -5 8M2 -9 Q-2 0 6 4M8 -4 Q6 2 10 4" stroke="#f3d0c6" stroke-width="1.6" fill="none"/>',d:12},
+    {n:'Huuswurst',s:'<circle r="14" fill="#b23a30" stroke="#5c1913" stroke-width="2"/><g fill="#f6dccd"><circle cx="-5" cy="-3" r="2.4"/><circle cx="4" cy="-6" r="1.8"/><circle cx="5" cy="4" r="2.4"/><circle cx="-3" cy="6" r="1.6"/></g>',d:14}
+  ];
+  var ZONEN=[[110,104],[200,94],[290,104],[110,202],[200,210],[290,202]];
+  var belag=document.getElementById('belag'), auf={}, belegt=[];
+  var vorrat=document.getElementById('vorrat');
+  SORTEN.forEach(function(s,i){
+    var b=document.createElement('button');b.type='button';b.className='zutat';b.dataset.i=i;
+    b.innerHTML='<svg viewBox="-23 -17 46 34"><g transform="translate(-6 0)">'+s.s+'</g><g transform="translate(6 2)">'+s.s+'</g></svg>'+s.n;
+    vorrat.appendChild(b);
+    ziehbar(b,i);
+  });
+  function freieZone(){for(var z=0;z<ZONEN.length;z++){if(belegt.indexOf(z)<0)return z}return -1}
+  function legen(i,von){
+    if(auf[i]){wegnehmen(i);return}
+    var z=freieZone(); if(z<0)return;
+    belegt.push(z);
+    var g=document.createElementNS(NS,'g');belag.appendChild(g);auf[i]={g:g,z:z};
+    var c=ZONEN[z], n=6;
+    von=von||{x:200,y:330};
+    for(var k=0;k<n;k++){
+      var e=document.createElementNS(NS,'g');e.setAttribute('class','scheibe');e.innerHTML=SORTEN[i].s;
+      var off=k-(n-1)/2, w=off*SORTEN[i].d*1.25*Math.PI/180, R=50, x=c[0]+R*Math.sin(w), y=c[1]+18-R*Math.cos(w), r=w*180/Math.PI;
+      e.style.transform='translate('+von.x+'px,'+von.y+'px) rotate(-60deg) scale(.4)';e.style.opacity='0';
+      e.style.transitionDelay=(k*70)+'ms';
+      g.appendChild(e);
+      (function(e,x,y,r){requestAnimationFrame(function(){requestAnimationFrame(function(){e.style.transform='translate('+x+'px,'+y+'px) rotate('+r+'deg) scale(1)';e.style.opacity='1'})})})(e,x,y,r);
+    }
+    nachher();
+  }
+  function wegnehmen(i){
+    var a=auf[i];delete auf[i];belegt.splice(belegt.indexOf(a.z),1);
+    a.g.querySelectorAll('.scheibe').forEach(function(e,k){e.style.transitionDelay=(k*40)+'ms';e.style.transform='translate(200px,340px) rotate(80deg) scale(.3)';e.style.opacity='0'});
+    setTimeout(function(){a.g.remove()},900);
+    nachher();
+  }
+  function nachher(){
+    document.getElementById('leerText').style.display=Object.keys(auf).length?'none':'';
+    vorrat.querySelectorAll('.zutat').forEach(function(b){b.classList.toggle('drauf',!!auf[b.dataset.i])});
+    anfrage();
+  }
+  function svgPunkt(cx,cy){var svg=document.getElementById('brettSvg'),pt=svg.createSVGPoint();pt.x=cx;pt.y=cy;return pt.matrixTransform(svg.getScreenCTM().inverse())}
+  function ziehbar(b,i){
+    var start=null,geist=null,id=null;
+    b.addEventListener('pointerdown',function(e){start={x:e.clientX,y:e.clientY};id=e.pointerId;b.setPointerCapture(id)});
+    b.addEventListener('pointermove',function(e){
+      if(!start)return;
+      if(!geist&&Math.hypot(e.clientX-start.x,e.clientY-start.y)>8){geist=document.createElementNS(NS,'svg');geist.setAttribute('viewBox','-32 -24 64 48');geist.setAttribute('class','geist');geist.innerHTML='<g transform="translate(-8 0)">'+SORTEN[i].s+'</g><g transform="translate(8 2)">'+SORTEN[i].s+'</g>';document.body.appendChild(geist)}
+      if(geist)geist.style.transform='translate('+(e.clientX-32)+'px,'+(e.clientY-40)+'px) scale(1.4)';
+    });
+    function ende(e){
+      if(!start)return;
+      var war=geist;start=null;
+      if(war){
+        war.remove();geist=null;
+        var r=document.getElementById('brettSvg').getBoundingClientRect();
+        if(e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom&&!auf[i]){var p=svgPunkt(e.clientX,e.clientY);legen(i,{x:p.x,y:p.y})}
+      } else if(e.type==='pointerup'){legen(i)}
+    }
+    b.addEventListener('pointerup',ende);b.addEventListener('pointercancel',ende);
+  }
+
+  /* ---------- Gäste ---------- */
+  var regler=document.getElementById('gaeste'), teller=document.getElementById('teller');
+  function chf(x){var r=Math.round(x*100)/100;var t=(r%1?r.toFixed(2):String(r));var teile=t.split('.');teile[0]=teile[0].replace(/\B(?=(\d{3})+(?!\d))/g,"'");return 'CHF '+teile[0]+(teile[1]?'.'+teile[1]:'.–')}
+  function gaeste(){
+    var n=+regler.value;
+    document.getElementById('gaesteZahl').textContent=n;
+    document.getElementById('apero').textContent=chf(16.5*n);
+    document.getElementById('grill').textContent=chf(35*n);
+    regler.style.setProperty('--f',((n-10)/110*100)+'%');
+    var t=Math.max(1,Math.round(n/10)), html='';
+    for(var k=0;k<t;k++){var oben=k%2===0, idx=Math.floor(k/2), proSeite=Math.ceil(t/2), x=200+(idx-(proSeite-1)/2)*48;html+='<g transform="translate('+x.toFixed(1)+' '+(oben?16:286)+')"><circle r="12" fill="#efe6d4" stroke="#c99a3e" stroke-width="1.5"/><circle r="7" fill="none" stroke="#c99a3e" stroke-width=".8"/></g>'}
+    teller.innerHTML=html;
+    anfrage();
+  }
+  function anfrage(){
+    var n=+regler.value, sorten=Object.keys(auf).map(function(i){return SORTEN[i].n});
+    var text='Grüezi Herr Zürcher\n\nIch interessiere mich für Ihren Partyservice:\n- Anzahl Gäste: ca. '+n+'\n- Wunsch: '+(sorten.length?'Apéro-Brett mit '+sorten.join(', '):'Apéro / Grill-Buffet')+'\n- Datum und Ort: \n\nFreundliche Grüsse';
+    document.getElementById('anfrageMail').href='mailto:traditionsmetzgereizurcher@gmail.com?subject='+encodeURIComponent('Anfrage Partyservice')+'&body='+encodeURIComponent(text);
+    document.getElementById('anfrageWa').href='https://wa.me/41782474271?text='+encodeURIComponent(text);
+  }
+  regler.addEventListener('input',gaeste);gaeste();
+
+  /* ---------- Torte ---------- */
+  function ring(n,r,f){var s='';for(var k=0;k<n;k++){var a=k/n*Math.PI*2;s+=f(150+r*Math.sin(a),150-r*Math.cos(a),a*180/Math.PI,k)}return s}
+  function stern(x,y,r,c){var p='';for(var k=0;k<10;k++){var a=k*Math.PI/5,rr=k%2?r*.45:r;p+=(k?'L':'M')+(x+rr*Math.sin(a)).toFixed(1)+' '+(y-rr*Math.cos(a)).toFixed(1)}return '<path d="'+p+'Z" fill="'+c+'"/>'}
+  function rosette(x,y,c){return '<circle cx="'+x+'" cy="'+y+'" r="9" fill="'+c+'" stroke="rgba(0,0,0,.15)"/><path d="M'+(x-5)+' '+y+' q5 -7 10 0 q-5 7 -10 0" fill="none" stroke="rgba(0,0,0,.12)"/>'}
+  var TORTEN=[
+    {n:'Schoko-Trüffel',schicht:['#2e1b12','#5a3424','#2e1b12','#5a3424','#7a4a2e'],
+      deko:function(){return '<circle cx="150" cy="150" r="128" fill="#3b2418"/><circle cx="150" cy="150" r="128" fill="none" stroke="#24150e" stroke-width="6"/>'+ring(14,108,function(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="9" fill="#24150e"/><circle cx="'+(x-2)+'" cy="'+(y-2)+'" r="2.5" fill="#6b4a36"/>'})+ring(10,50,function(x,y,a){return '<path d="M'+x+' '+y+' q8 -6 16 0" stroke="#6b4a36" stroke-width="3" fill="none" transform="rotate('+a+' '+x+' '+y+')"/>'})}},
+    {n:'Chai Latte',schicht:['#a87c52','#ecdcc0','#c9a77e','#ecdcc0','#a87c52'],
+      deko:function(){return '<circle cx="150" cy="150" r="128" fill="#d9bf98"/><circle cx="150" cy="150" r="128" fill="none" stroke="#b8946a" stroke-width="6"/>'+ring(12,106,function(x,y){return stern(x,y,10,'#8a5a34')})+'<path d="M150 150 m-60 0 a60 60 0 1 0 120 0 a60 60 0 1 0 -120 0" fill="none" stroke="#f3ead6" stroke-width="5" stroke-dasharray="14 10"/>'+stern(150,150,18,'#8a5a34')}},
+    {n:'Ovomaltine',schicht:['#8a5a34','#e9cfa8','#b98a5a','#e9cfa8','#8a5a34'],
+      deko:function(){return '<circle cx="150" cy="150" r="128" fill="#c99a6a"/><circle cx="150" cy="150" r="128" fill="none" stroke="#a87a4a" stroke-width="6"/>'+ring(16,110,function(x,y){return rosette(x,y,'#f3e6cf')})+ring(28,78,function(x,y,a,k){return '<rect x="'+(x-3)+'" y="'+(y-2)+'" width="'+(4+k%3*2)+'" height="4" rx="1" fill="#6b3f22" transform="rotate('+(a*3)+' '+x+' '+y+')"/>'})+ring(18,40,function(x,y,a,k){return '<rect x="'+(x-2)+'" y="'+(y-2)+'" width="5" height="4" rx="1" fill="#6b3f22" transform="rotate('+(a*2)+' '+x+' '+y+')"/>'})}},
+    {n:'Schwarzwälder',schicht:['#3b2418','#f6efe2','#3b2418','#f6efe2','#3b2418'],
+      deko:function(){return '<circle cx="150" cy="150" r="128" fill="#f6efe2"/><circle cx="150" cy="150" r="128" fill="none" stroke="#5a3424" stroke-width="7"/>'+ring(12,106,function(x,y){return rosette(x,y,'#fffaf0')+'<circle cx="'+x+'" cy="'+(y-3)+'" r="5" fill="#a51424"/><path d="M'+x+' '+(y-8)+' q3 -6 6 -8" stroke="#3b5a2a" stroke-width="1.4" fill="none"/>'})+ring(22,50,function(x,y,a){return '<path d="M'+x+' '+y+' l7 3" stroke="#3b2418" stroke-width="3" stroke-linecap="round" transform="rotate('+(a*1.7)+' '+x+' '+y+')"/>'})+ring(10,24,function(x,y,a){return '<path d="M'+x+' '+y+' l6 2" stroke="#3b2418" stroke-width="3" stroke-linecap="round" transform="rotate('+(a*2.3)+' '+x+' '+y+')"/>'})}},
+    {n:'Vermicelles',schicht:['#6b3f22','#f6efe2','#8b5a3a','#f6efe2','#e9cfa8'],
+      deko:function(){var s='<circle cx="150" cy="150" r="128" fill="#8b5a3a"/><circle cx="150" cy="150" r="128" fill="none" stroke="#6b3f22" stroke-width="6"/>';for(var k=0;k<15;k++){var y=46+k*14;s+='<path d="M24 '+y+' q12 -6 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0" stroke="#6b3f22" stroke-width="3" fill="none"/>'}return '<g clip-path="url(#tortenRund)">'+s+'</g>'+ring(8,62,function(x,y){return rosette(x,y,'#fffaf0')})+'<circle cx="150" cy="150" r="14" fill="#fffaf0" stroke="rgba(0,0,0,.15)"/>'}}
+  ];
+  var defs=document.querySelector('.torte defs');
+  var rund=document.createElementNS(NS,'clipPath');rund.id='tortenRund';rund.innerHTML='<circle cx="150" cy="150" r="128"/>';defs.appendChild(rund);
+  var kuchen=document.getElementById('kuchen'), box=document.getElementById('tortenbox'), nr=0, offen=false;
+  function zeigeTorte(i){kuchen.innerHTML=TORTEN[i].deko();document.querySelectorAll('#punkte i').forEach(function(p,k){p.classList.toggle('an',k===i)})}
+  function schnittBild(i){
+    var c=TORTEN[i].schicht, s='', y=16;
+    var h=[10,12,10,12,10];
+    for(var k=0;k<5;k++){s+='<path d="M10 '+y+' L100 '+(y+3)+' L100 '+(y+3+h[k])+' L10 '+(y+h[k])+'Z" fill="'+c[k]+'"/>';y+=h[k]}
+    s+='<path d="M10 16 L100 19 L100 '+(y+3)+' L10 '+y+'Z" fill="none" stroke="#c99a3e" stroke-width="1.2"/>';
+    s+='<path d="M4 '+(y+4)+' L106 '+(y+8)+'" stroke="#e9e2d2" stroke-width="5" stroke-linecap="round"/>';
+    document.getElementById('schnitt').innerHTML=s;
+  }
+  function anschneiden(){
+    box.classList.add('stop','schnitt');offen=true;
+    setTimeout(function(){box.classList.remove('schnitt')},700);
+    schnittBild(nr);
+    document.getElementById('sorteName').textContent=TORTEN[nr].n;
+    document.getElementById('sorteText').textContent='Torte, 24 cm · CHF 60.– (Zeichnung provisorisch)';
+    document.getElementById('sorte').classList.add('an');
+  }
+  function weiter(){
+    box.classList.remove('stop');offen=false;
+    nr=(nr+1)%TORTEN.length;
+    setTimeout(function(){zeigeTorte(nr)},250);
+    document.getElementById('sorte').classList.remove('an');
+  }
+  function tippen(){offen?weiter():anschneiden()}
+  box.addEventListener('click',tippen);
+  box.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tippen()}});
+  zeigeTorte(0);
+
+  /* ---------- PDF ---------- */
+  window.pdfModus=function(){
+    [0,1,2,4].forEach(function(i){if(!auf[i])legen(i)});
+    belag.querySelectorAll('.scheibe').forEach(function(e){e.style.transition='none'});
+    regler.value=40;gaeste();
+    nr=3;zeigeTorte(3);anschneiden();box.classList.remove('schnitt');
+    document.querySelectorAll('details').forEach(function(d){d.open=true});
+    return new Promise(function(r){setTimeout(r,300)});
+  };
+  if(document.documentElement.classList.contains('pdf'))window.pdfModus();
+})();
+</script>
+</body>
+</html>

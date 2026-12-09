@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ladenwaage – Traditions Metzgerei Zürcher, Spiez (Entwurf)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ultra&family=Karla:wght@400;600;800&family=Caveat+Brush&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--kachel:#f7f9fa;--fuge:#cfe2ec;--blau:#1d3557;--blauhell:#4f7cac;--rot:#c1272d;--creme:#f3ead6;--chrom:#d6dde1;--ink:#1b1f24;--grau:#5b6670}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Karla,Arial,sans-serif;color:var(--ink);background:#e7f0f5;font-size:17px;line-height:1.5;overflow-x:hidden}
+.wrap{max-width:430px;margin:0 auto;background:var(--kachel);position:relative;padding-bottom:76px}
+.demo{background:var(--blau);color:#fff;font-size:13px;line-height:1.35;text-align:center;padding:8px 14px}
+h1,h2,h3{font-family:Ultra,Georgia,serif;font-weight:400;line-height:1.08;hyphens:manual;word-break:normal;overflow-wrap:normal}
+a{color:inherit}
+.kacheln{background-color:var(--kachel);background-image:linear-gradient(var(--fuge) 2px,transparent 2px),linear-gradient(90deg,var(--fuge) 2px,transparent 2px);background-size:43px 43px;background-position:-1px -1px}
+
+/* Emaille-Schild */
+.schild{margin:16px 16px 0;background:var(--blau);color:#fff;border-radius:14px;padding:14px 16px 12px;box-shadow:0 0 0 3px #fff inset,0 0 0 5px var(--blau) inset,0 6px 0 rgba(29,53,87,.25);text-align:center;position:relative}
+.schild::before,.schild::after{content:"";position:absolute;top:50%;width:9px;height:9px;margin-top:-4px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#9aa7b3)}
+.schild::before{left:12px}.schild::after{right:12px}
+.schild .oben{font-family:Karla;font-weight:800;font-size:12px;letter-spacing:.3em;text-transform:uppercase;opacity:.85}
+.schild .gross{font-family:Ultra,serif;font-size:clamp(1.55rem,7.4vw,2rem);line-height:1.05;margin:4px 0}
+.schild .gross span{color:#ffd166}
+.schild .unten{font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+
+.held{padding:22px 18px 8px}
+.held h1{font-size:clamp(1.9rem,9vw,2.5rem);color:var(--blau);margin-bottom:10px}
+.held h1 em{font-style:normal;color:var(--rot)}
+.held p{font-size:17px;color:#2e3740}
+
+/* Waage */
+.waagenplatz{padding:6px 14px 0;position:relative}
+.waage{display:block;width:100%;height:auto;max-height:52vh;margin:0 auto}
+.waage text{font-family:Karla,sans-serif}
+.anzeige{text-align:center;font-family:"Caveat Brush",cursive;font-size:30px;color:var(--rot);line-height:1;margin-top:-4px;min-height:32px}
+.anzeige small{display:block;font-family:Karla;font-size:12px;color:var(--grau);letter-spacing:.06em}
+
+/* Vitrine */
+.vitrine{margin:10px 10px 0;border-radius:16px 16px 10px 10px;background:linear-gradient(180deg,#e9f4f9 0%,#cfe5ef 60%,#b9d6e4 100%);border:3px solid #9fb2bd;box-shadow:0 -6px 0 #c4ced4 inset;position:relative;padding:10px 0 14px}
+.vitrine::before{content:"";position:absolute;left:10px;right:10px;top:6px;height:3px;border-radius:2px;background:rgba(255,255,255,.9)}
+.vitrine .titel{display:flex;justify-content:space-between;align-items:baseline;padding:4px 14px 6px;font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--blau)}
+.vitrine .titel span:last-child{letter-spacing:0;text-transform:none;font-weight:600;color:var(--grau)}
+.regal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 14px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.ware{flex:0 0 112px;scroll-snap-align:start;background:#fff;border:2px solid #e1e8ec;border-radius:12px;padding:8px 6px 8px;text-align:center;cursor:pointer;position:relative;transition:transform .15s,border-color .2s;font:inherit;color:inherit}
+.ware:active{transform:scale(.95)}
+.ware.drin{border-color:var(--rot)}
+.ware .gruppe{font-size:9.5px;font-weight:800;letter-spacing:.02em;white-space:nowrap;text-transform:uppercase;color:var(--blauhell)}
+.ware svg{width:70px;height:46px;display:block;margin:2px auto}
+.ware .nm{font-weight:800;font-size:14.5px;line-height:1.15;min-height:34px;display:flex;align-items:center;justify-content:center}
+.ware .pr{font-family:"Caveat Brush",cursive;color:var(--rot);font-size:21px;line-height:1.1}
+.ware .pr small{font-family:Karla;font-size:11px;color:var(--grau)}
+.ware .plus{position:absolute;bottom:-8px;right:-6px;width:26px;height:26px;border-radius:50%;background:var(--rot);color:#fff;font-weight:800;line-height:24px;font-size:18px;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.schiebhinweis{text-align:center;font-size:13px;color:var(--grau);margin-top:2px}
+.flieger{position:fixed;left:0;top:0;width:70px;height:46px;pointer-events:none;z-index:50}
+
+/* Waagen-Bon */
+.bon{margin:18px 22px 0;background:#fffdf7;font-family:"Special Elite",monospace;font-size:15px;padding:16px 16px 26px;position:relative;box-shadow:0 3px 10px rgba(29,53,87,.18);--zz:10px;-webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - var(--zz)) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(2*var(--zz)) var(--zz) repeat-x;mask:linear-gradient(#000,#000) top/100% calc(100% - var(--zz)) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(2*var(--zz)) var(--zz) repeat-x}
+.bon .kopfzeile{text-align:center;border-bottom:1px dashed #999;padding-bottom:8px;margin-bottom:8px;line-height:1.3}
+.bon .kopfzeile b{display:block;font-size:17px;letter-spacing:.08em}
+.leer{color:var(--grau);text-align:center;padding:10px 0;font-size:14px}
+.posten{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:7px 0;border-bottom:1px dotted #bbb;align-items:center}
+.posten .n{font-size:15px}
+.posten .p{text-align:right}
+.posten .g{display:flex;align-items:center;gap:6px;font-size:14px;color:#444}
+.posten button{font-family:Karla;font-weight:800;width:34px;height:30px;border-radius:8px;border:2px solid var(--blau);background:#fff;color:var(--blau);font-size:18px;line-height:1;cursor:pointer}
+.posten button.weg{border-color:#bbb;color:#888;width:30px;font-size:15px}
+.posten .gw{min-width:62px;text-align:center}
+.summe{display:flex;justify-content:space-between;padding-top:10px;font-size:18px}
+.bon .fein{font-size:12px;color:#666;margin-top:6px;line-height:1.35}
+.bonknoepfe{display:grid;gap:10px;margin:16px 22px 0}
+.eknopf{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:800;font-size:16px;padding:14px;border-radius:12px;color:#fff;background:var(--blau);box-shadow:0 0 0 2px #fff inset,0 0 0 4px var(--blau) inset,0 4px 0 rgba(0,0,0,.18);border:0;cursor:pointer;font-family:Karla}
+.eknopf.gruen{background:#1f7a4d;box-shadow:0 0 0 2px #fff inset,0 0 0 4px #1f7a4d inset,0 4px 0 rgba(0,0,0,.18)}
+.eknopf.leise{background:#fff;color:var(--grau);box-shadow:none;border:2px solid #cfd8de;font-weight:600}
+.eknopf svg{width:22px;height:22px}
+.eknopf[aria-disabled="true"]{opacity:.45;pointer-events:none}
+
+section.teil{padding:40px 18px 6px}
+.teil h2{font-size:clamp(1.65rem,8vw,2.15rem);color:var(--blau);margin-bottom:10px}
+.teil .ueber{font-weight:800;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--rot);margin-bottom:6px}
+.teil > p{margin-bottom:12px}
+.tafeln{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:8px}
+.tafel{background:#fff;border-radius:12px;padding:14px 12px;border:3px solid var(--blau);box-shadow:0 0 0 2px #fff inset,0 0 0 4px var(--fuge) inset;position:relative}
+.tafel.rot{border-color:var(--rot)}
+.tafel h3{font-size:15px;color:var(--blau);margin:6px 0 4px;line-height:1.15}
+.tafel.rot h3{color:var(--rot)}
+.tafel p{font-size:14.5px;line-height:1.38;color:#333}
+.tafel svg{width:44px;height:44px}
+.stecker{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;margin-top:14px}
+.preisstecker{background:#fff;border:2px solid #d5dde2;border-radius:10px;padding:12px 10px 10px;position:relative;text-align:center}
+.preisstecker::before{content:"";position:absolute;left:50%;top:-14px;width:2px;height:16px;background:#8d99a3}
+.preisstecker::after{content:"";position:absolute;left:calc(50% - 4px);top:-18px;width:8px;height:8px;border-radius:50%;background:var(--rot)}
+.preisstecker .was{font-weight:800;font-size:14.5px;line-height:1.2}
+.preisstecker .wie{font-family:"Caveat Brush",cursive;font-size:25px;color:var(--rot);line-height:1.1}
+.preisstecker .det{font-size:12.5px;color:var(--grau);line-height:1.3}
+.liste{margin-top:12px;background:#fff;border:2px solid #d5dde2;border-radius:12px;padding:6px 14px}
+.liste div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed #d5dde2;font-size:16px}
+.liste div:last-child{border:0}
+.liste b{font-family:"Caveat Brush",cursive;font-weight:400;color:var(--rot);font-size:22px;white-space:nowrap;line-height:1}
+.platz{border:2px dashed #9fb2bd;border-radius:12px;padding:18px;text-align:center;color:var(--grau);background:#fff}
+.zeiten{background:var(--rot);color:#fff;border-radius:14px;padding:16px;text-align:center;box-shadow:0 0 0 3px #fff inset,0 0 0 5px var(--rot) inset}
+.zeiten .gross{font-family:Ultra,serif;font-size:clamp(1.5rem,7vw,1.9rem);line-height:1.1;margin:4px 0}
+.hinweisz{margin:28px 18px 0;font-size:14px;background:#fff;border-left:4px solid var(--rot);padding:10px 12px}
+footer{padding:22px 18px 30px;font-size:13.5px;color:var(--grau);text-align:center;line-height:1.55}
+.leiste{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;display:grid;grid-template-columns:repeat(3,1fr);background:var(--blau);z-index:40;border-top:3px solid #fff;box-shadow:0 -2px 0 var(--blau)}
+.leiste a{display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:9px 4px 10px}
+.leiste a+a{border-left:1px solid rgba(255,255,255,.25)}
+.leiste svg{width:22px;height:22px}
+
+html.pdf .leiste{display:none}
+html.pdf .wrap{padding-bottom:0}
+html.pdf .regal{flex-wrap:wrap;overflow:visible;justify-content:center}
+html.pdf .ware{flex:0 0 120px}
+html.pdf .schiebhinweis{display:none}
+html.pdf .waage{max-height:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="s-wurst" viewBox="0 0 70 46"><path d="M10 30 Q35 6 60 26" stroke="#1b1f24" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M10 30 Q35 6 60 26" stroke="#b5543a" stroke-width="11" stroke-linecap="round" fill="none"/><path d="M22 20 Q34 13 46 16" stroke="#e8a58a" stroke-width="2.5" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="s-hell" viewBox="0 0 70 46"><path d="M8 26 Q35 14 62 26" stroke="#1b1f24" stroke-width="13" stroke-linecap="round" fill="none"/><path d="M8 26 Q35 14 62 26" stroke="#e9c9a3" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M20 22 Q35 17 50 21" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="s-salami" viewBox="0 0 70 46"><rect x="6" y="14" width="40" height="20" rx="10" fill="#8f2a22" stroke="#1b1f24" stroke-width="2"/><circle cx="50" cy="24" r="13" fill="#b23a30" stroke="#1b1f24" stroke-width="2"/><g fill="#f6dccd"><circle cx="46" cy="20" r="2"/><circle cx="54" cy="22" r="2"/><circle cx="49" cy="29" r="1.7"/><circle cx="55" cy="29" r="1.4"/></g><path d="M10 18 v12M20 15 v18M30 15 v18" stroke="#5c1913" stroke-width="1.4"/></symbol>
+    <symbol id="s-kaese" viewBox="0 0 70 46"><path d="M10 28 Q35 10 60 26" stroke="#1b1f24" stroke-width="14" stroke-linecap="round" fill="none"/><path d="M10 28 Q35 10 60 26" stroke="#c46a45" stroke-width="10" stroke-linecap="round" fill="none"/><g fill="#ffd166" stroke="#1b1f24" stroke-width="1"><circle cx="20" cy="24" r="2.4"/><circle cx="32" cy="19" r="2.4"/><circle cx="44" cy="19" r="2.4"/><circle cx="54" cy="23" r="2.2"/></g></symbol>
+    <symbol id="s-schinken" viewBox="0 0 70 46"><path d="M8 24 Q10 8 34 8 Q56 8 60 22 Q62 36 40 38 Q22 40 14 34 Z" fill="#d9786a" stroke="#1b1f24" stroke-width="2"/><path d="M14 30 Q30 34 52 26" stroke="#f6dccd" stroke-width="3" fill="none"/><ellipse cx="34" cy="20" rx="12" ry="7" fill="#e89a8c"/><path d="M58 22 l8 -4 v10z" fill="#f3ead6" stroke="#1b1f24" stroke-width="1.6"/></symbol>
+    <symbol id="s-speck" viewBox="0 0 70 46"><rect x="8" y="10" width="54" height="26" rx="3" fill="#c97b5c" stroke="#1b1f24" stroke-width="2"/><path d="M8 18 h54M8 27 h54" stroke="#f6e2d2" stroke-width="4"/><path d="M8 10 h54 v4 h-54z" fill="#7a3b24"/></symbol>
+    <symbol id="s-coppa" viewBox="0 0 70 46"><ellipse cx="35" cy="23" rx="24" ry="17" fill="#a8423a" stroke="#1b1f24" stroke-width="2"/><path d="M18 18 Q28 26 24 34M36 10 Q30 22 42 30M48 14 Q44 22 52 28" stroke="#f3d0c6" stroke-width="2" fill="none"/></symbol>
+    <symbol id="s-trocken" viewBox="0 0 70 46"><path d="M8 14 Q35 4 62 14 L60 34 Q35 42 10 34Z" fill="#6e2620" stroke="#1b1f24" stroke-width="2"/><path d="M14 20 Q35 14 56 20M14 28 Q35 22 56 28" stroke="#8f3a30" stroke-width="2" fill="none"/></symbol>
+    <symbol id="s-laib" viewBox="0 0 70 46"><rect x="6" y="12" width="58" height="24" rx="8" fill="#b4644a" stroke="#1b1f24" stroke-width="2"/><rect x="40" y="12" width="24" height="24" rx="6" fill="#e9a99a" stroke="#1b1f24" stroke-width="2"/></symbol>
+    <symbol id="s-glas" viewBox="0 0 70 46"><rect x="22" y="4" width="26" height="7" rx="2" fill="#c1272d" stroke="#1b1f24" stroke-width="2"/><path d="M20 12 h30 v26 q0 4 -4 4 h-22 q-4 0 -4 -4z" fill="#a93a26" stroke="#1b1f24" stroke-width="2"/><rect x="24" y="20" width="22" height="12" fill="#fff" stroke="#1b1f24" stroke-width="1.4"/></symbol>
+    <symbol id="s-lasagne" viewBox="0 0 70 46"><path d="M6 18 h58 l-4 20 h-50z" fill="#d6dde1" stroke="#1b1f24" stroke-width="2"/><path d="M10 18 Q20 10 30 18 Q40 10 50 18 Q58 12 62 18" fill="#e9b04a" stroke="#1b1f24" stroke-width="2"/><path d="M12 26 h46M12 32 h46" stroke="#c1272d" stroke-width="3"/></symbol>
+    <symbol id="s-vogel" viewBox="0 0 70 46"><rect x="10" y="12" width="50" height="22" rx="11" fill="#9c4a30" stroke="#1b1f24" stroke-width="2"/><path d="M20 12 v22M34 12 v22M48 12 v22" stroke="#f3ead6" stroke-width="2.4"/></symbol>
+    <symbol id="s-burger" viewBox="0 0 70 46"><ellipse cx="35" cy="26" rx="26" ry="12" fill="#7d3b26" stroke="#1b1f24" stroke-width="2"/><ellipse cx="35" cy="22" rx="22" ry="7" fill="#9c5235"/><g fill="#5a2a1a"><circle cx="26" cy="22" r="1.6"/><circle cx="38" cy="20" r="1.6"/><circle cx="44" cy="24" r="1.4"/></g></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+<div class="demo">Entwurf / Demo von Max Rathsack – keine offizielle Webseite der Traditions Metzgerei Zürcher</div>
+
+<div class="kacheln" style="padding-bottom:4px">
+  <div class="schild">
+    <div class="oben">Traditions</div>
+    <div class="gross">Metzgerei <span>Zürcher</span></div>
+    <div class="unten">Spiez · seit 2024</div>
+  </div>
+  <section class="held">
+    <h1>Ihr Einkauf, schon <em>gewogen</em>.</h1>
+    <p>Tippen Sie in der Vitrine auf Ihre Lieblinge – sie landen auf unserer Ladenwaage, der Zeiger schlägt aus und Sie sehen sofort den Richtpreis. Die Bestellung schicken Sie uns dann per WhatsApp oder E-Mail.</p>
+  </section>
+</div>
+
+<div class="waagenplatz" id="waage">
+  <svg class="waage" id="waageSvg" viewBox="0 0 400 352" aria-label="Gezeichnete Ladenwaage mit Zeiger">
+    <defs>
+      <linearGradient id="chrom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7f8"/><stop offset=".5" stop-color="#c6d0d5"/><stop offset="1" stop-color="#8d9aa2"/></linearGradient>
+      <linearGradient id="emaille" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8353a"/><stop offset="1" stop-color="#a01e24"/></linearGradient>
+      <radialGradient id="glas" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f3ead6"/></radialGradient>
+    </defs>
+    <!-- Füsse + Gehäuse -->
+    <rect x="86" y="330" width="36" height="14" rx="4" fill="#1b1f24"/><rect x="278" y="330" width="36" height="14" rx="4" fill="#1b1f24"/>
+    <path d="M70 116 h260 q22 0 22 22 v178 q0 16 -16 16 h-272 q-16 0 -16 -16 v-178 q0 -22 22 -22z" fill="url(#emaille)" stroke="#1b1f24" stroke-width="3"/>
+    <path d="M80 126 h240" stroke="#f08a8d" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    <!-- Stiel + Schale -->
+    <g id="schale">
+      <rect x="190" y="74" width="20" height="46" fill="url(#chrom)" stroke="#1b1f24" stroke-width="2.5"/>
+      <rect x="150" y="104" width="100" height="14" rx="6" fill="url(#chrom)" stroke="#1b1f24" stroke-width="2.5"/>
+      <path d="M48 58 Q200 112 352 58 Z" fill="url(#chrom)" stroke="#1b1f24" stroke-width="3" stroke-linejoin="round"/>
+      <ellipse cx="200" cy="58" rx="152" ry="16" fill="#e9eef1" stroke="#1b1f24" stroke-width="3"/>
+      <g id="inhalt"></g>
+    </g>
+    <!-- Zifferblatt -->
+    <circle cx="200" cy="226" r="104" fill="url(#chrom)" stroke="#1b1f24" stroke-width="3"/>
+    <circle cx="200" cy="226" r="92" fill="url(#glas)" stroke="#1b1f24" stroke-width="2"/>
+    <g id="skala"></g>
+    <text x="200" y="256" text-anchor="middle" font-size="11" font-weight="800" letter-spacing="2" fill="#1d3557">ZÜRCHER</text>
+    <text x="200" y="268" text-anchor="middle" font-size="8.5" fill="#5b6670" letter-spacing="1">SPIEZ</text>
+    <text x="200" y="293" text-anchor="middle" font-size="13" font-weight="800" fill="#1d3557">kg</text>
+    <g id="zeiger" transform="rotate(-130 200 226)">
+      <path d="M197 240 L200 146 L203 240 Z" fill="#c1272d" stroke="#1b1f24" stroke-width="1.2"/>
+      <path d="M197.5 240 L200 258 L202.5 240Z" fill="#1b1f24"/>
+    </g>
+    <circle cx="200" cy="226" r="9" fill="#1d3557" stroke="#1b1f24" stroke-width="2"/>
+    <circle cx="197" cy="223" r="2.5" fill="#fff" opacity=".7"/>
+    <path d="M132 170 Q160 140 200 136" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55"/>
+    <text x="200" y="324" text-anchor="middle" font-size="10.5" font-weight="800" letter-spacing="2.5" fill="#fff">RICHTPREIS-WAAGE</text>
+  </svg>
+  <div class="anzeige" id="anzeige">0 g<small>auf der Waage</small></div>
+</div>
+
+<div class="vitrine" id="vitrine">
+  <div class="titel"><span>Vitrine</span><span>Preise pro kg, unverbindlich</span></div>
+  <div class="regal" id="regal"></div>
+  <div class="schiebhinweis">← wischen für mehr · antippen = auf die Waage →</div>
+</div>
+
+<div class="bon" id="bon" aria-live="polite">
+  <div class="kopfzeile"><b>WAAGEN-BON</b>Traditions Metzgerei Zürcher<br>Richtpreise · unverbindlich</div>
+  <div id="posten"></div>
+  <div class="summe"><span>Total ca.</span><span id="total">CHF 0.00</span></div>
+  <div class="fein">Richtpreis = Preis pro kg × Gewicht. Massgebend ist das effektive Gewicht beim Abholen.</div>
+</div>
+<div class="bonknoepfe">
+  <a class="eknopf gruen" id="perWa" href="https://wa.me/41782474271" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/></svg>Bestellung per WhatsApp vorbereiten</a>
+  <a class="eknopf" id="perMail" href="mailto:traditionsmetzgereizurcher@gmail.com" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Bestellung per E-Mail vorbereiten</a>
+  <button class="eknopf leise" id="leeren" type="button">Waage leeren</button>
+</div>
+
+<section class="teil">
+  <div class="zeiten">
+    <div style="font-weight:800;letter-spacing:.2em;font-size:12px;text-transform:uppercase">Abholung</div>
+    <div class="gross">Do &amp; Fr, 16–19 Uhr</div>
+    <div>Dürrenbühlweg 31, 3700 Spiez</div>
+  </div>
+</section>
+
+<section class="teil">
+  <div class="ueber">Unser Handwerk</div>
+  <h2>Nach alten Rezepturen</h2>
+  <p>Traditionelles Handwerk mit Herzblut – vom Bauernhof bis zum fertigen Genuss. Wir arbeiten möglichst ohne Konservierungsmittel, E-Nummern oder fertige Gewürzmischungen.</p>
+  <div class="tafeln">
+    <div class="tafel"><svg viewBox="0 0 44 44"><path d="M6 34 L16 16 L22 24 L30 12 L40 34Z" fill="#1d3557"/><path d="M4 36h36" stroke="#1b1f24" stroke-width="2.5"/></svg><h3>Lohnschlachtung</h3><p>Für Landwirte: Schlachten und Verarbeiten Ihrer Tiere.</p></div>
+    <div class="tafel rot"><svg viewBox="0 0 70 46"><use href="#s-wurst"/></svg><h3>Direktverkauf</h3><p>Auf Bestellung, Abholung Do und Fr.</p></div>
+    <div class="tafel rot"><svg viewBox="0 0 44 44"><path d="M6 24 h32 v12 h-32z" fill="#7a3b24"/><path d="M6 24 q4 -6 8 0 q4 -6 8 0 q4 -6 8 0 q4 -6 8 0" fill="#fff" stroke="#1b1f24" stroke-width="1.6"/><circle cx="22" cy="14" r="4" fill="#c1272d"/></svg><h3>Patisserie</h3><p>Torten, Züpfe, Brioche und Kleingebäck.</p></div>
+    <div class="tafel"><svg viewBox="0 0 70 46"><use href="#s-salami"/></svg><h3>Partyservice</h3><p>Grill-Buffet und Apéro für Ihren Anlass.</p></div>
+  </div>
+</section>
+
+<section class="teil">
+  <div class="ueber">Aus der Backstube</div>
+  <h2>Patisserie</h2>
+  <div class="stecker">
+    <div class="preisstecker"><div class="was">Torte, 24 cm</div><div class="wie">CHF 60.–</div><div class="det">Schoko-Trüffel, Chai Latte, Ovomaltine, Schwarzwälder, Vermicelles u. a.</div></div>
+    <div class="preisstecker"><div class="was">Holzofen-Züpfe</div><div class="wie">16.– / kg</div><div class="det">samstags</div></div>
+    <div class="preisstecker"><div class="was">Brioche</div><div class="wie">3.50</div><div class="det">pro Stück</div></div>
+    <div class="preisstecker"><div class="was">Pasticcini italiani &amp; Mini-Tartelettes</div><div class="wie">je 2.90</div></div>
+  </div>
+</section>
+
+<section class="teil">
+  <div class="ueber">Für Ihren Anlass</div>
+  <h2>Partyservice</h2>
+  <div class="liste">
+    <div><span>Grill-Buffet: 3 Salate, 3 Fleischsorten, 3 Saucen (Beispielmenü)</span><b>35.– p. P.</b></div>
+    <div><span>Einfacher Apéro</span><b>ab ca. 16.50 p. P.</b></div>
+    <div><span>Apéro riche und Deluxe</span><b>nach Absprache</b></div>
+    <div><span>Cordon bleu (Direktverkauf)</span><b>je nach Sorte</b></div>
+  </div>
+</section>
+
+<section class="teil">
+  <div class="platz">[Platz für Ihre Google-Bewertungen]</div>
+</section>
+
+<p class="hinweisz">Zeichnungen provisorisch – die fertige Seite zeigt echte Fotos Ihrer Produkte.</p>
+<footer>
+  Traditions Metzgerei Zürcher · Inhaber Patric Zürcher<br>
+  Dürrenbühlweg 31 · 3700 Spiez · Tel./WhatsApp 078 247 42 71<br>
+  traditionsmetzgereizurcher@gmail.com · UID CHE-338.988.925
+</footer>
+
+<nav class="leiste">
+  <a href="tel:+41782474271"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Anrufen</a>
+  <a href="https://wa.me/41782474271"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/></svg>WhatsApp</a>
+  <a href="mailto:traditionsmetzgereizurcher@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>E-Mail</a>
+</nav>
+</div>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  var WAREN=[
+    ['Coppa','Rohpökelware',75,'s-coppa'],['Guanciale','Rohpökelware',85,'s-speck'],['Rohschinken','Rohpökelware',75,'s-schinken'],['Rohessspeck','Rohpökelware',65,'s-speck'],['Trockenfleisch','Rohpökelware',85,'s-trocken'],['Indianerfleisch','Rohpökelware',100,'s-trocken'],
+    ['Huuswurst','Wurstwaren',48,'s-salami'],['Rauchwurst','Wurstwaren',30,'s-wurst'],['Käsewürstli','Wurstwaren',35,'s-kaese'],['Saucisson','Wurstwaren',27,'s-salami'],['Fleischkäse','Wurstwaren',25,'s-laib'],['Cervelat','Wurstwaren',25,'s-wurst'],['Bauernbratwurst','Wurstwaren',22,'s-hell'],['Kalbsbratwurst','Wurstwaren',30,'s-hell'],
+    ['Vorderschinken','Kochpökelware',40,'s-schinken'],['Hinterschinken','Kochpökelware',45,'s-schinken'],['Bolognese','Fertiges',39,'s-glas'],['Lasagne (tiefgekühlt)','Fertiges',35,'s-lasagne'],['Fleischvögel','Fertiges',35,'s-vogel'],['Hamburger','Fertiges',25,'s-burger']
+  ];
+  var MAX=3000, START=-130, BOGEN=260;
+  function chf(x){return 'CHF '+x.toFixed(2)}
+  function gramm(g){return g>=1000?(g/1000).toFixed(g%1000?1:0).replace('.',',')+' kg':g+' g'}
+
+  // Skala zeichnen
+  var skala=document.getElementById('skala');
+  for(var g=0;g<=MAX;g+=50){
+    var w=(START+BOGEN*g/MAX)*Math.PI/180, gross=g%500===0, mittel=g%100===0;
+    if(!mittel&&!gross&&g%50!==0)continue;
+    var r1=88, r2=gross?72:(mittel?79:83);
+    var l=document.createElementNS(NS,'line');
+    l.setAttribute('x1',200+r1*Math.sin(w));l.setAttribute('y1',226-r1*Math.cos(w));
+    l.setAttribute('x2',200+r2*Math.sin(w));l.setAttribute('y2',226-r2*Math.cos(w));
+    l.setAttribute('stroke',gross?'#1d3557':'#4f7cac');l.setAttribute('stroke-width',gross?3:(mittel?1.6:1));
+    skala.appendChild(l);
+    if(gross){var t=document.createElementNS(NS,'text');t.setAttribute('x',(200+60*Math.sin(w)).toFixed(1));t.setAttribute('y',(226-60*Math.cos(w)+5).toFixed(1));t.setAttribute('text-anchor','middle');t.setAttribute('font-size','14');t.setAttribute('font-weight','800');t.setAttribute('fill','#1d3557');t.textContent=(g/1000).toString().replace('.',',').replace(',5','½').replace(/^0½/,'½');skala.appendChild(t)}
+  }
+  var rotbogen=document.createElementNS(NS,'path');
+  (function(){var a1=(START+BOGEN*2500/MAX)*Math.PI/180,a2=(START+BOGEN)*Math.PI/180,r=90;rotbogen.setAttribute('d','M'+(200+r*Math.sin(a1))+' '+(226-r*Math.cos(a1))+' A'+r+' '+r+' 0 0 1 '+(200+r*Math.sin(a2))+' '+(226-r*Math.cos(a2)));})();
+  rotbogen.setAttribute('stroke','#c1272d');rotbogen.setAttribute('stroke-width','3');rotbogen.setAttribute('fill','none');skala.appendChild(rotbogen);
+
+  // Vitrine füllen
+  var regal=document.getElementById('regal');
+  WAREN.forEach(function(w,i){
+    var b=document.createElement('button');b.className='ware';b.type='button';b.dataset.i=i;
+    b.innerHTML='<div class="gruppe">'+w[1]+'</div><svg viewBox="0 0 70 46"><use href="#'+w[3]+'"/></svg><div class="nm">'+w[0]+'</div><div class="pr">'+w[2]+'.– <small>/kg</small></div><span class="plus">+</span>';
+    b.addEventListener('click',function(){legen(i,b)});
+    regal.appendChild(b);
+  });
+
+  var korb=[]; // {i, g}
+  var winkel=START, tempo=0, ziel=START, dip=0, dipTempo=0, dipZiel=0, laeuft=false;
+  var zeiger=document.getElementById('zeiger'), schale=document.getElementById('schale'), inhalt=document.getElementById('inhalt');
+  function total(){return korb.reduce(function(s,k){return s+k.g},0)}
+  function federn(){
+    if(laeuft)return;laeuft=true;var letzt=performance.now();
+    (function schritt(t){
+      var dt=Math.min(.032,(t-letzt)/1000);letzt=t;
+      var a=140*(ziel-winkel)-5.5*tempo; tempo+=a*dt; winkel+=tempo*dt;
+      var b=160*(dipZiel-dip)-7*dipTempo; dipTempo+=b*dt; dip+=dipTempo*dt;
+      zeiger.setAttribute('transform','rotate('+winkel.toFixed(2)+' 200 226)');
+      schale.setAttribute('transform','translate(0 '+dip.toFixed(2)+')');
+      if(Math.abs(ziel-winkel)<.05&&Math.abs(tempo)<.05&&Math.abs(dipZiel-dip)<.02&&Math.abs(dipTempo)<.02){laeuft=false;return}
+      requestAnimationFrame(schritt);
+    })(letzt);
+  }
+  function stelle(sofort){
+    var g=Math.min(total(),MAX+120);
+    ziel=START+BOGEN*g/MAX; dipZiel=Math.min(10,g/300);
+    if(sofort){winkel=ziel;dip=dipZiel;zeiger.setAttribute('transform','rotate('+winkel+' 200 226)');schale.setAttribute('transform','translate(0 '+dip+')')}
+    else{tempo+=40;federn()}
+  }
+  var PLAETZE=[[160,52],[228,52],[194,46],[262,54],[126,56],[210,38],[168,36],[246,40],[294,56],[100,58],[186,28],[230,28]];
+  function schaleZeichnen(){
+    inhalt.innerHTML='';
+    korb.forEach(function(k,n){
+      var p=PLAETZE[n%PLAETZE.length];
+      var u=document.createElementNS(NS,'use');u.setAttribute('href','#'+WAREN[k.i][3]);
+      u.setAttribute('x',p[0]-33);u.setAttribute('y',p[1]-30);u.setAttribute('width',66);u.setAttribute('height',44);
+      inhalt.appendChild(u);
+    });
+  }
+  function bonZeichnen(){
+    var box=document.getElementById('posten');
+    if(!korb.length){box.innerHTML='<div class="leer">Noch nichts auf der Waage.<br>Tippen Sie in der Vitrine auf ein Produkt.</div>'}
+    else{
+      box.innerHTML='';
+      korb.forEach(function(k,n){
+        var w=WAREN[k.i],d=document.createElement('div');d.className='posten';
+        d.innerHTML='<div class="n">'+w[0]+'</div><div class="p">'+chf(w[2]*k.g/1000)+'</div><div class="g"><button type="button" aria-label="100 g weniger">−</button><span class="gw">'+gramm(k.g)+'</span><button type="button" aria-label="100 g mehr">+</button><button type="button" class="weg" aria-label="entfernen">✕</button></div><div class="p" style="font-size:12px;color:#777">'+w[2]+'.–/kg</div>';
+        var bt=d.querySelectorAll('button');
+        bt[0].onclick=function(){k.g=Math.max(100,k.g-100);neu()};
+        bt[1].onclick=function(){k.g=Math.min(5000,k.g+100);neu()};
+        bt[2].onclick=function(){korb.splice(n,1);neu()};
+        box.appendChild(d);
+      });
+    }
+    var sum=korb.reduce(function(s,k){return s+WAREN[k.i][2]*k.g/1000},0);
+    document.getElementById('total').textContent=chf(sum);
+    var g=total();
+    document.getElementById('anzeige').innerHTML=(g?gramm(g)+' · ca. '+chf(sum):'0 g')+'<small>'+(g>MAX?'über 3 kg – die Waage zeigt das Maximum':'auf der Waage · Richtpreis unverbindlich')+'</small>';
+    regal.querySelectorAll('.ware').forEach(function(b){b.classList.toggle('drin',korb.some(function(k){return k.i==b.dataset.i}))});
+    // Nachricht vorbereiten
+    var zeilen=korb.map(function(k){return '- '+WAREN[k.i][0]+', ca. '+gramm(k.g)});
+    var text='Grüezi Herr Zürcher\n\nIch möchte gerne bestellen:\n'+zeilen.join('\n')+'\n\nRichtpreis laut Webseite ca. '+chf(sum)+' (unverbindlich)\nAbholung (Do oder Fr, 16–19 Uhr) am: \nName: \n\nFreundliche Grüsse';
+    var wa=document.getElementById('perWa'),ml=document.getElementById('perMail');
+    wa.href='https://wa.me/41782474271?text='+encodeURIComponent(text);
+    ml.href='mailto:traditionsmetzgereizurcher@gmail.com?subject='+encodeURIComponent('Bestellung')+'&body='+encodeURIComponent(text);
+    wa.setAttribute('aria-disabled',korb.length?'false':'true');ml.setAttribute('aria-disabled',korb.length?'false':'true');
+  }
+  function neu(sofort){schaleZeichnen();bonZeichnen();stelle(sofort)}
+  function legen(i,knopf){
+    var vorhanden=korb.filter(function(k){return k.i===i})[0];
+    // Flug von der Vitrine in die Schale
+    var von=knopf.querySelector('svg').getBoundingClientRect();
+    var svg=document.getElementById('waageSvg'),m=svg.getScreenCTM();
+    var nach={x:m.a*200+m.e-35,y:m.d*40+m.f-23};
+    var f=document.createElementNS(NS,'svg');f.setAttribute('viewBox','0 0 70 46');f.setAttribute('class','flieger');
+    f.innerHTML='<use href="#'+WAREN[i][3]+'"/>';document.body.appendChild(f);
+    var dx=nach.x-von.left,dy=nach.y-von.top;
+    var sichtbar=m.f+40*m.d>-20;
+    var fertig=function(){f.remove();if(vorhanden)vorhanden.g+=100;else korb.push({i:i,g:200});neu()};
+    if(!sichtbar||!f.animate){fertig();return}
+    var an=f.animate([
+      {transform:'translate('+von.left+'px,'+von.top+'px) scale(1) rotate(0deg)'},
+      {transform:'translate('+(von.left+dx*.5)+'px,'+(von.top+dy*.55-90)+'px) scale(1.25) rotate(-25deg)',offset:.55},
+      {transform:'translate('+nach.x+'px,'+nach.y+'px) scale(.8) rotate(10deg)'}
+    ],{duration:700,easing:'cubic-bezier(.4,.1,.6,1)'});
+    an.onfinish=fertig;
+  }
+  document.getElementById('leeren').onclick=function(){korb=[];neu()};
+  neu(true);
+
+  window.pdfModus=function(){korb=[{i:0,g:200},{i:8,g:400},{i:12,g:600},{i:16,g:500}];neu(true)};
+  if(document.documentElement.classList.contains('pdf'))window.pdfModus();
+})();
+</script>
+</body>
+</html>
