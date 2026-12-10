@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Drechslerei Bruni AG, Thun – Entwurf «Säulenhalle»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--nacht:#14110f;--nacht2:#1d1814;--nuss:#4a3122;--nuss2:#6b4630;--messing:#c9a45c;--messing2:#e3c88d;--elfenbein:#efe6d4;--leise:#a59985;--linie:#3a3029}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Jost",system-ui,sans-serif;background:var(--nacht);color:var(--elfenbein);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+.demo{background:var(--messing);color:var(--nacht);font-size:12px;font-weight:500;text-align:center;padding:8px 14px;line-height:1.4}
+.wrap{max-width:430px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.02}
+.zier{font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--messing);display:flex;align-items:center;gap:10px}
+.zier:before,.zier:after{content:"";height:1px;background:var(--messing);opacity:.5;flex:1}
+.zier.links:before{display:none}
+header{padding:20px 0 40px;text-align:center;position:relative}
+.giebel{display:block;width:100%;height:auto;margin:10px 0 0}
+.giebel .linie{stroke-dasharray:900;stroke-dashoffset:900;animation:zeichne 2.4s ease forwards}
+@keyframes zeichne{to{stroke-dashoffset:0}}
+header h1{font-size:clamp(2.9rem,15vw,4.3rem);margin:-6px 0 10px;letter-spacing:.01em}
+header h1 i{color:var(--messing2)}
+header p{color:#d2c6b1;font-size:16.5px;max-width:32ch;margin:0 auto}
+.logo{display:inline-block;background:var(--elfenbein);border-radius:4px;padding:5px 9px;margin-top:6px}
+.logo img{height:30px;width:auto}
+.knoepfe{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.knopf{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:2px;text-decoration:none;font-weight:500;font-size:15.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--elfenbein);border:1px solid var(--messing)}
+.knopf.voll{background:var(--messing);color:var(--nacht)}
+.knopf.breit{grid-column:1/-1;border-color:var(--linie);background:var(--nacht2)}
+section{padding:50px 0;border-top:1px solid var(--linie)}
+h2{font-size:clamp(2.2rem,11vw,3rem);margin:14px 0 12px}
+h2 i{color:var(--messing2)}
+.text{color:#d2c6b1;font-size:16px}
+
+/* Konfigurator */
+.planbuehne{background:radial-gradient(ellipse at 50% 30%,#2a221c,#15110e 70%);border:1px solid var(--linie);margin-top:18px;position:relative}
+#plan{display:block;width:100%;height:auto}
+.formen{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:14px 0}
+.formen button{font:500 15px "Jost",sans-serif;background:transparent;color:var(--elfenbein);border:1px solid var(--linie);padding:12px 4px;cursor:pointer;letter-spacing:.04em;border-radius:2px}
+.formen button.an{background:var(--messing);color:var(--nacht);border-color:var(--messing)}
+.regel label{display:flex;justify-content:space-between;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--leise);margin-top:10px}
+.regel label b{font-family:"Cormorant Garamond",serif;font-size:1.6rem;color:var(--messing2);letter-spacing:0;text-transform:none;line-height:1}
+input[type=range]{width:100%;accent-color:var(--messing);height:30px}
+#halle{display:block;width:100%;height:auto;background:linear-gradient(#1b1612,#0f0c0a);border:1px solid var(--linie);margin-top:10px}
+#halle .neu{animation:wachse .6s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes wachse{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.anfrage{display:block;margin-top:14px;text-align:center;background:var(--messing);color:var(--nacht);text-decoration:none;padding:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:15px}
+.klein{font-size:12.5px;color:var(--leise);margin-top:8px}
+
+/* Muehle */
+.muehlenfeld{position:relative;background:radial-gradient(circle at 50% 40%,#3a2c22,#16120f 70%);border:1px solid var(--linie);margin-top:18px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#muehle{display:block;width:100%;height:auto}
+#flocken{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dreh{position:absolute;left:12px;top:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--messing)}
+.dreh b{display:block;font-family:"Cormorant Garamond",serif;font-size:2rem;letter-spacing:0;color:var(--elfenbein);line-height:1}
+.geste{position:absolute;right:12px;top:12px;font-size:12.5px;color:#d2c6b1;max-width:130px;text-align:right}
+.preise{margin-top:20px;display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:start}
+.preise img{width:120px;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--linie)}
+.preise ul{list-style:none}
+.preise li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted #5a4a3c;padding:7px 0;font-size:15px}
+.preise li span{color:var(--messing2);font-family:"Cormorant Garamond",serif;font-size:1.25rem;white-space:nowrap}
+
+.ref{display:grid;gap:14px;margin-top:18px}
+.ref div{display:grid;grid-template-columns:70px 1fr;gap:14px;align-items:center;border:1px solid var(--linie);padding:14px}
+.ref svg{width:70px;height:70px}
+.ref h3{font-size:1.5rem}
+.ref p{font-size:14px;color:var(--leise)}
+.bilder{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.bilder img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:sepia(.15) saturate(.9)}
+.bilder img.quer{grid-column:1/-1;aspect-ratio:3/2}
+.provi{font-size:12px;color:var(--leise);margin-top:8px}
+.zeit{position:relative;margin-top:18px;padding-left:24px}
+.zeit:before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:var(--messing);opacity:.6}
+.zeit div{position:relative;padding-bottom:16px}
+.zeit div:before{content:"";position:absolute;left:-22px;top:9px;width:9px;height:9px;transform:rotate(45deg);background:var(--messing)}
+.zeit b{font-family:"Cormorant Garamond",serif;font-size:1.6rem;color:var(--messing2);font-weight:500;line-height:1.2}
+.zeit p{font-size:15px;color:#d2c6b1}
+.team{margin-top:16px}
+.team div{padding:12px 0;border-bottom:1px solid var(--linie)}
+.team b{font-family:"Cormorant Garamond",serif;font-size:1.45rem;font-weight:600;display:block;line-height:1.2}
+.team span{font-size:14px;color:var(--leise)}
+footer{background:var(--nuss);padding:46px 0 30px;text-align:center}
+footer h2{margin-top:6px}
+footer p{color:#eadcc5;margin-top:12px;font-size:15px}
+footer .knopf.breit{background:transparent;border-color:var(--messing)}
+footer .fein{font-size:12px;color:#cdb79a;margin-top:24px}
+
+html.pdf .giebel .linie{animation:none;stroke-dashoffset:0}
+html.pdf #halle .neu{animation:none}
+html.pdf #flocken{display:none}
+html.pdf .bilder img{filter:none}
+</style>
+</head>
+<body>
+<div class="demo">Entwurf / Demo von Max Rathsack – keine offizielle Webseite der Drechslerei Bruni AG</div>
+
+<header>
+  <div class="wrap">
+    <div class="logo"><img src="https://www.brunithun.ch/webseite/wp-content/uploads/2021/02/20200727-Logo_Bruni-2020-4-300x172.png" alt="Logo Drechslerei Bruni"></div>
+    <svg class="giebel" viewBox="0 0 390 120" aria-hidden="true">
+      <path class="linie" d="M20 110 L195 18 L370 110 Z M44 104 L195 30 L346 104" fill="none" stroke="#c9a45c" stroke-width="1.4"/>
+      <circle cx="195" cy="72" r="14" fill="none" stroke="#c9a45c" stroke-width="1.2" class="linie"/>
+      <text x="195" y="77" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="14" fill="#e3c88d">1955</text>
+    </svg>
+    <h1>Säulen <i>aus Thun</i></h1>
+    <p>Bis acht Meter lang, bis 45 Zentimeter stark – gedrechselt in der dritten Generation am Forstweg.</p>
+    <div class="knoepfe">
+      <a class="knopf voll" href="tel:+41332227377">Anrufen</a>
+      <a class="knopf" href="mailto:info@brunithun.ch">E-Mail</a>
+      <a class="knopf breit" href="https://www.brunithun.ch">Zum Onlineshop</a>
+    </div>
+  </div>
+</header>
+
+<section id="saeule">
+  <div class="wrap">
+    <div class="zier links">I · Ihre Säule</div>
+    <h2>Stellen Sie <i>Ihre Säule</i> auf.</h2>
+    <p class="text">Ziehen Sie die Höhe, wählen Sie die Form – die Person daneben zeigt den Massstab.</p>
+    <div class="planbuehne"><svg id="plan" viewBox="0 0 400 440" aria-label="Säule mit Person als Massstab">
+      <defs>
+        <linearGradient id="nussbaum" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#2a1a10"/><stop offset=".22" stop-color="#6b4630"/><stop offset=".42" stop-color="#a0714c"/><stop offset=".55" stop-color="#7d5338"/><stop offset=".85" stop-color="#3d271a"/><stop offset="1" stop-color="#1e130c"/>
+        </linearGradient>
+      </defs>
+      <g id="lineal"></g>
+      <line x1="20" y1="410" x2="390" y2="410" stroke="#c9a45c" stroke-width="1" opacity=".6"/>
+      <ellipse id="schatten" cx="190" cy="411" rx="40" ry="4" fill="#000" opacity=".5"/>
+      <path id="saeulenpfad" d="" fill="url(#nussbaum)"/>
+      <g id="kanneluren" stroke="#1b110a" stroke-width="1" opacity=".55"></g>
+      <g id="person" fill="#8d8273">
+        <circle cx="0" cy="-92" r="7.5"/>
+        <path d="M-9 -82 Q0 -85 9 -82 L12 -48 L8 -46 L7 -62 L6 -44 L6 0 L1 0 L0 -40 L-1 0 L-6 0 L-6 -44 L-7 -62 L-8 -46 L-12 -48 Z"/>
+      </g>
+      <text id="personTxt" x="0" y="0" font-family="Jost" font-size="12" fill="#a59985" text-anchor="middle">1,75 m</text>
+      <text id="hoeheTxt" x="0" y="0" font-family="Cormorant Garamond, serif" font-size="22" fill="#e3c88d">4,00 m</text>
+    </svg></div>
+    <div class="formen" id="formen">
+      <button data-f="zyl">zylindrisch</button><button data-f="kon">konisch</button><button data-f="bom" class="an">bombiert</button><button data-f="ver">reich verziert</button>
+    </div>
+    <div class="regel"><label for="hoehe">Höhe <b id="hTxt">3,00 m</b></label><input type="range" id="hoehe" min="0.5" max="8" step="0.05" value="3"></div>
+    <div class="regel"><label for="dm">Durchmesser <b id="dTxt">40 cm</b></label><input type="range" id="dm" min="8" max="45" step="1" value="40"></div>
+    <div class="regel"><label for="stk">Stückzahl <b id="sTxt">8 Stück</b></label><input type="range" id="stk" min="1" max="200" step="1" value="8"></div>
+    <svg id="halle" viewBox="0 0 400 210" aria-label="Kolonnade mit der gewählten Anzahl Säulen"><g id="reihe"></g></svg>
+    <a class="anfrage" id="anfrage" href="mailto:info@brunithun.ch">Diese Säulen anfragen</a>
+    <p class="klein">Zylindrisch, konisch, bombiert oder reich verziert · bis 8 m Länge · Ø bis 45 cm · Stückzahl 1–200. Wir liefern an Schreinereien, Zimmereien und Private – die Montage übernimmt Ihr Handwerker.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="zier links">II · Referenzen</div>
+    <h2>Wo unser Holz <i>steht</i></h2>
+    <div class="ref">
+      <div><svg viewBox="0 0 70 70"><path d="M8 52 Q35 62 62 52 L58 46 H12 Z" fill="none" stroke="#c9a45c" stroke-width="1.5"/><path d="M26 46 V10 M44 46 V16" stroke="#e3c88d" stroke-width="2.4" stroke-linecap="round"/><path d="M26 14 L40 18 M44 20 L54 22" stroke="#c9a45c" stroke-width="1"/><path d="M8 60 q6 -3 12 0 t12 0 t12 0 t12 0 t12 0" fill="none" stroke="#6b4630" stroke-width="1.4"/></svg><span><h3>Dampfschiff Blümlisalp</h3><p>Die Masten des Dampfschiffs auf dem Thunersee stammen aus der Drechslerei Bruni.</p></span></div>
+      <div><svg viewBox="0 0 70 70"><path d="M8 24 L35 8 L62 24 Z" fill="none" stroke="#c9a45c" stroke-width="1.5"/><path d="M8 24 H62" stroke="#c9a45c" stroke-width="1.5"/><path d="M20 28 V58 M50 28 V58" stroke="#e3c88d" stroke-width="5" stroke-linecap="round"/><path d="M6 60 H64" stroke="#c9a45c" stroke-width="1.5"/></svg><span><h3>Karatetempel Thun/Allmendingen</h3><p>Die Eingangssäulen des Karatetempels wurden am Forstweg gedrechselt.</p></span></div>
+    </div>
+    <p class="klein">Quelle: Plattform J (2022). [Fotos der Referenzen folgen]</p>
+  </div>
+</section>
+
+<section id="muehlen">
+  <div class="wrap">
+    <div class="zier links">III · Für die Küche</div>
+    <h2>Drehen Sie <i>die Mühle.</i></h2>
+    <p class="text">Fassen Sie die Kurbel und kreisen Sie mit dem Finger – frisch geriebene Muskatnuss rieselt aufs Brett.</p>
+    <div class="muehlenfeld" id="muehlenfeld">
+      <svg id="muehle" viewBox="0 0 400 420" aria-label="Gezeichnete Muskatmühle mit Kurbel">
+        <defs>
+          <linearGradient id="birne" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#5b2a1c"/><stop offset=".25" stop-color="#a8553c"/><stop offset=".45" stop-color="#cf7a5c"/><stop offset=".6" stop-color="#b0604a"/><stop offset="1" stop-color="#4a2216"/>
+          </linearGradient>
+          <linearGradient id="chrom" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d868b"/><stop offset=".5" stop-color="#f1f4f5"/><stop offset="1" stop-color="#6e777c"/></linearGradient>
+          <radialGradient id="fenster" cx=".4" cy=".4"><stop offset="0" stop-color="#d9a280"/><stop offset="1" stop-color="#8c4a33"/></radialGradient>
+        </defs>
+        <!-- Brett -->
+        <ellipse cx="200" cy="392" rx="150" ry="16" fill="#3b2a1d"/>
+        <ellipse cx="200" cy="386" rx="150" ry="16" fill="#8a6a47"/>
+        <path id="haufen" d="" fill="#b98a5c"/>
+        <!-- Koerper -->
+        <path d="M150 352 L150 290 C150 262 172 250 172 222 C172 200 160 190 160 168 L160 150 Q160 140 170 140 L230 140 Q240 140 240 150 L240 168 C240 190 228 200 228 222 C228 250 250 262 250 290 L250 352 Q250 360 240 360 L160 360 Q150 360 150 352 Z" fill="url(#birne)"/>
+        <ellipse cx="200" cy="300" rx="22" ry="24" fill="url(#fenster)" stroke="#5b2a1c" stroke-width="2"/>
+        <ellipse cx="200" cy="141" rx="40" ry="7" fill="#d98c6c"/>
+        <!-- Kurbel -->
+        <rect x="195" y="112" width="10" height="30" fill="url(#chrom)"/>
+        <g id="kurbel"></g>
+      </svg>
+      <canvas id="flocken"></canvas>
+      <div class="dreh">Umdrehungen<b id="umdr">0</b></div>
+      <div class="geste" id="geste">↻ im Kreis ziehen</div>
+    </div>
+    <div class="preise">
+      <img src="https://www.brunithun.ch/webseite/wp-content/uploads/2024/11/Muskatmuehle-Birnbaum-20241031_163945-450x600.jpg" alt="Muskatmühle Birnbaum, Foto" loading="lazy">
+      <ul>
+        <li>Muskatmühle Birnbaum<span>CHF 69</span></li>
+        <li>Muskatmühle Ahorn<span>CHF 69</span></li>
+        <li>Muskatmühle Schwarznuss<span>CHF 69</span></li>
+        <li>Gewürzmühle Mini<span>CHF 65</span></li>
+        <li>Gewürzmühle Zylinder 210<span>CHF 69</span></li>
+      </ul>
+    </div>
+    <div class="knoepfe" style="grid-template-columns:1fr"><a class="knopf voll" href="https://www.brunithun.ch">Mühlen im Onlineshop</a></div>
+    <p class="provi">Foto provisorisch von brunithun.ch. Die gezeichnete Mühle ist eine Illustration.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="zier links">IV · Werkstatt</div>
+    <h2>Massivholz, <i>einheimisch oder exotisch</i></h2>
+    <p class="text">Vom kleinen Einzelstück bis zur Gross-Serie inklusive Versand. Einheimisches Holz kommt von regionalen Lieferanten – manchmal können wir sagen, wo der Baum stand. Ausländisches Holz möglichst FSC-zertifiziert; Späne und Restholz heizen Holztrocknung und Werkstatt.</p>
+    <div class="bilder">
+      <img class="quer" src="https://www.brunithun.ch/webseite/wp-content/uploads/2018/04/SwissMaade_Bruni-5-768x512.jpg" alt="An der Drechselbank" loading="lazy">
+      <img src="https://www.brunithun.ch/webseite/wp-content/uploads/2018/04/Bruni-6-687x1030.jpg" alt="Drechselbänke" loading="lazy">
+      <img src="https://www.brunithun.ch/webseite/wp-content/uploads/2018/04/Bruni-5-687x1030.jpg" alt="Gebäude Forstweg 8" loading="lazy">
+    </div>
+    <p class="provi">Fotos provisorisch von brunithun.ch – die fertige Webseite zeigt aktuelle Bilder und Videos.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="zier links">V · Chronik</div>
+    <h2>Sechs Drechslereien. <i>Eine blieb.</i></h2>
+    <div class="zeit">
+      <div><b>1955</b><p>Hans Bruni richtet in Oberstocken seine erste Werkstatt ein, dann am Forstweg in Thun. Die Bewilligung gab es nur, weil man erwartete, der Betrieb werde neben sechs Thuner Drechslereien nicht lange bestehen.</p></div>
+      <div><b>1990</b><p>Gründung der Drechslerei Bruni AG.</p></div>
+      <div><b>1998</b><p>Neues Logo – Hans-Jürg Bruni übernimmt in zweiter Generation.</p></div>
+      <div><b>2017</b><p>Jan Bruni schliesst als dipl. Techniker HF Holztechnik ab.</p></div>
+      <div><b>2020</b><p>Jan Bruni tritt in die Geschäftsleitung ein – die dritte Generation.</p></div>
+    </div>
+    <div class="team">
+      <div><b>Jan Bruni</b><span>Geschäftsführer · dipl. Techniker HF Holztechnik · Holzhandwerker EFZ Drechslerei</span></div>
+      <div><b>Hans-Jürg Bruni</b><span>Präsident des Verwaltungsrats</span></div>
+      <div><b>Fredi Wiedmer</b><span>Eidg. dipl. Drechslermeister</span></div>
+      <div><b>Laila Bruni</b><span>Spedition</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="zier">Kontakt</div>
+    <h2>Geht nicht, <i>gibts nicht.</i></h2>
+    <p>Drechslerei Bruni AG · Forstweg 8 · 3603 Thun<br>Mo–Fr 08:00–11:45 und 13:30–15:45</p>
+    <div class="knoepfe">
+      <a class="knopf voll" href="tel:+41332227377">033 222 73 77</a>
+      <a class="knopf" href="mailto:info@brunithun.ch">E-Mail</a>
+      <a class="knopf breit" href="https://www.brunithun.ch">Zum Onlineshop</a>
+    </div>
+    <p class="fein">info@brunithun.ch · UID CHE-107.229.018<br>Entwurf / Demo von Max Rathsack – keine offizielle Webseite der Drechslerei Bruni AG. Motto zitiert nach Plattform J (2022).</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var PDF=document.documentElement.classList.contains('pdf')||/[?&]pdf=1/.test(location.search);
+  if(PDF)document.documentElement.classList.add('pdf');
+  var NS='http://www.w3.org/2000/svg',S=50;
+  function $(id){return document.getElementById(id)}
+  function fmt(v,d){return v.toFixed(d).replace('.',',')}
+  // Formprofile: Radius (relativ) ueber t=0 (unten) .. 1 (oben)
+  function prof(f,t){
+    var r;
+    if(f==='zyl')r=1;
+    else if(f==='kon')r=1-.3*t;
+    else if(f==='bom')r=.84+.2*Math.sin(Math.PI*Math.pow(t,.8));
+    else{r=.88-.12*t;
+      r+= .1*Math.exp(-Math.pow((t-.33)/.012,2))+.1*Math.exp(-Math.pow((t-.66)/.012,2));
+      if(t<.09)r=1.25-.18*Math.exp(-Math.pow((t-.05)/.012,2))+(t<.03?.07:0);
+      if(t>.9)r=.9+ (t-.9)*3.6 - .12*Math.exp(-Math.pow((t-.94)/.01,2));}
+    if(f!=='ver'){if(t<.035)r=Math.max(r,1.18);if(t>.965)r=Math.max(r,1.12);}
+    return r;
+  }
+  var form='bom',H=3,D=40,anz=8;
+  var cur={H:3,D:40,r:[]},ziel={r:[]};
+  for(var i=0;i<=S;i++){cur.r[i]=prof(form,i/S);}
+  function zielR(){var a=[];for(var i=0;i<=S;i++)a[i]=prof(form,i/S);return a;}
+  var anim=null;
+  function morph(){
+    var von={H:cur.H,D:cur.D,r:cur.r.slice()},zr=zielR(),t0=performance.now(),dauer=PDF?0:650;
+    if(anim)cancelAnimationFrame(anim);
+    (function st(now){var k=dauer?Math.min(1,(now-t0)/dauer):1;k=1-Math.pow(1-k,3);
+      cur.H=von.H+(H-von.H)*k;cur.D=von.D+(D-von.D)*k;for(var i=0;i<=S;i++)cur.r[i]=von.r[i]+(zr[i]-von.r[i])*k;
+      male();if(k<1)anim=requestAnimationFrame(st);})(t0);
+  }
+  function male(){
+    var boden=410,verf=360,sk=verf/Math.max(cur.H,2.1); // px pro Meter
+    var cx=165,hw=cur.D/100*sk/2,hp=cur.H*sk,l='',rr='';
+    for(var i=0;i<=S;i++){var y=boden-hp*i/S,x=hw*cur.r[i];l+=(i?'L':'M')+(cx-x).toFixed(1)+' '+y.toFixed(1);rr='L'+(cx+x).toFixed(1)+' '+y.toFixed(1)+rr;}
+    $('saeulenpfad').setAttribute('d',l+rr+'Z');
+    $('schatten').setAttribute('cx',cx);$('schatten').setAttribute('rx',Math.max(12,hw*1.6));
+    var kg=$('kanneluren');kg.innerHTML='';
+    if(form==='ver'&&hw>5){for(var k=-2;k<=2;k++){var yb=boden-hp*.1,yt=boden-hp*.89,xs=cx+k*hw*.32;var ln=document.createElementNS(NS,'line');ln.setAttribute('x1',xs);ln.setAttribute('x2',xs*.98+cx*.02);ln.setAttribute('y1',yb);ln.setAttribute('y2',yt);kg.appendChild(ln);}}
+    // Person 1.75 m (Pfad ist 100 Einheiten hoch)
+    var ps=1.75*sk/100,px=Math.min(330,cx+Math.max(hw*1.4,20)+40);
+    $('person').setAttribute('transform','translate('+px+','+boden+') scale('+ps.toFixed(3)+')');
+    $('personTxt').setAttribute('x',px);$('personTxt').setAttribute('y',boden-1.75*sk-8);
+    $('hoeheTxt').setAttribute('x',cx+hw*1.25+8);$('hoeheTxt').setAttribute('y',Math.max(26,boden-hp+8));
+    $('hoeheTxt').textContent=fmt(cur.H,2)+' m';
+    // Lineal
+    var lg=$('lineal'),s='';for(var m=0;m<=Math.floor(Math.max(cur.H,2.1));m++){var y=boden-m*sk;s+='<line x1="22" x2="'+(m%2?30:36)+'" y1="'+y+'" y2="'+y+'" stroke="#c9a45c" opacity=".7"/>'+(sk>28||m%2===0?'<text x="40" y="'+(y+4)+'" font-size="11" fill="#a59985" font-family="Jost">'+m+' m</text>':'');}
+    lg.innerHTML='<line x1="24" x2="24" y1="50" y2="410" stroke="#c9a45c" opacity=".35"/>'+s;
+    halle(false);
+  }
+  // Kolonnade in Fluchtperspektive
+  var vorher=0;
+  function halle(neuAnim){
+    var g=$('reihe'),vx=372,vy=70,out='',fx=36,fb=196,fh=140*Math.min(1,.55+cur.H/8*.6),fw=Math.max(5,fh*cur.D/100/cur.H*1.6);
+    fw=Math.min(fw,26);
+    var tops=[];
+    for(var i=anz-1;i>=0;i--){var k=1/(1+.16*i),x=vx+(fx-vx)*k,yb=vy+(fb-vy)*k,h=fh*k,w=fw*k,p='';
+      var l='',r='';for(var j=0;j<=12;j++){var t=j/12,rr=w*prof(form,t),y=yb-h*t;l+=(j?'L':'M')+(x-rr).toFixed(1)+' '+y.toFixed(1);r='L'+(x+rr).toFixed(1)+' '+y.toFixed(1)+r;}
+      var cls=(neuAnim&&i>=vorher)?' class="neu"':'';
+      out+='<path'+cls+' style="transform-origin:'+x.toFixed(1)+'px '+yb.toFixed(1)+'px;animation-delay:'+(neuAnim?Math.min(.5,(i-vorher)*.03):0)+'s" d="'+l+r+'Z" fill="url(#nussbaum)" opacity="'+(.45+.55*k).toFixed(2)+'"/>';
+      if(i===0||i===anz-1)tops.push([x,yb-h,yb]);
+    }
+    var a=tops[tops.length-1],z=tops[0];
+    var kl=1/(1+.16*(anz-1)),dach='<path d="M'+(fx-fw*1.3)+' '+(fb-fh-3)+' L'+(vx+(fx-vx)*kl+fw*kl*1.3).toFixed(1)+' '+(vy+(fb-vy)*kl-fh*kl-3).toFixed(1)+'" stroke="#c9a45c" stroke-width="2" opacity=".7"/><path d="M0 '+(fb+2)+' L400 '+(fb+2)+' M'+fx+' '+(fb+2)+' L'+vx+' '+vy+'" stroke="#c9a45c" opacity=".35"/>';
+    g.innerHTML=dach+out+'<text x="390" y="200" text-anchor="end" font-family="Cormorant Garamond, serif" font-size="22" fill="#e3c88d">'+anz+' Stück</text>';
+    vorher=anz;
+  }
+  function anfrage(){
+    var fn={zyl:'zylindrisch',kon:'konisch',bom:'bombiert',ver:'reich verziert'}[form];
+    var b='Grüezi\n\nWir interessieren uns für gedrechselte Holzsäulen:\n\nForm: '+fn+'\nHöhe: '+fmt(H,2)+' m\nDurchmesser: '+D+' cm\nStückzahl: '+anz+'\n\nHolzart: \nTermin: \nFirma / Name / Telefon: \n\nFreundliche Grüsse';
+    $('anfrage').href='mailto:info@brunithun.ch?subject='+encodeURIComponent('Anfrage Holzsäulen ('+anz+' Stück, '+fn+')')+'&body='+encodeURIComponent(b);
+  }
+  $('hoehe').addEventListener('input',function(e){H=+e.target.value;$('hTxt').textContent=fmt(H,2)+' m';cur.H=H;male();anfrage();});
+  $('dm').addEventListener('input',function(e){D=+e.target.value;$('dTxt').textContent=D+' cm';cur.D=D;male();anfrage();});
+  $('stk').addEventListener('input',function(e){anz=+e.target.value;$('sTxt').textContent=anz+' Stück';halle(true);anfrage();});
+  document.querySelectorAll('#formen button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('#formen button').forEach(function(x){x.classList.toggle('an',x===b)});form=b.dataset.f;morph();anfrage();});});
+  male();anfrage();
+
+  // ---------- Muehle drehen ----------
+  var feld=$('muehlenfeld'),svg=$('muehle'),kurbel=$('kurbel'),cv=$('flocken'),cx2=cv.getContext('2d');
+  var winkel=.6,gesamt=0,letzterW=null,flocken=[],haufen=PDF?60:0,tempo=0;
+  function kurbelZeichnen(){
+    var ax=200,ay=112,R=46,x=ax+R*Math.cos(winkel),y=ay+9*Math.sin(winkel),vorne=Math.sin(winkel)>0;
+    var arm='<path d="M'+ax+' '+ay+' L'+x.toFixed(1)+' '+y.toFixed(1)+'" stroke="url(#chrom)" stroke-width="7" stroke-linecap="round"/>';
+    var griff='<rect x="'+(x-6).toFixed(1)+'" y="'+(y-30).toFixed(1)+'" width="12" height="30" rx="5" fill="#c3c9cc" stroke="#6e777c"/>';
+    var nabe='<ellipse cx="'+ax+'" cy="'+ay+'" rx="9" ry="4" fill="#e7ecee"/>';
+    kurbel.innerHTML=vorne?nabe+arm+griff:griff+arm+nabe;
+  }
+  function haufenZeichnen(){var h=Math.min(26,haufen*.18),w=Math.min(70,20+haufen*.25);
+    $('haufen').setAttribute('d',h<.5?'':'M'+(200-w)+' 386 Q200 '+(386-h*2)+' '+(200+w)+' 386 Z');}
+  function groesse(){var b=feld.getBoundingClientRect(),dp=Math.min(2,devicePixelRatio||1);cv.width=b.width*dp;cv.height=b.height*dp;cx2.setTransform(cv.width/400,0,0,cv.height/420,0,0);}
+  function zentrum(){var b=svg.getBoundingClientRect();return {x:b.left+b.width*200/400,y:b.top+b.height*230/420};}
+  var dran=false;
+  feld.addEventListener('pointerdown',function(e){dran=true;feld.setPointerCapture(e.pointerId);var c=zentrum();letzterW=Math.atan2(e.clientY-c.y,e.clientX-c.x);$('geste').style.opacity=0;});
+  feld.addEventListener('pointermove',function(e){if(!dran)return;var c=zentrum(),w=Math.atan2(e.clientY-c.y,e.clientX-c.x),d=w-letzterW;
+    if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;letzterW=w;winkel+=d;gesamt+=Math.abs(d);tempo=Math.min(1,tempo+Math.abs(d)*.6);
+    $('umdr').textContent=Math.floor(gesamt/(2*Math.PI));kurbelZeichnen();
+    var n=Math.round(Math.abs(d)*22);for(var i=0;i<n;i++)flocken.push({x:200+(Math.random()-.5)*30,y:362,vx:(Math.random()-.5)*.8,vy:Math.random()*.6,a:1,s:1+Math.random()*1.8});});
+  ['pointerup','pointercancel'].forEach(function(t){feld.addEventListener(t,function(){dran=false;})});
+  function lauf(){
+    cx2.clearRect(0,0,400,420);
+    for(var i=flocken.length-1;i>=0;i--){var f=flocken[i];f.vy+=.12;f.x+=f.vx;f.y+=f.vy;
+      if(f.y>384-Math.min(26,haufen*.18)*(1-Math.abs(f.x-200)/80)){flocken.splice(i,1);haufen+=.3;haufenZeichnen();continue;}
+      cx2.fillStyle='rgba(222,178,130,'+f.a+')';cx2.fillRect(f.x,f.y,f.s*1.4,f.s);}
+    requestAnimationFrame(lauf);
+  }
+  kurbelZeichnen();haufenZeichnen();
+  if(!PDF){groesse();addEventListener('resize',groesse);lauf();
+    // die Kurbel dreht sich anfangs einmal von selbst als Hinweis
+    var t0=performance.now();(function demo(n){var k=Math.min(1,(n-t0)/1600);winkel=.6+k*Math.PI*2*Math.sin(k*Math.PI/2);kurbelZeichnen();if(k<1&&!dran)requestAnimationFrame(demo);})(t0);}
+})();
+</script>
+</body>
+</html>

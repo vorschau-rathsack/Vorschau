@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Courage-Bier – Plopp! (Entwurf)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--grund:#fff1c4;--tinte:#1b1430;--tomate:#ff5232;--helles:#ffae2b;--ipa:#8a56d3;--amber:#b4612b;--minze:#3fbf95;--weiss:#fffdf6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{font-family:"Space Grotesk",system-ui,sans-serif;background:var(--grund);color:var(--tinte);line-height:1.5}
+.bandhalter{overflow:hidden;padding:6px 0 10px}
+img{display:block;max-width:100%}
+.demo{background:var(--tinte);color:#ffe7a6;font-size:12.5px;text-align:center;padding:8px 14px;line-height:1.4}
+.wrap{max-width:430px;margin:0 auto;position:relative}
+.dick{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;letter-spacing:.01em}
+.ph{background:#fff;border:2px dashed var(--tomate);border-radius:6px;padding:0 5px;font-size:.88em;color:#c23a1f}
+
+/* Kopf */
+.kopf{display:flex;justify-content:space-between;align-items:center;padding:16px 18px}
+.logo{font-family:"Bowlby One";font-size:19px;line-height:.95}
+.logo span{color:var(--tomate)}
+.kopf a{font-weight:700;text-decoration:none;color:var(--weiss);background:var(--tinte);padding:9px 15px;border-radius:30px;font-size:14px}
+
+/* Held */
+.held{padding:10px 18px 0;position:relative}
+.held h1{font-family:"Bowlby One";font-weight:400;font-size:clamp(3.3rem,20vw,5.4rem);line-height:.85;color:var(--tomate);text-shadow:4px 4px 0 var(--tinte);transform:rotate(-4deg);margin:16px 0 8px;position:relative;z-index:2}
+.held .unter{font-family:"Bowlby One";font-size:clamp(1.3rem,6.6vw,1.75rem);line-height:1.05;margin-top:18px}
+.held p{font-size:16.5px;margin-top:10px;max-width:32ch}
+.knall{position:absolute;right:4px;top:-6px;width:120px;height:120px;z-index:1;animation:dreh 14s linear infinite}
+@keyframes dreh{to{transform:rotate(360deg)}}
+.deckelflug{position:absolute;right:30px;top:16px;width:58px;z-index:3;animation:hops 2.6s ease-in-out infinite}
+@keyframes hops{0%,100%{transform:translate(0,0) rotate(-10deg)}50%{transform:translate(-8px,-16px) rotate(18deg)}}
+.knoepfe{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 0}
+.knopf{display:flex;align-items:center;justify-content:center;gap:8px;padding:16px 10px;border-radius:16px;font-weight:700;font-size:17px;text-decoration:none;border:3px solid var(--tinte);box-shadow:4px 4px 0 var(--tinte);color:var(--tinte);background:var(--weiss);transition:transform .1s,box-shadow .1s}
+.knopf:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--tinte)}
+.knopf.rot{background:var(--tomate);color:#fff}
+
+.band{margin:34px 0 0;background:var(--tinte);color:var(--grund);overflow:hidden;white-space:nowrap;transform:rotate(-2deg);padding:10px 0;width:110%;margin-left:-5%}
+.band div{display:inline-block;font-family:"Bowlby One";font-size:20px;animation:lauf 16s linear infinite}
+@keyframes lauf{to{transform:translateX(-50%)}}
+
+/* Karussell */
+section{padding:50px 0 0}
+.titel{padding:0 18px}
+.titel small{font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:12px;color:var(--tomate)}
+h2{font-family:"Bowlby One";font-weight:400;font-size:clamp(2rem,10vw,2.7rem);line-height:.98;margin:6px 0 10px}
+.titel p{font-size:16px}
+.karussell{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 18px 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.karussell::-webkit-scrollbar{display:none}
+.flaschenkarte{flex:0 0 80%;scroll-snap-align:center;border-radius:28px;border:3px solid var(--tinte);box-shadow:6px 6px 0 var(--tinte);overflow:hidden;position:relative;color:var(--tinte)}
+.flaschenkarte .kopfteil{position:relative;height:178px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.flaschenkarte .kopfteil svg{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);width:210px;height:auto;overflow:visible}
+.zieh{position:absolute;left:12px;top:12px;background:var(--weiss);border:2px solid var(--tinte);border-radius:20px;padding:4px 10px;font-weight:700;font-size:13px;animation:wink 1.6s ease-in-out infinite}
+@keyframes wink{50%{transform:translateY(-4px)}}
+.offen .zieh{display:none}
+.plopp{position:absolute;right:10px;top:8px;font-family:"Bowlby One";font-size:34px;color:var(--weiss);-webkit-text-stroke:2px var(--tinte);transform:scale(0) rotate(-12deg);transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.offen .plopp{transform:scale(1) rotate(-12deg)}
+.flaschenkarte .fotokreis{background:var(--weiss);margin:0 18px;border-radius:22px;border:3px solid var(--tinte);overflow:hidden;height:200px}
+.flaschenkarte .fotokreis img{width:100%;height:100%;object-fit:contain;transform:scale(1.25)}
+.flaschenkarte .name{padding:14px 18px 4px;display:flex;justify-content:space-between;align-items:baseline}
+.flaschenkarte .name h3{font-family:"Bowlby One";font-weight:400;font-size:28px;line-height:1}
+.flaschenkarte .name span{font-weight:700;font-size:13px}
+.detail{max-height:0;overflow:hidden;transition:max-height .6s ease;padding:0 18px}
+.offen .detail{max-height:420px}
+.detail p{font-size:16px;margin:4px 0 10px;font-weight:500}
+.icons{display:flex;flex-direction:column;gap:7px;padding-bottom:16px}
+.icons div{display:flex;align-items:center;gap:10px;background:rgba(255,253,246,.75);border:2px solid var(--tinte);border-radius:14px;padding:6px 10px;font-size:14px;font-weight:500}
+.icons svg{flex:0 0 28px}
+.hinweisfuss{padding:4px 18px 18px;font-size:13px;font-weight:700}
+.offen .hinweisfuss{display:none}
+.deckel{transition:transform .5s cubic-bezier(.3,1.6,.5,1);transform-origin:128px 92px}
+.ziehen .deckel{transition:none}
+.schaum{transform-origin:100px 72px;transform:scaleY(0);transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+.offen .schaum{transform:scaleY(1)}
+.trops{stroke-dasharray:90;stroke-dashoffset:90;transition:stroke-dashoffset 1.2s .35s ease-out}
+.offen .trops{stroke-dashoffset:0}
+.spritzer circle{opacity:0}
+.offen .spritzer circle{animation:spritz .7s ease-out forwards}
+@keyframes spritz{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+.punktreihe{display:flex;justify-content:center;gap:8px}
+.punktreihe i{width:10px;height:10px;border-radius:50%;border:2px solid var(--tinte);transition:background .3s}
+.punktreihe i.an{background:var(--tinte)}
+
+/* Harass */
+.harasszone{margin:18px 18px 0;background:var(--weiss);border:3px solid var(--tinte);border-radius:26px;box-shadow:6px 6px 0 var(--tinte);padding:16px}
+.wahl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.wahl button{flex:1;min-width:0;font:700 15px "Space Grotesk";border:3px solid var(--tinte);border-radius:14px;padding:10px 4px;background:var(--weiss);color:var(--tinte);cursor:pointer}
+.wahl button .f{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;border:2px solid var(--tinte);vertical-align:-1px}
+.wahl button.an{background:var(--tinte);color:var(--grund)}
+.harass{position:relative;margin:16px auto 8px;width:100%;max-width:330px;background:#c9342a;border:4px solid var(--tinte);border-radius:18px;padding:22px 14px;box-shadow:inset 0 0 0 6px #e0473a}
+.harass:before,.harass:after{content:"";position:absolute;left:50%;width:70px;height:12px;margin-left:-35px;background:var(--tinte);border-radius:8px}
+.harass:before{top:5px}.harass:after{bottom:5px}
+.faecher{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.fach{aspect-ratio:1;background:#7d1d16;border-radius:8px;box-shadow:inset 0 3px 6px rgba(0,0,0,.45);position:relative;cursor:pointer;border:0;padding:0}
+.fach svg{position:absolute;inset:6%;width:88%;height:88%}
+.fach.gross svg{inset:0;width:100%;height:100%}
+.fach .fl{animation:fall .55s cubic-bezier(.3,1.5,.6,1)}
+@keyframes fall{0%{transform:translateY(-140px) scale(1.8);opacity:.3}100%{transform:none;opacity:1}}
+.harassinfo{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-top:6px}
+.voll{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Bowlby One";font-size:30px;color:#fff;-webkit-text-stroke:2px var(--tinte);transform:rotate(-10deg) scale(0);transition:transform .3s cubic-bezier(.3,1.7,.5,1);pointer-events:none}
+.harass.istvoll .voll{transform:rotate(-10deg) scale(1)}
+.aktionen{display:flex;gap:8px;margin-top:8px}
+.aktionen button{flex:1;font:700 15px "Space Grotesk";border:3px solid var(--tinte);border-radius:14px;padding:12px 6px;cursor:pointer;background:var(--helles);color:var(--tinte)}
+.aktionen button.leer{background:var(--weiss)}
+.summe{margin-top:14px;border-top:3px dashed var(--tinte);padding-top:10px}
+.summe div{display:flex;justify-content:space-between;font-size:15px;padding:3px 0}
+.summe .tot{font-family:"Bowlby One";font-size:24px;padding-top:6px}
+.mailknopf{display:block;text-align:center;margin-top:14px;background:var(--tomate);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:16px;border-radius:16px;border:3px solid var(--tinte);box-shadow:4px 4px 0 var(--tinte)}
+.mailknopf.aus{opacity:.45;pointer-events:none}
+.klein{font-size:13px;margin-top:10px;line-height:1.45}
+
+/* Weitere */
+.poster{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px}
+.kachel{border:3px solid var(--tinte);border-radius:20px;padding:14px;background:var(--weiss)}
+.kachel b{font-family:"Bowlby One";font-weight:400;font-size:30px;line-height:1;display:block;color:var(--tomate)}
+.kachel span{font-size:14px;font-weight:500}
+.kachel.breit{grid-column:1/3;background:var(--minze)}
+.kachel.breit b{color:var(--tinte)}
+.fotoreihe{margin:6px 18px 0;border:3px solid var(--tinte);border-radius:22px;overflow:hidden;box-shadow:6px 6px 0 var(--tinte);background:#fff}
+.fotoreihe img{width:100%;height:auto}
+.fotoreihe span{display:block;font-size:12px;padding:6px 10px;border-top:2px solid var(--tinte)}
+.sticker{display:flex;flex-wrap:wrap;gap:8px;padding:14px 18px 0}
+.sticker span{border:2px solid var(--tinte);border-radius:30px;padding:6px 12px;font-weight:500;font-size:14px;background:var(--weiss)}
+.sticker span:nth-child(3n){transform:rotate(-2deg);background:#ffe08a}
+.sticker span:nth-child(4n){transform:rotate(2deg);background:#ffd2c8}
+.ortkopf{padding:16px 18px 0;font-family:"Bowlby One";font-size:20px}
+.ende{margin-top:50px;background:var(--tomate);color:#fff;padding:36px 18px 30px;border-top:3px solid var(--tinte)}
+.ende h2{color:#fff;text-shadow:3px 3px 0 var(--tinte)}
+.ende p{font-size:16px}
+.ende .knopf{margin-top:12px}
+.ende .adr{margin-top:18px;font-size:15px}
+footer{background:var(--tinte);color:#e8dcc0;font-size:12.5px;padding:18px 18px 26px;line-height:1.6}
+
+/* PDF */
+html.pdf *{animation:none!important;transition:none!important}
+html.pdf .karussell{flex-direction:column;overflow:visible;padding-right:24px}
+html.pdf .flaschenkarte{flex:auto}
+html.pdf .punktreihe,html.pdf .zieh{display:none}
+html.pdf .band div{transform:translateX(-10%)}
+html.pdf .spritzer{display:none}
+</style>
+</head>
+<body>
+<div class="demo"><b>Entwurf / Demo von Max Rathsack</b> – keine offizielle Webseite von Courage-Bier GmbH</div>
+<div class="wrap">
+  <header class="kopf">
+    <div class="logo">COURAGE<br><span>BIER</span></div>
+    <a href="#harass">Harass packen</a>
+  </header>
+  <section class="held" style="padding-top:10px">
+    <svg class="knall" viewBox="0 0 150 150" aria-hidden="true"><path d="M75 4 88 38 122 18 110 54 146 60 114 80 136 112 98 106 96 144 75 114 54 144 52 106 14 112 36 80 4 60 40 54 28 18 62 38Z" fill="#ffae2b" stroke="#1b1430" stroke-width="4" stroke-linejoin="round"/></svg>
+    <svg class="deckelflug" viewBox="0 0 64 60" aria-hidden="true"><rect x="10" y="16" width="44" height="22" rx="9" fill="#fffdf6" stroke="#1b1430" stroke-width="4"/><rect x="13" y="34" width="38" height="7" rx="2" fill="#ff5232" stroke="#1b1430" stroke-width="2"/><path d="M12 26 Q32 -4 52 26" fill="none" stroke="#1b1430" stroke-width="4"/></svg>
+    <h1>PLOPP!</h1>
+    <div class="unter">Naturtrüb. Flaschen&shy;gegärt. Aus Steffisburg.</div>
+    <p>Obergäriges Bier aus der Kleinbrauerei in der ehemaligen Metzgerei – von Hand in Bügelflaschen abgefüllt.</p>
+    <div class="knoepfe">
+      <a class="knopf rot" href="tel:+41792155883">☎ Anrufen</a>
+      <a class="knopf" href="mailto:info@courage-bier.ch">✉ E-Mail</a>
+    </div>
+  </section>
+</div>
+<div class="bandhalter"><div class="band" aria-hidden="true"><div>HELLES ✱ IPA ✱ AMBER ✱ UNGEFILTERT ✱ OBERGÄRIG ✱ FLASCHENGEGÄRT ✱ HELLES ✱ IPA ✱ AMBER ✱ UNGEFILTERT ✱ OBERGÄRIG ✱ FLASCHENGEGÄRT ✱&nbsp;</div></div></div>
+
+<div class="wrap">
+  <section id="sorten">
+    <div class="titel">
+      <small>Unsere Sorten</small>
+      <h2>Bügel auf – und probieren!</h2>
+      <p>Wischen Sie durch die Flaschen und ziehen Sie den Bügelverschluss mit dem Finger nach oben (oder tippen Sie drauf).</p>
+    </div>
+    <div class="karussell" id="karussell">
+      <article class="flaschenkarte" style="background:var(--helles)" data-sorte="Helles">
+        <div class="kopfteil"><span class="zieh">↑ Bügel aufziehen</span><span class="plopp">PLOPP!</span></div>
+        <div class="fotokreis"><img src="https://www.courage-bier.ch/rsFiles/Bild/800/Courage_Bier_Steffisburg_Helles_3dl.jpg" alt="Courage Helles"></div>
+        <div class="name"><h3>Helles</h3><span>fruchtig · mild</span></div>
+        <div class="detail">
+          <p>Nach einem angepassten Rezept für Kölsch-Bier – fruchtig, mild.</p>
+          <div class="icons">
+            <div><svg viewBox="0 0 28 28" width="28" height="28"><ellipse cx="14" cy="14" rx="6" ry="11" fill="#f0c066" stroke="#1b1430" stroke-width="2"/><path d="M14 4V24" stroke="#1b1430" stroke-width="1.5"/></svg>Malz: Pilsner Malz</div>
+            <div><svg viewBox="0 0 28 28" width="28" height="28"><path d="M14 3C22 6 23 15 19 21 16 26 12 26 9 21 5 15 6 6 14 3Z" fill="#9fd15a" stroke="#1b1430" stroke-width="2"/><path d="M8 13Q14 18 20 13M8 19Q14 23 20 19" fill="none" stroke="#1b1430" stroke-width="1.5"/></svg>Hopfen: Saazer &amp; Spalter</div>
+            <div><svg viewBox="0 0 28 28" width="28" height="28"><circle cx="10" cy="11" r="6" fill="#fff3cf" stroke="#1b1430" stroke-width="2"/><circle cx="19" cy="18" r="6" fill="#fff3cf" stroke="#1b1430" stroke-width="2"/></svg>Hefe: Kölsch-Hefe</div>
+          </div>
+        </div>
+        <div class="hinweisfuss">33 cl CHF 3.50 · 50 cl CHF 4.50</div>
+      </article>
+      <article class="flaschenkarte" style="background:var(--ipa);" data-sorte="IPA">
+        <div class="kopfteil"><span class="zieh">↑ Bügel aufziehen</span><span class="plopp">PLOPP!</span></div>
+        <div class="fotokreis"><img src="https://www.courage-bier.ch/rsFiles/Bild/800/Courage_Bier_Steffisburg_IPA_3dl.jpg" alt="Courage Indian Pale Ale"></div>
+        <div class="name" style="color:#fff"><h3>IPA</h3><span>zitrusfruchtig · herb</span></div>
+        <div class="detail">
+          <p style="color:#fff">Indian Pale Ale – zitrusfruchtig, herb.</p>
+          <div class="icons">
+            <div><svg viewBox="0 0 28 28" width="28" height="28"><path d="M14 3C22 6 23 15 19 21 16 26 12 26 9 21 5 15 6 6 14 3Z" fill="#9fd15a" stroke="#1b1430" stroke-width="2"/><path d="M8 13Q14 18 20 13M8 19Q14 23 20 19" fill="none" stroke="#1b1430" stroke-width="1.5"/></svg>Hopfen: Bio-Cascade aus der Schweiz</div>
+            <div><svg viewBox="0 0 28 28" width="28" height="28"><circle cx="10" cy="11" r="6" fill="#fff3cf" stroke="#1b1430" stroke-width="2"/><circle cx="19" cy="18" r="6" fill="#fff3cf" stroke="#1b1430" stroke-width="2"/></svg>Hefe: British-Ale-Hefe</div>
+          </div>
+        </div>
+        <div class="hinweisfuss" style="color:#fff">33 cl CHF 3.50 · 50 cl CHF 4.50</div>
+      </article>
+      <article class="flaschenkarte" style="background:var(--amber)" data-sorte="Amber">
+        <div class="kopfteil"><span class="zieh">↑ Bügel aufziehen</span><span class="plopp">PLOPP!</span></div>
+        <div class="fotokreis"><img src="https://www.courage-bier.ch/rsFiles/Bild/800/Courage_Bier_Steffisburg_Amber_3dl.jpg" alt="Courage Amber"></div>
+        <div class="name" style="color:#fff"><h3>Amber</h3><span>der Renner · malzig</span></div>
+        <div class="detail">
+          <p style="color:#fff">Hat sich zum Renner entwickelt – malzige Noten.</p>
+          <div class="icons">
+            <div><svg viewBox="0 0 28 28" width="28" height="28"><ellipse cx="9" cy="14" rx="4" ry="9" fill="#c27a35" stroke="#1b1430" stroke-width="2"/><ellipse cx="19" cy="14" rx="4" ry="9" fill="#e3a65a" stroke="#1b1430" stroke-width="2"/></svg>Malz: fünf Malzsorten</div>
+            <div><svg viewBox="0 0 28 28" width="28" height="28"><circle cx="10" cy="11" r="6" fill="#fff3cf" stroke="#1b1430" stroke-width="2"/><circle cx="19" cy="18" r="6" fill="#fff3cf" stroke="#1b1430" stroke-width="2"/></svg>Hefe: German-Ale-Hefe</div>
+          </div>
+        </div>
+        <div class="hinweisfuss" style="color:#fff">33 cl CHF 3.50 · 50 cl CHF 4.50</div>
+      </article>
+      <article class="flaschenkarte" style="background:#2f8f6b" data-sorte="Saison">
+        <div class="kopfteil"><span class="zieh">↑ Bügel aufziehen</span><span class="plopp">PLOPP!</span></div>
+        <div class="fotokreis" style="display:flex;align-items:center;justify-content:center">
+          <svg viewBox="0 0 200 180" width="200" height="180" aria-label="Gezeichnete Weihnachtsflasche"><path d="M92 20h16v40c0 14 24 18 24 36v66q0 8-8 8H76q-8 0-8-8V96c0-18 24-22 24-36Z" fill="#6b3a1a" stroke="#1b1430" stroke-width="4"/><rect x="74" y="104" width="52" height="46" rx="5" fill="#fff1c4" stroke="#1b1430" stroke-width="3"/><path d="M100 112l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1Z" fill="#ff5232" stroke="#1b1430" stroke-width="1.5"/><g fill="#ffae2b"><circle cx="36" cy="40" r="4"/><circle cx="164" cy="56" r="5"/><circle cx="150" cy="20" r="3"/><circle cx="44" cy="120" r="3"/></g></svg>
+        </div>
+        <div class="name" style="color:#fff"><h3>Saison</h3><span>jetzt: Weihnachtsbier</span></div>
+        <div class="detail">
+          <p style="color:#fff">Würziges Weihnachtsbier <span class="ph">[Verfügbarkeit auf Anfrage]</span>. Übers Jahr gibt es ausserdem Holunderblütenbier und Ginger Ale.</p>
+          <div class="icons"><div><svg viewBox="0 0 28 28" width="28" height="28"><path d="M14 3l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="#ffae2b" stroke="#1b1430" stroke-width="2"/></svg>Am besten nachfragen: 079 215 58 83</div></div>
+        </div>
+        <div class="hinweisfuss" style="color:#fff">Saisonbier · <span class="ph">[auf Anfrage]</span></div>
+      </article>
+    </div>
+    <div class="punktreihe" id="punktreihe"><i class="an"></i><i></i><i></i><i></i></div>
+  </section>
+
+  <section id="harass">
+    <div class="titel">
+      <small>Bestellen</small>
+      <h2>Harass packen</h2>
+      <p>Sorte und Grösse wählen, dann ins Fach tippen – die Flasche fällt hinein. Nochmals tippen nimmt sie wieder heraus.</p>
+    </div>
+    <div class="harasszone">
+      <div class="wahl" id="sortewahl">
+        <button class="an" data-s="Helles"><span class="f" style="background:var(--helles)"></span>Helles</button>
+        <button data-s="IPA"><span class="f" style="background:var(--ipa)"></span>IPA</button>
+        <button data-s="Amber"><span class="f" style="background:var(--amber)"></span>Amber</button>
+      </div>
+      <div class="wahl" id="groessewahl">
+        <button class="an" data-g="33">33 cl · 3.50</button>
+        <button data-g="50">50 cl · 4.50</button>
+      </div>
+      <div class="harass" id="harassbox">
+        <div class="faecher" id="faecher"></div>
+        <div class="voll">VOLL!</div>
+      </div>
+      <div class="harassinfo"><span id="fachinfo">0 / 20 Fächer</span><span id="harasszahl">Harass 1</span></div>
+      <div class="aktionen">
+        <button id="plus">+ 1 Flasche</button>
+        <button id="leeren" class="leer">Leeren</button>
+      </div>
+      <div class="summe" id="summe">
+        <div><span id="z-bier">0 Flaschen Bier</span><span id="b-bier">CHF 0.00</span></div>
+        <div><span id="z-depot">Flaschendepot à 1.00</span><span id="b-depot">CHF 0.00</span></div>
+        <div><span id="z-harass">Harass à 5.00</span><span id="b-harass">CHF 0.00</span></div>
+        <div class="tot"><span>Total</span><span id="b-total">CHF 0.00</span></div>
+      </div>
+      <a class="mailknopf aus" id="mailknopf" href="mailto:info@courage-bier.ch">✉ Bestellung per E-Mail</a>
+      <p class="klein">Richtwert inkl. Depot und Harass – die Bestellung wird von Courage-Bier bestätigt. Lieferung oder Abholung nach Vereinbarung, <b>kein Postversand</b>. <span class="ph">[Gemischter Harass mit 33 und 50 cl möglich? – bitte bestätigen]</span></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="titel"><small>Klein, aber mit Courage</small><h2>Handarbeit in Zahlen</h2></div>
+    <div class="poster">
+      <div class="kachel"><b>150 l</b><span>Brauanlage «Brauprofi» von Wengert</span></div>
+      <div class="kachel"><b>2–3</b><span>Sude pro Woche à 120 Liter</span></div>
+      <div class="kachel"><b>5–6 %</b><span>Alkohol, obergärig, ungefiltert</span></div>
+      <div class="kachel"><b>#</b><span>Sudnummer mit Raute auf jeder Etikette</span></div>
+      <div class="kachel breit"><b>Von Hand</b><span>in Bügelflaschen abgefüllt und etikettiert – mit Flaschengärung, darum naturtrüb.</span></div>
+    </div>
+    <div class="fotoreihe">
+      <img src="https://www.courage-bier.ch/rsFiles/Bild/800/Courage_Bier_5_und_3_dl_Bierflaschen.jpg" alt="Courage-Bier, 5-dl- und 3-dl-Bügelflaschen">
+      <span>Fotos provisorisch von courage-bier.ch</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="titel"><small>Verkaufsstellen</small><h2>Hier gibt's Courage</h2></div>
+    <div class="ortkopf">Steffisburg</div>
+    <div class="sticker"><span>Alte Schmitte</span><span>Chäsiladen Steffisburg</span><span>Mühlistübli</span><span>Restaurant Bären</span><span>Gasthof Schnittweierbad</span><span>Restaurant Bahnhof Zurflüh</span><span>Restaurant fairpflegig</span></div>
+    <div class="ortkopf">Thun &amp; Region</div>
+    <div class="sticker"><span>Cafe Bar Mokka</span><span>Stiftung TRANSfair</span><span>Strämu Beizli</span></div>
+    <div class="ortkopf">Bern</div>
+    <div class="sticker"><span>Aumatt-Laden</span><span>Halenladen</span><span>Le Petit Couteau</span></div>
+  </section>
+</div>
+
+<section class="ende" id="kontakt">
+  <div class="wrap">
+    <h2>Lust auf ein Plopp?</h2>
+    <p>Bestellung telefonisch oder per E-Mail. Lieferung oder Abholung nach Vereinbarung – für die Abholung bitte vorher anrufen.</p>
+    <a class="knopf" href="tel:+41792155883">☎ 079 215 58 83</a>
+    <a class="knopf" href="mailto:info@courage-bier.ch">✉ info@courage-bier.ch</a>
+    <p class="adr"><b>Courage-Bier GmbH</b><br>Alte Schwarzeneggstrasse 4, 3612 Steffisburg</p>
+  </div>
+</section>
+<footer><div class="wrap">Courage-Bier GmbH · UID CHE-365.461.997 · <span class="ph" style="background:none;color:#ffae2b;border-color:#ffae2b">[seit 2016 – bitte bestätigen]</span><br>Abgabe nicht an Personen unter 16 Jahren.<br>Fotos provisorisch von courage-bier.ch · Entwurf: Max Rathsack</div></footer>
+
+<script>
+(function(){
+  if (window.__PDF) document.documentElement.classList.add('pdf');
+  var istPdf = document.documentElement.classList.contains('pdf');
+  var NS = 'http://www.w3.org/2000/svg';
+
+  // Gezeichneter Flaschenkopf mit Bügelverschluss
+  var kopfSVG = '<svg viewBox="0 0 200 190" aria-hidden="true">'+
+    '<g class="spritzer" fill="#fffdf6" stroke="#1b1430" stroke-width="2">'+
+      '<circle cx="100" cy="60" r="5" style="--dx:-60px;--dy:-40px"/><circle cx="100" cy="60" r="4" style="--dx:55px;--dy:-50px"/>'+
+      '<circle cx="100" cy="60" r="6" style="--dx:-30px;--dy:-70px"/><circle cx="100" cy="60" r="3" style="--dx:70px;--dy:-10px"/><circle cx="100" cy="60" r="4" style="--dx:-75px;--dy:0px"/></g>'+
+    '<path d="M80 190 V100 Q80 84 84 80 H116 Q120 84 120 100 V190Z" fill="#5a2e12" stroke="#1b1430" stroke-width="4"/>'+
+    '<path d="M88 104 V186" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>'+
+    '<rect x="78" y="70" width="44" height="14" rx="4" fill="#5a2e12" stroke="#1b1430" stroke-width="4"/>'+
+    '<g class="schaum"><path d="M70 78 C62 62 76 50 86 56 C88 40 112 40 114 54 C126 48 140 62 130 78 Z" fill="#fffdf6" stroke="#1b1430" stroke-width="3.5"/>'+
+      '<circle cx="92" cy="62" r="3" fill="none" stroke="#1b1430" stroke-width="1.5"/><circle cx="110" cy="66" r="2.2" fill="none" stroke="#1b1430" stroke-width="1.5"/></g>'+
+    '<path class="trops" d="M82 80 C80 96 84 104 80 124 C78 134 86 136 86 128" fill="none" stroke="#fffdf6" stroke-width="7" stroke-linecap="round"/>'+
+    '<path class="trops" d="M118 80 C120 100 116 112 120 140 C121 150 113 150 114 142" fill="none" stroke="#fffdf6" stroke-width="6" stroke-linecap="round"/>'+
+    '<path d="M76 112 Q66 98 80 92" fill="none" stroke="#1b1430" stroke-width="4"/><path d="M124 112 Q134 98 120 92" fill="none" stroke="#1b1430" stroke-width="4"/>'+
+    '<circle cx="128" cy="92" r="4" fill="#1b1430"/>'+
+    '<g class="deckel"><rect x="78" y="44" width="44" height="22" rx="9" fill="#fffdf6" stroke="#1b1430" stroke-width="4"/>'+
+      '<rect x="81" y="63" width="38" height="8" rx="2" fill="#ff5232" stroke="#1b1430" stroke-width="2"/>'+
+      '<path d="M80 54 Q100 22 120 54" fill="none" stroke="#1b1430" stroke-width="4"/><path d="M120 54 L128 92" stroke="#1b1430" stroke-width="4"/></g>'+
+    '</svg>';
+
+  var ctx = null;
+  function ploppTon(){
+    try{
+      ctx = ctx || new (window.AudioContext||window.webkitAudioContext)();
+      var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+      o.type = 'sine'; o.frequency.setValueAtTime(900, t); o.frequency.exponentialRampToValueAtTime(140, t+.12);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.5, t+.01); g.gain.exponentialRampToValueAtTime(.0001, t+.18);
+      o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t+.2);
+    }catch(e){}
+  }
+
+  document.querySelectorAll('.flaschenkarte').forEach(function(karte){
+    var kt = karte.querySelector('.kopfteil');
+    kt.insertAdjacentHTML('beforeend', kopfSVG);
+    var deckel = kt.querySelector('.deckel');
+    function setze(w){ deckel.style.transform = 'rotate('+w+'deg)'; }
+    function oeffnen(){ karte.classList.add('offen'); setze(150); ploppTon(); if (navigator.vibrate) try{navigator.vibrate(30);}catch(e){} }
+    function schliessen(){ karte.classList.remove('offen'); setze(0); }
+    if (istPdf){ karte.classList.add('offen'); setze(150); return; }
+    var start = null, bewegt = false;
+    kt.addEventListener('pointerdown', function(e){ start = e.clientY; bewegt = false; karte.classList.add('ziehen'); kt.setPointerCapture(e.pointerId); });
+    kt.addEventListener('pointermove', function(e){
+      if (start === null || karte.classList.contains('offen')) return;
+      var dy = start - e.clientY; if (Math.abs(dy) > 6) bewegt = true;
+      setze(Math.max(0, Math.min(110, dy*1.6)));
+    });
+    function los(e){
+      if (start === null) return;
+      var dy = start - e.clientY; start = null; karte.classList.remove('ziehen');
+      if (karte.classList.contains('offen')){ if(!bewegt) schliessen(); return; }
+      if (!bewegt || dy > 35) oeffnen(); else setze(0);
+    }
+    kt.addEventListener('pointerup', los);
+    kt.addEventListener('pointercancel', function(){ start = null; karte.classList.remove('ziehen'); if(!karte.classList.contains('offen')) setze(0); });
+  });
+
+  // Punkte unter dem Karussell
+  var kar = document.getElementById('karussell'), punkte = document.querySelectorAll('#punktreihe i');
+  kar.addEventListener('scroll', function(){
+    var karten = kar.children, mitte = kar.scrollLeft + kar.clientWidth/2, best = 0, d = 1e9;
+    for (var i=0;i<karten.length;i++){ var c = karten[i].offsetLeft + karten[i].offsetWidth/2; if (Math.abs(c-mitte) < d){ d = Math.abs(c-mitte); best = i; } }
+    punkte.forEach(function(p,i){ p.classList.toggle('an', i===best); });
+  }, {passive:true});
+
+  // Harass packen
+  var farben = {Helles:'#ffae2b', IPA:'#8a56d3', Amber:'#b4612b'};
+  var sorte = 'Helles', groesse = '33', flaschen = [];
+  var faecher = document.getElementById('faecher'), box = document.getElementById('harassbox');
+  function wahl(id, attr, set){
+    var knoepfe = document.querySelectorAll('#'+id+' button');
+    knoepfe.forEach(function(b){ b.addEventListener('click', function(){ knoepfe.forEach(function(x){x.classList.remove('an');}); b.classList.add('an'); set(b.getAttribute(attr)); }); });
+  }
+  wahl('sortewahl','data-s',function(v){ sorte = v; });
+  wahl('groessewahl','data-g',function(v){ groesse = v; });
+
+  function deckelSVG(f, g){
+    return '<svg class="fl" viewBox="0 0 40 40"><circle cx="20" cy="20" r="'+(g==='50'?17:14.5)+'" fill="'+f+'" stroke="#1b1430" stroke-width="2.5"/>'+
+      '<circle cx="20" cy="20" r="8.5" fill="#fffdf6" stroke="#1b1430" stroke-width="2"/><path d="M11.5 20 H28.5" stroke="#1b1430" stroke-width="2.4"/>'+
+      '<text x="20" y="'+(g==='50'?36:33)+'" text-anchor="middle" font-size="6" font-weight="700" fill="#1b1430" font-family="Space Grotesk">'+g+'</text></svg>';
+  }
+  var seite = 0;
+  for (var i=0;i<20;i++){ var b = document.createElement('button'); b.className = 'fach'; b.setAttribute('aria-label','Fach '+(i+1)); faecher.appendChild(b); }
+  var fachEls = faecher.children;
+  function zeichne(neu){
+    var basis = seite*20;
+    for (var i=0;i<20;i++){
+      var f = flaschen[basis+i], el = fachEls[i];
+      if (!f){ el.innerHTML=''; el.className='fach'; continue; }
+      if (neu === basis+i || !el.firstChild || el.dataset.k !== f.s+f.g){ el.innerHTML = deckelSVG(farben[f.s], f.g); el.dataset.k = f.s+f.g; if (neu !== basis+i) el.firstChild.classList.remove('fl'); }
+      el.className = 'fach' + (f.g==='50' ? ' gross' : '');
+    }
+    var aufSeite = Math.max(0, Math.min(20, flaschen.length - basis));
+    box.classList.toggle('istvoll', aufSeite === 20);
+    document.getElementById('fachinfo').textContent = aufSeite + ' / 20 Fächer';
+    document.getElementById('harasszahl').textContent = 'Harass ' + (seite+1);
+    rechne();
+  }
+  function chf(x){ return 'CHF ' + x.toFixed(2); }
+  function rechne(){
+    var n = flaschen.length, n33 = 0, n50 = 0, zaehl = {};
+    flaschen.forEach(function(f){ if (f.g==='50') n50++; else n33++; var k = f.s+' '+f.g+' cl'; zaehl[k] = (zaehl[k]||0)+1; });
+    var bier = n33*3.5 + n50*4.5, depot = n*1, h = Math.ceil(n/20), harass = h*5;
+    document.getElementById('z-bier').textContent = n + ' Flaschen Bier';
+    document.getElementById('b-bier').textContent = chf(bier);
+    document.getElementById('z-depot').textContent = 'Flaschendepot ' + n + ' × 1.00';
+    document.getElementById('b-depot').textContent = chf(depot);
+    document.getElementById('z-harass').textContent = 'Harass ' + h + ' × 5.00';
+    document.getElementById('b-harass').textContent = chf(harass);
+    document.getElementById('b-total').textContent = chf(bier+depot+harass);
+    var zeilen = Object.keys(zaehl).map(function(k){ return '- ' + zaehl[k] + ' × ' + k; }).join('\n');
+    var text = 'Grüezi\n\nIch möchte gerne Courage-Bier bestellen:\n' + zeilen + '\n\nRichtwert: ' + chf(bier+depot+harass) + ' (inkl. Depot und ' + h + ' Harass)\n\nLieferung oder Abholung: \nName und Telefon: \n\nFreundliche Grüsse\n';
+    var m = document.getElementById('mailknopf');
+    m.href = 'mailto:info@courage-bier.ch?subject=' + encodeURIComponent('Bestellung Courage-Bier') + '&body=' + encodeURIComponent(text);
+    m.classList.toggle('aus', n === 0);
+  }
+  function plus(index){
+    if (flaschen.length >= 100) return;
+    flaschen.push({s:sorte, g:groesse});
+    var neu = flaschen.length-1;
+    if (neu >= (seite+1)*20){ seite++; }
+    zeichne(neu);
+  }
+  for (i=0;i<20;i++){ (function(i){ fachEls[i].addEventListener('click', function(){
+    var idx = seite*20 + i;
+    if (flaschen[idx]){ flaschen.splice(idx,1); if (seite>0 && flaschen.length <= seite*20) seite--; zeichne(-1); }
+    else plus();
+  }); })(i); }
+  document.getElementById('plus').addEventListener('click', function(){ plus(); });
+  document.getElementById('leeren').addEventListener('click', function(){ flaschen = []; seite = 0; zeichne(-1); });
+
+  if (istPdf){
+    [['Helles','33',8],['IPA','33',6],['Amber','50',6]].forEach(function(x){ for(var j=0;j<x[2];j++) flaschen.push({s:x[0],g:x[1]}); });
+    zeichne(-1);
+    faecher.querySelectorAll('.fl').forEach(function(s){ s.classList.remove('fl'); });
+  } else zeichne(-1);
+})();
+</script>
+</body>
+</html>

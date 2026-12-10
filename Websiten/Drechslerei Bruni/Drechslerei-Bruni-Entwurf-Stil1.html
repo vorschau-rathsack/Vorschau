@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Drechslerei Bruni AG, Thun – Entwurf «Drehbank»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Bitter:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --graphit:#1f1c19; --graphit2:#2b2723; --holz:#c08a52; --holzdunkel:#7a4a26; --span:#f2e8d5;
+  --span2:#e6d7bb; --gruen:#3d6b4f; --rost:#b5562a; --text:#2a2420; --leise:#6c6056;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Bitter",Georgia,serif;background:var(--span);color:var(--text);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.demo{background:var(--rost);color:#fff;font:600 12.5px/1.35 "Bitter",serif;text-align:center;padding:8px 14px}
+.wrap{max-width:430px;margin:0 auto}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;letter-spacing:.01em;line-height:.95;text-transform:uppercase}
+.kicker{font:600 12px/1 "Bitter",serif;letter-spacing:.22em;text-transform:uppercase;color:var(--holz)}
+
+/* Kopf */
+header{background:var(--graphit);color:var(--span);padding:18px 18px 34px;position:relative;overflow:hidden}
+.logozeile{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logozeile img{height:38px;width:auto;background:var(--span);border-radius:6px;padding:4px 7px}
+.logozeile span{font-size:12px;color:#bfb2a0;text-align:right}
+header h1{font-size:clamp(3.1rem,17vw,5.2rem);margin:30px 0 8px;color:var(--span)}
+header h1 em{font-style:normal;color:var(--holz);display:block}
+header p.lead{font-size:17px;color:#e2d6c3;max-width:34ch}
+.knoepfe{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.knopf{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:12px;text-decoration:none;font:700 16px/1.1 "Bitter",serif;padding:10px}
+.knopf.voll{background:var(--holz);color:var(--graphit)}
+.knopf.rand{border:2px solid var(--holz);color:var(--span)}
+.knopf.breit{grid-column:1/-1;background:var(--gruen);color:#fff}
+.scrollhinweis{margin-top:24px;font-size:14px;color:#bfb2a0;display:flex;align-items:center;gap:10px}
+.scrollhinweis i{width:22px;height:34px;border:2px solid #bfb2a0;border-radius:12px;position:relative;flex:none}
+.scrollhinweis i:after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--holz);animation:rad 1.4s infinite}
+@keyframes rad{0%{transform:translateY(0);opacity:1}100%{transform:translateY(12px);opacity:0}}
+
+/* Drehbank */
+.spur{height:560svh;position:relative;background:var(--graphit)}
+.buehne{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;color:var(--span);overflow:hidden}
+.buehne .oben{padding:16px 18px 0;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.schritt{font:800 22px/1 "Big Shoulders Display",sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--holz)}
+.zaehler{font-size:12px;color:#a8998a;text-align:right}
+.maschine{position:relative;width:100%;margin-top:6px}
+.maschine svg{display:block;width:100%;height:auto}
+.maschine canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.balken{height:4px;background:#3a342e;margin:0 18px;border-radius:2px;overflow:hidden}
+.balken b{display:block;height:100%;width:0;background:var(--holz)}
+.geschichte{position:relative;height:270px;margin:18px auto 0;padding:0 18px;width:100%}
+.kapitel{left:18px!important;right:18px!important}
+.kapitel{position:absolute;inset:0;opacity:0;transform:translateY(18px);transition:opacity .45s,transform .45s}
+.kapitel.an{opacity:1;transform:none}
+.kapitel .jahr{font:900 clamp(3.4rem,19vw,5.4rem)/.9 "Big Shoulders Display",sans-serif;color:var(--holz)}
+.kapitel h3{font-size:clamp(1.4rem,7vw,1.9rem);margin:6px 0 8px;color:var(--span)}
+.kapitel p{font-size:15.5px;color:#d9ccb8;max-width:36ch}
+.gen{display:flex;gap:6px;margin-top:12px}
+.gen span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;border-radius:20px;border:1px solid #6a5e52;color:#a8998a}
+.gen span.an{background:var(--holz);border-color:var(--holz);color:var(--graphit)}
+#maserung{animation:drehen .22s linear infinite}
+@keyframes drehen{from{transform:translateY(0)}to{transform:translateY(12px)}}
+.schnell #maserung{animation-duration:.09s}
+
+/* Inhalt */
+section.block{padding:48px 18px}
+section.block h2{font-size:clamp(2.3rem,12vw,3.4rem);margin:8px 0 14px}
+.zitat{background:var(--holz);color:var(--graphit);padding:40px 18px;text-align:left}
+.zitat q{display:block;font:900 clamp(2.4rem,13vw,3.6rem)/.95 "Big Shoulders Display",sans-serif;text-transform:uppercase;quotes:"«" "»"}
+.zitat small{display:block;margin-top:10px;font-size:13px}
+.zitat p{margin-top:14px;font-size:16px;max-width:36ch}
+.sparten{list-style:none;display:grid;gap:10px}
+.sparten li{display:grid;grid-template-columns:54px 1fr;gap:12px;align-items:center;background:#fff;border:1px solid var(--span2);border-radius:12px;padding:12px 14px;cursor:pointer;transition:transform .2s}
+.sparten li:active{transform:scale(.98)}
+.sparten svg{width:54px;height:54px}
+.sparten b{font:800 19px/1.05 "Big Shoulders Display",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.sparten small{display:block;color:var(--leise);font-size:14px;line-height:1.4;max-height:0;overflow:hidden;transition:max-height .35s}
+.sparten li.offen small{max-height:200px;margin-top:4px}
+.sparten li.offen svg .rot{animation:kreisel 1.2s linear infinite;transform-origin:27px 27px}
+@keyframes kreisel{to{transform:rotate(360deg)}}
+.masse{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:18px}
+.masse div{background:var(--graphit);color:var(--span);border-radius:12px;padding:14px 8px;text-align:center}
+.masse b{display:block;font:900 clamp(1.7rem,8.5vw,2.3rem)/1 "Big Shoulders Display",sans-serif;color:var(--holz)}
+.masse span{font-size:12px;color:#bfb2a0}
+.fotos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.fotos figure{margin:0;border-radius:12px;overflow:hidden;background:#ddd;position:relative}
+.fotos figure.gross{grid-column:1/-1}
+.fotos img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+.fotos figure.gross img{aspect-ratio:3/2}
+.fotos figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font-size:12.5px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.provi{font-size:12px;color:var(--leise);margin-top:8px}
+.kreislauf{background:var(--graphit2);color:var(--span)}
+.kreislauf p{color:#d9ccb8;font-size:16px;margin-bottom:12px}
+.kreis{display:block;width:100%;max-width:330px;margin:16px auto 6px}
+.kreis .pfeil{animation:kreisel 14s linear infinite;transform-origin:165px 165px}
+.shop{background:#fff}
+.produkte{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.produkte article{border:1px solid var(--span2);border-radius:12px;overflow:hidden;background:#fbf8f2}
+.produkte img{width:100%;aspect-ratio:1;object-fit:cover;background:#f4f2ef}
+.produkte div{padding:9px 10px 11px}
+.produkte b{display:block;font-size:14.5px;line-height:1.25}
+.produkte span{font:800 20px/1.3 "Big Shoulders Display",sans-serif;color:var(--rost)}
+.team{display:grid;gap:10px;margin-top:14px}
+.team div{border-left:4px solid var(--holz);padding:6px 0 6px 12px}
+.team b{display:block;font-size:17px}
+.team span{font-size:14px;color:var(--leise)}
+footer{background:var(--graphit);color:var(--span);padding:44px 18px 30px}
+footer h2{font-size:clamp(2.3rem,12vw,3.4rem);margin:8px 0 14px}
+footer p{color:#d9ccb8;margin-bottom:10px}
+footer .zeiten{border-top:1px solid #4a423a;border-bottom:1px solid #4a423a;padding:12px 0;margin:16px 0;font-size:15px}
+footer .klein{font-size:12px;color:#8f8274;margin-top:22px}
+
+/* PDF-Standbild */
+html.pdf .spur{height:auto}
+html.pdf .buehne{position:static;height:auto}
+html.pdf .geschichte{position:static;flex:none;height:auto}
+html.pdf .kapitel{position:static;opacity:1;transform:none;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #3a342e}
+html.pdf .kapitel .jahr{font-size:3rem}
+html.pdf #maserung,html.pdf .kreis .pfeil,html.pdf .scrollhinweis i:after{animation:none}
+html.pdf .sparten small{max-height:none;margin-top:4px}
+html.pdf .maschine canvas{display:none}
+html.pdf .scrollhinweis{display:none}
+</style>
+</head>
+<body>
+<div class="demo">Entwurf / Demo von Max Rathsack – keine offizielle Webseite der Drechslerei Bruni AG</div>
+
+<header>
+  <div class="wrap">
+    <div class="logozeile">
+      <img src="https://www.brunithun.ch/webseite/wp-content/uploads/2021/02/20200727-Logo_Bruni-2020-4-300x172.png" alt="Logo Drechslerei Bruni">
+      <span>Forstweg 8<br>3603 Thun</span>
+    </div>
+    <div class="kicker" style="margin-top:28px">Drechslerei &amp; Holzwarenfabrik · seit 1955</div>
+    <h1>Aus dem Vierkant <em>wird Form.</em></h1>
+    <p class="lead">Massivholz, einheimisch oder exotisch – vom Einzelstück bis zur Gross-Serie, inklusive Versand.</p>
+    <div class="knoepfe">
+      <a class="knopf voll" href="tel:+41332227377">📞 Anrufen</a>
+      <a class="knopf rand" href="mailto:info@brunithun.ch">✉ E-Mail</a>
+      <a class="knopf breit" href="https://www.brunithun.ch">Zum Onlineshop →</a>
+    </div>
+    <div class="scrollhinweis"><i></i>Scrollen Sie – die Drehbank läuft schon.</div>
+  </div>
+</header>
+
+<!-- Scroll-Szene: die Drehbank -->
+<div class="spur" id="spur">
+  <div class="buehne" id="buehne">
+    <div class="wrap" style="width:100%">
+      <div class="oben"><div class="schritt" id="schritt">Rohling eingespannt</div><div class="zaehler" id="zaehler">Fortschritt 0 %</div></div>
+      <div class="maschine">
+        <svg id="bank" viewBox="0 0 430 250" aria-label="Gezeichnete Drechselbank mit Werkstück">
+          <defs>
+            <linearGradient id="zyl" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#5a3519"/>
+              <stop offset=".18" stop-color="#b07842"/>
+              <stop offset=".34" stop-color="#e9c08a"/>
+              <stop offset=".5" stop-color="#cf9a5e"/>
+              <stop offset=".82" stop-color="#8d5a2e"/>
+              <stop offset="1" stop-color="#4a2b14"/>
+            </linearGradient>
+            <linearGradient id="blech" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#4f8463"/><stop offset="1" stop-color="#2c513a"/>
+            </linearGradient>
+            <linearGradient id="stahl" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#9aa3a8"/><stop offset=".5" stop-color="#e5eaec"/><stop offset="1" stop-color="#7d868b"/>
+            </linearGradient>
+            <linearGradient id="kant" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#9a6434"/><stop offset=".08" stop-color="#d9a66c"/><stop offset=".47" stop-color="#e8bd84"/>
+              <stop offset=".5" stop-color="#6b4020"/><stop offset=".53" stop-color="#a26a37"/><stop offset=".94" stop-color="#8a5629"/><stop offset="1" stop-color="#5a3519"/>
+            </linearGradient>
+            <clipPath id="formclip"><path id="clipform" d=""/></clipPath>
+          </defs>
+          <!-- Bett -->
+          <rect x="6" y="196" width="418" height="16" rx="3" fill="url(#blech)"/>
+          <rect x="6" y="212" width="418" height="5" fill="#1a2e21"/>
+          <rect x="40" y="217" width="26" height="30" fill="#2c513a"/><rect x="364" y="217" width="26" height="30" fill="#2c513a"/>
+          <!-- Spindelstock -->
+          <rect x="8" y="62" width="70" height="134" rx="6" fill="url(#blech)"/>
+          <rect x="16" y="74" width="54" height="22" rx="4" fill="#24442f"/>
+          <circle cx="30" cy="85" r="6" fill="#c9a24a"/><circle cx="50" cy="85" r="4" fill="#d9d2c4"/>
+          <rect x="70" y="108" width="14" height="28" rx="2" fill="url(#stahl)"/>
+          <!-- Mitnehmer -->
+          <path d="M84 116 L92 122 L84 128 Z" fill="#cfd6da"/>
+          <!-- Reitstock -->
+          <rect x="352" y="96" width="66" height="100" rx="6" fill="url(#blech)"/>
+          <rect x="336" y="112" width="20" height="20" rx="2" fill="url(#stahl)"/>
+          <path d="M336 116 L326 122 L336 128 Z" fill="#cfd6da"/>
+          <circle cx="400" cy="108" r="9" fill="#24442f"/><rect x="398" y="72" width="4" height="36" fill="#9aa3a8"/><circle cx="400" cy="70" r="5" fill="#c9a24a"/>
+          <!-- Werkstück -->
+          <path id="geist" d="" fill="#c08a52" opacity=".42"/>
+          <g id="scheiben"></g>
+          <g clip-path="url(#formclip)" opacity=".38">
+            <g id="maserung"></g>
+          </g>
+          <path id="glanz" d="" fill="none" stroke="#fff3df" stroke-width="2" opacity=".5"/>
+          <!-- Handauflage + Drehstahl -->
+          <g id="auflage">
+            <rect x="0" y="0" width="12" height="40" fill="#4c5459" transform="translate(0,170)"/>
+          </g>
+          <rect id="schiene" x="92" y="170" width="236" height="6" rx="2" fill="#6f797e"/>
+          <g id="stahlgrp">
+            <path d="M0 0 L8 3 L46 58 L38 62 Z" fill="url(#stahl)" stroke="#5b6266" stroke-width=".6"/>
+            <rect x="34" y="54" width="18" height="44" rx="6" transform="rotate(-35 43 76)" fill="#8a5a33"/>
+          </g>
+        </svg>
+        <canvas id="spaene"></canvas>
+      </div>
+      <div class="balken"><b id="balken"></b></div>
+    </div>
+    <div class="wrap geschichte" id="geschichte">
+      <div class="kapitel an" data-ab="0">
+        <div class="jahr">1955</div>
+        <h3>Ein Rohling in Oberstocken</h3>
+        <p>Hans Bruni richtet in Oberstocken seine erste Werkstatt ein. Bald zieht er an den Forstweg in Thun – als Einzelfirma Hans Bruni Thun.</p>
+        <div class="gen"><span class="an">1. Generation</span><span>2.</span><span>3.</span></div>
+      </div>
+      <div class="kapitel" data-ab=".2">
+        <div class="jahr">6 → 1</div>
+        <h3>«Das hält nicht lange»</h3>
+        <p>Die Bewilligung gab es nur, weil die Behörden erwarteten, der Betrieb werde wegen der Konkurrenz bald aufgeben. Damals gab es allein in Thun sechs Drechslereien.</p>
+        <div class="gen"><span class="an">1. Generation</span><span>2.</span><span>3.</span></div>
+      </div>
+      <div class="kapitel" data-ab=".4">
+        <div class="jahr">1990</div>
+        <h3>Die Drechslerei Bruni AG</h3>
+        <p>Aus der Einzelfirma wird die Drechslerei Bruni AG – der Betrieb wächst vom Einzelstück zur Serie.</p>
+        <div class="gen"><span class="an">1. Generation</span><span>2.</span><span>3.</span></div>
+      </div>
+      <div class="kapitel" data-ab=".56">
+        <div class="jahr">1998</div>
+        <h3>Neues Logo, zweite Generation</h3>
+        <p>Hans-Jürg Bruni übernimmt – heute Präsident des Verwaltungsrats.</p>
+        <div class="gen"><span class="an">1.</span><span class="an">2. Generation</span><span>3.</span></div>
+      </div>
+      <div class="kapitel" data-ab=".72">
+        <div class="jahr">2009–17</div>
+        <h3>Gelernt von Grund auf</h3>
+        <p>Jan Bruni beginnt 2009 die Ausbildung zum Holzhandwerker EFZ, Fachrichtung Drechslerei – 2017 folgt der Abschluss als dipl. Techniker HF Holztechnik.</p>
+        <div class="gen"><span class="an">1.</span><span class="an">2.</span><span>3.</span></div>
+      </div>
+      <div class="kapitel" data-ab=".88">
+        <div class="jahr">2020</div>
+        <h3>Sechs Drechslereien in Thun – eine ist geblieben.</h3>
+        <p>Jan Bruni tritt in die Geschäftsleitung ein. Die dritte Generation dreht weiter – am Forstweg 8.</p>
+        <div class="gen"><span class="an">1.</span><span class="an">2.</span><span class="an">3. Generation</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="zitat">
+  <div class="wrap">
+    <q>Geht nicht, gibts nicht.</q>
+    <small>Motto der Drechslerei Bruni (zitiert in Plattform J, 2022)</small>
+    <p>Von der Drechslerei Bruni stammen die Masten des Dampfschiffs Blümlisalp und die Eingangssäulen des Karatetempels Thun/Allmendingen.</p>
+  </div>
+</div>
+
+<section class="block wrap" id="sparten">
+  <div class="kicker">Was wir drehen</div>
+  <h2>Acht Sparten, ein Werkstoff</h2>
+  <p style="color:var(--leise);font-size:15px;margin-bottom:14px">Antippen für mehr.</p>
+  <ul class="sparten" id="spartenliste">
+    <li><svg viewBox="0 0 54 54"><g class="rot"><circle cx="27" cy="27" r="25" fill="#f2e8d5"/></g><path d="M18 14h18l-2 6h-14zM16 20h22v24a3 3 0 0 1-3 3H19a3 3 0 0 1-3-3z" fill="#7a4a26"/><path d="M16 30h22" stroke="#c08a52" stroke-width="2"/></svg><div><b>Holzurnen</b><small>Aus Massivholz gedrechselt – würdevoll und schlicht. [Modelle und Holzarten auf Anfrage]</small></div></li>
+    <li><svg viewBox="0 0 54 54"><g class="rot"><circle cx="27" cy="27" r="25" fill="#f2e8d5"/></g><path d="M17 8h20v4H17zM20 12h14l-1 30H21zM16 42h22v4H16z" fill="#7a4a26"/><path d="M22 18v20M27 18v20M32 18v20" stroke="#c08a52" stroke-width="1.6"/></svg><div><b>Rundstützen &amp; Holzsäulen</b><small>Bis 8 Meter Länge, Durchmesser bis 45 cm – zylindrisch, konisch, bombiert oder reich verziert, Stückzahl 1–200.</small></div></li>
+    <li><svg viewBox="0 0 54 54"><g class="rot"><circle cx="27" cy="27" r="25" fill="#f2e8d5"/></g><path d="M24 7h6v4h-6zM21 11h12c0 6-3 7-3 12s5 8 5 14v8H19v-8c0-6 5-9 5-14s-3-6-3-12z" fill="#7a4a26"/></svg><div><b>Gewürz-, Pfeffer- &amp; Muskatmühlen</b><small>Im Onlineshop, zum Beispiel die Muskatmühle in Ahorn, Birnbaum oder Schwarznuss für CHF 69.</small></div></li>
+    <li><svg viewBox="0 0 54 54"><g class="rot"><circle cx="27" cy="27" r="25" fill="#f2e8d5"/></g><path d="M12 22h30v5H12z" fill="#7a4a26"/><path d="M15 27l-2 18M39 27l2 18M22 27l-1 18M32 27l1 18" stroke="#7a4a26" stroke-width="3" stroke-linecap="round"/></svg><div><b>Möbel 111</b><small>Eigene Möbellinie der Drechslerei. [Details und Bilder folgen]</small></div></li>
+    <li><svg viewBox="0 0 54 54"><g class="rot"><circle cx="27" cy="27" r="25" fill="#f2e8d5"/></g><path d="M10 40h34M14 40V18h26v22" stroke="#7a4a26" stroke-width="3" fill="none"/><path d="M20 22v14M27 22v14M34 22v14" stroke="#c08a52" stroke-width="3" stroke-linecap="round"/></svg><div><b>Innenausbau &amp; Möbelteile</b><small>Gedrechselte Teile für Schreinereien und Zimmereien – geliefert, nicht montiert.</small></div></li>
+    <li><svg viewBox="0 0 54 54"><g class="rot"><circle cx="27" cy="27" r="25" fill="#f2e8d5"/></g><path d="M14 40l20-26 6 4-20 26z" fill="#7a4a26"/><circle cx="17" cy="16" r="5" fill="none" stroke="#c08a52" stroke-width="2.5"/></svg><div><b>Design &amp; Entwicklungen</b><small>Kundenaufträge, Prototypen und Entwicklungen – vom Einzelstück bis zur Gross-Serie.</small></div></li>
+    <li><svg viewBox="0 0 54 54"><g class="rot"><circle cx="27" cy="27" r="25" fill="#f2e8d5"/></g><ellipse cx="27" cy="33" rx="16" ry="6" fill="#7a4a26"/><path d="M11 33c0-10 32-10 32 0" fill="#c08a52"/></svg><div><b>Hauseigene Artikel</b><small>Untersetzer, Löffelschalen, Etuis, Brotbretter – direkt aus der Werkstatt.</small></div></li>
+    <li><svg viewBox="0 0 54 54"><g class="rot"><circle cx="27" cy="27" r="25" fill="#f2e8d5"/></g><path d="M12 42L38 14" stroke="#7a4a26" stroke-width="4" stroke-linecap="round"/><circle cx="39" cy="13" r="4" fill="#7a4a26"/><path d="M16 42L42 22" stroke="#c08a52" stroke-width="4" stroke-linecap="round"/></svg><div><b>Trommelschlegel</b><small>Gedrechselte Schlegel – auch für die Fasnacht. [Modelle auf Anfrage]</small></div></li>
+  </ul>
+  <div class="masse">
+    <div><b>8 m</b><span>Länge</span></div>
+    <div><b>Ø 45</b><span>Zentimeter</span></div>
+    <div><b>1–200</b><span>Stück</span></div>
+  </div>
+</section>
+
+<section class="block wrap" style="padding-top:0">
+  <div class="kicker">Am Forstweg</div>
+  <h2>Die Werkstatt</h2>
+  <div class="fotos">
+    <figure class="gross"><img src="https://www.brunithun.ch/webseite/wp-content/uploads/2018/04/SwissMaade_Bruni-5-768x512.jpg" alt="An der Drechselbank" loading="lazy"><figcaption>An der Drechselbank</figcaption></figure>
+    <figure><img src="https://www.brunithun.ch/webseite/wp-content/uploads/2018/04/Bruni-6-687x1030.jpg" alt="Drechselbänke in der Werkstatt" loading="lazy"><figcaption>Drechselbänke</figcaption></figure>
+    <figure><img src="https://www.brunithun.ch/webseite/wp-content/uploads/2018/04/Bruni-5-687x1030.jpg" alt="Gebäude am Forstweg 8" loading="lazy"><figcaption>Forstweg 8, Thun</figcaption></figure>
+    <figure class="gross"><img src="https://www.brunithun.ch/webseite/wp-content/uploads/2018/04/SwissMaade_Bruni-2-768x512.jpg" alt="Holzlager" loading="lazy"><figcaption>Das Holzlager</figcaption></figure>
+  </div>
+  <p class="provi">Fotos provisorisch von brunithun.ch – die fertige Seite zeigt aktuelle Bilder und Videos aus der Werkstatt.</p>
+</section>
+
+<section class="block kreislauf">
+  <div class="wrap">
+    <div class="kicker">Philosophie</div>
+    <h2>Nichts geht verloren</h2>
+    <p>Einheimisches Holz kommt von regionalen Lieferanten – manchmal kann man sogar sagen, wo der Baum mal stand. Ausländisches Holz möglichst FSC-zertifiziert.</p>
+    <svg class="kreis" viewBox="0 0 330 330" aria-label="Kreislauf Holz">
+      <circle cx="165" cy="165" r="120" fill="none" stroke="#4a423a" stroke-width="2" stroke-dasharray="4 7"/>
+      <g class="pfeil"><path d="M165 45 l10 -6 v12 z" fill="#c08a52"/><path d="M269 225 l2 11 -12 -4 z" fill="#c08a52"/><path d="M61 225 l-2 11 12 -4 z" fill="#c08a52"/></g>
+      <g font-family="Big Shoulders Display, sans-serif" font-weight="800" font-size="19" fill="#f2e8d5" text-anchor="middle">
+        <circle cx="165" cy="45" r="34" fill="#3d6b4f"/><text x="165" y="43">REGIONALES</text><text x="165" y="61" font-size="15">HOLZ</text>
+        <circle cx="269" cy="225" r="34" fill="#7a4a26"/><text x="269" y="224">DREH-</text><text x="269" y="241">BANK</text>
+        <circle cx="61" cy="225" r="34" fill="#b5562a"/><text x="61" y="222" font-size="16">SPÄNE</text><text x="61" y="239" font-size="14">HEIZEN</text>
+      </g>
+      <text x="165" y="160" text-anchor="middle" font-family="Bitter, serif" font-size="13" fill="#d9ccb8">Späne und Restholz</text>
+      <text x="165" y="178" text-anchor="middle" font-family="Bitter, serif" font-size="13" fill="#d9ccb8">heizen Holztrocknung</text>
+      <text x="165" y="196" text-anchor="middle" font-family="Bitter, serif" font-size="13" fill="#d9ccb8">und Werkstatt.</text>
+    </svg>
+    <p style="font-size:15px">Wir beliefern Schreinereien und Zimmereien – auf den Bau gehen wir nicht selbst.</p>
+  </div>
+</section>
+
+<section class="block shop">
+  <div class="wrap">
+    <div class="kicker">Onlineshop seit November 2024</div>
+    <h2>Für zu Hause</h2>
+    <div class="produkte">
+      <article><img src="https://www.brunithun.ch/webseite/wp-content/uploads/2024/11/Muskatmuehle-Birnbaum-20241031_163945-450x600.jpg" alt="Muskatmühle Birnbaum" loading="lazy" style="object-position:center 60%"><div><b>Muskatmühle Birnbaum</b><span>CHF 69</span></div></article>
+      <article><img src="https://www.brunithun.ch/webseite/wp-content/uploads/2024/11/Etui-Bruno-offen-liegend-20230926_110950-300x300.jpg" alt="Etui Bruno aus Ulme" loading="lazy"><div><b>Etui «Bruno» aus Ulme</b><span>CHF 35</span></div></article>
+      <article><img src="https://www.brunithun.ch/webseite/wp-content/uploads/2024/11/Chillimuehle-Roteiche-stehend-20230927_150120-300x300.jpg" alt="Chillimühle Roteiche" loading="lazy"><div><b>Chillimühle Roteiche</b><span>[Preis]</span></div></article>
+      <article><img src="https://www.brunithun.ch/webseite/wp-content/uploads/2024/11/Brotbrett-Bruni-Esche-20230831_163506-300x300.jpg" alt="Brotbrett Esche" loading="lazy"><div><b>Brotbrett Esche</b><span>[Preis]</span></div></article>
+    </div>
+    <p class="provi">Weitere Artikel: Gewürzmühle Mini CHF 65 · Gewürzmühle Zylinder 210 CHF 69 · Mückenstopp 6er-Set CHF 70 · Untersetzer 94 CHF 7 · Löffelschale Ahorn CHF 8.</p>
+    <div class="knoepfe" style="grid-template-columns:1fr"><a class="knopf breit" href="https://www.brunithun.ch">Zum Onlineshop →</a></div>
+  </div>
+</section>
+
+<section class="block wrap">
+  <div class="kicker">Drei Generationen</div>
+  <h2>Wer hier dreht</h2>
+  <div class="team">
+    <div><b>Jan Bruni</b><span>Geschäftsführer · dipl. Techniker HF Holztechnik · Holzhandwerker EFZ Fachrichtung Drechslerei · 3. Generation</span></div>
+    <div><b>Hans-Jürg Bruni</b><span>Präsident des Verwaltungsrats · 2. Generation</span></div>
+    <div><b>Fredi Wiedmer</b><span>Eidg. dipl. Drechslermeister</span></div>
+    <div><b>Laila Bruni</b><span>Spedition</span></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="kicker">Kontakt</div>
+    <h2>Ihr Stück auf unsere Bank</h2>
+    <p>Skizze, Muster oder nur eine Idee – schicken Sie uns, was Sie haben. Wir sagen Ihnen, was möglich ist.</p>
+    <div class="knoepfe">
+      <a class="knopf voll" href="tel:+41332227377">📞 033 222 73 77</a>
+      <a class="knopf rand" href="mailto:info@brunithun.ch">✉ E-Mail</a>
+      <a class="knopf breit" href="https://www.brunithun.ch">Zum Onlineshop →</a>
+    </div>
+    <div class="zeiten">Montag–Freitag<br>08:00–11:45 und 13:30–15:45</div>
+    <p>Drechslerei Bruni AG<br>Forstweg 8, 3603 Thun (Lerchenfeld)<br>info@brunithun.ch</p>
+    <p class="klein">UID CHE-107.229.018 · Entwurf / Demo von Max Rathsack – keine offizielle Webseite der Drechslerei Bruni AG. Fotos provisorisch von brunithun.ch.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var PDF=document.documentElement.classList.contains('pdf')||/[?&]pdf=1/.test(location.search);
+  if(PDF)document.documentElement.classList.add('pdf');
+  var NS='http://www.w3.org/2000/svg';
+  var X0=92,X1=328,CY=122,N=118; // Werkstück 92..328
+  var R0=40,RG=57,R1=37,F1=[];
+  // Zielprofil: Säule mit Wulst und Kehlen (u, Radius)
+  var K=[[0,15],[.035,15],[.045,34],[.1,34],[.125,26],[.15,30],[.185,36],[.22,30],[.255,21],[.5,25],[.75,20],[.79,27],[.82,33],[.85,27],[.875,31],[.92,34],[.955,34],[.965,15],[1,15]];
+  function ziel(u){for(var i=1;i<K.length;i++){if(u<=K[i][0]){var a=K[i-1],b=K[i],t=(u-a[0])/(b[0]-a[0]||1);t=(1-Math.cos(t*Math.PI))/2;return a[1]+(b[1]-a[1])*t;}}return 15;}
+  function cl(v){return v<0?0:v>1?1:v}
+  // Scheiben fuer Rundungs-Schattierung
+  var sch=document.getElementById('scheiben'),rects=[],w=(X1-X0)/N;
+  for(var i=0;i<N;i++){var r=document.createElementNS(NS,'rect');r.setAttribute('x',(X0+i*w).toFixed(2));r.setAttribute('width',(w+.6).toFixed(2));r.setAttribute('fill','url(#zyl)');sch.appendChild(r);rects.push(r);}
+  // Maserung (laengs, wandert beim Drehen)
+  var mas=document.getElementById('maserung'),d='';
+  for(var y=CY-72;y<CY+72;y+=12){d+='M'+X0+' '+y+' C '+(X0+60)+' '+(y-3)+' '+(X0+150)+' '+(y+4)+' '+X1+' '+(y-1)+' ';}
+  var p1=document.createElementNS(NS,'path');p1.setAttribute('d',d);p1.setAttribute('stroke','#5b3416');p1.setAttribute('stroke-width','1.6');p1.setAttribute('fill','none');mas.appendChild(p1);
+  var d2='';for(var y2=CY-66;y2<CY+72;y2+=12){d2+='M'+X0+' '+y2+' L'+X1+' '+(y2+1)+' ';}
+  var p2=document.createElementNS(NS,'path');p2.setAttribute('d',d2);p2.setAttribute('stroke','#f6d7a8');p2.setAttribute('stroke-width','.8');p2.setAttribute('fill','none');mas.appendChild(p2);
+
+  var geist=document.getElementById('geist'),clip=document.getElementById('clipform'),glanz=document.getElementById('glanz');
+  var stahl=document.getElementById('stahlgrp'),balken=document.getElementById('balken'),schritt=document.getElementById('schritt'),zaehler=document.getElementById('zaehler');
+  var kap=[].slice.call(document.querySelectorAll('.kapitel'));
+  var radien=new Array(N+1),toolU=1,schneidet=false;
+
+  function form(p){
+    var a=cl((p-.08)/.37),b=cl((p-.47)/.41); // Schruppen, Schlichten
+    var tu;
+    if(p<.08)tu=-.08; else if(p<.45)tu=a*1.1-.05; else if(p<.47)tu=1.05; else if(p<.88)tu=1.05-b*1.1; else tu=-.1-(p-.88)*2;
+    toolU=tu;schneidet=(p>.08&&p<.45)||(p>.47&&p<.88);
+    var top='',bot='',gt='',gb='';
+    for(var i=0;i<=N;i++){
+      var u=i/N,f1=p<.45?cl((tu-u)/.06+ .5):1,f2=p<.47?0:(p<.88?cl((u-tu)/.06+.5):1);
+      var rs=R0+(R1-R0)*f1,rg=RG+(R1-RG)*f1;
+      if(f2>0){rs=rs+(ziel(u)-rs)*f2;rg=rs;}
+      radien[i]=rs;F1[i]=f1;
+      var x=(X0+u*(X1-X0)).toFixed(1);
+      top+=(i?'L':'M')+x+' '+(CY-rs).toFixed(1);bot='L'+x+' '+(CY+rs).toFixed(1)+bot;
+      gt+=(i?'L':'M')+x+' '+(CY-rg).toFixed(1);gb='L'+x+' '+(CY+rg).toFixed(1)+gb;
+    }
+    clip.setAttribute('d',top+bot+'Z');
+    geist.setAttribute('d',gt+gb+'Z');
+    glanz.setAttribute('d',top.replace(/(\d+\.\d) (\d+\.\d)/g,function(m,x,y){return x+' '+(parseFloat(y)+(0)).toFixed(1)}));
+    glanz.setAttribute('opacity',p>.88?.55:.0);
+    for(var j=0;j<N;j++){var rr=(radien[j]+radien[j+1])/2;rects[j].setAttribute('y',(CY-rr).toFixed(1));rects[j].setAttribute('height',(2*rr).toFixed(1));var k=F1[j]<.5?'url(#kant)':'url(#zyl)';if(rects[j]._f!==k){rects[j].setAttribute('fill',k);rects[j]._f=k;}}
+    // Drehstahl: Spitze an der Unterkante des Werkstuecks
+    var tuc=Math.max(-.2,Math.min(1.2,tu)),tx=X0+tuc*(X1-X0),ri=Math.round(cl(tuc)*N),ty=CY+(radien[ri]||R1)+1;
+    if(!schneidet)ty+=14;
+    stahl.setAttribute('transform','translate('+(tx).toFixed(1)+','+ty.toFixed(1)+')');
+    stahl.style.opacity=(tu<-.15||tu>1.15)?0:1;
+    balken.style.width=(p*100).toFixed(1)+'%';
+    zaehler.textContent='Fortschritt '+Math.round(p*100)+' %';
+    schritt.textContent=p<.08?'Rohling eingespannt':p<.45?'Schruppen: Vierkant wird rund':p<.88?'Schlichten: das Profil entsteht':'Fertig – geschliffen';
+    for(var k=kap.length-1;k>=0;k--){if(p>=parseFloat(kap[k].dataset.ab)){kap.forEach(function(e,ix){e.classList.toggle('an',ix===k)});break;}}
+    return {x:tx,y:ty};
+  }
+
+  // Spaene als Partikel
+  var cv=document.getElementById('spaene'),ctx=cv.getContext('2d'),teile=[],svg=document.getElementById('bank');
+  function gross(){var b=svg.getBoundingClientRect(),dp=Math.min(2,window.devicePixelRatio||1);cv.width=b.width*dp;cv.height=b.height*dp;ctx.setTransform(dp*b.width/430,0,0,dp*b.height/250,0,0);}
+  var spitze={x:0,y:0},lastP=-1;
+  function spuer(n){for(var i=0;i<n;i++){teile.push({x:spitze.x,y:spitze.y-2,vx:(Math.random()-.5)*3.2,vy:-1.5-Math.random()*3,r:Math.random()*Math.PI*2,vr:(Math.random()-.5)*.5,g:1.5+Math.random()*2.8,l:1,c:Math.random()<.5?'#e9c08a':'#f6dfb6'});}}
+  function lauf(){
+    ctx.clearRect(0,0,430,250);
+    for(var i=teile.length-1;i>=0;i--){var t=teile[i];t.vy+=.16;t.x+=t.vx;t.y+=t.vy;t.r+=t.vr;t.l-=.022;
+      if(t.y>194){t.y=194;t.vy*=-.25;t.vx*=.6;}
+      if(t.l<=0){teile.splice(i,1);continue;}
+      ctx.save();ctx.translate(t.x,t.y);ctx.rotate(t.r);ctx.globalAlpha=Math.min(1,t.l*1.5);ctx.strokeStyle=t.c;ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(0,0,t.g,0,Math.PI*1.3);ctx.stroke();ctx.restore();}
+    requestAnimationFrame(lauf);
+  }
+  var spur=document.getElementById('spur'),buehne=document.getElementById('buehne');
+  function scroll(){
+    var b=spur.getBoundingClientRect(),h=spur.offsetHeight-window.innerHeight;
+    var p=cl(-b.top/h);
+    spitze=form(p);
+    if(lastP>=0&&schneidet){var dv=Math.abs(p-lastP)*260;spuer(Math.min(7,Math.round(dv)));}
+    lastP=p;
+  }
+  if(PDF){form(1);return;}
+  gross();window.addEventListener('resize',function(){gross();scroll();});
+  window.addEventListener('scroll',scroll,{passive:true});
+  scroll();lauf();
+  // auch im Stillstand ein paar Spaene, solange geschnitten wird
+  setInterval(function(){if(schneidet)spuer(1);},180);
+  // Werkstueck antippen -> kurz schneller drehen
+  svg.addEventListener('click',function(){buehne.classList.add('schnell');spuer(12);setTimeout(function(){buehne.classList.remove('schnell')},1200);});
+  // Sparten aufklappen
+  document.querySelectorAll('#spartenliste li').forEach(function(li){li.addEventListener('click',function(){li.classList.toggle('offen')})});
+})();
+</script>
+</body>
+</html>

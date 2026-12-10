@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Courage-Bier – Flaschengärung (Entwurf)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --malz:#3b2412; --malz2:#5a3719; --bern:#c7802a; --gold:#e9b44c; --creme:#f6ecda; --papier:#fbf5ea;
+  --hopfen:#6f8f2f; --schaum:#fffaf0; --text:#2c1c0f; --leise:#6e5a48;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Karla,system-ui,sans-serif;background:var(--papier);color:var(--text);line-height:1.55;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.demo{background:var(--malz);color:#f1dcb8;font-size:12.5px;text-align:center;padding:8px 14px;line-height:1.4}
+.demo b{color:#fff}
+.wrap{max-width:430px;margin:0 auto}
+
+/* Kopf */
+.kopf{padding:22px 18px 0;display:flex;align-items:center;justify-content:space-between}
+.marke{font-family:Fraunces,serif;font-weight:800;letter-spacing:.06em;font-size:18px;line-height:1}
+.marke small{display:block;font-family:Karla;font-weight:600;font-size:10.5px;letter-spacing:.22em;color:var(--leise);margin-top:3px}
+.mini-knopf{font-size:14px;font-weight:700;text-decoration:none;border:2px solid var(--malz);border-radius:30px;padding:7px 14px}
+
+.held{padding:26px 18px 8px}
+.ueber{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--bern);font-weight:700}
+h1{font-family:Fraunces,serif;font-weight:800;font-size:clamp(2.4rem,12.5vw,3.7rem);line-height:.98;margin:10px 0 14px;letter-spacing:-.01em}
+h1 em{font-style:italic;font-weight:400;color:var(--bern)}
+.held p{font-size:17px;color:var(--malz2);max-width:30ch}
+.heldbild{margin:22px 18px 0;border-radius:180px 180px 14px 14px;overflow:hidden;aspect-ratio:4/4.3;position:relative;background:#d9c3a0}
+.heldbild img{width:100%;height:100%;object-fit:cover}
+.heldbild span{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(transparent,rgba(30,16,6,.75));color:#fff;font-size:12px}
+.scrollhinweis{display:flex;align-items:center;gap:10px;justify-content:center;margin:26px 0 8px;font-weight:700;color:var(--malz2);font-size:15px}
+.scrollhinweis i{width:22px;height:34px;border:2px solid var(--malz2);border-radius:12px;position:relative}
+.scrollhinweis i:after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--bern);animation:rad 1.6s infinite}
+@keyframes rad{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+
+/* Scroll-Geschichte */
+.geschichte{position:relative}
+.buehne{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--creme);transition:background .6s}
+.buehne svg.flasche{position:absolute;left:50%;top:2.5svh;transform:translateX(-50%);height:60svh;width:auto;max-width:96%}
+.buehne [data-k=bg],.buehne [data-k=kaltbg]{display:none}
+.punkte{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px;z-index:3}
+.punkte button{width:11px;height:11px;border-radius:50%;border:2px solid var(--malz);background:transparent;padding:0;cursor:pointer;transition:transform .3s,background .3s}
+.punkte button.an{background:var(--malz);transform:scale(1.25)}
+.schritte{position:relative;margin-top:-100vh;margin-top:-100svh;z-index:2}
+.schritt{height:100vh;height:100svh}
+.textfeld{position:absolute;left:14px;right:14px;bottom:14px;z-index:2}
+.textfeld .karte{position:absolute;left:0;right:0;bottom:0;opacity:0;transform:translateY(24px);transition:opacity .45s,transform .45s;pointer-events:none}
+.textfeld .karte.an{opacity:1;transform:none;pointer-events:auto}
+.karte{background:rgba(255,250,240,.94);border:1px solid rgba(59,36,18,.15);border-radius:16px;padding:15px 17px 16px;box-shadow:0 12px 30px -16px rgba(59,36,18,.45);max-width:398px;width:100%;margin:0 auto}
+.karte .nr{font-family:Fraunces,serif;font-style:italic;color:var(--bern);font-size:15px}
+.karte h3{font-family:Fraunces,serif;font-weight:800;font-size:clamp(1.35rem,6.6vw,1.7rem);line-height:1.1;margin:2px 0 6px}
+.karte p{font-size:15.5px;color:#3d2a19}
+.karte .foto{margin-top:10px;border-radius:10px;overflow:hidden;height:84px}
+.karte .foto img{width:100%;height:100%;object-fit:cover}
+.schnapp{display:none}
+
+/* Bubbles etc. */
+.blase{animation:steig 3.2s linear infinite;transform-box:fill-box}
+@keyframes steig{0%{transform:translateY(0);opacity:0}10%{opacity:.9}100%{transform:translateY(-300px);opacity:0}}
+.truebe circle{animation:schweb 5s ease-in-out infinite alternate}
+@keyframes schweb{to{transform:translate(4px,-6px)}}
+.dampf path{animation:dampf 2.4s ease-in-out infinite alternate}
+@keyframes dampf{to{transform:translateY(-8px)}}
+
+/* Inhalt */
+section.block{padding:56px 18px 10px}
+h2{font-family:Fraunces,serif;font-weight:800;font-size:clamp(1.9rem,9vw,2.5rem);line-height:1.05;margin:8px 0 12px}
+h2 em{font-style:italic;font-weight:400;color:var(--bern)}
+.lead{font-size:16.5px;color:var(--malz2)}
+.sorte{margin-top:26px;background:#fff;border-radius:18px;overflow:hidden;border:1px solid #eadcc4;display:grid;grid-template-columns:42% 58%}
+.sorte .bild{background:#fff;display:flex;align-items:flex-end;justify-content:center}
+.sorte .bild img{width:100%;height:auto;object-fit:contain}
+.sorte .txt{padding:16px 14px 16px 6px}
+.sorte h3{font-family:Fraunces,serif;font-size:1.55rem;line-height:1.05;margin-bottom:4px}
+.sorte .zitat{font-style:italic;color:var(--malz2);font-size:15px;margin-bottom:8px}
+.zutaten{list-style:none;font-size:13.5px}
+.zutaten li{display:flex;gap:7px;align-items:center;padding:3px 0;border-top:1px dashed #e4d4b9}
+.zutaten svg{flex:0 0 18px}
+.band{height:6px;border-radius:3px;margin-bottom:10px;width:46px}
+.saison{margin-top:22px;background:var(--malz);color:var(--creme);border-radius:18px;padding:18px}
+.saison h3{font-family:Fraunces,serif;font-size:1.35rem;margin-bottom:8px}
+.saison ul{list-style:none}
+.saison li{padding:8px 0;border-top:1px solid rgba(246,236,218,.2);display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.saison li span{color:var(--gold);font-size:13px;text-align:right}
+.ph{background:rgba(233,180,76,.18);border:1px dashed var(--bern);border-radius:4px;padding:0 4px;font-size:.92em;color:#8a5212}
+.saison .ph{color:var(--gold);background:rgba(233,180,76,.12)}
+
+.preise{margin-top:20px;background:#fff;border:1px solid #eadcc4;border-radius:18px;padding:6px 16px}
+.preise div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed #e4d4b9;font-size:16px}
+.preise div:last-child{border:0}
+.preise b{font-family:Fraunces,serif;font-size:18px}
+.info{font-size:14.5px;color:var(--leise);margin-top:12px}
+
+.orte{margin-top:18px;display:grid;gap:12px}
+.ort{background:var(--creme);border-radius:14px;padding:14px 16px}
+.ort h3{font-family:Fraunces,serif;font-size:1.2rem;margin-bottom:4px}
+.ort p{font-size:14.5px;color:var(--malz2)}
+
+.fotoband{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+.fotoband img{width:100%;height:150px;object-fit:cover;border-radius:12px}
+.fotoband img.breit{grid-column:1/3;height:170px}
+
+.kontakt{margin:56px 0 0;background:var(--malz);color:var(--creme);padding:40px 18px 30px}
+.kontakt h2{color:#fff}
+.kontakt p{color:#e9d6b6}
+.knoepfe{display:grid;gap:12px;margin:22px 0}
+.knopf{display:flex;align-items:center;justify-content:center;gap:10px;padding:17px;border-radius:14px;font-weight:700;font-size:18px;text-decoration:none}
+.knopf.voll{background:var(--gold);color:var(--malz)}
+.knopf.rand{border:2px solid var(--gold);color:var(--gold)}
+.adresse{font-size:15px;line-height:1.6}
+footer{background:#24150a;color:#b8a184;font-size:12.5px;padding:18px 18px 28px;line-height:1.6}
+
+/* PDF-Standbild */
+html.pdf{scroll-behavior:auto}
+html.pdf .scrollhinweis{display:none}
+html.pdf .buehne{display:none}
+html.pdf .schritte{margin-top:0;padding:10px 0 0;background:var(--creme)}
+html.pdf .schritt{height:auto;padding:10px 14px;display:block}
+html.pdf .schritt:first-child{padding-top:24px}
+html.pdf .schritt .karte{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center}
+html.pdf .schnapp{display:block;width:120px;height:auto;border-radius:10px}
+html.pdf .karte .foto{grid-column:1/3}
+html.pdf *{animation:none!important;transition:none!important}
+</style>
+</head>
+<body>
+<div class="demo"><b>Entwurf / Demo von Max Rathsack</b> – keine offizielle Webseite von Courage-Bier GmbH</div>
+<div class="wrap">
+  <header class="kopf">
+    <div class="marke">COURAGE BIER<small>STEFFISBURG BEI THUN</small></div>
+    <a class="mini-knopf" href="#kontakt">Bestellen</a>
+  </header>
+
+  <section class="held">
+    <div class="ueber">Kleinbrauerei · <span class="ph">[seit 2016 – bitte bestätigen]</span></div>
+    <h1>Das <em>naturtrübe</em> Bier aus Steffisburg</h1>
+    <p>Flaschengegärt, ungefiltert und von Hand in Bügelflaschen abgefüllt – gebraut in einer ehemaligen Metzgerei.</p>
+  </section>
+  <div class="heldbild">
+    <img src="https://www.courage-bier.ch/rsFiles/Bild/800/Courage_Bier_Steffisburg_geniessen.jpg" alt="Courage-Bier im Glas und in Bügelflaschen auf einem Tisch im Grünen">
+    <span>Foto provisorisch von courage-bier.ch</span>
+  </div>
+  <div class="scrollhinweis"><i></i>Scrollen Sie – die Flasche wird gebraut</div>
+</div>
+
+<div class="geschichte" id="geschichte">
+  <div class="buehne" id="buehne">
+    <svg class="flasche" id="flasche" viewBox="0 0 300 560" xmlns="http://www.w3.org/2000/svg" aria-label="Gezeichnete Bügelflasche, die sich beim Scrollen füllt">
+      <defs>
+        <clipPath id="innen"><path d="M136 74 L164 74 L164 170 C164 202 206 216 206 256 L206 503 Q206 521 188 521 L112 521 Q94 521 94 503 L94 256 C94 216 136 202 136 170 Z"/></clipPath>
+        <linearGradient id="glanz" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".25" stop-color="#fff" stop-opacity=".55"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <radialGradient id="kalt" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#e9f5fb" stop-opacity="0"/><stop offset="1" stop-color="#d4ecf7" stop-opacity=".9"/></radialGradient>
+      </defs>
+      <rect data-k="bg" x="0" y="0" width="300" height="560" fill="#f6ecda"/>
+      <!-- Raureif-Hintergrund -->
+      <rect data-k="kaltbg" x="0" y="0" width="300" height="560" fill="url(#kalt)" opacity="0"/>
+      <g data-k="schnee" opacity="0" fill="none" stroke="#9cc8de" stroke-width="2" stroke-linecap="round">
+        <g transform="translate(40 90)"><path d="M0 -10V10M-9 -5L9 5M-9 5L9 -5"/></g>
+        <g transform="translate(262 200)"><path d="M0 -8V8M-7 -4L7 4M-7 4L7 -4"/></g>
+        <g transform="translate(34 330)"><path d="M0 -7V7M-6 -3.5L6 3.5M-6 3.5L6 -3.5"/></g>
+        <g transform="translate(266 420)"><path d="M0 -10V10M-9 -5L9 5M-9 5L9 -5"/></g>
+        <g transform="translate(250 60)"><path d="M0 -6V6M-5 -3L5 3M-5 3L5 -3"/></g>
+      </g>
+
+      <g data-k="flaschegr">
+        <!-- Malzkörner -->
+        <g data-k="koerner" fill="#d9a54a" stroke="#9b6a22" stroke-width="1.2">
+          <ellipse cx="150" cy="0" rx="5" ry="8"/><ellipse cx="140" cy="0" rx="5" ry="8"/><ellipse cx="160" cy="0" rx="5" ry="8"/>
+          <ellipse cx="146" cy="0" rx="5" ry="8"/><ellipse cx="155" cy="0" rx="5" ry="8"/><ellipse cx="143" cy="0" rx="5" ry="8"/>
+          <ellipse cx="158" cy="0" rx="5" ry="8"/><ellipse cx="150" cy="0" rx="5" ry="8"/>
+        </g>
+        <!-- Hopfendolden -->
+        <g data-k="hopfen">
+          <g><path d="M0 -16 C10 -12 12 0 8 8 C4 16 -4 16 -8 8 C-12 0 -10 -12 0 -16Z" fill="#9cc24a" stroke="#4f6e1d" stroke-width="1.5"/><path d="M-7 -4 Q0 2 7 -4 M-8 4 Q0 10 8 4" fill="none" stroke="#4f6e1d" stroke-width="1.3"/><path d="M0 -16 Q4 -22 10 -22" fill="none" stroke="#4f6e1d" stroke-width="1.5"/></g>
+          <g><path d="M0 -16 C10 -12 12 0 8 8 C4 16 -4 16 -8 8 C-12 0 -10 -12 0 -16Z" fill="#a9cf58" stroke="#4f6e1d" stroke-width="1.5"/><path d="M-7 -4 Q0 2 7 -4 M-8 4 Q0 10 8 4" fill="none" stroke="#4f6e1d" stroke-width="1.3"/></g>
+          <g><path d="M0 -16 C10 -12 12 0 8 8 C4 16 -4 16 -8 8 C-12 0 -10 -12 0 -16Z" fill="#8fb63f" stroke="#4f6e1d" stroke-width="1.5"/><path d="M-7 -4 Q0 2 7 -4 M-8 4 Q0 10 8 4" fill="none" stroke="#4f6e1d" stroke-width="1.3"/></g>
+        </g>
+        <!-- Speise-Tropfen -->
+        <g data-k="tropfen" fill="#e2a33c" stroke="#9b6a22" stroke-width="1">
+          <path d="M0 -9 C5 -2 6 3 0 6 C-6 3 -5 -2 0 -9Z"/><path d="M0 -9 C5 -2 6 3 0 6 C-6 3 -5 -2 0 -9Z"/><path d="M0 -9 C5 -2 6 3 0 6 C-6 3 -5 -2 0 -9Z"/>
+        </g>
+        <!-- Dampf -->
+        <g data-k="dampf" class="dampf" opacity="0" fill="none" stroke="#b79a7a" stroke-width="3" stroke-linecap="round">
+          <path d="M140 52 q-8 -10 0 -20 q8 -10 0 -20"/><path d="M158 48 q8 -10 0 -20 q-8 -10 0 -20"/><path d="M150 40 q-6 -8 0 -16"/>
+        </g>
+
+        <!-- Inhalt -->
+        <g clip-path="url(#innen)">
+          <rect data-k="fluessig" x="80" y="525" width="140" height="460" fill="#e9e3c7"/>
+          <path data-k="welle" d="M80 0 q17.5 -6 35 0 t35 0 t35 0 t35 0 V12 H80Z" fill="#fff" opacity=".35"/>
+          <g data-k="truebe" class="truebe" fill="#f6dfa4" opacity="0">
+            <circle cx="110" cy="300" r="5"/><circle cx="170" cy="330" r="4"/><circle cx="130" cy="380" r="6"/><circle cx="190" cy="270" r="4"/><circle cx="150" cy="440" r="5"/>
+            <circle cx="120" cy="470" r="4"/><circle cx="185" cy="470" r="6"/><circle cx="160" cy="230" r="4"/><circle cx="105" cy="420" r="4"/><circle cx="145" cy="300" r="3"/>
+            <circle cx="175" cy="400" r="3"/><circle cx="125" cy="250" r="3"/><circle cx="195" cy="360" r="3"/><circle cx="140" cy="500" r="4"/><circle cx="150" cy="180" r="3"/>
+          </g>
+          <g data-k="blasen" fill="none" stroke="#fff8e6" stroke-width="1.6" opacity="0">
+            <circle class="blase" cx="112" cy="510" r="3" style="animation-delay:0s"/><circle class="blase" cx="134" cy="505" r="2.4" style="animation-delay:.7s"/>
+            <circle class="blase" cx="156" cy="512" r="3.4" style="animation-delay:1.4s"/><circle class="blase" cx="176" cy="508" r="2.2" style="animation-delay:.3s"/>
+            <circle class="blase" cx="194" cy="510" r="2.8" style="animation-delay:2.1s"/><circle class="blase" cx="124" cy="512" r="2" style="animation-delay:1.1s"/>
+            <circle class="blase" cx="166" cy="509" r="2.6" style="animation-delay:2.6s"/><circle class="blase" cx="146" cy="511" r="2" style="animation-delay:1.8s"/>
+          </g>
+        </g>
+        <!-- Raureif an der Flasche -->
+        <g data-k="raureif" opacity="0" fill="#fff" stroke="#bfe0ef" stroke-width="1">
+          <path d="M94 300 l8 4 -8 4 6 6 -6 4 9 6 -9 3 7 8 -7 2 V300Z"/><path d="M206 360 l-8 4 8 4 -6 6 6 4 -9 6 9 3 -7 8 7 2 V360Z"/>
+          <path d="M94 430 l10 3 -10 5 7 5 -7 4 8 6 -8 3Z"/><path d="M206 250 l-8 4 8 5 -6 5 6 3 -8 6 8 2Z"/>
+          <path d="M110 521 l3 -8 4 8 4 -7 3 7 5 -9 3 9Z"/><path d="M160 521 l3 -8 4 8 4 -7 3 7 5 -9 3 9Z"/>
+        </g>
+        <!-- Glas -->
+        <path d="M132 70 L168 70 L168 170 C168 200 210 215 210 255 L210 505 Q210 525 190 525 L110 525 Q90 525 90 505 L90 255 C90 215 132 200 132 170 Z" fill="none" stroke="#3b2412" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M100 262 C100 236 116 224 130 214 L130 230 C118 240 108 250 108 270 L108 480 L100 480Z" fill="url(#glanz)"/>
+        <rect x="128" y="62" width="44" height="12" rx="3" fill="#f6ecda" stroke="#3b2412" stroke-width="3.5"/>
+        <!-- Etikette mit Sudnummer -->
+        <g data-k="etikette">
+          <rect x="102" y="322" width="96" height="120" rx="6" fill="#efe2c6" stroke="#3b2412" stroke-width="2.5"/>
+          <rect x="102" y="322" width="96" height="16" fill="#c7802a"/>
+          <text x="150" y="362" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="17" fill="#3b2412" letter-spacing="1">COURAGE</text>
+          <text x="150" y="380" text-anchor="middle" font-family="Karla,sans-serif" font-weight="700" font-size="11" fill="#3b2412" letter-spacing="4">BIER</text>
+          <line x1="116" y1="392" x2="184" y2="392" stroke="#3b2412" stroke-width="1"/>
+          <text data-k="sud" x="150" y="422" text-anchor="middle" font-family="Fraunces,serif" font-style="italic" font-size="22" fill="#c7802a"># Sud</text>
+        </g>
+        <!-- Bügel (fest) -->
+        <path d="M128 104 Q118 92 132 84" fill="none" stroke="#7a7a7a" stroke-width="3"/>
+        <path d="M172 104 Q182 92 168 84" fill="none" stroke="#7a7a7a" stroke-width="3"/>
+        <!-- Verschluss, dreht sich -->
+        <g data-k="deckel" style="transform-origin:176px 88px">
+          <rect x="130" y="44" width="40" height="18" rx="7" fill="#fbfbf7" stroke="#3b2412" stroke-width="3"/>
+          <rect x="133" y="58" width="34" height="6" rx="2" fill="#c0392b"/>
+          <path d="M132 53 Q150 26 168 53" fill="none" stroke="#8a8a8a" stroke-width="3"/>
+          <path d="M168 53 L176 88" stroke="#8a8a8a" stroke-width="3"/>
+        </g>
+        <circle cx="176" cy="88" r="3.5" fill="#5a5a5a"/>
+      </g>
+
+      <!-- Manometer -->
+      <g data-k="mano" opacity="0">
+        <path d="M150 44 L150 30 Q150 20 160 20 L212 20" fill="none" stroke="#7a1f14" stroke-width="5"/>
+        <circle cx="246" cy="62" r="44" fill="#fffdf6" stroke="#3b2412" stroke-width="5"/>
+        <path d="M216 84 A36 36 0 1 1 276 84" fill="none" stroke="#e8dcc6" stroke-width="7"/>
+        <path d="M262 32 A36 36 0 0 1 276 84" fill="none" stroke="#6f8f2f" stroke-width="7"/>
+        <g stroke="#3b2412" stroke-width="2"><line x1="246" y1="30" x2="246" y2="36"/><line x1="218" y1="46" x2="223" y2="49"/><line x1="274" y1="46" x2="269" y2="49"/></g>
+        <text x="246" y="96" text-anchor="middle" font-family="Karla" font-weight="700" font-size="9" fill="#3b2412">DRUCK</text>
+        <line data-k="nadel" x1="246" y1="62" x2="246" y2="28" stroke="#c0392b" stroke-width="3.5" stroke-linecap="round" style="transform-origin:246px 62px;transform:rotate(-130deg)"/>
+        <circle cx="246" cy="62" r="5" fill="#3b2412"/>
+        <text data-k="ok" x="246" y="122" text-anchor="middle" font-family="Fraunces" font-weight="800" font-size="13" fill="#6f8f2f" opacity="0">Druck stimmt ✓</text>
+      </g>
+
+      <!-- Glas mit Schaumkrone -->
+      <g data-k="glas" opacity="0">
+        <g>
+          <path d="M108 300 C96 360 104 420 140 446 L140 500 L118 512 L182 512 L160 500 L160 446 C196 420 204 360 192 300 Z" fill="#fff" fill-opacity=".35" stroke="#3b2412" stroke-width="4" stroke-linejoin="round"/>
+          <clipPath id="glasinnen"><path d="M110 302 C99 360 106 418 141 443 L159 443 C194 418 201 360 190 302Z"/></clipPath>
+          <g clip-path="url(#glasinnen)">
+            <rect data-k="glasbier" x="96" y="450" width="110" height="160" fill="#d58d2f"/>
+            <g fill="none" stroke="#fff3d6" stroke-width="1.4"><circle class="blase" cx="135" cy="440" r="2"/><circle class="blase" cx="160" cy="436" r="2.4" style="animation-delay:1s"/><circle class="blase" cx="148" cy="441" r="1.8" style="animation-delay:2s"/></g>
+          </g>
+          <g data-k="schaum" style="transform-origin:150px 304px;transform:scale(0)" fill="#fffaf0" stroke="#d9c7a4" stroke-width="1.5">
+            <circle cx="118" cy="300" r="14"/><circle cx="138" cy="290" r="17"/><circle cx="162" cy="288" r="18"/><circle cx="184" cy="298" r="14"/><circle cx="150" cy="304" r="16"/>
+          </g>
+        </g>
+        <text x="150" y="250" text-anchor="middle" font-family="Fraunces" font-style="italic" font-weight="600" font-size="34" fill="#3b2412">Prost!</text>
+      </g>
+    </svg>
+    <nav class="punkte" id="punkte" aria-label="Brauschritte"></nav>
+    <div class="textfeld" id="textfeld"></div>
+  </div>
+
+  <div class="schritte" id="schritte">
+    <div class="schritt"><div class="karte"><div class="nr">Schritt 1</div><h3>Malz &amp; Wasser</h3><p>Das Malz kommt von der Mälzerei Weyermann in Bamberg, das Brauwasser aus der Wasserversorgung Steffisburg. Gebraut wird auf einer 150-Liter-Anlage «Brauprofi» von Wengert.</p></div></div>
+    <div class="schritt"><div class="karte"><div class="nr">Schritt 2</div><h3>Hopfen</h3><p>Saazer und Spalter Hopfen fürs Helle, Bio-Cascade-Hopfen aus der Schweiz fürs IPA.</p><div class="foto"><img src="https://www.courage-bier.ch/rsFiles/Bild/800/Hopfen.jpg" alt="Hopfen vor Bergpanorama"></div></div></div>
+    <div class="schritt"><div class="karte"><div class="nr">Schritt 3</div><h3>Die Würze</h3><p>Aus Malz, Wasser und Hopfen wird die Würze. Zwei bis drei Sude pro Woche, jeder rund 120 Liter – Kleinbrauerei im besten Sinn.</p></div></div>
+    <div class="schritt"><div class="karte"><div class="nr">Schritt 4</div><h3>Hefe – obergärig &amp; naturtrüb</h3><p>Kölsch-Hefe im Hellen, British-Ale-Hefe im IPA, German-Ale-Hefe im Amber. Nichts wird gefiltert – darum ist das Bier naturtrüb.</p></div></div>
+    <div class="schritt"><div class="karte"><div class="nr">Schritt 5</div><h3>Die «Speise»</h3><p>Beim Abfüllen kommt unvergorene Würze, die «Speise», ins Jungbier. Damit beginnt die Gärung in der Flasche – von Hand in Bügelflaschen abgefüllt.</p></div></div>
+    <div class="schritt"><div class="karte"><div class="nr">Schritt 6</div><h3>Bügel zu, Raute drauf</h3><p>Jede Flasche wird von Hand verschlossen und etikettiert. Die Sudnummer steht mit einer Raute (#) auf der Etikette.</p></div></div>
+    <div class="schritt"><div class="karte"><div class="nr">Schritt 7</div><h3>Das Manometer wacht</h3><p>Auf einer Flasche pro Sud sitzt ein Manometer. Es zeigt, ob der Druck in der Flasche stimmt.</p><div class="foto"><img src="https://www.courage-bier.ch/rsFiles/Bild/800/Courage_Bier_Manometer_fuer_Flaschengaerung.jpg" alt="Manometer auf einer Bügelflasche"></div></div></div>
+    <div class="schritt"><div class="karte"><div class="nr">Schritt 8</div><h3>Kaltlagerung</h3><p>Danach ruht das Bier kalt. Mindesthaltbarkeit: 6 Monate.</p></div></div>
+    <div class="schritt"><div class="karte"><div class="nr">Schritt 9</div><h3>Ins Glas!</h3><p>Helles und IPA am besten knapp unter 10 °C, im Tulpen- oder Kelchglas.</p></div></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="block" id="sorten">
+    <div class="ueber">Unsere Sorten</div>
+    <h2>Drei Biere, <em>alle obergärig</em></h2>
+    <p class="lead">Ungefiltert, flaschengegärt, 5–6&nbsp;% Alkohol.</p>
+
+    <article class="sorte">
+      <div class="bild"><img src="https://www.courage-bier.ch/rsFiles/Bild/800/Courage_Bier_Steffisburg_Helles_3dl.jpg" alt="Courage Helles, Bügelflasche"></div>
+      <div class="txt"><div class="band" style="background:#ee9b2a"></div><h3>Helles</h3>
+        <p class="zitat">Nach einem angepassten Rezept für Kölsch-Bier – fruchtig, mild.</p>
+        <ul class="zutaten">
+          <li><svg viewBox="0 0 18 18" width="18" height="18"><ellipse cx="9" cy="9" rx="4" ry="7" fill="#d9a54a" stroke="#9b6a22"/></svg>Pilsner Malz</li>
+          <li><svg viewBox="0 0 18 18" width="18" height="18"><path d="M9 2C14 4 15 10 12 14 10 17 8 17 6 14 3 10 4 4 9 2Z" fill="#9cc24a" stroke="#4f6e1d"/></svg>Saazer &amp; Spalter Hopfen</li>
+          <li><svg viewBox="0 0 18 18" width="18" height="18"><circle cx="6" cy="7" r="3.5" fill="#f3dca0" stroke="#9b6a22"/><circle cx="12" cy="11" r="4" fill="#f3dca0" stroke="#9b6a22"/></svg>Kölsch-Hefe</li>
+        </ul></div>
+    </article>
+    <article class="sorte">
+      <div class="bild"><img src="https://www.courage-bier.ch/rsFiles/Bild/800/Courage_Bier_Steffisburg_IPA_3dl.jpg" alt="Courage IPA, Bügelflasche"></div>
+      <div class="txt"><div class="band" style="background:#6b3fa0"></div><h3>Indian Pale Ale</h3>
+        <p class="zitat">Zitrusfruchtig, herb.</p>
+        <ul class="zutaten">
+          <li><svg viewBox="0 0 18 18" width="18" height="18"><path d="M9 2C14 4 15 10 12 14 10 17 8 17 6 14 3 10 4 4 9 2Z" fill="#9cc24a" stroke="#4f6e1d"/></svg>Bio-Cascade-Hopfen aus der Schweiz</li>
+          <li><svg viewBox="0 0 18 18" width="18" height="18"><circle cx="6" cy="7" r="3.5" fill="#f3dca0" stroke="#9b6a22"/><circle cx="12" cy="11" r="4" fill="#f3dca0" stroke="#9b6a22"/></svg>British-Ale-Hefe</li>
+        </ul></div>
+    </article>
+    <article class="sorte">
+      <div class="bild"><img src="https://www.courage-bier.ch/rsFiles/Bild/800/Courage_Bier_Steffisburg_Amber_3dl.jpg" alt="Courage Amber, Bügelflasche"></div>
+      <div class="txt"><div class="band" style="background:#8a4b23"></div><h3>Amber</h3>
+        <p class="zitat">Hat sich zum Renner entwickelt – malzige Noten.</p>
+        <ul class="zutaten">
+          <li><svg viewBox="0 0 18 18" width="18" height="18"><ellipse cx="9" cy="9" rx="4" ry="7" fill="#b9772e" stroke="#6b4012"/></svg>Fünf Malzsorten</li>
+          <li><svg viewBox="0 0 18 18" width="18" height="18"><circle cx="6" cy="7" r="3.5" fill="#f3dca0" stroke="#9b6a22"/><circle cx="12" cy="11" r="4" fill="#f3dca0" stroke="#9b6a22"/></svg>German-Ale-Hefe</li>
+        </ul></div>
+    </article>
+
+    <div class="saison">
+      <h3>Saisonbiere</h3>
+      <ul>
+        <li>Würziges Weihnachtsbier <span class="ph">[auf Anfrage]</span></li>
+        <li>Holunderblütenbier <span class="ph">[Saison – bitte bestätigen]</span></li>
+        <li>Ginger Ale <span class="ph">[Saison – bitte bestätigen]</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="preise">
+    <div class="ueber">Preise</div>
+    <h2>In der <em>Bügelflasche</em></h2>
+    <div class="preise">
+      <div><span>Bügelflasche 33 cl</span><b>CHF 3.50</b></div>
+      <div><span>Bügelflasche 50 cl</span><b>CHF 4.50</b></div>
+      <div><span>Flaschendepot</span><b>CHF 1.00</b></div>
+      <div><span>Harass (20 Flaschen)</span><b>CHF 5.00</b></div>
+    </div>
+    <p class="info">Preise ohne Depot. Bestellung telefonisch oder per E-Mail, Lieferung oder Abholung nach Vereinbarung. Kein Postversand. Abholung: bitte melden Sie sich telefonisch an.</p>
+    <div class="fotoband">
+      <img class="breit" src="https://www.courage-bier.ch/rsFiles/Bild/800/Courage_Bier_5_und_3_dl_Bierflaschen.jpg" alt="Courage-Bier in 5-dl- und 3-dl-Flaschen">
+      <img src="https://www.courage-bier.ch/rsFiles/Bild/800/Courage_Bier_Geschenkkartn_4_Flaschen.jpg" alt="Geschenkkarton für 4 Flaschen">
+      <img src="https://www.courage-bier.ch/rsFiles/Bild/800/Courage_Bier_Steffisburg_Bierglaser.jpg" alt="Courage-Bier im Glas">
+    </div>
+  </section>
+
+  <section class="block" id="orte">
+    <div class="ueber">Hier gibt's Courage</div>
+    <h2>Zum Glück <em>ganz in der Nähe</em></h2>
+    <div class="orte">
+      <div class="ort"><h3>Steffisburg</h3><p>Alte Schmitte · Chäsiladen Steffisburg · Mühlistübli · Restaurant Bären · Gasthof Schnittweierbad · Restaurant Bahnhof Zurflüh · Restaurant fairpflegig</p></div>
+      <div class="ort"><h3>Thun &amp; Region</h3><p>Cafe Bar Mokka · Stiftung TRANSfair · Strämu Beizli</p></div>
+      <div class="ort"><h3>Bern</h3><p>Aumatt-Laden · Halenladen · Le Petit Couteau</p></div>
+    </div>
+  </section>
+</div>
+
+<section class="kontakt" id="kontakt">
+  <div class="wrap">
+    <div class="ueber" style="color:var(--gold)">Bestellen &amp; Abholen</div>
+    <h2>Lust auf <em style="color:var(--gold)">Courage?</em></h2>
+    <p>Rufen Sie an oder schreiben Sie eine E-Mail – Lieferung oder Abholung nach Vereinbarung.</p>
+    <div class="knoepfe">
+      <a class="knopf voll" href="tel:+41792155883">☎ 079 215 58 83 anrufen</a>
+      <a class="knopf rand" href="mailto:info@courage-bier.ch?subject=Bestellung%20Courage-Bier">✉ E-Mail schreiben</a>
+    </div>
+    <p class="adresse"><b>Courage-Bier GmbH</b><br>Alte Schwarzeneggstrasse 4<br>3612 Steffisburg<br>in den Räumen einer ehemaligen Metzgerei</p>
+  </div>
+</section>
+<footer>
+  <div class="wrap">Courage-Bier GmbH · UID CHE-365.461.997<br>Abgabe nicht an Personen unter 16 Jahren.<br>Fotos provisorisch von courage-bier.ch · Zeichnungen und Entwurf: Max Rathsack</div>
+</footer>
+
+<script>
+(function(){
+  if (window.__PDF) document.documentElement.classList.add('pdf');
+  var istPdf = document.documentElement.classList.contains('pdf');
+  var N = 9;
+  function k(root, n){ return root.querySelector('[data-k="'+n+'"]'); }
+  function cl(x){ return x<0?0:x>1?1:x; }
+  function ease(x){ x=cl(x); return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2; }
+  function mix(a,b,t){ return a+(b-a)*t; }
+  function hex(h){ return [parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)]; }
+  function mixFarbe(a,b,t){ var A=hex(a),B=hex(b); return 'rgb('+A.map(function(v,i){return Math.round(mix(v,B[i],t));}).join(',')+')'; }
+
+  // Füllstand / Farbe pro Schritt
+  var stand = [0.30,0.50,0.70,0.70,0.85,0.85,0.85,0.85,0.85];
+  var farben = ['#d6e6ea','#e3cd78','#c9842b','#c9842b','#d18e33','#d18e33','#d18e33','#d18e33','#d18e33'];
+  var hg = ['#f6ecda','#f1ead2','#f3e2c8','#f6e6cc','#f6ecda','#f6ecda','#f4ecdf','#e6f2f7','#f6ecda'];
+
+  function render(root, p){
+    var s = cl(p)*N, i = Math.min(N-1, Math.floor(s)), t = s - i;
+    // Füllstand
+    var von = i===0 ? 0 : stand[i-1];
+    var lv = mix(von, stand[i], ease(t*1.4));
+    var y = 525 - lv*455;
+    k(root,'fluessig').setAttribute('y', y);
+    k(root,'welle').setAttribute('transform','translate(0 '+(y-6)+')');
+    var fa = i===0 ? '#d6e6ea' : farben[i-1];
+    k(root,'fluessig').setAttribute('fill', mixFarbe(fa, farben[i], ease(t*1.5)));
+    // Malzkörner Schritt 1
+    var ks = k(root,'koerner').children;
+    for (var j=0;j<ks.length;j++){
+      var u = i===0 ? ease((t - j*0.07)/0.45) : 1;
+      var ziel = 470 - (j%4)*14;
+      ks[j].setAttribute('transform','translate('+((j%2?1:-1)*(j*4%22))+' '+mix(-20, ziel, u)+') rotate('+(j*37)+' 150 0)');
+      ks[j].setAttribute('opacity', i===0 ? (u>0?1:0) : (i===1 ? 1-ease(t*2) : 0));
+    }
+    // Hopfen Schritt 2
+    var hs = k(root,'hopfen').children;
+    for (j=0;j<hs.length;j++){
+      var uh = i===1 ? ease((t - j*0.15)/0.5) : (i>1?1:0);
+      var x = 136 + j*14, yy = mix(-30, 300 + j*12, uh);
+      hs[j].setAttribute('transform','translate('+x+' '+yy+') rotate('+(uh*200*(j%2?1:-1))+')');
+      hs[j].setAttribute('opacity', i===1 ? (uh>0?1:0) : (i===2 ? 1-ease(t*2) : 0));
+    }
+    // Dampf Schritt 3
+    k(root,'dampf').setAttribute('opacity', i===2 ? Math.sin(t*Math.PI) : 0);
+    // Trübung + Bläschen ab Schritt 4
+    var tr = i<3 ? 0 : (i===3 ? ease(t*1.5) : 1);
+    k(root,'truebe').setAttribute('opacity', tr*0.55);
+    k(root,'blasen').setAttribute('opacity', i<3 ? 0 : (i===3 ? ease(t*2) : (i===7 ? 1-0.6*ease(t) : (i===8?0.4:1))));
+    // Speise-Tropfen Schritt 5
+    var ts = k(root,'tropfen').children;
+    for (j=0;j<ts.length;j++){
+      var ud = i===4 ? cl((t - j*0.18)/0.35) : 0;
+      ts[j].setAttribute('transform','translate('+(150+(j-1)*6)+' '+mix(-10, 150, ud)+')');
+      ts[j].setAttribute('opacity', (i===4 && ud>0 && ud<1) ? 1 : 0);
+    }
+    // Deckel: offen bis Schritt 6, dann zu
+    var dz = i<5 ? 0 : (i===5 ? ease(t*1.6) : 1);
+    k(root,'deckel').style.transform = 'rotate('+mix(118,0,dz)+'deg)';
+    // Sudnummer zählt
+    k(root,'sud').setAttribute('opacity', i<5 ? .25 : 1);
+    // Manometer Schritt 7
+    var mo = i<6 ? 0 : (i===6 ? ease(t*3) : (i===7 ? 1 : 1-ease(t*2)));
+    k(root,'mano').setAttribute('opacity', mo);
+    var nd = i<6 ? 0 : (i===6 ? ease((t-0.15)/0.6) : 1);
+    k(root,'nadel').style.transform = 'rotate('+mix(-130, 62, nd)+'deg)';
+    k(root,'ok').setAttribute('opacity', nd>0.98?1:0);
+    // Kälte Schritt 8
+    var kalt = i===7 ? ease(t*2) : (i===8 ? 1-ease(t*2) : 0);
+    k(root,'kaltbg').setAttribute('opacity', kalt);
+    k(root,'schnee').setAttribute('opacity', kalt);
+    k(root,'raureif').setAttribute('opacity', kalt);
+    // Hintergrund
+    var bgf = mixFarbe(i===0?hg[0]:hg[i-1], hg[i], ease(t*2));
+    k(root,'bg').setAttribute('fill', bgf);
+    // Schritt 9: Flasche fliegt, Glas mit Schaumkrone
+    var fl = i===8 ? ease(t*1.4) : 0;
+    k(root,'flaschegr').setAttribute('transform','translate('+mix(0,-150,fl)+' '+mix(0,-210,fl)+') rotate('+mix(0,-28,fl)+' 150 300) scale('+mix(1,.55,fl)+')');
+    k(root,'flaschegr').setAttribute('opacity', 1-0.25*fl);
+    var gl = i===8 ? ease((t-0.25)*2) : 0;
+    k(root,'glas').setAttribute('opacity', gl);
+    k(root,'glas').setAttribute('transform','translate(0 '+mix(120,0,gl)+')');
+    k(root,'glasbier').setAttribute('y', mix(450, 300, ease((t-0.4)*2.2)));
+    k(root,'schaum').style.transform = 'scale('+ease((t-0.6)*3)+')';
+    return {i:i, bg:bgf};
+  }
+
+  var flasche = document.getElementById('flasche');
+  var buehne = document.getElementById('buehne');
+  var gesch = document.getElementById('geschichte');
+  var punkte = document.getElementById('punkte');
+  var schritte = document.querySelectorAll('.schritt');
+
+  if (istPdf){
+    var vorlage = flasche.outerHTML;
+    schritte.forEach(function(el, n){
+      var html = vorlage.replace(/id="([\w-]+)"/g, 'id="$1_'+n+'"').replace(/url\(#([\w-]+)\)/g, 'url(#$1_'+n+')').replace('class="flasche"','class="schnapp"');
+      var karte = el.querySelector('.karte');
+      var box = document.createElement('div'); box.innerHTML = html;
+      var svg = box.firstElementChild;
+      var txt = document.createElement('div');
+      while (karte.firstChild) txt.appendChild(karte.firstChild);
+      var foto = txt.querySelector('.foto');
+      karte.appendChild(svg); karte.appendChild(txt); if (foto) karte.appendChild(foto);
+      render(svg, (n + (n===8 ? .99 : .8))/N);
+    });
+    return;
+  }
+
+  var textfeld = document.getElementById('textfeld'), karten = [];
+  schritte.forEach(function(el){ var kk = el.querySelector('.karte'); textfeld.appendChild(kk); karten.push(kk); });
+  for (var n=0;n<N;n++){
+    (function(n){
+      var b = document.createElement('button'); b.setAttribute('aria-label','Schritt '+(n+1));
+      b.onclick = function(){ window.scrollTo({top: gesch.offsetTop + (n+0.5)/N*(gesch.offsetHeight - innerHeight), behavior:'smooth'}); };
+      punkte.appendChild(b);
+    })(n);
+  }
+  var knoepfe = punkte.children, laeuft = false;
+  function aktual(){
+    laeuft = false;
+    var r = gesch.getBoundingClientRect();
+    var p = -r.top / (r.height - innerHeight);
+    var res = render(flasche, p);
+    buehne.style.background = res.bg;
+    for (var j=0;j<knoepfe.length;j++){ knoepfe[j].classList.toggle('an', j===res.i); karten[j].classList.toggle('an', j===res.i); }
+  }
+  addEventListener('scroll', function(){ if(!laeuft){ laeuft = true; requestAnimationFrame(aktual); } }, {passive:true});
+  addEventListener('resize', aktual);
+  aktual();
+})();
+</script>
+</body>
+</html>
