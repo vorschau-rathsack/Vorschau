@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head><script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zimmerli Optik – Entwurf «Guet Schuss»</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --feld:#3d4236;--feld2:#2a2e25;--oliv:#6b6f4a;--oliv2:#8c8f62;
+  --orange:#ff6a13;--orange2:#ff8a3d;--papier:#f3efe3;--papier2:#e6dfcc;
+  --ink:#16180f;--muted:#b9b9a4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"IBM Plex Sans",system-ui,sans-serif;background:var(--feld2);color:var(--papier);overflow-x:hidden;line-height:1.5}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+h1,h2,h3,.big{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:.01em}
+.demo{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--orange);color:#1a0d02;font:600 11px/1.35 "IBM Plex Sans",sans-serif;text-align:center;padding:5px 10px}
+.wrap{padding:0 20px;max-width:640px;margin:0 auto}
+.lbl{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange2)}
+
+/* HERO */
+.hero{padding:64px 0 34px;background:
+  radial-gradient(120% 70% at 90% 0%,rgba(255,106,19,.16),transparent 60%),var(--feld2)}
+.hero .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;line-height:1.3}
+.brand b{display:block;font-size:14px;color:var(--papier)}
+.badge{border:1.5px solid var(--orange);color:var(--orange2);border-radius:999px;padding:4px 10px;font:600 11px "IBM Plex Mono",monospace;white-space:nowrap}
+.hero h1{font-size:clamp(64px,22vw,150px);margin:26px 0 6px;color:var(--papier)}
+.hero h1 span{color:var(--orange)}
+.hero .sub{font-size:18px;max-width:30ch;color:#e5e2d4}
+.hero .sub b{color:#fff}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:600 15px "IBM Plex Sans",sans-serif;padding:13px 18px;border-radius:4px;border:2px solid var(--orange);color:var(--papier)}
+.btn.fill{background:var(--orange);color:#1a0d02}
+.btn svg{width:18px;height:18px}
+.heroimg{margin-top:28px;position:relative;border:1px solid rgba(243,239,227,.18);padding:8px;background:rgba(0,0,0,.2)}
+.heroimg img{width:100%;aspect-ratio:10/7;object-fit:cover;filter:saturate(.85) contrast(1.05)}
+.heroimg figcaption{font:400 11px/1.4 "IBM Plex Mono",monospace;color:var(--muted);padding:8px 2px 2px}
+.corner{position:absolute;width:18px;height:18px;border:2px solid var(--orange)}
+.corner.a{top:-2px;left:-2px;border-right:0;border-bottom:0}.corner.b{top:-2px;right:-2px;border-left:0;border-bottom:0}
+.corner.c{bottom:-2px;left:-2px;border-right:0;border-top:0}.corner.d{bottom:-2px;right:-2px;border-left:0;border-top:0}
+.motto{margin-top:26px;font:600 13px/1.6 "IBM Plex Mono",monospace;color:var(--oliv2);letter-spacing:.04em}
+
+/* ZIEL – scroll scene */
+#ziel{position:relative;height:560vh;background:#121410}
+#ziel .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding-top:44px}
+.hud{width:100%;max-width:520px;display:flex;justify-content:space-between;padding:10px 18px 0;font:600 11px "IBM Plex Mono",monospace;letter-spacing:.08em;color:var(--muted)}
+.hud b{color:var(--orange2);font-weight:600}
+.scopewrap{position:relative;width:min(84vw,52vh,440px);aspect-ratio:1;margin-top:2vh;flex:none}
+.scope{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#d9d4c3;box-shadow:0 0 0 2px #000,0 0 0 9px #2b2e26,0 0 0 11px #555a49,0 30px 60px rgba(0,0,0,.6)}
+.scope svg.ts{position:absolute;inset:0;width:100%;height:100%;will-change:filter}
+.scope .vig{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle,transparent 52%,rgba(10,11,8,.55) 66%,#0b0c09 72%)}
+.scope svg.korn{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hits g.hit{opacity:0;transform-box:fill-box;transform-origin:center}
+.hits g.hit.on{opacity:1;animation:pop .55s cubic-bezier(.2,1.6,.4,1)}
+.hits g.hit .shock{opacity:0}
+.hits g.hit.on .shock{animation:shock .8s ease-out}
+@keyframes pop{0%{transform:scale(2.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes shock{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(2.4)}}
+.hits g.hit .shock{transform-box:fill-box;transform-origin:center}
+.hits g.hit{cursor:pointer}
+.chap{position:relative;width:100%;max-width:520px;flex:1;min-height:0;padding:0 20px}
+.card{position:absolute;left:20px;right:20px;top:2.5vh;background:rgba(42,46,37,.92);border-left:4px solid var(--orange);padding:14px 16px 14px;opacity:0;transform:translateY(16px);transition:opacity .35s,transform .35s}
+.card.on{opacity:1;transform:none}
+.card .n{font:600 11px "IBM Plex Mono",monospace;color:var(--orange2);letter-spacing:.1em}
+.card h3{font-size:clamp(26px,8vw,38px);margin:4px 0 6px}
+.card p{font-size:14px;color:#dcd9ca}
+.card a{display:inline-block;margin-top:8px;font:600 12px "IBM Plex Mono",monospace;color:var(--orange2);text-decoration:none}
+.card.intro{border-left-color:var(--oliv2)}
+.scrollhint{font:600 11px "IBM Plex Mono",monospace;color:var(--muted);letter-spacing:.1em;margin-top:10px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+
+/* SECTIONS */
+section.s{padding:64px 0}
+.s h2{font-size:clamp(44px,13vw,86px);margin:8px 0 16px}
+.s h2 em{font-style:normal;color:var(--orange)}
+.s p{color:#dedbcc;max-width:60ch}
+.s p+p{margin-top:12px}
+.paper{background:var(--papier);color:var(--ink)}
+.paper p{color:#3a3c30}
+.paper .lbl{color:#c24c00}
+.paper h2 em{color:#d85400}
+.olive{background:var(--feld)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}
+.fact{border:1.5px solid rgba(22,24,15,.25);padding:12px}
+.fact b{display:block;font:800 30px/1 "Big Shoulders Display",sans-serif;text-transform:uppercase}
+.fact span{font:400 12px/1.35 "IBM Plex Mono",monospace;color:#4c4e40}
+.photo{margin-top:22px;border:1px solid rgba(0,0,0,.15)}
+.photo img{width:100%;height:auto}
+.photo figcaption{font:400 11px/1.4 "IBM Plex Mono",monospace;padding:8px 10px;background:rgba(0,0,0,.06)}
+.olive .photo{border-color:rgba(243,239,227,.18)}
+.olive .photo figcaption{background:rgba(0,0,0,.25);color:var(--muted)}
+
+/* WAFFE interactive */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.chip{appearance:none;border:1.5px solid rgba(243,239,227,.35);background:transparent;color:var(--papier);font:600 13px "IBM Plex Mono",monospace;padding:9px 12px;border-radius:3px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.chip[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#1a0d02}
+.chips.small .chip{font-size:12px;padding:7px 10px}
+.sightbox{position:relative;margin-top:16px;background:#0f110d;border:1px solid rgba(243,239,227,.15);padding:14px}
+.sighthead{display:flex;justify-content:space-between;font:600 11px "IBM Plex Mono",monospace;color:var(--muted);letter-spacing:.06em;gap:8px}
+.sighthead b{color:var(--papier)}
+#sight{display:block;width:100%;max-width:340px;margin:10px auto 0;height:auto}
+#sight.sway{animation:sway 1.1s cubic-bezier(.3,.7,.3,1)}
+@keyframes sway{0%{transform:translate(-18px,14px) rotate(-3deg)}35%{transform:translate(10px,-8px) rotate(2deg)}65%{transform:translate(-4px,3px) rotate(-.6deg)}100%{transform:none}}
+#sight .tgt,#sight .front{transition:filter .6s ease}
+.sightbox.eye.fT #sight .front{filter:blur(5px)}
+.sightbox.eye.fK #sight .tgt{filter:blur(6px)}
+.sightbox.glass #sight .tgt{filter:blur(.6px)}
+.sightbox.glass #sight .front{filter:blur(.5px)}
+.split{margin-top:14px}
+.split .bar{position:relative;display:flex;height:34px;border-radius:3px;overflow:hidden;font:600 12px "IBM Plex Mono",monospace}
+.split .bar div{display:flex;align-items:center;padding:0 10px;transition:background .5s,color .5s}
+.split .sb{width:49%;background:#d9d4c3;color:var(--ink)}
+.split .kb{width:51%;background:#4d523f;color:var(--papier);justify-content:flex-end}
+.sightbox.eye.fT .split .kb{background:#2a2e25;color:#7d806c}
+.sightbox.eye.fK .split .sb{background:#5b5849;color:#a8a491}
+.split .kb{background:var(--orange);color:#1a0d02}
+.split .bar{overflow:visible}.split .sb{border-radius:3px 0 0 3px}.split .kb{border-radius:0 3px 3px 0}
+.split .cursor{position:absolute;top:100%;margin-top:3px;width:0;height:0;border:7px solid transparent;border-top:0;border-bottom:9px solid #fff;left:49%;transform:translateX(-7px);transition:left .6s cubic-bezier(.5,0,.3,1)}
+.sightbox.eye.fT .split .cursor{left:22%}
+.sightbox.eye.fK .split .cursor{left:76%}
+.split small{display:block;margin-top:18px;font:400 12px/1.45 "IBM Plex Mono",monospace;color:var(--muted)}
+.mode{display:flex;gap:8px;margin-top:14px}
+.mode .chip{flex:1;text-align:center}
+.legend{margin-top:12px;font-size:13px;color:#cfccbd}
+
+/* ANLAGE distances */
+.range{margin:26px 0 8px}
+.range svg{width:100%;height:auto;display:block}
+
+/* WERKSTATT */
+.list{list-style:none;margin-top:18px;border-top:1px solid rgba(22,24,15,.2)}
+.list li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(22,24,15,.2);font-size:15px}
+.list li span{font:600 11px "IBM Plex Mono",monospace;color:#c24c00;white-space:nowrap;align-self:center}
+.olive .list{border-color:rgba(243,239,227,.18)}
+.olive .list li{border-color:rgba(243,239,227,.18)}
+.olive .list li span{color:var(--orange2)}
+
+/* KRANZ */
+.kranz{display:flex;gap:18px;align-items:center;margin-top:18px}
+.kranz svg{width:118px;flex:none}
+.kranz p{font-size:15px}
+
+/* MORE */
+.duo{display:grid;gap:14px;margin-top:20px}
+.tile{background:var(--feld2);border:1px solid rgba(243,239,227,.14)}
+.tile img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.tile div{padding:14px}
+.tile h3{font-size:30px;margin-bottom:6px}
+.tile p{font-size:14px}
+.brands{font:600 12px/1.8 "IBM Plex Mono",monospace;color:var(--orange2);margin-top:8px}
+
+/* KONTAKT */
+.kontakt{background:var(--orange);color:#1a0d02;padding:56px 0}
+.kontakt h2{font-size:clamp(44px,13vw,86px);margin:6px 0 14px}
+.kontakt .lbl{color:#4a1d00}
+.kontakt .addr{font-size:17px;font-weight:500}
+.kontakt .btn{border-color:#1a0d02;color:#1a0d02}
+.kontakt .btn.fill{background:#1a0d02;color:var(--orange2)}
+.hours{margin-top:24px;width:100%;border-collapse:collapse;font:500 14px "IBM Plex Mono",monospace}
+.hours td{padding:9px 0;border-bottom:1.5px solid rgba(26,13,2,.25);vertical-align:top}
+.hours td:last-child{text-align:right}
+.note{font:400 12px/1.5 "IBM Plex Mono",monospace;margin-top:12px}
+footer{padding:28px 0 40px;font:400 11px/1.6 "IBM Plex Mono",monospace;color:var(--muted)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+/* PDF / reduced motion: Endzustand */
+html.pdf .demo{position:static}
+html.pdf .heroimg img{filter:none}
+html.pdf .scope{box-shadow:0 0 0 2px #000,0 0 0 9px #2b2e26,0 0 0 11px #555a49}
+html.pdf #sight .tgt,html.pdf #sight .front,html.pdf .scope svg.ts{filter:none!important}
+html.pdf .rv,html.still .rv{opacity:1;transform:none;transition:none}
+html.pdf #ziel,html.still #ziel{height:auto;padding-bottom:30px}
+html.pdf #ziel .stick,html.still #ziel .stick{position:relative;height:auto;overflow:visible;padding-top:20px}
+html.pdf .chap,html.still .chap{flex:none;margin-top:22px;display:grid;gap:10px}
+html.pdf .card,html.still .card{position:relative;left:0;right:0;top:0;opacity:1;transform:none}
+html.pdf .scrollhint,html.still .scrollhint{display:none}
+html.pdf .hits g.hit,html.still .hits g.hit{opacity:1;animation:none}
+html.pdf .hits g.hit .shock{display:none}
+html.pdf #sight.sway{animation:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .scrollhint{animation:none}
+  .rv{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<div class="demo">Entwurf / Demo von Max Rathsack – keine offizielle Webseite von Zimmerli Optik GmbH</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><b>Zimmerli Optik</b>Unterseen · seit 1974</div>
+      <div class="badge">300 m · 50 m · 25 m</div>
+    </div>
+    <h1>Guet<br>Schuss<span>.</span></h1>
+    <p class="sub"><b>Schiessbrillen von Schützen für Schützen</b> – dazu Brillen, Sonnenbrillen und Fernoptik. Vis-à-vis Stedtli-Zentrum in Unterseen.</p>
+    <div class="cta">
+      <a class="btn fill" href="tel:+41338229177"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>033 822 91 77</a>
+      <a class="btn" href="#kontakt">Öffnungszeiten</a>
+    </div>
+    <figure class="heroimg">
+      <i class="corner a"></i><i class="corner b"></i><i class="corner c"></i><i class="corner d"></i>
+      <img src="https://www.zimmerli-optik.ch/upload/img/index-eingangstext-500-350-v3.jpg" alt="Roland Zimmerli berät eine Kundin im Laden" width="500" height="350">
+      <figcaption>Roland Zimmerli, Inhaber in 2. Generation – «bedient Sie gerne persönlich».</figcaption>
+    </figure>
+    <p class="motto">Ehrliche Beratung – ehrlicher Preis – herzlich willkommen.</p>
+  </div>
+</header>
+
+<section id="ziel" aria-label="Blick durchs Diopter">
+  <div class="stick">
+    <div class="hud"><span>DISTANZ <b>300 M</b></span><span>SCHÄRFE <b id="sharp">12 %</b></span><span>TREFFER <b id="hitn">0/4</b></span></div>
+    <div class="scopewrap">
+      <div class="scope">
+        <svg class="ts" id="ts" viewBox="0 0 400 400" aria-hidden="true">
+          <rect width="400" height="400" fill="#e9e4d4"/>
+          <circle cx="200" cy="200" r="196" fill="#f6f2e6"/>
+          <g fill="none" stroke="#1d1d18" stroke-width="1.6">
+            <circle cx="200" cy="200" r="175"/><circle cx="200" cy="200" r="157.5"/><circle cx="200" cy="200" r="140"/>
+            <circle cx="200" cy="200" r="122.5"/>
+          </g>
+          <circle cx="200" cy="200" r="105" fill="#1d1d18"/>
+          <g fill="none" stroke="#f6f2e6" stroke-width="1.4">
+            <circle cx="200" cy="200" r="87.5"/><circle cx="200" cy="200" r="70"/><circle cx="200" cy="200" r="52.5"/>
+            <circle cx="200" cy="200" r="35"/><circle cx="200" cy="200" r="17.5"/>
+          </g>
+          <g font-family="IBM Plex Mono,monospace" font-size="11" font-weight="600" text-anchor="middle">
+            <g fill="#1d1d18"><text x="200" y="38">1</text><text x="200" y="56">2</text><text x="200" y="73">3</text><text x="200" y="91">4</text></g>
+            <g fill="#f6f2e6"><text x="200" y="108">5</text><text x="200" y="126">6</text><text x="200" y="143">7</text><text x="200" y="161">8</text><text x="200" y="178">9</text></g>
+          </g>
+          <g class="hits" id="hits">
+            <g class="hit" data-i="1"><circle class="shock" cx="208" cy="191" r="11" fill="none" stroke="#ff6a13" stroke-width="3"/><circle cx="208" cy="191" r="7" fill="#ff6a13" stroke="#fff" stroke-width="2"/><text x="222" y="186" font-family="IBM Plex Mono" font-size="13" font-weight="600" fill="#fff">1</text></g>
+            <g class="hit" data-i="2"><circle class="shock" cx="176" cy="219" r="11" fill="none" stroke="#ff6a13" stroke-width="3"/><circle cx="176" cy="219" r="7" fill="#ff6a13" stroke="#fff" stroke-width="2"/><text x="158" y="236" font-family="IBM Plex Mono" font-size="13" font-weight="600" fill="#fff">2</text></g>
+            <g class="hit" data-i="3"><circle class="shock" cx="232" cy="231" r="11" fill="none" stroke="#ff6a13" stroke-width="3"/><circle cx="232" cy="231" r="7" fill="#ff6a13" stroke="#fff" stroke-width="2"/><text x="244" y="250" font-family="IBM Plex Mono" font-size="13" font-weight="600" fill="#fff">3</text></g>
+            <g class="hit" data-i="4"><circle class="shock" cx="196" cy="203" r="11" fill="none" stroke="#ff6a13" stroke-width="3"/><circle cx="196" cy="203" r="7" fill="#ff6a13" stroke="#fff" stroke-width="2"/><text x="180" y="196" font-family="IBM Plex Mono" font-size="13" font-weight="600" fill="#fff">4</text></g>
+          </g>
+        </svg>
+        <div class="vig"></div>
+        <svg class="korn" viewBox="0 0 400 400" aria-hidden="true">
+          <circle id="ring" cx="200" cy="200" r="178" fill="none" stroke="#0d0e0b" stroke-width="16"/>
+          <circle id="ring2" cx="200" cy="200" r="178" fill="none" stroke="#ff6a13" stroke-width="1.5" opacity=".9"/>
+          <rect id="post" x="194" y="378" width="12" height="60" fill="#0d0e0b"/>
+        </svg>
+      </div>
+    </div>
+    <div class="scrollhint" id="hint">▼ SCROLLEN – KORN EINSTELLEN</div>
+    <div class="chap" id="chap">
+      <div class="card intro on" data-c="0"><div class="n">BLICK DURCHS DIOPTER</div><h3>Erst unscharf. Dann klar.</h3><p>Scrollen Sie weiter: Das Ringkorn zieht sich zusammen, die 300-m-Scheibe wird scharf – und jeder Treffer öffnet ein Kapitel.</p></div>
+      <div class="card" data-c="1"><div class="n">TREFFER 1 · SCHIESSBRILLEN</div><h3>Von Schützen für Schützen</h3><p>Schiessbrillen, genau auf Waffe, Korn und Haltung abgestimmt – Modelle JÄGGI NOVA und Champion.</p><a href="#schiessbrillen">Zum Kapitel ↓</a></div>
+      <div class="card" data-c="2"><div class="n">TREFFER 2 · NATURZIELANLAGE</div><h3>300 m · 50 m · 25 m</h3><p>Die hauseigene Naturzielanlage: Anpassung unter echten Bedingungen statt nur im Laden.</p><a href="#anlage">Zum Kapitel ↓</a></div>
+      <div class="card" data-c="3"><div class="n">TREFFER 3 · WERKSTATT</div><h3>Meist sofort fertig</h3><p>Eigene Werkstatt und eigenes Glaslager – Ihre Schiessbrille wird meist sofort angefertigt.</p><a href="#werkstatt">Zum Kapitel ↓</a></div>
+      <div class="card" data-c="4"><div class="n">TREFFER 4 · KRANZKARTE</div><h3>Rabatt mit Kranzkarte</h3><p>Wer einen Kranz geschossen hat, profitiert: Zeigen Sie Ihre Kranzkarte.</p><a href="#kranz">Zum Kapitel ↓</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="s paper" id="schiessbrillen">
+  <div class="wrap">
+    <div class="lbl rv">Kapitel 1 · Schiessbrillen</div>
+    <h2 class="rv">Scheibe <em>und</em> Korn scharf</h2>
+    <p class="rv">Beim Zielen muss das Auge gleichzeitig nah und fern sehen. Eine gute Schiessbrille verteilt die Schärfe – etwa <b>49 % auf die Scheibe, 51 % aufs Korn</b>. Wir stimmen sie auf Ihre Waffe, auf Block- oder Ringkorn, die Irisblende und Ihre Haltung ab: liegend, knieend oder stehend.</p>
+    <div class="facts rv">
+      <div class="fact"><b>Nova</b><span>JÄGGI NOVA</span></div>
+      <div class="fact"><b>Champion</b><span>Modell Champion</span></div>
+      <div class="fact"><b>Mineral</b><span>mineralische, höherbrechende Gläser</span></div>
+      <div class="fact"><b>Sofort</b><span>meist sofort angefertigt</span></div>
+    </div>
+    <figure class="photo rv">
+      <img src="https://www.zimmerli-optik.ch/upload/img/index-teaser-schiessbrillen.jpg" alt="Schützin im Anschlag mit Schiessbrille" width="390" height="290" loading="lazy">
+      <figcaption>Schiessbrille im Einsatz</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="s olive" id="waffe">
+  <div class="wrap">
+    <div class="lbl">Ausprobieren · Ihr Zielbild</div>
+    <h2>Welche <em>Waffe</em>?</h2>
+    <p>Tippen Sie Ihre Waffe an. Das Zielbild wechselt – und Sie sehen, wie das Auge allein zwischen Scheibe und Korn hin- und herspringt.</p>
+    <div class="chips" id="weapons" role="group" aria-label="Waffe wählen">
+      <button class="chip" aria-pressed="true" data-w="StGw 90" data-k="ring">StGw 90</button>
+      <button class="chip" aria-pressed="false" data-w="StGw 57" data-k="ring">StGw 57</button>
+      <button class="chip" aria-pressed="false" data-w="Standardgewehr" data-k="ring">Standardgewehr</button>
+      <button class="chip" aria-pressed="false" data-w="Karabiner" data-k="ring">Karabiner</button>
+      <button class="chip" aria-pressed="false" data-w="Pistole" data-k="block">Pistole</button>
+      <button class="chip" aria-pressed="false" data-w="Armbrust" data-k="ring">Armbrust</button>
+    </div>
+    <div class="chips small" id="korn" role="group" aria-label="Korn wählen">
+      <button class="chip" aria-pressed="true" data-k="ring">Ringkorn</button>
+      <button class="chip" aria-pressed="false" data-k="block">Blockkorn</button>
+    </div>
+    <div class="sightbox eye fT" id="sbox">
+      <div class="sighthead"><span>WAFFE <b id="wname">StGw 90</b></span><span>KORN <b id="kname">Ring</b></span><span id="fname">FOKUS: SCHEIBE</span></div>
+      <svg id="sight" viewBox="0 0 340 300" role="img" aria-label="Gezeichnetes Zielbild mit Korn und Scheibe">
+        <defs>
+          <radialGradient id="iris" cx="50%" cy="50%" r="50%"><stop offset="78%" stop-color="#0f110d" stop-opacity="0"/><stop offset="100%" stop-color="#0f110d"/></radialGradient>
+        </defs>
+        <rect width="340" height="300" fill="#b9c0a8"/>
+        <rect y="190" width="340" height="110" fill="#7f8a62"/>
+        <path d="M0 196 Q60 180 120 192 T240 188 T340 194 V300 H0Z" fill="#6c7752"/>
+        <g class="tgt">
+          <rect x="150" y="98" width="40" height="40" fill="#f6f2e6" stroke="#55594a" stroke-width="1"/>
+          <circle cx="170" cy="118" r="11" fill="#1d1d18"/>
+          <circle cx="170" cy="118" r="16" fill="none" stroke="#1d1d18" stroke-width=".8"/>
+          <rect x="167" y="138" width="6" height="56" fill="#55594a"/>
+        </g>
+        <g class="front" id="frontRing">
+          <circle cx="170" cy="118" r="22" fill="none" stroke="#0d0e0b" stroke-width="7"/>
+          <rect x="166" y="140" width="8" height="160" fill="#0d0e0b"/>
+        </g>
+        <g class="front" id="frontBlock" style="display:none">
+          <rect x="161" y="131" width="18" height="170" fill="#0d0e0b"/>
+          <path d="M30 300 V131 H151 V300Z M189 300 V131 H310 V300Z" fill="#26291f"/>
+        </g>
+        <rect id="irisRect" width="340" height="300" fill="url(#iris)"/>
+        <circle cx="170" cy="150" r="148" fill="none" stroke="#0f110d" stroke-width="40" id="irisRing"/>
+      </svg>
+      <div class="split">
+        <div class="bar"><div class="sb">Scheibe 49 %</div><div class="kb">Korn 51 %</div><i class="cursor"></i></div>
+        <small id="splittxt">Auge allein: Es springt zwischen Scheibe und Korn – eines ist immer unscharf.</small>
+      </div>
+      <div class="mode" role="group" aria-label="Ansicht">
+        <button class="chip" aria-pressed="true" id="mEye">Auge allein</button>
+        <button class="chip" aria-pressed="false" id="mGlass">Mit Schiessbrille</button>
+      </div>
+      <div class="chips small" id="pose" role="group" aria-label="Haltung" style="margin-top:12px">
+        <button class="chip" aria-pressed="true">liegend</button>
+        <button class="chip" aria-pressed="false">knieend</button>
+        <button class="chip" aria-pressed="false">stehend</button>
+      </div>
+      <p class="legend" id="poseTxt">Haltung liegend – auch die Kopfhaltung fliesst in die Abstimmung ein.</p>
+    </div>
+    <p style="margin-top:12px;font-size:12px;color:var(--muted)" class="mono">Gezeichnete Beispielansicht – die genaue Abstimmung machen wir mit Ihnen persönlich.</p>
+  </div>
+</section>
+
+<section class="s paper" id="anlage">
+  <div class="wrap">
+    <div class="lbl rv">Kapitel 2 · Naturzielanlage</div>
+    <h2 class="rv">Anpassen, <em>wo</em> geschossen wird</h2>
+    <p class="rv">Zimmerli Optik hat eine hauseigene Naturzielanlage. Ihre Schiessbrille wird auf der richtigen Distanz geprüft – 300 m, 50 m oder 25 m.</p>
+    <div class="range rv" aria-hidden="true">
+      <svg viewBox="0 0 400 120">
+        <line x1="20" y1="70" x2="384" y2="70" stroke="#16180f" stroke-width="2" stroke-dasharray="2 6"/>
+        <g font-family="Big Shoulders Display,sans-serif" font-weight="900" fill="#16180f" text-anchor="middle">
+          <circle cx="20" cy="70" r="7" fill="#d85400"/><text x="20" y="104" font-size="14" font-family="IBM Plex Mono">STAND</text>
+          <rect x="70" y="52" width="18" height="18" fill="#f6f2e6" stroke="#16180f"/><circle cx="79" cy="61" r="4"/><text x="79" y="40" font-size="26">25 m</text>
+          <rect x="140" y="48" width="22" height="22" fill="#f6f2e6" stroke="#16180f"/><circle cx="151" cy="59" r="5"/><text x="151" y="36" font-size="26">50 m</text>
+          <rect x="346" y="40" width="30" height="30" fill="#f6f2e6" stroke="#16180f" stroke-width="1.5"/><circle cx="361" cy="55" r="8"/><text x="356" y="28" font-size="30" fill="#d85400">300 m</text>
+        </g>
+      </svg>
+    </div>
+    <figure class="photo rv">
+      <img src="https://www.zimmerli-optik.ch/upload/img/ueber_uns_bild1.jpg" alt="Ladenfront von Zimmerli Optik mit Beschriftung Schiessbrillen 300/50 m Ziel-Anlage" width="1000" height="500" loading="lazy">
+      <figcaption>Schon an der Ladenfront: «Schiessbrillen – 300/50 m Ziel-Anlage»</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="s olive" id="werkstatt">
+  <div class="wrap">
+    <div class="lbl rv">Kapitel 3 · Werkstatt</div>
+    <h2 class="rv">Eigene <em>Werkstatt</em>, eigenes Glaslager</h2>
+    <p class="rv">Darum ist Ihre Schiessbrille meist sofort fertig. Und auch sonst wird hier noch repariert, was andere ersetzen – Einschwemmscharniere beherrschen nur noch wenige.</p>
+    <ul class="list rv">
+      <li>Lötungen &amp; Kittungen <span>Werkstatt</span></li>
+      <li>Gläser umschleifen <span>Werkstatt</span></li>
+      <li>Einschwemmscharniere <span>Spezialität</span></li>
+      <li>Ultraschallreinigung <span>gratis</span></li>
+      <li>Bügel richten, Schrauben, Nasenpads <span>gratis</span></li>
+      <li>Nylonfäden ersetzen <span>gratis</span></li>
+      <li>Sehtest für Lernfahrausweis <span>ohne Termin</span></li>
+      <li>Augendruckmessung <span>im Laden</span></li>
+    </ul>
+    <p class="rv mono" style="font-size:12px;margin-top:12px;color:var(--muted)">Gratis-Service ohne Voranmeldung.</p>
+    <figure class="photo rv">
+      <img src="https://www.zimmerli-optik.ch/upload/img/ueber_uns_bild2.jpg" alt="Ladeninneres von Zimmerli Optik" width="1000" height="500" loading="lazy">
+      <figcaption>Im Laden an der Bahnhofstrasse 16</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="s paper" id="kranz">
+  <div class="wrap">
+    <div class="lbl rv">Kapitel 4 · Kranzkarte</div>
+    <h2 class="rv">Kranz <em>geschossen?</em></h2>
+    <div class="kranz rv">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <defs><path id="lf" d="M0 0 C10 -10 26 -7 30 5 C17 12 6 10 0 0Z"/></defs>
+        <g fill="none" stroke="#4b4f33" stroke-width="2.5"><path d="M60 108 C22 100 10 60 26 24"/><path d="M60 108 C98 100 110 60 94 24"/></g>
+        <g fill="#6b6f4a">
+          <use href="#lf" transform="translate(24 30) rotate(-70)"/><use href="#lf" transform="translate(18 46) rotate(-80)"/><use href="#lf" transform="translate(17 62) rotate(-95)"/><use href="#lf" transform="translate(22 78) rotate(-115)"/><use href="#lf" transform="translate(32 92) rotate(-135)"/><use href="#lf" transform="translate(46 102) rotate(-155)"/>
+          <use href="#lf" transform="translate(96 30) rotate(70) scale(-1 1)"/><use href="#lf" transform="translate(102 46) rotate(80) scale(-1 1)"/><use href="#lf" transform="translate(103 62) rotate(95) scale(-1 1)"/><use href="#lf" transform="translate(98 78) rotate(115) scale(-1 1)"/><use href="#lf" transform="translate(88 92) rotate(135) scale(-1 1)"/><use href="#lf" transform="translate(74 102) rotate(155) scale(-1 1)"/>
+        </g>
+        <circle cx="60" cy="62" r="24" fill="#ff6a13"/>
+        <text x="60" y="70" text-anchor="middle" font-family="Big Shoulders Display,sans-serif" font-weight="900" font-size="22" fill="#1a0d02">%</text>
+      </svg>
+      <p>Mit Ihrer <b>Kranzkarte</b> erhalten Sie Rabatt auf Ihre Schiessbrille. Einfach mitbringen.</p>
+    </div>
+    <figure class="photo rv">
+      <img src="https://www.zimmerli-optik.ch/upload/img/produkte-schiesskleber-1000px.jpg" alt="Altes Inserat: Optik H. Zimmerli seit 1974, Guet Schuss" width="1020" height="373" loading="lazy">
+      <figcaption>Altes Inserat: «Optik H. Zimmerli – seit 1974 – Guet Schuss!»</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="s" style="background:var(--feld2)">
+  <div class="wrap">
+    <div class="lbl rv">Ausserdem</div>
+    <h2 class="rv">Brillen, Billard, <em>Fernoptik</em></h2>
+    <p class="rv">Über 1000 Brillenfassungen und Sonnenbrillen – u.a. Vistan, Cinque, Coverme und Roy Robson mit Magnetclip.</p>
+    <div class="duo">
+      <article class="tile rv">
+        <img src="https://www.zimmerli-optik.ch/upload/img/index-teaser-billardbrillen.jpg" alt="Billardspielerin mit Brille am Tisch" width="390" height="290" loading="lazy">
+        <div><h3>Billardbrillen</h3><p>Nylor-Halbrandbrille statt Bohrbrille, Gläser höher zentriert – angepasst direkt am 9-Fuss-Turniertisch. Lieferung in 7–10 Werktagen.</p></div>
+      </article>
+      <article class="tile rv">
+        <img src="https://www.zimmerli-optik.ch/upload/img/produkte-fernoptik-b1.jpg" alt="Fernglas von Swarovski" width="890" height="700" loading="lazy">
+        <div><h3>Fernoptik</h3><p>Über 30 Modelle an Lager.</p><div class="brands">Nikon · Swarovski · Zeiss · Kahles · Eschenbach · Vixen · Celestron</div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="kontakt" id="kontakt">
+  <div class="wrap">
+    <div class="lbl">Kontakt</div>
+    <h2>Vorbeikommen</h2>
+    <p class="addr">Zimmerli Optik GmbH<br>Bahnhofstrasse 16, 3800 Unterseen<br>vis-à-vis Stedtli-Zentrum</p>
+    <div class="cta">
+      <a class="btn fill" href="tel:+41338229177">Anrufen: 033 822 91 77</a>
+      <a class="btn" href="mailto:zimmerlioptik@bluewin.ch">E-Mail</a>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Bahnhofstrasse+16,+3800+Unterseen" target="_blank" rel="noopener">Karte öffnen</a>
+    </div>
+    <table class="hours">
+      <tr><td>Montag</td><td>geschlossen</td></tr>
+      <tr><td>Dienstag – Freitag</td><td>08:00–12:00<br>13:30–18:30</td></tr>
+      <tr><td>Samstag</td><td>08:00–13:30 durchgehend</td></tr>
+      <tr><td>24.12. und 31.12.</td><td>08:00–13:30</td></tr>
+    </table>
+    <p class="note">Zahlung mit Visa, Mastercard, Twint und PostFinance. E-Mail: zimmerlioptik@bluewin.ch</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Zimmerli Optik GmbH · Bahnhofstrasse 16 · 3800 Unterseen · UID CHE-359.947.599<br>Entwurf / Demo von Max Rathsack. Fotos provisorisch von zimmerli-optik.ch, Zeichnungen provisorisch.</div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce) root.classList.add('still');
+  function still(){return root.classList.contains('pdf')||root.classList.contains('still');}
+
+  /* --- Scroll-Szene Diopter --- */
+  var ziel=document.getElementById('ziel'),ts=document.getElementById('ts'),ring=document.getElementById('ring'),
+      ring2=document.getElementById('ring2'),sharp=document.getElementById('sharp'),hitn=document.getElementById('hitn'),
+      hits=[].slice.call(document.querySelectorAll('#hits .hit')),cards=[].slice.call(document.querySelectorAll('#chap .card')),
+      hint=document.getElementById('hint');
+  var marks=[.34,.5,.66,.82],lastC=-1;
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+  function render(p){
+    var f=clamp(p/.3,0,1);              /* 0..1 Fokus */
+    var e=1-Math.pow(1-f,2);
+    ts.style.filter=e>=.999?'none':'blur('+((1-e)*14).toFixed(2)+'px)';
+    var r=178-(178-114)*e;
+    ring.setAttribute('r',r.toFixed(1));ring2.setAttribute('r',(r-8).toFixed(1));
+    sharp.textContent=Math.round(12+88*e)+' %';
+    var n=0;
+    hits.forEach(function(h,i){var on=p>=marks[i];h.classList.toggle('on',on);if(on)n++;});
+    hitn.textContent=n+'/4';
+    var c=n;
+    if(c!==lastC){cards.forEach(function(cd,i){cd.classList.toggle('on',i===c);});lastC=c;}
+    if(hint) hint.style.opacity=p>.05?0:1;
+  }
+  function onScroll(){
+    if(still()) return;
+    var rect=ziel.getBoundingClientRect(),h=ziel.offsetHeight-innerHeight;
+    render(clamp(-rect.top/h,0,1));
+  }
+  window.__final=function(){render(1);cards.forEach(function(cd){cd.classList.add('on');});};
+  if(still()) window.__final(); else {addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();}
+  hits.forEach(function(h){h.addEventListener('click',function(){var t=document.querySelector(cards[+h.dataset.i].querySelector('a').getAttribute('href'));if(t)t.scrollIntoView({behavior:reduce?'auto':'smooth'});});});
+
+  /* --- Reveal --- */
+  var rv=[].slice.call(document.querySelectorAll('.rv'));
+  if('IntersectionObserver' in window && !still()){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(function(el){io.observe(el);});
+  } else rv.forEach(function(el){el.classList.add('in');});
+
+  /* --- Waffe / Zielbild --- */
+  var sbox=document.getElementById('sbox'),sight=document.getElementById('sight'),
+      fR=document.getElementById('frontRing'),fB=document.getElementById('frontBlock'),
+      wname=document.getElementById('wname'),kname=document.getElementById('kname'),fname=document.getElementById('fname'),
+      irisRing=document.getElementById('irisRing'),irisRect=document.getElementById('irisRect'),splittxt=document.getElementById('splittxt');
+  function press(group,btn){[].forEach.call(group.querySelectorAll('.chip'),function(b){b.setAttribute('aria-pressed',b===btn?'true':'false');});}
+  function setKorn(k){
+    fR.style.display=k==='ring'?'':'none';fB.style.display=k==='block'?'':'none';
+    irisRing.style.display=k==='ring'?'':'none';irisRect.style.display=k==='ring'?'':'none';
+    kname.textContent=k==='ring'?'Ring':'Block';
+    press(document.getElementById('korn'),document.querySelector('#korn [data-k="'+k+'"]'));
+  }
+  function sway(){if(reduce||still())return;sight.classList.remove('sway');void sight.getBoundingClientRect();sight.classList.add('sway');}
+  document.getElementById('weapons').addEventListener('click',function(e){
+    var b=e.target.closest('.chip');if(!b)return;press(this,b);wname.textContent=b.dataset.w;setKorn(b.dataset.k);sway();
+  });
+  document.getElementById('korn').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;setKorn(b.dataset.k);sway();});
+  var mode='eye',flip=true,timer=null;
+  function tick(){
+    if(mode!=='eye')return;
+    flip=!flip;sbox.classList.toggle('fT',flip);sbox.classList.toggle('fK',!flip);
+    fname.textContent=flip?'FOKUS: SCHEIBE':'FOKUS: KORN';
+  }
+  function setMode(m){
+    mode=m;press(document.querySelector('.mode'),document.getElementById(m==='eye'?'mEye':'mGlass'));
+    sbox.classList.toggle('eye',m==='eye');sbox.classList.toggle('glass',m==='glass');
+    if(m==='glass'){sbox.classList.remove('fT','fK');fname.textContent='FOKUS: BEIDES';splittxt.textContent='Mit Schiessbrille: Die Schärfe ist verteilt – ca. 49 % Scheibe, 51 % Korn. Beides ist gut zu erkennen.';}
+    else{sbox.classList.add('fT');flip=true;fname.textContent='FOKUS: SCHEIBE';splittxt.textContent='Auge allein: Es springt zwischen Scheibe und Korn – eines ist immer unscharf.';}
+  }
+  document.getElementById('mEye').addEventListener('click',function(){setMode('eye');});
+  document.getElementById('mGlass').addEventListener('click',function(){setMode('glass');});
+  if(!reduce && !still()) timer=setInterval(tick,1700);
+  var poseT={liegend:'Haltung liegend – auch die Kopfhaltung fliesst in die Abstimmung ein.',knieend:'Haltung knieend – der Blick durchs Glas verändert sich, wir passen an.',stehend:'Haltung stehend – Glasposition und Blickwinkel werden darauf abgestimmt.'};
+  document.getElementById('pose').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;press(this,b);document.getElementById('poseTxt').textContent=poseT[b.textContent.trim()];sway();});
+  window.__pdf=function(){clearInterval(timer);setMode('glass');window.__final();rv.forEach(function(el){el.classList.add('in');});};
+})();
+</script>
+</body>
+</html>

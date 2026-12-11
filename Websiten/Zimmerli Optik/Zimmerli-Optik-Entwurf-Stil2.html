@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head><script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zimmerli Optik – Entwurf «Sehprobe»</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arsenal+SC:wght@400;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c0d0f;--paper:#ffffff;--mist:#f3f6f9;--glass:#5d93bd;--glass2:#d7e7f3;--line:#e3e6ea;--grey:#6b7079;--felt:#1f6b4f;--felt2:#17573f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden;line-height:1.55;font-size:16px}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.demo{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--ink);color:#fff;font:500 11px/1.35 Inter,sans-serif;text-align:center;padding:5px 10px}
+.wrap{padding:0 22px;max-width:620px;margin:0 auto}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+.sc{font-family:"Arsenal SC",Georgia,serif}
+.kicker{font:600 11px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--glass)}
+h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(40px,11.5vw,68px);line-height:1;letter-spacing:-.01em;margin:10px 0 16px}
+h2 i{color:var(--glass)}
+p.lead{font-size:17px;color:#2a2d33}
+section{padding:66px 0}
+
+/* top bar */
+.bar{display:flex;justify-content:space-between;align-items:center;padding:52px 22px 0;max-width:620px;margin:0 auto}
+.bar .nm{font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.bar .nm span{display:block;font-weight:400;color:var(--grey);letter-spacing:.02em;text-transform:none}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--ink);border-radius:999px;padding:8px 14px;font:600 13px Inter,sans-serif;text-decoration:none;white-space:nowrap}
+.pill svg{width:15px;height:15px}
+.pill.dark{background:var(--ink);color:#fff}
+.pill.blue{background:var(--glass);border-color:var(--glass);color:#fff}
+
+/* Sehtafel */
+.tafel{margin:26px 16px 0;border:1px solid var(--line);border-radius:6px;background:linear-gradient(#fff,#fbfcfd);box-shadow:0 1px 0 #fff inset,0 24px 50px -30px rgba(30,60,90,.35);padding:30px 10px 22px;text-align:center;position:relative;max-width:600px}
+@media(min-width:640px){.tafel{margin:26px auto 0}}
+.tafel .row{display:grid;grid-template-columns:22px 1fr 30px;align-items:center;text-decoration:none;color:var(--ink);padding:5px 0;border-radius:4px;transition:background .2s}
+.tafel .row:hover,.tafel .row:focus-visible{background:var(--glass2);outline:none}
+.tafel .row .no,.tafel .row .va{font:500 9px Inter,sans-serif;color:#9aa0a8}
+.tafel .row .va{text-align:right;padding-right:4px}
+.tafel .row .t{font-family:"Arsenal SC",Georgia,serif;font-weight:700;letter-spacing:.14em;line-height:1.05;white-space:nowrap;transition:filter .9s ease,opacity .9s ease}
+.r1 .t{font-size:clamp(46px,14.5vw,92px);letter-spacing:.06em!important}
+.r2 .t{font-size:clamp(30px,9.5vw,58px)}
+.r3 .t{font-size:clamp(19px,5.9vw,36px)}
+.r4 .t{font-size:clamp(15px,4.5vw,27px)}
+.r5 .t{font-size:clamp(12.5px,3.6vw,21px)}
+.r6 .t{font-size:clamp(11px,2.95vw,17px)}
+.r7 .t{font-size:clamp(9px,2.35vw,13px);letter-spacing:.1em}
+.tafel.blur .row .t{filter:blur(7px);opacity:.55}
+.tafel .rg{display:flex;margin:18px auto 0;width:86%;height:44px;border-radius:4px;overflow:hidden;font:700 20px "Arsenal SC",serif;letter-spacing:.2em}
+.tafel .rg div{flex:1;display:flex;align-items:center;justify-content:center;color:#0c0d0f}
+.tafel .rg .r{background:#d63a3a}.tafel .rg .g{background:#3a9a5a}
+.tafel .hint{margin-top:12px;font:400 12px Inter,sans-serif;color:var(--grey)}
+.heroinfo{padding:26px 22px 0;max-width:620px;margin:0 auto}
+.heroinfo .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+/* Portrait */
+.portrait{position:relative;margin-top:26px}
+.portrait img{width:100%;border-radius:4px}
+.portrait .cap{font-size:12px;color:var(--grey);margin-top:8px}
+.quote{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(28px,8.4vw,44px);line-height:1.08;margin-top:26px}
+.quote b{font-style:normal;font-weight:400;color:var(--glass)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px;border-top:1px solid var(--line)}
+.nums div{padding:14px 6px 0 0}
+.nums b{display:block;font:400 clamp(30px,9vw,44px)/1 "Instrument Serif",serif}
+.nums span{font-size:12px;color:var(--grey);line-height:1.3;display:block;margin-top:4px}
+
+/* Lupe */
+#lupe{background:var(--mist)}
+.lensbox{position:relative;margin-top:22px;border-radius:8px;background:#fff;border:1px solid var(--line);overflow:hidden;user-select:none;-webkit-user-select:none;cursor:crosshair}
+.layer{padding:22px 20px 24px}
+.layer.soft{filter:blur(3.6px);opacity:.8}
+.layer.sharp{position:absolute;inset:0;background:#fff;clip-path:circle(78px at var(--x,50%) var(--y,30%))}
+.layer h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:30px;line-height:1.05;margin-bottom:6px}
+.layer h3:not(:first-child){margin-top:24px}
+.layer ul{list-style:none}
+.layer li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.layer li span{color:var(--glass);font-weight:600;font-size:13px;white-space:nowrap}
+.layer .small{font-size:12px;color:var(--grey);margin-top:10px}
+.lens{position:absolute;left:var(--x,50%);top:var(--y,30%);width:164px;height:164px;margin:-82px 0 0 -82px;border-radius:50%;
+  border:5px solid #1b1d21;box-shadow:0 0 0 1.5px #8fa5b8,0 18px 30px -8px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.7);
+  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.55),rgba(255,255,255,0) 26%),radial-gradient(circle,rgba(93,147,189,0) 62%,rgba(93,147,189,.22) 100%);
+  touch-action:none;cursor:grab;pointer-events:auto}
+.lens:active{cursor:grabbing}
+.lens::after{content:"";position:absolute;right:-28px;bottom:-6px;width:44px;height:9px;border-radius:5px;background:#1b1d21;transform:rotate(38deg);transform-origin:left center}
+.lenshint{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;font-size:13px;color:var(--grey)}
+.lenshint button{appearance:none;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:7px 12px;font:600 12px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.lensbox.clear .layer.soft{filter:none;opacity:1}
+.lensbox.clear .layer.sharp,.lensbox.clear .lens{display:none}
+
+/* Sehtest */
+.split{display:grid;gap:20px;margin-top:22px}
+.split img{border-radius:4px;width:100%}
+.check{list-style:none;margin-top:6px}
+.check li{padding:12px 0 12px 30px;border-bottom:1px solid var(--line);position:relative}
+.check li::before{content:"";position:absolute;left:0;top:17px;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--glass)}
+.check li::after{content:"";position:absolute;left:5px;top:22px;width:6px;height:6px;border-radius:50%;background:var(--glass)}
+.check b{font-weight:600}
+
+/* Sortiment */
+.brands{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink);margin-top:22px}
+.brands div{padding:16px 0;border-bottom:1px solid var(--line);font-family:"Instrument Serif",serif;font-size:28px;line-height:1.1}
+.brands div small{display:block;font:400 12px Inter,sans-serif;color:var(--grey);margin-top:3px}
+
+/* Billard */
+#billard{background:#0e1512;color:#eef3ef}
+#billard .kicker{color:#8fd1b0}
+#billard h2 i{color:#8fd1b0}
+#billard p{color:#c6d3cb}
+.table{position:relative;margin-top:22px}
+.table svg{width:100%;height:auto;display:block}
+.shoot{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.shoot button{appearance:none;border:0;background:#8fd1b0;color:#0e1512;border-radius:999px;padding:12px 20px;font:600 15px Inter,sans-serif;cursor:pointer}
+.shoot span{font-size:13px;color:#9fb3a7}
+.lensdia{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;margin-top:24px;padding:16px;border:1px solid rgba(238,243,239,.15);border-radius:6px}
+.lensdia svg{width:100%;height:auto}
+#oc{transition:transform 1s cubic-bezier(.3,1.4,.5,1)}
+.lensdia.up #oc{transform:translateY(-22px)}
+.lensdia p{font-size:14px}
+.bphoto{margin-top:22px;border-radius:4px;overflow:hidden}
+.bphoto img{width:100%}
+.facts3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+.facts3 div{border-top:1px solid rgba(238,243,239,.25);padding-top:10px;font-size:12.5px;color:#c6d3cb;line-height:1.35}
+.facts3 b{display:block;font:400 26px/1 "Instrument Serif",serif;color:#fff;margin-bottom:4px}
+
+/* Cards */
+.cards{display:grid;gap:16px;margin-top:22px}
+.card{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card .in{padding:16px 18px 18px}
+.card h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:30px;line-height:1.05;margin-bottom:6px}
+.card p{font-size:15px;color:#33363c}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:#33363c}
+
+/* Kontakt */
+#kontakt{background:var(--ink);color:#fff}
+#kontakt .kicker{color:#9cc3e1}
+#kontakt h2 i{color:#9cc3e1}
+.addr{font-size:17px;line-height:1.5}
+.btns{display:grid;gap:10px;margin-top:20px}
+.btns a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:15px 16px;font-weight:600}
+.btns a.main{background:var(--glass);border-color:var(--glass)}
+.btns a span{font-weight:400;color:rgba(255,255,255,.7);font-size:13px}
+.hours{margin-top:26px;width:100%;border-collapse:collapse;font-size:15px}
+.hours td{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.15);vertical-align:top}
+.hours td:last-child{text-align:right}
+.pay{margin-top:16px;font-size:13px;color:rgba(255,255,255,.7)}
+footer{background:var(--ink);color:rgba(255,255,255,.55);font-size:11.5px;padding:0 0 40px;line-height:1.6}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);filter:blur(4px);transition:opacity .8s ease,transform .8s ease,filter .8s ease}
+.rv.in{opacity:1;transform:none;filter:none}
+
+/* PDF + reduced */
+html.pdf .demo{position:static}
+html.pdf .rv{opacity:1;transform:none;filter:none;transition:none}
+html.pdf .tafel .row .t{filter:none!important;opacity:1!important;transition:none}
+html.pdf .lensbox .layer.soft{filter:none;opacity:1}
+html.pdf .lensbox .layer.sharp,html.pdf .lensbox .lens,html.pdf .lenshint button{display:none}
+html.pdf .tafel{box-shadow:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;filter:none;transition:none}
+  .tafel .row .t{transition:none}
+  #oc{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="demo">Entwurf / Demo von Max Rathsack – keine offizielle Webseite von Zimmerli Optik GmbH</div>
+
+<div class="bar">
+  <div class="nm">Zimmerli Optik<span>Bahnhofstrasse 16, Unterseen</span></div>
+  <a class="pill dark" href="tel:+41338229177"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>Anrufen</a>
+</div>
+
+<div class="tafel blur" id="tafel" aria-label="Sehtafel mit den Leistungen">
+  <a class="row r1" href="#about"><span class="no">1</span><span class="t">ZIMMERLI</span><span class="va">0.1</span></a>
+  <a class="row r2" href="#about"><span class="no">2</span><span class="t">OPTIK</span><span class="va">0.2</span></a>
+  <a class="row r3" href="#sortiment"><span class="no">3</span><span class="t">BRILLEN</span><span class="va">0.3</span></a>
+  <a class="row r4" href="#sortiment"><span class="no">4</span><span class="t">SONNENBRILLEN</span><span class="va">0.5</span></a>
+  <a class="row r5" href="#billard"><span class="no">5</span><span class="t">SCHIESS · BILLARD</span><span class="va">0.7</span></a>
+  <a class="row r6" href="#schiessen"><span class="no">6</span><span class="t">FERNOPTIK · SEHTEST</span><span class="va">1.0</span></a>
+  <a class="row r7" href="#sehtest"><span class="no">7</span><span class="t">AUGENDRUCKMESSUNG · GRATIS-SERVICE</span><span class="va">1.2</span></a>
+  <div class="rg" aria-hidden="true"><div class="r">ROT</div><div class="g">GRÜN</div></div>
+  <p class="hint">Jede Zeile ist ein Link – tippen Sie, was Sie lesen können.</p>
+</div>
+
+<div class="heroinfo">
+  <p class="lead">Brillen, Sonnenbrillen, Schiess- und Billardbrillen und Fernoptik – vis-à-vis Stedtli-Zentrum in Unterseen. Seit 1974.</p>
+  <div class="cta">
+    <a class="pill blue" href="tel:+41338229177">033 822 91 77</a>
+    <a class="pill" href="#kontakt">Öffnungszeiten</a>
+    <a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Bahnhofstrasse+16,+3800+Unterseen" target="_blank" rel="noopener">Karte</a>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="kicker rv">Persönlich</div>
+    <p class="quote rv">«Ehrliche Beratung – ehrlicher Preis – <b>herzlich willkommen.</b>»</p>
+    <figure class="portrait rv">
+      <img src="https://www.zimmerli-optik.ch/upload/img/index-eingangstext-500-350-v3.jpg" alt="Roland Zimmerli berät eine Kundin" width="500" height="350">
+      <figcaption class="cap">Roland Zimmerli führt das Geschäft in 2. Generation und bedient Sie gerne persönlich.</figcaption>
+    </figure>
+    <div class="nums rv">
+      <div><b>1974</b><span>gegründet als Optik H. Zimmerli</span></div>
+      <div><b>50+</b><span>Jahre Erfahrung</span></div>
+      <div><b>1000+</b><span>Fassungen &amp; Sonnenbrillen</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="lupe">
+  <div class="wrap">
+    <div class="kicker rv">Ausprobieren</div>
+    <h2 class="rv">Durchs <i>Glas</i> gesehen</h2>
+    <p class="lead rv">Ohne Brille alles verschwommen? Ziehen Sie das Brillenglas über den Text – darunter wird er scharf.</p>
+    <div class="lensbox" id="lensbox">
+      <div class="layer soft" id="soft">
+        <h3>Gratis-Service</h3>
+        <ul>
+          <li>Ultraschallreinigung <span>gratis</span></li>
+          <li>Bügel richten <span>gratis</span></li>
+          <li>Schrauben ersetzen <span>gratis</span></li>
+          <li>Nasenpads wechseln <span>gratis</span></li>
+          <li>Nylonfäden ersetzen <span>gratis</span></li>
+        </ul>
+        <p class="small">Ohne Voranmeldung – einfach vorbeikommen.</p>
+        <h3>Werkstatt</h3>
+        <ul>
+          <li>Lötungen und Kittungen <span>im Haus</span></li>
+          <li>Gläser umschleifen <span>im Haus</span></li>
+          <li>Einschwemmscharniere – beherrschen nur noch wenige <span>Spezialität</span></li>
+        </ul>
+        <h3>Öffnungszeiten</h3>
+        <ul>
+          <li>Montag <span>geschlossen</span></li>
+          <li>Di – Fr <span>08:00–12:00 · 13:30–18:30</span></li>
+          <li>Samstag <span>08:00–13:30 durchgehend</span></li>
+          <li>24.12. / 31.12. <span>08:00–13:30</span></li>
+        </ul>
+      </div>
+      <div class="layer sharp" id="sharp" aria-hidden="true"></div>
+      <div class="lens" id="lens" role="slider" aria-label="Brillenglas verschieben" tabindex="0"></div>
+    </div>
+    <div class="lenshint"><span>Tipp: Glas antippen und ziehen.</span><button type="button" id="clear">Alles scharf</button></div>
+  </div>
+</section>
+
+<section id="sehtest">
+  <div class="wrap">
+    <div class="kicker rv">Sehtest</div>
+    <h2 class="rv">Klar <i>sehen,</i> ohne Termin</h2>
+    <div class="split">
+      <img class="rv" src="https://www.zimmerli-optik.ch/upload/img/produkte-schiessbrille-b1.png" alt="Sehtest am Messgerät" width="400" height="254" loading="lazy">
+      <ul class="check rv">
+        <li><b>Sehtest für den Lernfahrausweis</b> – ohne Termin.</li>
+        <li><b>Augendruckmessung</b> im Laden.</li>
+        <li><b>Brillenservice gratis</b> – Reinigung, Bügel, Schrauben, Nasenpads.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="sortiment" style="padding-top:20px">
+  <div class="wrap">
+    <div class="kicker rv">Sortiment</div>
+    <h2 class="rv">Über <i>1000</i> Fassungen</h2>
+    <p class="lead rv">Brillenfassungen und Sonnenbrillen zum Anprobieren – unter anderem von:</p>
+    <div class="brands rv">
+      <div>Vistan</div><div>Cinque</div><div>Coverme</div><div>Roy Robson<small>mit Magnetclip</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="billard">
+  <div class="wrap">
+    <div class="kicker">Billardbrillen</div>
+    <h2>Den Blick <i>über</i> den Rand</h2>
+    <p>Beim Billard liegt der Kopf tief, der Blick geht nach oben. Darum werden die Gläser höher zentriert – in einer Nylor-Halbrandbrille statt einer Bohrbrille. Tippen Sie auf «Anstoss».</p>
+    <div class="table">
+      <svg id="tbl" viewBox="0 0 400 230" role="img" aria-label="Gezeichneter Billardtisch mit zwei Kugeln">
+        <defs>
+          <radialGradient id="cue" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#e9ece8"/><stop offset="1" stop-color="#b9beb8"/></radialGradient>
+          <radialGradient id="yel" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffe680"/><stop offset=".7" stop-color="#f0bf1a"/><stop offset="1" stop-color="#b38800"/></radialGradient>
+          <radialGradient id="felt" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#23805d"/><stop offset="1" stop-color="#175b42"/></radialGradient>
+        </defs>
+        <rect x="0" y="0" width="400" height="230" rx="16" fill="#3b2418"/>
+        <rect x="8" y="8" width="384" height="214" rx="11" fill="#2a1a11"/>
+        <rect x="20" y="20" width="360" height="190" rx="4" fill="url(#felt)"/>
+        <g fill="#0a0a0a">
+          <circle cx="22" cy="22" r="11"/><circle cx="200" cy="17" r="10"/><circle cx="378" cy="22" r="11"/>
+          <circle cx="22" cy="208" r="11"/><circle cx="200" cy="213" r="10"/><circle cx="378" cy="208" r="11"/>
+        </g>
+        <g fill="#e8dcc0" opacity=".8"><circle cx="110" cy="13" r="2"/><circle cx="290" cy="13" r="2"/><circle cx="110" cy="217" r="2"/><circle cx="290" cy="217" r="2"/><circle cx="13" cy="115" r="2"/><circle cx="387" cy="115" r="2"/></g>
+        <line x1="110" y1="20" x2="110" y2="210" stroke="#ffffff" stroke-opacity=".12" stroke-width="1"/>
+        <line id="aim" x1="110" y1="150" x2="372" y2="28" stroke="#fff" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="3 5"/>
+        <g id="ob"><circle r="9" fill="url(#yel)"/><circle r="4.2" fill="#fff"/><text y="2.6" text-anchor="middle" font-family="Inter" font-size="6.5" font-weight="700" fill="#111">9</text></g>
+        <g id="cb"><circle r="9" fill="url(#cue)"/></g>
+        <g id="stick"><rect x="-210" y="-2.6" width="200" height="5.2" rx="2.6" fill="#c9a26b"/><rect x="-16" y="-2.6" width="6" height="5.2" fill="#e9e3d6"/><rect x="-210" y="-3.2" width="80" height="6.4" rx="3" fill="#2a1a11"/></g>
+      </svg>
+    </div>
+    <div class="shoot"><button type="button" id="shoot">Anstoss</button><span id="shootTxt">Die 9 soll in die Ecke.</span></div>
+    <div class="lensdia" id="lensdia">
+      <svg viewBox="0 0 150 100" aria-hidden="true">
+        <path d="M10 26 Q75 14 140 26" fill="none" stroke="#eef3ef" stroke-width="5" stroke-linecap="round"/>
+        <path d="M14 28 C10 60 30 88 70 88 C110 88 140 62 136 28" fill="rgba(143,209,176,.12)" stroke="#eef3ef" stroke-width="1" stroke-dasharray="2 3"/>
+        <g id="oc"><line x1="75" y1="50" x2="75" y2="70" stroke="#8fd1b0" stroke-width="2"/><line x1="65" y1="60" x2="85" y2="60" stroke="#8fd1b0" stroke-width="2"/><circle cx="75" cy="60" r="12" fill="none" stroke="#8fd1b0" stroke-width="1.2"/></g>
+      </svg>
+      <p id="ocTxt">Das Glas einer Nylor-Halbrandbrille: oben die Fassung, unten nur ein feiner Nylonfaden. Der Glasmittelpunkt (+) wandert für Billard nach oben.</p>
+    </div>
+    <div class="facts3">
+      <div><b>9 Fuss</b>Anpassung direkt am Turniertisch</div>
+      <div><b>Nylor</b>Halbrand statt Bohrbrille</div>
+      <div><b>7–10</b>Werktage Lieferzeit</div>
+    </div>
+    <div class="bphoto"><img src="https://www.zimmerli-optik.ch/upload/img/produkte-billardbrille-b3.jpg" alt="Billardspieler mit Billardbrillen am Tisch" width="890" height="700" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="schiessen">
+  <div class="wrap">
+    <div class="kicker rv">Spezialbrillen &amp; Fernoptik</div>
+    <h2 class="rv">Für <i>Schützen</i> und Weitblick</h2>
+    <div class="cards">
+      <article class="card rv">
+        <img src="https://www.zimmerli-optik.ch/upload/img/index-teaser-schiessbrillen.jpg" alt="Schützin mit Schiessbrille" width="390" height="290" loading="lazy">
+        <div class="in"><h3>Schiessbrillen</h3><p>Von Schützen für Schützen – auf Waffe, Korn und Haltung abgestimmt, geprüft auf der hauseigenen Naturzielanlage. Meist sofort angefertigt dank eigener Werkstatt und Glaslager. Rabatt mit Kranzkarte.</p>
+          <div class="tags"><span>300 m</span><span>50 m</span><span>25 m</span><span>JÄGGI NOVA</span><span>Champion</span></div></div>
+      </article>
+      <article class="card rv">
+        <img src="https://www.zimmerli-optik.ch/upload/img/produkte-fernoptik-b2.jpg" alt="Fernglas" width="890" height="700" loading="lazy">
+        <div class="in"><h3>Fernoptik</h3><p>Über 30 Modelle an Lager – zum Ausprobieren vor Ort.</p>
+          <div class="tags"><span>Nikon</span><span>Swarovski</span><span>Zeiss</span><span>Kahles</span><span>Eschenbach</span><span>Vixen</span><span>Celestron</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="wrap">
+    <div class="kicker">Kontakt</div>
+    <h2>Herzlich <i>willkommen</i></h2>
+    <p class="addr">Zimmerli Optik GmbH<br>Bahnhofstrasse 16, 3800 Unterseen<br>vis-à-vis Stedtli-Zentrum</p>
+    <div class="btns">
+      <a class="main" href="tel:+41338229177">Anrufen <span>033 822 91 77</span></a>
+      <a href="mailto:zimmerlioptik@bluewin.ch">E-Mail <span>zimmerlioptik@bluewin.ch</span></a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Bahnhofstrasse+16,+3800+Unterseen" target="_blank" rel="noopener">Karte <span>Google Maps</span></a>
+    </div>
+    <table class="hours">
+      <tr><td>Montag</td><td>geschlossen</td></tr>
+      <tr><td>Dienstag – Freitag</td><td>08:00–12:00<br>13:30–18:30</td></tr>
+      <tr><td>Samstag</td><td>08:00–13:30 durchgehend</td></tr>
+      <tr><td>24.12. und 31.12.</td><td>08:00–13:30</td></tr>
+    </table>
+    <p class="pay">Zahlung: Visa, Mastercard, Twint, PostFinance</p>
+  </div>
+</section>
+<footer><div class="wrap">Zimmerli Optik GmbH · UID CHE-359.947.599<br>Entwurf / Demo von Max Rathsack. Fotos provisorisch von zimmerli-optik.ch, Zeichnungen provisorisch.</div></footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function pdf(){return root.classList.contains('pdf');}
+
+  /* Sehtafel: Zeilen werden nacheinander scharf */
+  var tafel=document.getElementById('tafel'),rows=[].slice.call(tafel.querySelectorAll('.row .t'));
+  tafel.classList.remove('blur');
+  if(!reduce){
+    rows.forEach(function(t,i){t.style.filter='blur(8px)';t.style.opacity='.45';
+      setTimeout(function(){if(!pdf()){t.style.filter='';t.style.opacity='';}},350+i*260);});
+  }
+
+  /* Reveal */
+  var rv=[].slice.call(document.querySelectorAll('.rv'));
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(function(el){io.observe(el);});
+  } else rv.forEach(function(el){el.classList.add('in');});
+
+  /* Lupe */
+  var box=document.getElementById('lensbox'),soft=document.getElementById('soft'),sharp=document.getElementById('sharp'),lens=document.getElementById('lens');
+  sharp.innerHTML=soft.innerHTML;
+  var pos={x:0,y:0},touched=false,drag=false,t0=performance.now();
+  function place(x,y){
+    var w=box.clientWidth,h=box.clientHeight;
+    pos.x=Math.max(10,Math.min(w-10,x));pos.y=Math.max(10,Math.min(h-10,y));
+    box.style.setProperty('--x',pos.x+'px');box.style.setProperty('--y',pos.y+'px');
+  }
+  function local(e){var r=box.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
+  lens.addEventListener('pointerdown',function(e){drag=true;touched=true;lens.setPointerCapture(e.pointerId);e.preventDefault();});
+  lens.addEventListener('pointermove',function(e){if(!drag)return;var p=local(e);place(p.x,p.y);});
+  lens.addEventListener('pointerup',function(){drag=false;});
+  lens.addEventListener('pointercancel',function(){drag=false;});
+  box.addEventListener('click',function(e){if(e.target===lens)return;touched=true;var p=local(e);
+    if(reduce){place(p.x,p.y);return;}
+    var sx=pos.x,sy=pos.y,st=performance.now();
+    (function step(n){var k=Math.min(1,(n-st)/350);k=1-Math.pow(1-k,3);place(sx+(p.x-sx)*k,sy+(p.y-sy)*k);if(k<1)requestAnimationFrame(step);})(st);
+  });
+  lens.addEventListener('keydown',function(e){var d={ArrowUp:[0,-20],ArrowDown:[0,20],ArrowLeft:[-20,0],ArrowRight:[20,0]}[e.key];if(d){touched=true;place(pos.x+d[0],pos.y+d[1]);e.preventDefault();}});
+  place(box.clientWidth*.5,120);
+  /* Glas gleitet von selbst, bis jemand es anfasst */
+  var visible=false;
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting;}).observe(box);}
+  function glide(n){
+    if(touched||pdf())return;
+    if(visible){var t=(n-t0)/1000,w=box.clientWidth,h=box.clientHeight;
+      place(w*.5+Math.sin(t*.7)*w*.3,h*.5+Math.sin(t*.43)*h*.38);}
+    requestAnimationFrame(glide);
+  }
+  if(!reduce) requestAnimationFrame(glide);
+  document.getElementById('clear').addEventListener('click',function(){var on=box.classList.toggle('clear');this.textContent=on?'Wieder unscharf':'Alles scharf';});
+
+  /* Billard */
+  var cb=document.getElementById('cb'),ob=document.getElementById('ob'),stick=document.getElementById('stick'),aim=document.getElementById('aim'),
+      btn=document.getElementById('shoot'),txt=document.getElementById('shootTxt'),dia=document.getElementById('lensdia');
+  var C0={x:110,y:150},O0={x:250,y:85},P={x:376,y:24};
+  /* Kontaktpunkt: Kugel in Richtung Tasche -> Stosspunkt 18 Einheiten hinter der Objektkugel */
+  var dx=P.x-O0.x,dy=P.y-O0.y,dl=Math.hypot(dx,dy),ux=dx/dl,uy=dy/dl;
+  var K={x:O0.x-ux*18,y:O0.y-uy*18};
+  var ang=Math.atan2(K.y-C0.y,K.x-C0.x)*180/Math.PI;
+  function setB(g,p,s){g.setAttribute('transform','translate('+p.x.toFixed(2)+' '+p.y.toFixed(2)+')'+(s!=null?' scale('+s.toFixed(3)+')':''));}
+  function setStick(off){stick.setAttribute('transform','translate('+C0.x+' '+C0.y+') rotate('+ang.toFixed(2)+') translate('+(-off).toFixed(2)+' 0)');}
+  aim.setAttribute('x1',C0.x);aim.setAttribute('y1',C0.y);aim.setAttribute('x2',K.x);aim.setAttribute('y2',K.y);
+  function reset(){setB(cb,C0);setB(ob,O0,1);ob.style.opacity=1;setStick(4);aim.style.opacity=1;stick.style.opacity=1;}
+  reset();
+  var busy=false,done=false;
+  function anim(dur,fn){return new Promise(function(res){var s=performance.now();(function f(n){var k=Math.min(1,(n-s)/dur);fn(k);if(k<1)requestAnimationFrame(f);else res();})(s);});}
+  function lerp(a,b,k){return {x:a.x+(b.x-a.x)*k,y:a.y+(b.y-a.y)*k};}
+  function easeOut(k){return 1-Math.pow(1-k,2.4);}
+  btn.addEventListener('click',function(){
+    if(busy)return;
+    if(done){reset();done=false;btn.textContent='Anstoss';txt.textContent='Die 9 soll in die Ecke.';dia.classList.remove('up');return;}
+    busy=true;
+    if(reduce){setB(cb,{x:K.x-ux*10,y:K.y-uy*10});ob.style.opacity=0;stick.style.opacity=0;aim.style.opacity=0;fin();return;}
+    anim(380,function(k){setStick(4+26*Math.sin(k*Math.PI/2));})
+    .then(function(){return anim(110,function(k){setStick(30-30*k);});})
+    .then(function(){aim.style.opacity=0;stick.style.opacity=.0;
+      return anim(520,function(k){setB(cb,lerp(C0,K,easeOut(k)*0.6+k*0.4));});})
+    .then(function(){
+      var vx=K.x-C0.x,vy=K.y-C0.y,dot=vx*ux+vy*uy;vx-=dot*ux;vy-=dot*uy;var vl=Math.hypot(vx,vy)||1;
+      var Cend={x:K.x+vx/vl*34,y:K.y+vy/vl*34};
+      return Promise.all([
+        anim(900,function(k){var e=easeOut(k);var p=lerp(O0,P,e);setB(ob,p,k>.82?1-(k-.82)/.18*.7:1);if(k>.9)ob.style.opacity=(1-k)*10;}),
+        anim(700,function(k){setB(cb,lerp(K,Cend,easeOut(k)));})
+      ]);})
+    .then(fin);
+  });
+  function fin(){busy=false;done=true;btn.textContent='Nochmals';txt.textContent='Versenkt! Und mit höher zentrierten Gläsern sieht man dabei scharf.';dia.classList.add('up');
+    document.getElementById('ocTxt').textContent='Höher zentriert: Der Glasmittelpunkt (+) sitzt dort, wo Ihr Blick beim Billard tatsächlich durchs Glas geht. Nylor-Halbrand: oben Fassung, unten feiner Nylonfaden.';}
+
+  window.__pdf=function(){rows.forEach(function(t){t.style.filter='';t.style.opacity='';});rv.forEach(function(el){el.classList.add('in');});touched=true;dia.classList.add('up');};
+})();
+</script>
+</body>
+</html>

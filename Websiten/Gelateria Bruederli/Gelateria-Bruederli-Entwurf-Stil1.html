@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gelateria Brüderli & Co. – Kugel um Kugel (Entwurf)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pista:#b9d88c; --pista-d:#6f9a3e; --rosa:#f7b8c8; --rosa-d:#d9587d;
+  --creme:#fff6dc; --vanille:#f8e7ae; --schoggi:#5b3321; --caramel:#d58a2a;
+  --ink:#3a2a2f; --ink-soft:#6c5a5f; --white:#fffdf8;
+  --r:26px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Nunito",system-ui,sans-serif;color:var(--ink);background:var(--creme);line-height:1.55;overflow-x:hidden;font-size:17px}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,.fred{font-family:"Fredoka","Nunito",sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.01em}
+
+.demo{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:8px 14px;line-height:1.35;position:relative;z-index:20}
+.demo b{color:var(--pista)}
+
+/* Kopf */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;background:var(--creme)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-dot{width:40px;height:40px;border-radius:50%;background:var(--rosa);display:grid;place-items:center;box-shadow:inset -5px -5px 0 rgba(0,0,0,.07)}
+.brand span{font-family:"Fredoka";font-weight:600;font-size:19px;line-height:1.05}
+.brand small{display:block;font-family:"Nunito";font-weight:700;font-size:12px;color:var(--ink-soft);letter-spacing:.06em;text-transform:uppercase}
+.top-call{background:var(--rosa-d);color:#fff;text-decoration:none;font-weight:800;border-radius:99px;padding:10px 16px;font-size:15px;white-space:nowrap}
+
+/* Hero */
+.hero{padding:10px 18px 34px;position:relative}
+.hero h1{font-size:clamp(46px,14vw,78px);color:var(--ink)}
+.hero h1 em{font-style:normal;color:var(--rosa-d);display:inline-block;animation:wobble 3.2s ease-in-out infinite}
+.hero p.lead{font-size:clamp(18px,4.8vw,21px);margin:14px 0 20px;color:var(--ink-soft);max-width:30ch}
+.hero-photo{border-radius:var(--r);overflow:hidden;position:relative;box-shadow:0 18px 40px -18px rgba(120,40,60,.45);transform:rotate(-1.5deg)}
+.hero-photo img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.hero-photo figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,253,248,.92);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.badge{background:var(--white);border:2px solid var(--ink);border-radius:99px;padding:6px 12px;font-weight:800;font-size:14px}
+.badge.g{background:var(--pista)}
+.badge.r{background:var(--rosa)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;border-radius:99px;padding:14px 20px;font-size:16px;border:2.5px solid var(--ink);background:var(--white);box-shadow:0 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.p{background:var(--pista)}
+.scroll-hint{display:flex;align-items:center;gap:10px;margin-top:28px;font-weight:800;color:var(--rosa-d)}
+.scroll-hint i{width:26px;height:40px;border:2.5px solid var(--rosa-d);border-radius:14px;position:relative}
+.scroll-hint i:after{content:"";position:absolute;left:50%;top:7px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--rosa-d);animation:hint 1.6s infinite}
+
+/* Geschichte */
+.story{position:relative;background:linear-gradient(180deg,var(--creme) 0%,#fde3ea 40%,#e6f2d6 100%)}
+.stage{position:sticky;top:0;height:100svh;margin-bottom:-100svh;overflow:hidden;pointer-events:none}
+.stage svg{position:absolute;left:50%;top:6svh;height:50svh;width:auto;max-width:92vw;transform:translateX(-50%);overflow:visible}
+.stage .count{position:absolute;right:16px;top:14px;font-family:"Fredoka";font-weight:600;font-size:15px;background:var(--white);border:2px solid var(--ink);border-radius:99px;padding:4px 12px}
+.stage .bigno{position:absolute;left:-10px;top:4svh;font-family:"Fredoka";font-weight:700;font-size:44svh;line-height:1;color:rgba(255,255,255,.55);transition:opacity .4s}
+.chap{min-height:100svh;display:flex;align-items:flex-end;padding:0 16px 3svh;position:relative;z-index:2}
+.card{background:rgba(255,253,248,.95);border:2.5px solid var(--ink);border-radius:var(--r);padding:18px 18px 20px;box-shadow:0 6px 0 var(--ink);width:100%}
+.card .kicker{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--rosa-d)}
+.card h2{font-size:clamp(28px,8vw,38px);margin:4px 0 6px}
+.card p{color:var(--ink-soft)}
+.card .chip{display:inline-block;margin-top:10px;border-radius:99px;padding:4px 12px;font-weight:800;font-size:14px}
+.card img{border-radius:16px;margin-top:12px;width:100%;aspect-ratio:21/9;object-fit:cover}
+.chap.photo{min-height:80svh}
+.chap.photo figure{width:100%;border-radius:var(--r);overflow:hidden;border:2.5px solid var(--ink);box-shadow:0 6px 0 var(--ink);background:var(--white)}
+.chap.photo img{width:100%;aspect-ratio:16/10;max-height:40svh;object-fit:cover}
+.chap.photo figcaption{padding:10px 14px;font-weight:700;font-size:15px}
+.chap.finale{min-height:120svh}
+.sieger{display:flex;gap:10px;align-items:center;margin-top:12px;background:#fff1c9;border-radius:16px;padding:10px 12px;font-weight:700;font-size:15px}
+.sieger img{width:92px;aspect-ratio:auto;margin:0;border-radius:8px}
+
+/* Sorten */
+section.blk{padding:64px 18px;position:relative}
+.blk h2{font-size:clamp(34px,10vw,52px);margin-bottom:10px}
+.blk .sub{color:var(--ink-soft);font-size:18px;max-width:34ch}
+.sorten{background:var(--white)}
+.num-row{display:flex;gap:12px;margin:24px 0}
+.num{flex:1;border-radius:var(--r);padding:16px;background:var(--pista);border:2.5px solid var(--ink)}
+.num.b{background:var(--rosa)}
+.num b{font-family:"Fredoka";font-size:clamp(40px,12vw,56px);display:block;line-height:1}
+.num span{font-weight:700;font-size:15px}
+.bubbles{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.bub{--c:var(--rosa);font:inherit;font-weight:800;font-size:15px;color:var(--ink);background:var(--c);border:2.5px solid var(--ink);border-radius:99px;padding:9px 15px;cursor:pointer;position:relative;animation:bob 3.4s ease-in-out infinite;animation-delay:calc(var(--i)*-.37s);-webkit-tap-highlight-color:transparent}
+.bub.pop{animation:popit .55s cubic-bezier(.3,1.6,.5,1)}
+.bub .tag{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%) scale(.6);opacity:0;background:var(--ink);color:#fff;border-radius:10px;padding:3px 9px;font-size:12px;white-space:nowrap;transition:.25s;pointer-events:none}
+.bub.show .tag{opacity:1;transform:translateX(-50%) scale(1)}
+.spark{position:fixed;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:50}
+.hint-s{margin-top:14px;font-size:14px;color:var(--ink-soft);font-weight:700}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.gal figure{border-radius:18px;overflow:hidden;position:relative;border:2px solid var(--ink)}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover}
+.gal figcaption{position:absolute;left:8px;bottom:8px;background:var(--white);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:800}
+
+/* Angebot */
+.angebot{background:#e8f3db}
+.offer{display:grid;gap:16px;margin-top:22px}
+.of{background:var(--white);border:2.5px solid var(--ink);border-radius:var(--r);overflow:hidden;box-shadow:0 5px 0 var(--ink)}
+.of img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.of div{padding:16px 16px 18px}
+.of h3{font-size:24px;margin-bottom:6px}
+.of p{color:var(--ink-soft)}
+.price{display:inline-block;margin-top:8px;font-size:13px;font-weight:800;background:var(--creme);border:1.5px dashed var(--ink-soft);border-radius:8px;padding:2px 8px;color:var(--ink-soft)}
+.winter{margin-top:20px;background:var(--ink);color:#fff;border-radius:var(--r);padding:18px;display:flex;gap:14px;align-items:center}
+.winter svg{flex:0 0 54px}
+.winter b{font-family:"Fredoka";font-size:22px;display:block}
+
+/* Familie */
+.familie{background:var(--creme)}
+.fam{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.fam div{background:var(--white);border:2.5px solid var(--ink);border-radius:20px;padding:14px}
+.fam svg{width:46px;height:46px;margin-bottom:6px}
+.fam b{font-family:"Fredoka";font-size:19px;display:block;line-height:1.15}
+
+/* Über uns */
+.ueber{background:var(--rosa)}
+.ueber .ph{border-radius:var(--r);overflow:hidden;border:2.5px solid var(--ink);margin:20px 0;transform:rotate(1.2deg);box-shadow:0 6px 0 var(--ink)}
+.ueber .ph img{width:100%;aspect-ratio:700/413;object-fit:cover}
+.ueber p{margin-bottom:12px;font-size:17.5px}
+.ueber .since{font-family:"Fredoka";font-size:20px;font-weight:600;background:var(--white);display:inline-block;padding:6px 14px;border-radius:99px;border:2px solid var(--ink)}
+
+/* Kontakt */
+.kontakt{background:var(--white)}
+.kgrid{display:grid;gap:12px;margin-top:20px}
+.krow{display:flex;gap:14px;align-items:center;border:2.5px solid var(--ink);border-radius:20px;padding:14px 16px;text-decoration:none;background:var(--creme)}
+.krow svg{flex:0 0 30px}
+.krow b{display:block;font-family:"Fredoka";font-weight:600;font-size:19px;word-break:break-word}
+.krow small{color:var(--ink-soft);font-weight:700}
+.zeiten{border:2.5px dashed var(--rosa-d);border-radius:20px;padding:14px 16px;font-weight:800;color:var(--rosa-d);background:#fff0f4}
+.rating{display:flex;align-items:center;gap:10px;font-weight:800;margin-top:6px}
+footer{background:var(--ink);color:#e9dfe1;padding:30px 18px 44px;font-size:14px}
+footer p{margin-bottom:8px}
+footer b{color:#fff}
+
+@keyframes wobble{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-3px)}}
+@keyframes hint{0%{transform:translateY(0);opacity:1}100%{transform:translateY(16px);opacity:0}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes popit{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes flagwave{0%,100%{transform:skewY(0)}50%{transform:skewY(-6deg)}}
+#flagCloth{transform-origin:0 50%;transform-box:fill-box;animation:flagwave 1.6s ease-in-out infinite}
+
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+}
+@media (min-width:700px){
+  .offer{grid-template-columns:1fr 1fr}
+  .gal{grid-template-columns:repeat(3,1fr)}
+  .chap{max-width:560px;margin:0 auto}
+}
+
+/* PDF: Endzustand, nichts klebt */
+html.pdf .stage{position:relative;height:600px;margin-bottom:0}
+html.pdf .stage .count{display:none}
+html.pdf .stage svg{height:520px;top:64px}
+html.pdf .stage .bigno{display:none}
+html.pdf .chap{min-height:0;padding-top:16px;padding-bottom:16px}
+html.pdf .chap.finale{min-height:0;padding-bottom:40px}
+html.pdf .scroll-hint{display:none}
+html.pdf .hero-photo,html.pdf .ueber .ph{transform:none}
+html.pdf *{animation:none!important;transition:none!important}
+</style>
+</head>
+<body>
+
+<div class="demo">Entwurf / Demo von <b>Max Rathsack</b> – keine offizielle Webseite von Gelateria Brüderli &amp; Co.</div>
+
+<header class="top">
+  <a class="brand" href="#">
+    <span class="brand-dot" aria-hidden="true">
+      <svg width="24" height="30" viewBox="0 0 24 30"><circle cx="12" cy="9" r="8" fill="#fff6dc" stroke="#3a2a2f" stroke-width="2"/><path d="M4 13 L12 29 L20 13 Z" fill="#e3a65a" stroke="#3a2a2f" stroke-width="2" stroke-linejoin="round"/></svg>
+    </span>
+    <span>Gelateria Brüderli<small>&amp; Co. · Thun</small></span>
+  </a>
+  <a class="top-call" href="tel:+41774509239">Anrufen</a>
+</header>
+
+<section class="hero">
+  <h1>Kugel um <em>Kugel</em>.</h1>
+  <p class="lead">Hausgemachte Glace aus Thun – mit Zutaten, die wir Ihnen gerne einzeln vorstellen. Scrollen Sie und schauen Sie zu, wie Ihr Cornet wächst.</p>
+  <figure class="hero-photo">
+    <img src="https://xn--gelateria-brderli-e3b.ch/wp-content/uploads/2021/02/DSC01884.jpg" alt="Warme Waffel mit Glace und Kirschen" width="1600" height="715">
+    <figcaption>Warme Waffel mit Glace</figcaption>
+  </figure>
+  <div class="badges">
+    <span class="badge g">Über 100 Sorten</span>
+    <span class="badge r">Kassensturz-Testsieger</span>
+    <span class="badge">4.7 ★ auf Google (ca. 270 Bewertungen)</span>
+  </div>
+  <div class="btns">
+    <a class="btn p" href="tel:+41774509239">077 450 92 39 anrufen</a>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Schulstrasse+21%2C+3604+Thun" target="_blank" rel="noopener">Schulstrasse 21, Thun</a>
+  </div>
+  <div class="scroll-hint"><i></i> Scrollen – die erste Kugel kommt!</div>
+</section>
+
+<!-- ===== Scroll-Geschichte: Cornet ===== -->
+<div class="story" id="story">
+  <div class="stage" aria-hidden="true">
+    <div class="bigno" id="bigno">1</div>
+    <div class="count" id="count">0 / 5 Kugeln</div>
+    <svg id="cone" viewBox="0 0 320 620" role="img">
+      <defs>
+        <clipPath id="coneClip"><path d="M92 424 L228 424 L160 612 Z"/></clipPath>
+        <radialGradient id="shine" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <path id="scoopShape" d="M-62 8 C-64 -38 -32 -62 0 -62 C32 -62 64 -38 62 8 Q53 24 41 15 Q28 28 14 17 Q0 30 -14 17 Q-28 28 -41 15 Q-53 24 -62 8 Z"/>
+      </defs>
+      <!-- Schatten -->
+      <ellipse cx="160" cy="612" rx="58" ry="7" fill="#3a2a2f" opacity=".12"/>
+      <!-- Cornet -->
+      <path d="M92 424 L228 424 L160 612 Z" fill="#e7a95c" stroke="#3a2a2f" stroke-width="4" stroke-linejoin="round"/>
+      <g clip-path="url(#coneClip)" stroke="#b97a33" stroke-width="3" opacity=".9">
+        <path d="M60 430 L240 610 M60 470 L220 630 M60 510 L200 650 M100 420 L260 580 M140 420 L280 560 M180 420 L300 540"/>
+        <path d="M260 430 L80 610 M260 470 L100 630 M260 510 L120 650 M220 420 L60 580 M180 420 L40 560 M140 420 L20 540"/>
+      </g>
+      <rect x="84" y="412" width="152" height="22" rx="11" fill="#f0bb72" stroke="#3a2a2f" stroke-width="4"/>
+
+      <!-- Kugeln (von unten nach oben) -->
+      <g class="scoop" data-x="160" data-y="400">
+        <use href="#scoopShape" fill="#b9d88c" stroke="#3a2a2f" stroke-width="4"/>
+        <g fill="#6f9a3e"><circle cx="-30" cy="-20" r="4"/><circle cx="12" cy="-38" r="3.5"/><circle cx="28" cy="-6" r="4.5"/><circle cx="-6" cy="-2" r="3"/><circle cx="40" cy="-30" r="3"/></g>
+        <use href="#scoopShape" fill="url(#shine)"/>
+      </g>
+      <g class="scoop" data-x="150" data-y="338">
+        <use href="#scoopShape" fill="#f8e7ae" stroke="#3a2a2f" stroke-width="4"/>
+        <g fill="#3a2a2f" opacity=".55"><circle cx="-24" cy="-16" r="1.8"/><circle cx="-12" cy="-30" r="1.6"/><circle cx="8" cy="-20" r="1.8"/><circle cx="22" cy="-38" r="1.5"/><circle cx="30" cy="-10" r="1.8"/><circle cx="-34" cy="-2" r="1.5"/><circle cx="2" cy="-4" r="1.6"/><circle cx="16" cy="4" r="1.4"/></g>
+        <use href="#scoopShape" fill="url(#shine)"/>
+      </g>
+      <g class="scoop" data-x="168" data-y="276">
+        <use href="#scoopShape" fill="#c99a6a" stroke="#3a2a2f" stroke-width="4"/>
+        <g fill="#8a5a33"><ellipse cx="-26" cy="-22" rx="6" ry="4.5"/><ellipse cx="18" cy="-34" rx="5" ry="4"/><ellipse cx="30" cy="-4" rx="6" ry="4.5"/><ellipse cx="-4" cy="-6" rx="4.5" ry="3.5"/></g>
+        <use href="#scoopShape" fill="url(#shine)"/>
+      </g>
+      <g class="scoop" data-x="154" data-y="214">
+        <use href="#scoopShape" fill="#fbf2f2" stroke="#3a2a2f" stroke-width="4"/>
+        <g fill="none" stroke="#8e1d3b" stroke-width="5" stroke-linecap="round"><path d="M-44 -10 C-30 -30 -14 6 4 -16 S30 -34 44 -12"/><path d="M-26 -42 C-14 -50 0 -34 14 -46"/></g>
+        <circle cx="24" cy="2" r="6" fill="#8e1d3b"/>
+        <use href="#scoopShape" fill="url(#shine)"/>
+      </g>
+      <g class="scoop" data-x="162" data-y="152">
+        <use href="#scoopShape" fill="#5b3321" stroke="#3a2a2f" stroke-width="4"/>
+        <g fill="#3b1d10"><circle cx="-26" cy="-18" r="4"/><circle cx="20" cy="-36" r="3.5"/><circle cx="30" cy="-8" r="4"/></g>
+        <use href="#scoopShape" fill="url(#shine)"/>
+      </g>
+
+      <!-- Caramel-Sauce -->
+      <clipPath id="sauceClip"><rect id="sauceRect" x="80" y="80" width="170" height="0"/></clipPath>
+      <g clip-path="url(#sauceClip)">
+        <path d="M108 128 C112 96 140 86 164 86 C192 86 218 100 220 130 C221 140 216 146 214 160 C212 172 204 172 203 160 L201 146 C198 152 192 156 190 186 C189 198 180 198 179 186 L177 150 C172 156 160 154 156 150 C154 162 152 176 150 200 C149 214 139 214 138 200 L136 152 C128 152 122 150 118 146 C117 156 116 164 114 170 C112 180 104 180 104 168 C104 150 106 140 108 128 Z" fill="#d58a2a" stroke="#3a2a2f" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M128 104 C140 96 156 94 170 96" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".5"/>
+      </g>
+
+      <!-- Fähnchen -->
+      <g id="flag" transform="translate(176 96) scale(0)">
+        <line x1="0" y1="0" x2="16" y2="-86" stroke="#3a2a2f" stroke-width="4" stroke-linecap="round"/>
+        <g id="flagCloth">
+          <path d="M15 -84 L104 -74 L98 -50 L104 -26 L11 -36 Z" fill="#fff" stroke="#3a2a2f" stroke-width="3.5" stroke-linejoin="round"/>
+          <text x="20" y="-61" font-family="Fredoka" font-weight="700" font-size="12" fill="#d9587d" transform="rotate(6 20 -61)">Kassensturz</text>
+          <text x="20" y="-46" font-family="Fredoka" font-weight="700" font-size="12" fill="#3a2a2f" transform="rotate(6 20 -46)">Testsieger</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <article class="chap" data-step="0">
+    <div class="card">
+      <div class="kicker">Kugel 1 · Pistazie</div>
+      <h2>100 % Bronte-Pistazien aus Sizilien</h2>
+      <p>Die erste Kugel ist grün – und das zu Recht: Unsere Pistazien-Glace machen wir ausschliesslich mit Pistazien aus Bronte.</p>
+      <span class="chip" style="background:var(--pista)">Klassiker</span>
+    </div>
+  </article>
+
+  <article class="chap" data-step="1">
+    <div class="card">
+      <div class="kicker">Kugel 2 · Vanille</div>
+      <h2>Bio-Bourbon-Vanille aus Madagaskar</h2>
+      <p>Die schwarzen Pünktchen in der Kugel? Das ist echte Vanille. Bio, aus Madagaskar.</p>
+      <span class="chip" style="background:var(--vanille)">Klassiker</span>
+    </div>
+  </article>
+
+  <div class="chap photo">
+    <figure>
+      <img src="https://xn--gelateria-brderli-e3b.ch/wp-content/uploads/2021/02/DSC01868.jpg" alt="Waffel mit Glace, Rahm, Kirschen und Mandeln" loading="lazy" width="800" height="800">
+      <figcaption>Kurze Pause: Waffel mit Glace, Rahm und Kirschen.</figcaption>
+    </figure>
+  </div>
+
+  <article class="chap" data-step="2">
+    <div class="card">
+      <div class="kicker">Kugel 3 · Haselnuss</div>
+      <h2>Haselnüsse aus dem Piemont</h2>
+      <p>Für die Haselnuss-Glace verwenden wir Haselnüsse aus dem Piemont.</p>
+      <span class="chip" style="background:#e9cfae">Klassiker</span>
+    </div>
+  </article>
+
+  <article class="chap" data-step="3">
+    <div class="card">
+      <div class="kicker">Kugel 4 · Joghurt-Amarena</div>
+      <h2>Milch &amp; Joghurt aus Uebeschi</h2>
+      <p>Regional statt weit gereist: Milch und Joghurt kommen von der Käserei Uebeschi – gleich um die Ecke.</p>
+      <img src="https://xn--gelateria-brderli-e3b.ch/wp-content/uploads/2021/03/IMG_3970.jpg" alt="Wanne mit Jogurt-Amarena-Glace" loading="lazy" width="1200" height="1152">
+    </div>
+  </article>
+
+  <div class="chap photo">
+    <figure>
+      <img src="https://xn--gelateria-brderli-e3b.ch/wp-content/uploads/2023/11/glace15.7.23-1.jpg" alt="Wanne mit Kaffeelatte-Glace" loading="lazy" width="1200" height="675">
+      <figcaption>Kaffeelatte – mit Bio-Kaffee.</figcaption>
+    </figure>
+  </div>
+
+  <article class="chap" data-step="4">
+    <div class="card">
+      <div class="kicker">Kugel 5 · Schoggi</div>
+      <h2>Grand-Cru-Couvertüre</h2>
+      <p>Ganz oben die Schoggi-Kugel – mit Grand-Cru-Couvertüre.</p>
+      <img src="https://xn--gelateria-brderli-e3b.ch/wp-content/uploads/2023/11/Schoggi.jpg" alt="Wanne mit Schoggi-Glace" loading="lazy" width="1200" height="674">
+    </div>
+  </article>
+
+  <article class="chap finale" data-step="5">
+    <div class="card">
+      <div class="kicker">Zum Schluss · Caramel</div>
+      <h2>Caramel-Zucker, selbst geröstet. Und ein Fähnchen.</h2>
+      <p>Den Zucker für unser Caramel rösten wir selbst. Und das Fähnchen haben wir uns verdient:</p>
+      <div class="sieger">
+        <img src="https://xn--gelateria-brderli-e3b.ch/wp-content/uploads/2021/02/kassensturz.jpg" alt="Kassensturz-Test" loading="lazy" width="800" height="209">
+        <span>Der «Kassensturz» testete Gelati aus 14 Geschäften auf Keime – die Gelateria Brüderli wurde Testsieger.</span>
+      </div>
+    </div>
+  </article>
+</div>
+
+<!-- ===== Sorten ===== -->
+<section class="blk sorten" id="sorten">
+  <h2>Über 100 Sorten. Immer 20–24 in der Vitrine.</h2>
+  <p class="sub">Neben den Klassikern gibt es Sorten, bei denen man zweimal hinschaut. Tippen Sie eine Kugel an!</p>
+  <div class="num-row">
+    <div class="num"><b>100+</b><span>Sorten im Sortiment</span></div>
+    <div class="num b"><b>20–24</b><span>Sorten in der Vitrine</span></div>
+  </div>
+  <div class="bubbles" id="bubbles">
+    <button class="bub" style="--i:0;--c:#b9d88c" data-t="Klassiker">Pistazie</button>
+    <button class="bub" style="--i:1;--c:#f8e7ae" data-t="Klassiker">Vanille</button>
+    <button class="bub" style="--i:2;--c:#c99a6a" data-t="Klassiker">Haselnuss</button>
+    <button class="bub" style="--i:3;--c:#e5c3a8" data-t="Klassiker">Kaffeelatte</button>
+    <button class="bub" style="--i:4;--c:#f7b8c8" data-t="Klassiker">Waldbeere</button>
+    <button class="bub" style="--i:5;--c:#d8b99a" data-t="Klassiker">Ragusa</button>
+    <button class="bub" style="--i:6;--c:#ffe1a8" data-t="Mutig!">Bier</button>
+    <button class="bub" style="--i:7;--c:#e7efc0" data-t="Mutig!">Heublumen</button>
+    <button class="bub" style="--i:8;--c:#ffe76a" data-t="Mutig!">Löwenzahn</button>
+    <button class="bub" style="--i:9;--c:#f9c6d6" data-t="Mutig!">Rosen</button>
+    <button class="bub" style="--i:10;--c:#cfe8b8" data-t="Mutig!">Gurken</button>
+    <button class="bub" style="--i:11;--c:#f69a8a" data-t="Mutig!">Tomaten</button>
+    <button class="bub" style="--i:12;--c:#f58a6a" data-t="Mutig!">Peperoni</button>
+    <button class="bub" style="--i:13;--c:#bcd3f5" data-t="Mutig!">RedBull</button>
+    <button class="bub" style="--i:14;--c:#d1a58a" data-t="Mutig!">Coca-Cola</button>
+    <button class="bub" style="--i:15;--c:#ffc07a" data-t="Herbst">Kürbis</button>
+    <button class="bub" style="--i:16;--c:#c8a68c" data-t="Herbst">Maroni</button>
+    <button class="bub" style="--i:17;--c:#d9b8d0" data-t="Herbst">Sauser</button>
+    <button class="bub" style="--i:18;--c:#e6c69c" data-t="Winter">Lebkuchen</button>
+    <button class="bub" style="--i:19;--c:#ffd84d" data-t="Speziell">Safran</button>
+    <button class="bub" style="--i:20;--c:#c6dcc0" data-t="Speziell">Rosmarin</button>
+    <button class="bub" style="--i:21;--c:#e7a3b4" data-t="Winter">Glühwein</button>
+  </div>
+  <p class="hint-s">Frucht- und Gemüseglace: vegan, ohne Konservierungs- und Farbstoffe.</p>
+
+  <div class="gal">
+    <figure><img src="https://xn--gelateria-brderli-e3b.ch/wp-content/uploads/2023/11/Ragusa.jpg" alt="Ragusa-Glace" loading="lazy"><figcaption>Ragusa</figcaption></figure>
+    <figure><img src="https://xn--gelateria-brderli-e3b.ch/wp-content/uploads/2023/11/Waldbeere.jpg" alt="Waldbeer-Glace" loading="lazy"><figcaption>Waldbeere</figcaption></figure>
+    <figure><img src="https://xn--gelateria-brderli-e3b.ch/wp-content/uploads/2023/11/Lebkuchen.jpg" alt="Lebkuchen-Glace" loading="lazy"><figcaption>Lebkuchen</figcaption></figure>
+    <figure><img src="https://xn--gelateria-brderli-e3b.ch/wp-content/uploads/2023/11/Sauser.jpg" alt="Sauser-Glace" loading="lazy"><figcaption>Sauser</figcaption></figure>
+  </div>
+</section>
+
+<!-- ===== Angebot ===== -->
+<section class="blk angebot" id="angebot">
+  <h2>Mehr als Kugeln</h2>
+  <p class="sub">Aus der Konditorei-Ecke: Torten, Gebäck und Warmes für kalte Tage.</p>
+  <div class="offer">
+    <div class="of">
+      <img src="https://xn--gelateria-brderli-e3b.ch/wp-content/uploads/2023/11/AW-216.jpg" alt="Glacetorte mit Aufschrift zum 70. Geburtstag" loading="lazy">
+      <div><h3>Glace-, Vacherin- &amp; Eistorten</h3><p>Auf Bestellung – für Geburtstage, Feste und Familienfeiern. Einfach anrufen oder eine E-Mail schreiben.</p><span class="price">Preis folgt</span></div>
+    </div>
+    <div class="of">
+      <img src="https://xn--gelateria-brderli-e3b.ch/wp-content/uploads/2023/11/GelateriaBruederli28.10.23-14.jpg" alt="Zwetschgentruffes" loading="lazy">
+      <div><h3>Gebäck &amp; Kuchen</h3><p>Kuchen und Cakes, gefüllte Amaretti, Zwetschgentruffes, Dinkelkonfekt, Bretzeli, Schmelzbrötli und Brownies.</p></div>
+    </div>
+    <div class="of">
+      <img src="https://xn--gelateria-brderli-e3b.ch/wp-content/uploads/2023/11/Waffel2023_1-1.jpg" alt="Waffel mit Glace und Himbeeren" loading="lazy">
+      <div><h3>Warme Waffeln mit Glace</h3><p>In der kalten Jahreszeit von Freitag bis Sonntag.</p></div>
+    </div>
+    <div class="of">
+      <div><h3>Bio-Kaffee, Bio-Tee &amp; Gazosa</h3><p>Dazu ein Kaffee? Bei uns ist er Bio – und steckt auch in der Kaffeelatte-Glace.</p></div>
+    </div>
+  </div>
+  <div class="winter">
+    <svg viewBox="0 0 54 54" aria-hidden="true"><g stroke="#b9d88c" stroke-width="4" stroke-linecap="round"><path d="M27 4v46M7 15l40 24M7 39l40-24"/></g></svg>
+    <div><b>Auch im Winter geöffnet</b>Glace schmeckt nicht nur im Sommer.</div>
+  </div>
+</section>
+
+<!-- ===== Familie ===== -->
+<section class="blk familie">
+  <h2>Platz für alle</h2>
+  <div class="fam">
+    <div>
+      <svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="10" fill="#ffd84d" stroke="#3a2a2f" stroke-width="3"/><g stroke="#3a2a2f" stroke-width="3" stroke-linecap="round"><path d="M23 3v6M23 37v6M3 23h6M37 23h6M9 9l4 4M33 33l4 4M37 9l-4 4M9 37l4-4"/></g></svg>
+      <b>Sonnige Terrasse</b>
+    </div>
+    <div>
+      <svg viewBox="0 0 46 46" aria-hidden="true"><rect x="6" y="20" width="14" height="14" rx="3" fill="#f7b8c8" stroke="#3a2a2f" stroke-width="3"/><rect x="24" y="12" width="16" height="22" rx="3" fill="#b9d88c" stroke="#3a2a2f" stroke-width="3"/><circle cx="14" cy="11" r="6" fill="#f8e7ae" stroke="#3a2a2f" stroke-width="3"/><path d="M4 40h38" stroke="#3a2a2f" stroke-width="3" stroke-linecap="round"/></svg>
+      <b>Kinderspielecke drinnen &amp; draussen</b>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Über uns ===== -->
+<section class="blk ueber" id="ueber">
+  <h2>Marcel &amp; Susanna Brüderli</h2>
+  <figure class="ph"><img src="https://xn--gelateria-brderli-e3b.ch/wp-content/uploads/2021/01/ueber-uns.jpg" alt="Marcel und Susanna Brüderli hinter der Theke" loading="lazy"></figure>
+  <p>Kennengelernt haben sich die beiden in einer Bäckerei. Marcel ist Konditor-Confiseur – seine Leidenschaft für Glace begann schon in der Lehre. Später machte er Hochzeits- und Festtorten und Glace für Bäckereien.</p>
+  <p>Susanna ist Bäckerin-Konditorin und hat unter anderem in Bio-Bäckereien gearbeitet. Mit dabei: Sohn Pascal.</p>
+  <span class="since">Eigenes Geschäft seit November 2012</span>
+</section>
+
+<!-- ===== Kontakt ===== -->
+<section class="blk kontakt" id="kontakt">
+  <h2>Vorbeikommen</h2>
+  <div class="kgrid">
+    <a class="krow" href="tel:+41774509239">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M8 3l5 6-3 3c1.5 3.5 4.5 6.5 8 8l3-3 6 5-3 5C12 26 4 18 3 6z" fill="#b9d88c" stroke="#3a2a2f" stroke-width="2.5" stroke-linejoin="round"/></svg>
+      <span><b>077 450 92 39</b><small>Antippen zum Anrufen</small></span>
+    </a>
+    <a class="krow" href="mailto:info@gelateria-bruederli.ch">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="7" width="24" height="17" rx="3" fill="#f7b8c8" stroke="#3a2a2f" stroke-width="2.5"/><path d="M4 9l11 8 11-8" fill="none" stroke="#3a2a2f" stroke-width="2.5"/></svg>
+      <span><b>info@gelateria-bruederli.ch</b><small>E-Mail schreiben</small></span>
+    </a>
+    <a class="krow" href="https://www.google.com/maps/search/?api=1&amp;query=Schulstrasse+21%2C+3604+Thun" target="_blank" rel="noopener">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 28s9-9 9-16a9 9 0 0 0-18 0c0 7 9 16 9 16z" fill="#f8e7ae" stroke="#3a2a2f" stroke-width="2.5"/><circle cx="15" cy="12" r="3.5" fill="#3a2a2f"/></svg>
+      <span><b>Schulstrasse 21, 3604 Thun</b><small>In Google Maps öffnen</small></span>
+    </a>
+    <div class="zeiten">Öffnungszeiten: [werden ergänzt]</div>
+    <div class="rating">4.7 ★ auf Google (ca. 270 Bewertungen)</div>
+  </div>
+</section>
+
+<footer>
+  <p><b>Gelateria Brüderli &amp; Co.</b> · Kollektivgesellschaft · Schulstrasse 21, 3604 Thun · UID CHE-289.275.172</p>
+  <p>Fotos provisorisch von gelateria-brüderli.ch – die fertige Webseite wird mit aktuellen Fotos und Videos der Gelateria gebaut.</p>
+  <p>Entwurf / Demo von Max Rathsack – keine offizielle Webseite von Gelateria Brüderli &amp; Co.</p>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
+  var scoops = [].slice.call(document.querySelectorAll('#cone .scoop'));
+  var chaps = [].slice.call(document.querySelectorAll('.chap[data-step]'));
+  var sauceRect = document.getElementById('sauceRect');
+  var flag = document.getElementById('flag');
+  var count = document.getElementById('count');
+  var bigno = document.getElementById('bigno');
+
+  function clamp(v){return v<0?0:v>1?1:v}
+  function bounce(t){
+    var n=7.5625,d=2.75;
+    if(t<1/d) return n*t*t;
+    if(t<2/d) return n*(t-=1.5/d)*t+.75;
+    if(t<2.5/d) return n*(t-=2.25/d)*t+.9375;
+    return n*(t-=2.625/d)*t+.984375;
+  }
+  function place(g, t){
+    var x=+g.dataset.x, y=+g.dataset.y;
+    if(t<=0){g.setAttribute('transform','translate('+x+' '+(y-760)+')');g.style.opacity=0;return;}
+    g.style.opacity=1;
+    var e = reduce ? 1 : bounce(t);
+    var off = (1-e)*-760;
+    // kleines Quetschen beim Aufprall
+    var sq = (!reduce && t>.3 && t<.75) ? 1-Math.sin((t-.3)/.45*Math.PI)*.08 : 1;
+    g.setAttribute('transform','translate('+x+' '+(y+off)+') scale('+(2-sq)+' '+sq+')');
+  }
+  function finale(t){
+    sauceRect.setAttribute('height', String(150*clamp(t*1.4)));
+    var f = clamp((t-.45)/.4);
+    var s = reduce ? (f>0?1:0) : (f<1 ? f*1.15 - Math.max(0,f-.7)*.5 : 1);
+    flag.setAttribute('transform','translate(176 96) scale('+(s*1.4).toFixed(3)+')');
+  }
+  function update(){
+    var vh = window.innerHeight, n=0, cur=0;
+    chaps.forEach(function(c){
+      var i=+c.dataset.step, top=c.getBoundingClientRect().top;
+      var t = clamp((vh*.62 - top)/(vh*.5));
+      if(reduce) t = t>0?1:0;
+      if(i<5){ place(scoops[i], t); if(t>=1) n++; }
+      else finale(t);
+      if(top < vh*.6) cur=i;
+    });
+    count.textContent = n + ' / 5 Kugeln';
+    bigno.textContent = cur<5 ? (cur+1) : '★';
+  }
+  function finalState(){
+    scoops.forEach(function(g){place(g,1)});
+    sauceRect.setAttribute('height','150');
+    flag.setAttribute('transform','translate(176 96) scale(1.4)');
+    count.textContent='5 / 5 Kugeln';
+  }
+  var ticking=false;
+  function onScroll(){ if(root.classList.contains('pdf')){finalState();return;} if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;update();});} }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  update();
+  // PDF-Modus: Klasse kann nachträglich gesetzt werden
+  new MutationObserver(function(){ if(root.classList.contains('pdf')) finalState(); else update(); })
+    .observe(root,{attributes:true,attributeFilter:['class']});
+  if(root.classList.contains('pdf')) finalState();
+
+  // Sorten-Kugeln: antippen -> Plopp + Funken
+  var colors=['#b9d88c','#f7b8c8','#f8e7ae','#d58a2a','#d9587d'];
+  document.getElementById('bubbles').addEventListener('click', function(e){
+    var b = e.target.closest('.bub'); if(!b) return;
+    if(!b.querySelector('.tag')){ var s=document.createElement('span'); s.className='tag'; s.textContent=b.dataset.t; b.appendChild(s); }
+    b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop','show');
+    clearTimeout(b._t); b._t=setTimeout(function(){b.classList.remove('show')},1800);
+    if(reduce) return;
+    var r=b.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+    for(var k=0;k<12;k++){
+      var d=document.createElement('i'); d.className='spark';
+      d.style.left=cx+'px'; d.style.top=cy+'px'; d.style.background=colors[k%colors.length];
+      document.body.appendChild(d);
+      var a=k/12*Math.PI*2, dist=40+Math.random()*30;
+      d.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:'translate('+(Math.cos(a)*dist-4)+'px,'+(Math.sin(a)*dist-4)+'px) scale(.2)',opacity:0}],{duration:650,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=(function(el){return function(){el.remove()}})(d);
+    }
+  });
+})();
+</script>
+</body>
+</html>
