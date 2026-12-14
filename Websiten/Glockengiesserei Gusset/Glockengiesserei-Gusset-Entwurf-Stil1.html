@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gusset AG – Glockengiesserei Uetendorf | Entwurf «Glutfluss»</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,500&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kohle:#120c09; --russ:#1c130f; --schlacke:#2a1d16;
+  --glut:#ff6a1a; --flamme:#ffb347; --weissglut:#fff1c9;
+  --bronze:#b9783a; --poliert:#e3b96c; --text:#f3e6d6; --matt:#b9a693;
+  --linie:rgba(243,230,214,.14);
+  --serif:"Fraunces", Georgia, serif; --sans:"Archivo", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--kohle);-webkit-text-size-adjust:100%}
+body{background:var(--kohle);color:var(--text);font:16px/1.6 var(--sans);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+
+/* Hinweis Demo */
+.demo{background:#000;color:#e8d5bd;font-size:12.5px;line-height:1.45;text-align:center;padding:9px 16px;border-bottom:1px solid #3a2a1f}
+.demo b{color:var(--flamme);font-weight:700}
+
+/* Kopf */
+.kopf{position:sticky;top:0;z-index:30;background:rgba(18,12,9,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--linie)}
+.kopf .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:58px}
+.marke{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marke svg{width:28px;height:32px;flex:none}
+.marke span{font:700 15px/1.1 var(--serif);letter-spacing:.01em}
+.marke small{display:block;font:500 11px/1.2 var(--sans);color:var(--matt);letter-spacing:.08em;text-transform:uppercase}
+.anruf{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:700;font-size:14px;color:var(--kohle);background:var(--flamme);padding:9px 14px;border-radius:999px;white-space:nowrap}
+.anruf svg{width:15px;height:15px}
+
+/* Held */
+.held{position:relative;min-height:min(92svh,760px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.held .foto{position:absolute;inset:0;z-index:-2}
+.held .foto img{width:100%;height:100%;object-fit:cover;object-position:62% 50%;transform:scale(1.08);animation:atmen 9s ease-in-out infinite alternate}
+@keyframes atmen{to{transform:scale(1.16) translateY(-8px)}}
+.held::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,12,9,.35) 0%,rgba(18,12,9,.2) 30%,rgba(18,12,9,.85) 68%,var(--kohle) 100%)}
+#funken{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.held .wrap{position:relative;z-index:1;padding-bottom:42px;width:100%}
+.kicker{font:600 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--flamme);display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:28px;height:2px;background:var(--glut)}
+h1{font:900 clamp(44px,14vw,76px)/.95 var(--serif);letter-spacing:-.02em;margin:16px 0 18px;text-wrap:balance}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--weissglut),var(--flamme) 40%,var(--glut) 75%,#c2410c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.held p.lead{font-size:17px;color:#eadbc8;max-width:30em}
+.knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.knopf{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;padding:14px 20px;border-radius:999px;border:1.5px solid var(--flamme);color:var(--text)}
+.knopf.voll{background:linear-gradient(180deg,var(--flamme),var(--glut));color:#1a0d05;border-color:transparent;box-shadow:0 8px 30px -8px rgba(255,106,26,.7)}
+.tipp{margin-top:18px;font-size:13px;color:var(--matt);display:flex;align-items:center;gap:8px}
+.tipp i{width:8px;height:8px;border-radius:50%;background:var(--glut);box-shadow:0 0 12px var(--glut);animation:puls 1.4s infinite}
+@keyframes puls{50%{transform:scale(1.8);opacity:.4}}
+
+/* Abschnitte */
+section{position:relative}
+.abschnitt{padding:76px 0}
+h2{font:800 clamp(32px,9.5vw,50px)/1.02 var(--serif);letter-spacing:-.015em;margin:12px 0 18px;text-wrap:balance}
+h3{font:700 22px/1.2 var(--serif)}
+.klein{font-size:13px;color:var(--matt)}
+.einblenden{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.einblenden.da{opacity:1;transform:none}
+
+/* Guss-Szene */
+.guss-intro{padding:70px 20px 10px;text-align:left}
+.guss-intro p{color:#e2d1bd}
+.scrollpfeil{display:inline-flex;margin-top:18px;align-items:center;gap:10px;font-size:14px;color:var(--flamme)}
+.scrollpfeil svg{width:18px;height:28px;animation:runter 1.6s ease-in-out infinite}
+@keyframes runter{50%{transform:translateY(6px)}}
+.guss{height:820vh;position:relative}
+.buehne{position:sticky;top:58px;height:calc(100svh - 58px);min-height:520px;display:flex;flex-direction:column;overflow:hidden}
+.buehne .hitze{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 45% at 50% 52%,rgba(255,106,26,.55),rgba(255,106,26,0) 70%);opacity:var(--hitze,0);transition:opacity .2s}
+.schrittkopf{position:relative;padding:14px 20px 0;max-width:560px;width:100%;margin:0 auto}
+.schrittkopf .nr{font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--flamme)}
+.schrittkopf h3{font-size:clamp(22px,6.6vw,30px);margin-top:6px;min-height:1.25em}
+.balken{display:flex;gap:4px;margin-top:10px}
+.balken span{flex:1;height:3px;border-radius:2px;background:rgba(243,230,214,.15);overflow:hidden;position:relative}
+.balken span b{position:absolute;inset:0;background:linear-gradient(90deg,var(--flamme),var(--glut));transform-origin:left;transform:scaleX(0)}
+.szene-rahmen{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 14px}
+.szene{width:100%;max-width:440px;height:100%;max-height:440px}
+.thermo{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:10px;height:44%;border-radius:6px;background:rgba(243,230,214,.1);overflow:hidden}
+.thermo b{position:absolute;left:0;right:0;bottom:0;height:var(--t,0%);background:linear-gradient(0deg,#7c2d12,var(--glut),var(--weissglut));border-radius:6px}
+.thermo-l{position:absolute;left:8px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--matt);writing-mode:vertical-rl;transform:rotate(180deg)}
+.fotokarte{position:relative;margin:0 auto 14px;width:calc(100% - 28px);max-width:532px;display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;background:rgba(28,19,15,.88);border:1px solid var(--linie);border-radius:16px;padding:10px}
+.fotostapel{position:relative;height:92px;border-radius:10px;overflow:hidden;background:#000}
+.fotostapel img{position:absolute;inset:-14px 0;width:100%;height:calc(100% + 28px);object-fit:cover;opacity:0;transition:opacity .6s ease}
+.fotostapel img.an{opacity:1}
+.fototext{font-size:14px;line-height:1.45;color:#eadbc8;min-height:4.3em}
+.pdf-stadien{display:none}
+
+/* Schall-Ringe & Funken in SVG */
+.flamme{transform-box:fill-box;transform-origin:50% 100%;animation:flackern .5s ease-in-out infinite alternate}
+.flamme.f2{animation-duration:.37s;animation-delay:-.2s}
+.flamme.f3{animation-duration:.61s;animation-delay:-.1s}
+@keyframes flackern{from{transform:scale(1,1) skewX(-2deg)}to{transform:scale(.92,1.12) skewX(3deg)}}
+
+/* Zahlen */
+.zahlen{background:linear-gradient(180deg,var(--kohle),var(--russ))}
+.zahl-gross{font:900 clamp(84px,30vw,150px)/.9 var(--serif);background:linear-gradient(180deg,var(--weissglut),var(--flamme) 45%,var(--glut));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.03em}
+.zitat{margin-top:28px;border-left:3px solid var(--glut);padding:4px 0 4px 18px;font:500 italic clamp(20px,5.8vw,26px)/1.35 var(--serif)}
+.zitat cite{display:block;margin-top:10px;font:500 13px/1.3 var(--sans);font-style:normal;color:var(--matt)}
+
+/* Angebot */
+.angebot{display:grid;gap:18px;margin-top:28px}
+.karte{position:relative;border-radius:18px;overflow:hidden;background:var(--russ);border:1px solid var(--linie)}
+.karte .bild{height:210px;overflow:hidden}
+.karte .bild img{width:100%;height:118%;object-fit:cover;transform:translateY(var(--py,0px));will-change:transform}
+.karte .inhalt{padding:18px 18px 20px}
+.karte .inhalt p{color:#dccab5;margin-top:6px;font-size:15px}
+.karte .marke-nr{position:absolute;top:14px;left:14px;font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;background:rgba(18,12,9,.78);padding:7px 10px;border-radius:999px;color:var(--flamme)}
+.liste-punkte{list-style:none;margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
+.liste-punkte li{font-size:13px;border:1px solid rgba(255,179,71,.4);color:var(--poliert);border-radius:999px;padding:5px 11px}
+
+/* Preise */
+.preise{margin-top:26px;border-top:1px solid var(--linie)}
+.preis{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--linie)}
+.preis span{font-size:15.5px}
+.preis strong{font:700 22px/1 var(--serif);color:var(--poliert);white-space:nowrap}
+.hinweis-box{margin-top:20px;background:var(--schlacke);border-radius:14px;padding:16px 18px;font-size:15px;color:#e8d7c3}
+
+/* Familie */
+.zeitleiste{position:relative;margin-top:30px;padding-left:28px}
+.zeitleiste::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--glut),var(--bronze),var(--poliert))}
+.ereignis{position:relative;padding-bottom:28px}
+.ereignis::before{content:"";position:absolute;left:-28px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--kohle);border:3px solid var(--flamme);box-shadow:0 0 14px rgba(255,106,26,.6)}
+.ereignis .jahr{font:900 26px/1 var(--serif);color:var(--flamme)}
+.ereignis p{color:#e0cfba;margin-top:6px}
+.portraet{display:grid;grid-template-columns:130px 1fr;gap:16px;align-items:end;margin-top:8px}
+.portraet img{width:130px;height:180px;object-fit:cover;border-radius:14px}
+.team{margin-top:22px;display:grid;gap:10px}
+.team div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--linie);padding-bottom:10px;font-size:15px}
+.team div span:last-child{color:var(--matt);text-align:right}
+
+/* Kunden */
+.kunden{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.kunden div{background:var(--russ);border:1px solid var(--linie);border-radius:14px;padding:14px}
+.kunden b{display:block;font:700 17px/1.2 var(--serif);color:var(--poliert)}
+.kunden span{font-size:13.5px;color:var(--matt)}
+
+/* Bewertungen */
+.platzhalter{border:1.5px dashed rgba(255,179,71,.5);border-radius:14px;padding:22px;text-align:center;color:var(--flamme);font-weight:600;margin-top:18px}
+
+/* Besuch */
+.raum{border-radius:18px;overflow:hidden;margin-top:24px;position:relative}
+.raum img{width:100%;height:220px;object-fit:cover}
+.raum figcaption{position:absolute;left:12px;bottom:12px;background:rgba(18,12,9,.8);font-size:13px;padding:6px 10px;border-radius:999px}
+.kontakt{display:grid;gap:14px;margin-top:24px}
+.kontakt a.zeile,.kontakt div.zeile{display:flex;gap:14px;align-items:flex-start;text-decoration:none;background:var(--russ);border:1px solid var(--linie);border-radius:14px;padding:16px}
+.kontakt svg{width:22px;height:22px;flex:none;color:var(--flamme);margin-top:2px}
+.kontakt b{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--matt);font-weight:600}
+.kontakt .gross{font:700 19px/1.3 var(--serif);word-break:break-word}
+.zeiten{width:100%;border-collapse:collapse;margin-top:6px;font-size:15px}
+.zeiten td{padding:4px 0;vertical-align:top}
+.zeiten td:last-child{text-align:right}
+.ferien{margin-top:16px;display:flex;gap:12px;align-items:center;background:linear-gradient(90deg,rgba(255,106,26,.22),rgba(255,106,26,.06));border:1px solid rgba(255,106,26,.45);border-radius:14px;padding:14px 16px;font-size:15px}
+.ferien svg{width:26px;height:26px;flex:none;color:var(--flamme)}
+
+footer{padding:40px 0 60px;border-top:1px solid var(--linie);font-size:13px;color:var(--matt)}
+footer p+p{margin-top:8px}
+
+/* PDF-Modus */
+html.pdf .kopf{position:static}
+html.pdf .held .foto img{animation:none;transform:none}
+html.pdf .einblenden{opacity:1;transform:none;transition:none}
+html.pdf .guss{height:auto}
+html.pdf .buehne{display:none}
+html.pdf .pdf-stadien{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:8px 14px 20px}
+.pdf-stadium{background:var(--russ);border:1px solid var(--linie);border-radius:14px;overflow:hidden}
+.pdf-stadium svg{display:block;width:100%;height:auto;background:radial-gradient(60% 50% at 50% 55%,rgba(255,106,26,var(--h,0)),transparent 75%)}
+.pdf-stadium .pk{padding:8px 10px 10px}
+.pdf-stadium .pk b{display:block;font:700 15px/1.2 var(--serif)}
+.pdf-stadium .pk span{font-size:11.5px;color:var(--matt);line-height:1.35;display:block;margin-top:3px}
+.pdf-stadium img{width:100%;height:84px;object-fit:cover}
+html.pdf .flamme{animation:none}
+html.pdf .karte .bild img{transform:none}
+html.pdf .scrollpfeil,html.pdf .tipp{display:none}
+@media (prefers-reduced-motion:reduce){.held .foto img,.flamme{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="demo"><b>Entwurf / Demo von Max Rathsack</b> – keine offizielle Webseite der Gusset AG, Glockengiesserei. Fotos provisorisch von glockengiesserei-gusset.ch</div>
+
+<header class="kopf">
+  <div class="wrap">
+    <a class="marke" href="#top" aria-label="Gusset AG Glockengiesserei">
+      <svg viewBox="0 0 28 32" aria-hidden="true"><path d="M10 7V3.5Q10 1.5 12 1.5h4q2 0 2 2V7" fill="none" stroke="#e3b96c" stroke-width="2.2"/><path d="M8.5 8.5Q8.5 5.5 14 5.5t5.5 3q.6 7 3.2 12.8 1.4 3-.6 3.6H5.9q-2-.6-.6-3.6Q7.9 15.5 8.5 8.5Z" fill="url(#mk)"/><ellipse cx="14" cy="27.6" rx="3" ry="2.2" fill="#ff6a1a"/><defs><linearGradient id="mk" x1="0" x2="1"><stop offset="0" stop-color="#8a4f1f"/><stop offset=".45" stop-color="#f2c97c"/><stop offset="1" stop-color="#9a5a25"/></linearGradient></defs></svg>
+      <span>Gusset AG<small>Glockengiesserei</small></span>
+    </a>
+    <a class="anruf" href="tel:+41333451209"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>033 345 12 09</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="held">
+  <div class="foto"><img src="https://www.glockengiesserei-gusset.ch/files/content/headerbilder/1315_fotobeatrice_230118.jpg" alt="Schmelzofen mit hellen Flammen in der Giesserei"></div>
+  <canvas id="funken" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="kicker">Uetendorf · seit um 1820</div>
+    <h1>Aus <em>Glut</em> wird Klang.</h1>
+    <p class="lead">Familienbetrieb in der 9.&nbsp;Generation: Peter und Hans Gusset giessen Glocken und Treicheln – über 50&nbsp;Glockenmodelle vom Bass bis zum Übertöner, mit Riemen aus der eigenen Sattlerei.</p>
+    <div class="knoepfe">
+      <a class="knopf voll" href="#guss">Den Guss erleben ↓</a>
+      <a class="knopf" href="#besuch">Besuch &amp; Kontakt</a>
+    </div>
+    <div class="tipp"><i></i>Tippen Sie ins Bild – die Funken fliegen.</div>
+  </div>
+</section>
+
+<section id="guss">
+  <div class="wrap guss-intro einblenden">
+    <div class="kicker">Vom Ofen bis zum Riemen</div>
+    <h2>Scrollen Sie – und giessen Sie eine Glocke.</h2>
+    <p>So entsteht in Uetendorf jede Gusset-Glocke: geschmolzen, gegossen, aus der Form gebrochen, bearbeitet, poliert und an den Riemen gehängt.</p>
+    <div class="scrollpfeil"><svg viewBox="0 0 18 28" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="1" width="16" height="26" rx="8"/><path d="M9 7v6"/></svg>langsam weiterscrollen</div>
+  </div>
+
+  <div class="guss" id="gussStrecke">
+    <div class="buehne" id="buehne">
+      <div class="hitze"></div>
+      <div class="schrittkopf">
+        <div class="nr" id="schrittNr">Schritt 1 von 6</div>
+        <h3 id="schrittTitel">Schmelzen im Ofen</h3>
+        <div class="balken" id="balken"><span><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span></div>
+      </div>
+      <div class="szene-rahmen" id="szeneRahmen">
+        <div class="thermo" aria-hidden="true"><b id="thermo"></b></div>
+
+        <!-- Die gegossene Glocke: eine Szene, gesteuert durch den Scroll-Fortschritt -->
+        <svg class="szene" id="szene" viewBox="0 0 400 420" role="img" aria-label="Animation: eine Glocke wird gegossen">
+          <defs>
+            <radialGradient id="g-glut" cx=".5" cy=".55" r=".6">
+              <stop offset="0" stop-color="#fff6d6"/><stop offset=".35" stop-color="#ffc35c"/><stop offset=".75" stop-color="#ff6a1a"/><stop offset="1" stop-color="#b8320c"/>
+            </radialGradient>
+            <linearGradient id="g-roh" x1="0" x2="1">
+              <stop offset="0" stop-color="#3b2416"/><stop offset=".35" stop-color="#6e4325"/><stop offset=".55" stop-color="#7d5030"/><stop offset="1" stop-color="#2e1b10"/>
+            </linearGradient>
+            <linearGradient id="g-poliert" x1="0" x2="1">
+              <stop offset="0" stop-color="#7a4a1e"/><stop offset=".22" stop-color="#c98d45"/><stop offset=".4" stop-color="#fbe3a6"/><stop offset=".5" stop-color="#e8b867"/><stop offset=".78" stop-color="#a8692c"/><stop offset="1" stop-color="#5c3512"/>
+            </linearGradient>
+            <linearGradient id="g-strahl" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff4cf"/><stop offset=".5" stop-color="#ffb347"/><stop offset="1" stop-color="#ff6a1a"/>
+            </linearGradient>
+            <linearGradient id="g-sand" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#4c3a2d"/><stop offset="1" stop-color="#2f241c"/>
+            </linearGradient>
+            <linearGradient id="g-riemen" x1="0" x2="1">
+              <stop offset="0" stop-color="#1f1410"/><stop offset=".5" stop-color="#3a2418"/><stop offset="1" stop-color="#1f1410"/>
+            </linearGradient>
+            <linearGradient id="g-glanz" x1="0" x2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="g-ofenlicht" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#ffcf70" stop-opacity=".95"/><stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/>
+            </radialGradient>
+            <path id="glockenform" d="M-36 -66C-36 -82 36 -82 36 -66C40 -20 46 30 70 70C76 80 73 88 61 88L-61 88C-73 88 -76 80 -70 70C-46 30 -40 -20 -36 -66Z"/>
+            <clipPath id="c-glocke"><use href="#glockenform"/></clipPath>
+            <clipPath id="c-fuell" clipPathUnits="userSpaceOnUse"><rect id="fuellRect" x="-120" y="92" width="240" height="220"/></clipPath>
+            <clipPath id="c-links" clipPathUnits="userSpaceOnUse"><rect x="170" y="180" width="100" height="222"/></clipPath>
+            <clipPath id="c-rechts" clipPathUnits="userSpaceOnUse"><rect x="270" y="180" width="100" height="222"/></clipPath>
+          </defs>
+
+          <!-- Boden -->
+          <path d="M0 402H400" stroke="#3a2a1f" stroke-width="2"/>
+
+          <!-- Ofen -->
+          <g id="ofen">
+            <ellipse cx="85" cy="232" rx="90" ry="70" fill="url(#g-ofenlicht)" id="ofenLicht" opacity=".3"/>
+            <g id="flammen" transform="translate(85 232)">
+              <path class="flamme" d="M-30 0C-34 -26 -18 -40 -16 -64C-6 -44 4 -40 0 -18C8 -30 14 -36 12 -54C26 -36 34 -14 28 0Z" fill="#ff6a1a" opacity=".9"/>
+              <path class="flamme f2" d="M-20 0C-22 -18 -10 -26 -8 -44C0 -30 8 -26 6 -10C12 -18 16 -24 16 -34C24 -20 24 -8 20 0Z" fill="#ffb347"/>
+              <path class="flamme f3" d="M-10 0C-12 -10 -4 -16 -2 -28C4 -18 10 -14 10 0Z" fill="#fff1c9"/>
+            </g>
+            <path d="M24 402V262Q24 236 50 236H120Q146 236 146 262V402Z" fill="#3b2a20" stroke="#56402f" stroke-width="2"/>
+            <g stroke="#2a1d16" stroke-width="2" fill="none">
+              <path d="M24 280H146M24 318H146M24 356H146"/>
+              <path d="M60 280V318M110 280V318M85 318V356M44 356V402M126 356V402M85 236V280"/>
+            </g>
+            <rect x="52" y="330" width="66" height="44" rx="22" fill="#170d08"/>
+            <rect x="56" y="334" width="58" height="36" rx="18" fill="url(#g-glut)" id="ofenMaul" opacity=".3"/>
+          </g>
+
+          <!-- Formkasten (unten liegt die flüssige Bronze) -->
+          <g id="form">
+            <!-- flüssige Glocke im Hohlraum -->
+            <g id="fuellGlocke" transform="translate(270 300) scale(.9)">
+              <use href="#glockenform" fill="#140b07"/>
+              <g clip-path="url(#c-fuell)"><use href="#glockenform" fill="url(#g-glut)"/></g>
+            </g>
+            <!-- Formhälften mit Aussparung -->
+            <g id="formLinks">
+              <g clip-path="url(#c-links)">
+                <path fill="url(#g-sand)" fill-rule="evenodd" d="M170 180H370V402H170Z M237.6 240.6C237.6 226.2 302.4 226.2 302.4 240.6C306 282 311.4 327 333 363C338.4 372 335.7 379.2 324.9 379.2L215.1 379.2C204.3 379.2 201.6 372 207 363C228.6 327 234 282 237.6 240.6Z"/>
+                <rect x="170" y="180" width="200" height="222" fill="none" stroke="#6b5b4d" stroke-width="5"/>
+                <g fill="#5d4838"><circle cx="186" cy="200" r="2"/><circle cx="200" cy="232" r="1.6"/><circle cx="184" cy="268" r="2.2"/><circle cx="196" cy="330" r="1.8"/><circle cx="188" cy="380" r="2"/><circle cx="214" cy="392" r="1.5"/></g>
+              </g>
+            </g>
+            <g id="formRechts">
+              <g clip-path="url(#c-rechts)">
+                <path fill="url(#g-sand)" fill-rule="evenodd" d="M170 180H370V402H170Z M237.6 240.6C237.6 226.2 302.4 226.2 302.4 240.6C306 282 311.4 327 333 363C338.4 372 335.7 379.2 324.9 379.2L215.1 379.2C204.3 379.2 201.6 372 207 363C228.6 327 234 282 237.6 240.6Z"/>
+                <rect x="170" y="180" width="200" height="222" fill="none" stroke="#6b5b4d" stroke-width="5"/>
+                <g fill="#5d4838"><circle cx="352" cy="206" r="2"/><circle cx="340" cy="250" r="1.6"/><circle cx="356" cy="300" r="2.2"/><circle cx="344" cy="350" r="1.8"/><circle cx="330" cy="392" r="2"/></g>
+              </g>
+            </g>
+            <!-- Einguss -->
+            <path id="einguss" d="M256 170H284L276 186H264Z" fill="#6b5b4d"/>
+            <!-- Sandbrocken beim Aufbrechen -->
+            <g id="brocken" fill="#4c3a2d" opacity="0">
+              <path d="M236 230l9 -3 4 8 -8 5z"/><path d="M300 250l8 2 -2 9 -9 -3z"/><path d="M226 300l7 -4 5 7 -7 4z"/><path d="M312 320l9 0 1 8 -9 1z"/><path d="M250 360l6 -5 6 6 -6 5z"/><path d="M290 372l8 -2 2 7 -8 2z"/>
+            </g>
+          </g>
+
+          <!-- Tiegel -->
+          <g id="tiegel" transform="translate(85 222)">
+            <path d="M-28 -30H28L21 30H-21Z" fill="#4a3426" stroke="#7a604c" stroke-width="2.5"/>
+            <ellipse cx="0" cy="-27" rx="24" ry="5" fill="url(#g-glut)" id="tiegelGlut" opacity=".4"/>
+            <path d="M-34 -12H-28M28 -12H34" stroke="#8a7462" stroke-width="5" stroke-linecap="round"/>
+          </g>
+
+          <!-- Bronzestrahl -->
+          <path id="strahl" d="M252 134C262 142 270 160 270 192" fill="none" stroke="url(#g-strahl)" stroke-width="8" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+          <g id="tropfen" opacity="0" fill="#ffcf70"><circle cx="262" cy="150" r="2.2"/><circle cx="276" cy="176" r="1.6"/><circle cx="258" cy="172" r="1.4"/></g>
+
+          <!-- Schallringe -->
+          <g id="ringe" fill="none" stroke="#f2c97c" stroke-width="2.5">
+            <circle class="ring" cx="200" cy="262" r="80" opacity="0"/>
+            <circle class="ring" cx="200" cy="262" r="80" opacity="0"/>
+            <circle class="ring" cx="200" cy="262" r="80" opacity="0"/>
+          </g>
+
+          <!-- Schwingende Einheit: Riemen + Glocke -->
+          <g id="pendel">
+            <g id="riemen" transform="translate(0 -240)">
+              <path d="M187 -20H213V150H187Z" fill="url(#g-riemen)"/>
+              <path d="M190 -20V150M210 -20V150" stroke="#c9a35a" stroke-width="1" stroke-dasharray="3 3"/>
+              <g fill="#f3e6d6">
+                <path d="M200 6l3 6 6 1 -5 4 1 6 -5 -3 -5 3 1 -6 -5 -4 6 -1z"/>
+                <path d="M200 56l3 6 6 1 -5 4 1 6 -5 -3 -5 3 1 -6 -5 -4 6 -1z"/>
+                <path d="M200 106l3 6 6 1 -5 4 1 6 -5 -3 -5 3 1 -6 -5 -4 6 -1z"/>
+              </g>
+              <g fill="#c0392b"><circle cx="200" cy="38" r="3"/><circle cx="200" cy="88" r="3"/></g>
+              <rect x="183" y="128" width="34" height="16" rx="3" fill="none" stroke="#e3b96c" stroke-width="3"/>
+            </g>
+            <!-- Glocke (in drei Zuständen übereinander) -->
+            <g id="glocke" transform="translate(270 300) scale(.9)">
+              <path d="M-20 -72V-96Q-20 -108 -8 -108H8Q20 -108 20 -96V-72" fill="none" stroke-width="10" id="buegel" stroke="#ff8a2a"/>
+              <g id="glockeGlut"><use href="#glockenform" fill="url(#g-glut)"/></g>
+              <g id="glockeRoh" opacity="0"><use href="#glockenform" fill="url(#g-roh)"/></g>
+              <g id="glockePoliert" opacity="0">
+                <use href="#glockenform" fill="url(#g-poliert)"/>
+                <path d="M-52 46C-20 40 20 40 52 46M-62 62C-20 56 20 56 62 62" fill="none" stroke="#7a4a1e" stroke-width="2" opacity=".7"/>
+              </g>
+              <g clip-path="url(#c-glocke)"><rect id="glanz" x="-160" y="-110" width="60" height="220" fill="url(#g-glanz)" transform="skewX(-18)" opacity="0"/></g>
+              <ellipse cx="0" cy="88" rx="61" ry="7" fill="#1a0f09" id="mund" opacity="0"/>
+              <g id="kloeppel" opacity="0"><path d="M0 60V92" stroke="#3a2418" stroke-width="3"/><circle cx="0" cy="96" r="7" fill="#5b3a22"/></g>
+              <g id="funkeln" opacity="0" fill="#fff8e1">
+                <path d="M-22 -30l2 -8 2 8 8 2 -8 2 -2 8 -2 -8 -8 -2z"/>
+                <path d="M30 20l1.5 -6 1.5 6 6 1.5 -6 1.5 -1.5 6 -1.5 -6 -6 -1.5z"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="fotokarte">
+        <div class="fotostapel" id="fotostapel">
+          <img class="an" src="https://www.glockengiesserei-gusset.ch/files/content/headerbilder/1315_fotobeatrice_230118.jpg" alt="Schmelzofen">
+          <img src="https://www.glockengiesserei-gusset.ch/files/content/Arbeitsablauf/7/1363_fotobeatrice_230118.jpg" alt="Giessen der Bronze" loading="lazy">
+          <img src="https://www.glockengiesserei-gusset.ch/files/content/Arbeitsablauf/8/1420_fotobeatrice_230118.jpg" alt="Rohglocken aus der Form" loading="lazy">
+          <img src="https://www.glockengiesserei-gusset.ch/files/content/Arbeitsablauf/9/1192_fotobeatrice_230118.jpg" alt="Bearbeitung an der Drehbank" loading="lazy">
+          <img src="https://www.glockengiesserei-gusset.ch/files/content/produkte/3031_fotobeatrice_230118.jpg" alt="Polierte Glocken" loading="lazy">
+          <img src="https://www.glockengiesserei-gusset.ch/files/content/produkte-v002/_DSC5038.jpg" alt="Glocke am bestickten Riemen" loading="lazy">
+        </div>
+        <p class="fototext" id="fototext">Im Ofen wird das Metall geschmolzen, bis es glüht und flüssig ist.</p>
+      </div>
+    </div>
+    <div class="pdf-stadien" id="pdfStadien"></div>
+  </div>
+</section>
+
+<section class="abschnitt zahlen">
+  <div class="wrap">
+    <div class="kicker einblenden">Aus der Werkstatt</div>
+    <p class="einblenden" style="margin-top:20px;color:#e2d1bd">Zweimal pro Woche werden in Uetendorf rund</p>
+    <div class="zahl-gross einblenden" id="zaehler" data-ziel="70">70</div>
+    <p class="einblenden" style="font:700 22px/1.3 var(--serif)">Glocken gegossen.</p>
+    <blockquote class="zitat einblenden">«Der aufwändige Herstellungsprozess hat sich über die Jahrhunderte kaum verändert.»<cite>Plattform J, 2022</cite></blockquote>
+  </div>
+</section>
+
+<section class="abschnitt" id="angebot">
+  <div class="wrap">
+    <div class="kicker einblenden">Angebot</div>
+    <h2 class="einblenden">Glocken, Treicheln, Riemen – alles aus einer Hand.</h2>
+    <div class="angebot">
+      <article class="karte einblenden">
+        <div class="bild"><img class="par" src="https://www.glockengiesserei-gusset.ch/files/content/produkte/3031_fotobeatrice_230118.jpg" alt="Polierte Glocken mit Verzierungen" loading="lazy"></div>
+        <span class="marke-nr">über 50 Modelle</span>
+        <div class="inhalt"><h3>Glocken</h3><p>Über 50 Glockenmodelle – vom tiefen Bass bis zum hellen Übertöner. Gegossen, an der Drehbank bearbeitet und von Hand poliert.</p></div>
+      </article>
+      <article class="karte einblenden">
+        <div class="bild"><img class="par" src="https://www.glockengiesserei-gusset.ch/files/content/headerbilder/1338_fotobeatrice_230118.jpg" alt="Werkbank mit Glocken und Treicheln" loading="lazy" style="object-position:50% 30%"></div>
+        <span class="marke-nr">Treicheln</span>
+        <div class="inhalt"><h3>Treicheln</h3><p>Treicheln für Landwirte, Vereine und als Ehrengabe – passend dazu der Riemen nach Wunsch.</p></div>
+      </article>
+      <article class="karte einblenden">
+        <div class="bild"><img class="par" src="https://www.glockengiesserei-gusset.ch/files/content/produkte/1494_fotobeatrice_230118.jpg" alt="Bestickte Riemen mit Glocken" loading="lazy" style="object-position:50% 25%"></div>
+        <span class="marke-nr">eigene Sattlerei</span>
+        <div class="inhalt"><h3>Riemen &amp; Inschriften</h3><p>Riemen aus der eigenen Sattlerei – und Inschriften für Namen, Anlass und Datum.</p>
+          <ul class="liste-punkte"><li>bestickt</li><li>geprägt</li><li>geschnitzt</li><li>Inschriften</li></ul></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt" id="preise" style="background:var(--russ)">
+  <div class="wrap">
+    <div class="kicker einblenden">Preisbeispiele</div>
+    <h2 class="einblenden">Was eine Glocke kostet.</h2>
+    <div class="preise einblenden">
+      <div class="preis"><span>Glocke Nr. F mit Schafsriemen</span><strong>Fr. 109.–</strong></div>
+      <div class="preis"><span>Glocke Nr. 5 mit Prägeriemen</span><strong>Fr. 295.–</strong></div>
+      <div class="preis"><span>Treichel Nr. 14 mit geschnitztem Riemen</span><strong>Fr. 730.–</strong></div>
+      <div class="preis"><span>Glocke Nr. 26</span><strong>Fr. 990.–</strong></div>
+      <div class="preis"><span>Inschrift, pro Buchstabe</span><strong>Fr. 2.–</strong></div>
+    </div>
+    <p class="hinweis-box einblenden">Kein Online-Shop: Anfragen und Bestellungen nehmen wir gerne per <a href="tel:+41333451209">Telefon</a> oder <a href="mailto:glocken-gusset@bluewin.ch">E-Mail</a> entgegen.</p>
+  </div>
+</section>
+
+<section class="abschnitt" id="familie">
+  <div class="wrap">
+    <div class="kicker einblenden">Familie Gusset</div>
+    <h2 class="einblenden">Neun Generationen am Schmelzofen.</h2>
+    <div class="zeitleiste">
+      <div class="ereignis einblenden"><div class="jahr">um 1820/1825</div><p>Abraham Gusset giesst in Uetendorf die ersten Glocken. Die Familie stammt ursprünglich aus Frankreich.</p></div>
+      <div class="ereignis einblenden"><div class="jahr">heute</div><p>Der Familienbetrieb ist in der 9.&nbsp;Generation: Die Brüder Peter und Hans Gusset führen die Glockengiesserei.</p>
+        <div class="portraet"><img src="https://www.glockengiesserei-gusset.ch/files/content/ueber-uns/1091_fotobeatrice_230118.jpg" alt="Hans Gusset in der Werkstatt" loading="lazy"><p class="klein">Hans Gusset<br>Geschäftsinhaber</p></div>
+      </div>
+    </div>
+    <div class="team einblenden">
+      <div><span>Peter Gusset</span><span>Geschäftsinhaber</span></div>
+      <div><span>Hans Gusset</span><span>Geschäftsinhaber</span></div>
+      <div><span>Iris Gusset</span><span>Administration</span></div>
+      <div><span>Patrick Dietrich</span><span>Drechslerei</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt" style="background:var(--russ)">
+  <div class="wrap">
+    <div class="kicker einblenden">Für wen wir giessen</div>
+    <h2 class="einblenden">Vom Stall bis zum Schwingfest.</h2>
+    <div class="kunden einblenden">
+      <div><b>Landwirte</b><span>Glocken und Treicheln für die Herde</span></div>
+      <div><b>Vereine</b><span>für Umzüge und Anlässe</span></div>
+      <div><b>Schwingfeste</b><span>Ehrengaben und Preise</span></div>
+      <div><b>Private</b><span>Geschenke zu Geburtstag und Hochzeit</span></div>
+    </div>
+    <h3 class="einblenden" style="margin-top:40px">Was Kundinnen und Kunden sagen</h3>
+    <div class="platzhalter einblenden">[Google-Bewertungen folgen]</div>
+  </div>
+</section>
+
+<section class="abschnitt" id="besuch">
+  <div class="wrap">
+    <div class="kicker einblenden">Besuch</div>
+    <h2 class="einblenden">Kommen Sie in den Ausstellungsraum.</h2>
+    <p class="einblenden" style="color:#e2d1bd">Glocken und Treicheln anschauen, anhören und den passenden Riemen auswählen – direkt in Uetendorf.</p>
+    <figure class="raum einblenden"><img src="https://www.glockengiesserei-gusset.ch/files/content/headerbilder/1486_fotobeatrice_230118.jpg" alt="Ausstellungsraum mit Glocken und Riemen" loading="lazy"><figcaption>Ausstellungsraum</figcaption></figure>
+    <div class="kontakt">
+      <a class="zeile einblenden" href="tel:+41333451209"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span><b>Telefon</b><span class="gross">033 345 12 09</span></span></a>
+      <a class="zeile einblenden" href="mailto:glocken-gusset@bluewin.ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><b>E-Mail</b><span class="gross">glocken-gusset@bluewin.ch</span></span></a>
+      <div class="zeile einblenden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Adresse</b><span class="gross">Gusset AG, Glockengiesserei<br>Aegertenstrasse 24<br>Postfach 133<br>3661 Uetendorf</span></span></div>
+      <div class="zeile einblenden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span style="flex:1"><b>Öffnungszeiten</b>
+        <table class="zeiten"><tr><td>Mo – Do</td><td>07.00 – 12.00 Uhr<br>13.00 – 16.30 Uhr</td></tr><tr><td>Fr</td><td>07.00 – 14.00 Uhr</td></tr></table></span></div>
+    </div>
+    <div class="ferien einblenden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b>Betriebsferien:</b> 24.12.2026 bis 10.01.2027</span></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--text)">Gusset AG, Glockengiesserei</b> · Aegertenstrasse 24 · Postfach 133 · 3661 Uetendorf · UID CHE-107.227.137</p>
+    <p>Entwurf / Demo von Max Rathsack – keine offizielle Webseite der Gusset AG, Glockengiesserei.</p>
+    <p>Fotos provisorisch von glockengiesserei-gusset.ch (Fotos: Beatrice, 2018). Die fertige Webseite wird mit aktuellen Fotos und Videos der Firma gebaut.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var html=document.documentElement;
+  var istPdf=function(){return html.classList.contains('pdf')};
+  var ruhig=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Hilfen ---------- */
+  function k(x){return x<0?0:x>1?1:x}
+  function ab(p,a,b){return k((p-a)/(b-a))}
+  function weich(t){return t*t*(3-2*t)}
+  function mix(a,b,t){return a+(b-a)*t}
+
+  /* ---------- Szene steuern ---------- */
+  var SCHRITTE=[
+    {bis:.14,t:'Schmelzen im Ofen',x:'Im Ofen wird das Metall geschmolzen, bis es glüht und flüssig ist.'},
+    {bis:.40,t:'Giessen',x:'Die flüssige Bronze fliesst aus dem Tiegel in die vorbereitete Form.'},
+    {bis:.52,t:'Die Form wird aufgebrochen',x:'Ist das Metall erstarrt, wird die Form geöffnet – die Rohglocke kommt zum Vorschein.'},
+    {bis:.66,t:'Abkühlen &amp; Bearbeiten',x:'Die Glocke kühlt ab und wird an der Drehbank bearbeitet.'},
+    {bis:.80,t:'Polieren',x:'Von Hand poliert, bekommt die Bronze ihren warmen Glanz.'},
+    {bis:1.01,t:'Am Riemen',x:'Zum Schluss der Riemen aus der eigenen Sattlerei – und die Glocke klingt.'}
+  ];
+
+  function zeichne(svg,p,zeit){
+    var q=function(id){return svg.querySelector('[data-id="'+id+'"]')||svg.querySelector('#'+id)};
+    // A: Glut steigt
+    var a=ab(p,0,.14);
+    var hitze=mix(.25,1,weich(a));
+    var abk=ab(p,.52,.66);
+    q('flammen').setAttribute('transform','translate(85 232) scale('+mix(.35,1.35,weich(a))+')');
+    q('ofenLicht').setAttribute('opacity',mix(.25,1,a));
+    q('ofenMaul').setAttribute('opacity',mix(.3,1,a));
+    q('tiegelGlut').setAttribute('opacity',mix(.3,1,a));
+    // B: Tiegel heben und kippen
+    var b=weich(ab(p,.14,.26));
+    var tx=mix(85,215,b), ty=mix(222,120,b) - Math.sin(b*Math.PI)*30, rot=mix(0,70,weich(ab(p,.2,.27)));
+    // C: Strahl & Füllen
+    var c=ab(p,.26,.40);
+    var strahlRein=ab(p,.25,.29), strahlRaus=ab(p,.37,.41);
+    q('strahl').setAttribute('stroke-dashoffset',strahlRaus>0?(-strahlRaus):(1-strahlRein));
+    q('strahl').style.opacity=(p>.245&&p<.415)?1:0;
+    q('tropfen').setAttribute('opacity',(c>0&&c<1)?(.5+.5*Math.sin((zeit||0)/60)):0);
+    var fuell=weich(ab(p,.28,.40));
+    q('fuellRect').setAttribute('y',mix(92,-120,fuell));
+    // Tiegel zurück nach dem Giessen
+    var zur=weich(ab(p,.40,.47));
+    if(zur>0){tx=mix(215,85,zur);ty=mix(120,222,zur);rot=mix(70,0,zur)}
+    q('tiegel').setAttribute('transform','translate('+tx+' '+ty+') rotate('+rot+')');
+    // D: Form bricht auf
+    var d=weich(ab(p,.42,.52));
+    q('formLinks').setAttribute('transform','translate('+(-d*110)+' '+(d*30)+') rotate('+(-d*14)+' 220 402)');
+    q('formRechts').setAttribute('transform','translate('+(d*110)+' '+(d*30)+') rotate('+(d*14)+' 320 402)');
+    q('formLinks').setAttribute('opacity',1-ab(p,.47,.53));
+    q('formRechts').setAttribute('opacity',1-ab(p,.47,.53));
+    q('einguss').setAttribute('opacity',1-ab(p,.41,.44));
+    var br=ab(p,.43,.56);
+    q('brocken').setAttribute('opacity',br>0&&br<1?Math.sin(br*Math.PI):0);
+    q('brocken').setAttribute('transform','translate(0 '+(br*60)+')');
+    // Ofen verblasst
+    var ofenWeg=ab(p,.46,.56);
+    q('ofen').setAttribute('opacity',1-ofenWeg);
+    q('tiegel').setAttribute('opacity',1-ofenWeg);
+    // Glocke: sichtbar erst, wenn Form offen
+    var gl=q('glocke');
+    var zeig=ab(p,.40,.44);
+    var e=weich(ab(p,.52,.62));
+    var gx=mix(270,200,e), gy=mix(300,262,e), gs=mix(.9,1.12,e);
+    gl.setAttribute('transform','translate('+gx+' '+gy+') scale('+gs+')');
+    gl.setAttribute('opacity',zeig);
+    q('fuellGlocke').setAttribute('opacity',1-zeig);
+    // Abkühlen: Glut -> roh
+    q('glockeGlut').setAttribute('opacity',1-abk);
+    q('glockeRoh').setAttribute('opacity',p<.66?Math.min(1,abk*1.2):1-ab(p,.68,.78));
+    q('buegel').setAttribute('stroke',abk<.5?'#ff8a2a':(p<.72?'#6e4325':'#c98d45'));
+    // F: Polieren
+    var f=ab(p,.66,.80);
+    q('glockePoliert').setAttribute('opacity',ab(p,.68,.78));
+    var gz=q('glanz');
+    gz.setAttribute('x',mix(-170,150,f));
+    gz.setAttribute('opacity',f>0&&f<1?1:0);
+    q('funkeln').setAttribute('opacity',ab(p,.74,.8));
+    q('mund').setAttribute('opacity',ab(p,.6,.66));
+    // G: Riemen & Schwingen
+    var g=weich(ab(p,.80,.90));
+    q('riemen').setAttribute('transform','translate(0 '+mix(-240,0,g)+')');
+    q('kloeppel').setAttribute('opacity',ab(p,.86,.9));
+    var amp=ab(p,.88,1)*16;
+    var winkel=zeit==null?amp*.9:amp*Math.sin(zeit/260);
+    q('pendel').setAttribute('transform','rotate('+winkel.toFixed(2)+' 200 -20)');
+    // Ringe
+    var ringe=svg.querySelectorAll('.ring'), rs=ab(p,.88,.95);
+    for(var i=0;i<ringe.length;i++){
+      var ph=zeit==null?(i/3+.15):(((zeit/1400)+i/3)%1);
+      ringe[i].setAttribute('r',(80+ph*120).toFixed(1));
+      ringe[i].setAttribute('opacity',(rs*(1-ph)*.9).toFixed(3));
+    }
+    return {heat:p<.52?hitze:hitze*(1-abk)*(1-abk)};
+  }
+
+  var szene=document.getElementById('szene');
+  var strecke=document.getElementById('gussStrecke');
+  var titel=document.getElementById('schrittTitel'), nr=document.getElementById('schrittNr'), txt=document.getElementById('fototext');
+  var balken=document.querySelectorAll('#balken b'), fotos=document.querySelectorAll('#fotostapel img');
+  var thermo=document.getElementById('thermo'), buehne=document.getElementById('buehne');
+  var fort=0, aktiv=-1;
+
+  function fortschritt(){
+    var r=strecke.getBoundingClientRect();
+    var weg=r.height-buehne.offsetHeight;
+    return k(-r.top/(weg>0?weg:1));
+  }
+  function ui(p,heat){
+    var s=0; while(s<SCHRITTE.length-1&&p>=SCHRITTE[s].bis)s++;
+    if(s!==aktiv){
+      aktiv=s; titel.innerHTML=SCHRITTE[s].t; txt.innerHTML=SCHRITTE[s].x; nr.textContent='Schritt '+(s+1)+' von 6';
+      for(var i=0;i<fotos.length;i++)fotos[i].classList.toggle('an',i===s);
+    }
+    var start=0;
+    for(var j=0;j<balken.length;j++){
+      var ende=SCHRITTE[j].bis>1?1:SCHRITTE[j].bis;
+      balken[j].style.transform='scaleX('+ab(p,start,ende)+')'; start=ende;
+    }
+    // Foto fährt mit
+    var lok=s===0?ab(p,0,SCHRITTE[0].bis):ab(p,SCHRITTE[s-1].bis,Math.min(1,SCHRITTE[s].bis));
+    if(fotos[s])fotos[s].style.transform='translateY('+mix(10,-10,lok)+'px) scale(1.05)';
+    thermo.style.setProperty('--t',Math.round(heat*100)+'%');
+    buehne.style.setProperty('--hitze',heat.toFixed(3));
+  }
+  function schleife(t){
+    if(!istPdf()){
+      fort=fortschritt();
+      var r=zeichne(szene,fort,ruhig?null:t);
+      ui(fort,r.heat);
+    }
+    requestAnimationFrame(schleife);
+  }
+  requestAnimationFrame(schleife);
+
+  /* ---------- PDF: Szene in sechs Stadien ---------- */
+  var pdfFertig=false;
+  function pdfAufbauen(){
+    if(pdfFertig)return; pdfFertig=true;
+    document.querySelectorAll('img[loading]').forEach(function(i){i.loading='eager'});
+    var ziel=document.getElementById('pdfStadien');
+    var werte=[.12,.33,.48,.6,.76,.97];
+    var roh=szene.outerHTML;
+    werte.forEach(function(w,i){
+      var s=roh.replace(/ id="szene"/,'').replace(/id="([^"]+)"/g,'id="$1_'+i+'" data-id="$1"')
+        .replace(/url\(#([^)]+)\)/g,'url(#$1_'+i+')').replace(/href="#([^"]+)"/g,'href="#$1_'+i+'"');
+      var box=document.createElement('div'); box.className='pdf-stadium';
+      box.innerHTML=s+'<img src="'+fotos[i].src+'" alt=""><div class="pk"><b>'+(i+1)+'. '+SCHRITTE[i].t+'</b><span>'+SCHRITTE[i].x+'</span></div>';
+      ziel.appendChild(box);
+      var r=zeichne(box.querySelector('svg'),w,null);
+      box.querySelector('svg').style.setProperty('--h',(r.heat*.6).toFixed(2));
+    });
+    document.querySelectorAll('.einblenden').forEach(function(el){el.classList.add('da')});
+    var z=document.getElementById('zaehler'); z.textContent=z.dataset.ziel;
+  }
+  if(istPdf())pdfAufbauen();
+  new MutationObserver(function(){if(istPdf())pdfAufbauen()}).observe(html,{attributes:true,attributeFilter:['class']});
+
+  /* ---------- Einblenden & Zähler ---------- */
+  var zaehler=document.getElementById('zaehler'), gezaehlt=false;
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('da');io.unobserve(e.target);
+        if(e.target===zaehler&&!gezaehlt&&!istPdf()){gezaehlt=true;var t0=performance.now();
+          (function z(t){var u=k((t-t0)/1600);zaehler.textContent=Math.round(70*(1-Math.pow(1-u,3)));if(u<1)requestAnimationFrame(z)})(t0);}
+      }})},{threshold:.15});
+    document.querySelectorAll('.einblenden').forEach(function(el){io.observe(el)});
+  }else document.querySelectorAll('.einblenden').forEach(function(el){el.classList.add('da')});
+
+  /* ---------- Parallax der Angebotsbilder ---------- */
+  var par=document.querySelectorAll('.par');
+  function parallax(){
+    if(istPdf())return;
+    var h=innerHeight;
+    par.forEach(function(im){var r=im.parentNode.getBoundingClientRect(); if(r.bottom<0||r.top>h)return;
+      var t=(r.top+r.height/2-h/2)/h; im.style.setProperty('--py',(-18-t*22).toFixed(1)+'px');});
+  }
+  addEventListener('scroll',parallax,{passive:true}); parallax();
+
+  /* ---------- Funkenflug im Kopfbild ---------- */
+  var cv=document.getElementById('funken'), cx=cv.getContext('2d'), held=cv.parentNode, funken=[], dpr=Math.min(2,devicePixelRatio||1);
+  function groesse(){cv.width=held.offsetWidth*dpr;cv.height=held.offsetHeight*dpr}
+  groesse(); addEventListener('resize',groesse);
+  function spruehen(x,y,n,stark){
+    for(var i=0;i<n;i++){var w=-Math.PI/2+(Math.random()-.5)*(stark?2.6:1.2), v=(stark?3:1)+Math.random()*(stark?6:2);
+      funken.push({x:x,y:y,vx:Math.cos(w)*v,vy:Math.sin(w)*v,l:1,r:.6+Math.random()*1.8})}
+  }
+  held.addEventListener('pointerdown',function(e){
+    if(e.target.closest('a'))return;
+    var r=cv.getBoundingClientRect(); spruehen((e.clientX-r.left)*dpr,(e.clientY-r.top)*dpr,70,true);
+  });
+  var letzt=0;
+  function funkenSchleife(t){
+    if(!istPdf()){
+      if(!ruhig&&t-letzt>90){letzt=t;spruehen(cv.width*(.45+Math.random()*.35),cv.height*(.42+Math.random()*.1),2,false)}
+      cx.clearRect(0,0,cv.width,cv.height); cx.globalCompositeOperation='lighter';
+      for(var i=funken.length-1;i>=0;i--){var f=funken[i];
+        f.x+=f.vx*dpr*.6;f.y+=f.vy*dpr*.6;f.vy+=.06;f.vx*=.99;f.l-=.012;
+        if(f.l<=0){funken.splice(i,1);continue}
+        cx.fillStyle='rgba(255,'+Math.round(140+f.l*100)+','+Math.round(40+f.l*120)+','+f.l+')';
+        cx.beginPath();cx.arc(f.x,f.y,f.r*dpr,0,6.283);cx.fill();
+      }
+    } else cx.clearRect(0,0,cv.width,cv.height);
+    requestAnimationFrame(funkenSchleife);
+  }
+  requestAnimationFrame(funkenSchleife);
+})();
+</script>
+</body>
+</html>
