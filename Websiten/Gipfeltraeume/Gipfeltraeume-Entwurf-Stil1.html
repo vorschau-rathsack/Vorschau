@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gipfelträume – Jürg Trummer, Bergführer Spiez (Entwurf «Seilschaft»)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --eis:#e3f1f8; --eis2:#c6e2f0; --gletscher:#5fa8cf; --tief:#0f2c45; --tinte:#16324a;
+  --seil:#d7262e; --seil2:#ff5a4f; --weiss:#ffffff; --grau:#5d7385;
+  --titel:'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --text:'Instrument Sans', system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--text);color:var(--tinte);background:var(--eis);line-height:1.55;overflow-x:hidden;font-size:17px}
+img{display:block;max-width:100%}
+a{color:inherit}
+.demo{background:var(--tief);color:#fff;font-size:12.5px;line-height:1.35;padding:7px 14px;text-align:center;position:relative;z-index:50}
+.demo b{color:#ffd2cc}
+
+/* ---------- Kopf ---------- */
+.kopf{position:relative;background:linear-gradient(180deg,#fff 0%,var(--eis) 100%);padding:22px 18px 0;overflow:hidden}
+.marke{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.marke svg{flex:none}
+.marke small{display:block;font-weight:500;color:var(--grau);font-size:12.5px;letter-spacing:.04em}
+.kopf h1{font-family:var(--titel);font-weight:900;text-transform:uppercase;line-height:.86;font-size:clamp(62px,19vw,128px);letter-spacing:-.01em;margin:26px 0 8px;color:var(--tief)}
+.kopf h1 span{color:var(--seil);display:block}
+.kopf .lead{font-size:clamp(17px,4.6vw,21px);max-width:32ch;color:#294a63}
+.knoepfe{display:grid;gap:10px;margin:22px 0 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;border-radius:14px;padding:17px 18px;min-height:58px;border:0;cursor:pointer;font-family:var(--text)}
+.btn svg{flex:none}
+.btn.rot{background:var(--seil);color:#fff;box-shadow:0 8px 20px -8px rgba(215,38,46,.7)}
+.btn.hell{background:#fff;color:var(--tief);border:2px solid var(--tief)}
+.heldfoto{position:relative;margin:26px -18px 0;height:300px}
+.heldfoto img{width:100%;height:100%;object-fit:cover}
+.heldfoto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--eis) 0%,rgba(227,241,248,0) 28%)}
+.heldfoto figcaption{position:absolute;right:10px;bottom:10px;z-index:2;background:rgba(15,44,69,.75);color:#fff;font-size:12px;padding:4px 9px;border-radius:20px}
+.scrollhint{display:flex;align-items:center;gap:10px;justify-content:center;font-weight:600;color:var(--tief);padding:22px 0 26px;font-size:15px}
+.scrollhint i{display:block;width:2px;height:34px;background:linear-gradient(var(--seil),transparent);animation:zug 1.8s ease-in-out infinite}
+@keyframes zug{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.2);transform-origin:bottom}}
+
+/* ---------- Scroll-Szene ---------- */
+.szene{position:relative;background:#14243f;overflow-x:clip}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stick svg.berg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:fixed;left:12px;top:12px;z-index:20;opacity:0;transform:translateY(-12px);transition:opacity .35s,transform .35s;pointer-events:none;background:rgba(255,255,255,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:14px;padding:8px 13px 9px;box-shadow:0 6px 18px -10px rgba(0,0,0,.5);min-width:150px}
+.hud.zeigen{opacity:1;transform:none}
+.hud .hm{font-family:var(--titel);font-weight:900;font-size:40px;line-height:1;color:var(--tief);font-variant-numeric:tabular-nums}
+.hud .hm small{font-size:18px;font-weight:700;margin-left:3px}
+.hud .etappe{font-size:12.5px;font-weight:600;color:var(--seil);text-transform:uppercase;letter-spacing:.06em}
+.hud .balken{height:4px;background:#d8e7ef;border-radius:4px;margin-top:6px;overflow:hidden}
+.hud .balken i{display:block;height:100%;width:0;background:var(--seil);border-radius:4px}
+.track{position:relative;z-index:4;margin-top:-100vh;margin-top:-100svh;padding:78vh 16px 60vh}
+.karte{background:rgba(255,255,255,.95);border-radius:20px;overflow:hidden;box-shadow:0 24px 50px -22px rgba(5,20,40,.75);margin-bottom:85vh;max-width:420px;opacity:0;transform:translateX(-46px) rotate(-2.5deg);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.9,.25,1.25);border-top:5px solid var(--seil)}
+.karte:nth-child(even){margin-left:auto;transform:translateX(46px) rotate(2.5deg)}
+.karte.in{opacity:1;transform:none}
+.karte:last-child{margin-bottom:0}
+.karte .foto{height:190px;position:relative}
+.karte .foto img{width:100%;height:100%;object-fit:cover}
+.karte .inhalt{padding:16px 18px 20px}
+.karte .nr{font-family:var(--titel);font-weight:800;color:var(--seil);font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+.karte h2{font-family:var(--titel);font-weight:900;text-transform:uppercase;font-size:clamp(34px,10vw,46px);line-height:.92;color:var(--tief);margin:4px 0 10px}
+.karte p{font-size:16px;margin-bottom:8px}
+.karte blockquote{border-left:4px solid var(--gletscher);padding:2px 0 2px 12px;font-style:italic;color:#244760;margin:10px 0}
+.arten{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.arten figure{position:relative;border-radius:12px;overflow:hidden;height:92px}
+.arten img{width:100%;height:100%;object-fit:cover}
+.arten figcaption{position:absolute;left:0;right:0;bottom:0;color:#fff;font-weight:700;font-size:14px;padding:16px 8px 6px;background:linear-gradient(transparent,rgba(5,20,40,.85));line-height:1.15}
+.preis{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;background:var(--eis);border-radius:12px;padding:10px 12px;margin:10px 0}
+.preis b{font-family:var(--titel);font-size:34px;font-weight:900;color:var(--seil);line-height:1}
+.preis span{font-size:14px}
+.fakten{list-style:none;display:grid;gap:6px;margin:8px 0 12px;font-size:15.5px}
+.fakten li{display:flex;gap:9px}
+.fakten li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;border:2px solid var(--seil);margin-top:7px}
+.portrait{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.portrait img{width:86px;height:86px;border-radius:50%;object-fit:cover;object-position:60% 30%;border:3px solid var(--seil)}
+
+/* ---------- Inhalt danach ---------- */
+section.blk{padding:56px 18px}
+.blk h2{font-family:var(--titel);font-weight:900;text-transform:uppercase;font-size:clamp(42px,12vw,70px);line-height:.9;color:var(--tief);margin-bottom:12px}
+.blk h2 em{font-style:normal;color:var(--seil)}
+.blk .sub{color:#33536b;margin-bottom:20px;max-width:36ch}
+.galerie{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.galerie button{all:unset;cursor:pointer;position:relative;border-radius:14px;overflow:hidden;height:150px;display:block;box-shadow:0 10px 22px -16px rgba(5,20,40,.8)}
+.galerie button:nth-child(3n+1){grid-column:span 2;height:200px}
+.galerie img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.galerie button:hover img{transform:scale(1.06)}
+.galerie span{position:absolute;left:8px;bottom:8px;background:#fff;color:var(--tief);font-weight:700;font-size:13.5px;padding:4px 10px;border-radius:30px;display:flex;gap:6px;align-items:center}
+.galerie span::before{content:"";width:12px;height:3px;background:var(--seil);border-radius:2px}
+.galerie button:focus-visible{outline:3px solid var(--seil);outline-offset:2px}
+.kili{background:var(--tief);color:#fff;border-radius:22px;overflow:hidden}
+.kili img{height:210px;width:100%;object-fit:cover}
+.kili .inhalt{padding:18px}
+.kili h3{font-family:var(--titel);font-size:38px;font-weight:900;text-transform:uppercase;line-height:.95}
+.kili .preis{background:rgba(255,255,255,.1)}
+.kili .preis b{color:#ff8a80}
+.zwei{display:grid;gap:14px;margin-top:16px}
+.box{background:#fff;border-radius:18px;padding:18px;border:2px solid var(--eis2)}
+.box h3{font-family:var(--titel);font-weight:800;font-size:28px;text-transform:uppercase;line-height:1;margin-bottom:6px;color:var(--tief)}
+.box.leer{border-style:dashed;border-color:#9fc3d8;background:transparent;text-align:center;color:#4f6f86}
+.kontakt{background:linear-gradient(180deg,var(--eis) 0%,#fff 100%)}
+.adresse{font-style:normal;margin:14px 0 6px;font-size:16px}
+footer{background:var(--tief);color:#cfe3ef;padding:26px 18px 34px;font-size:13.5px}
+footer p{margin-bottom:8px}
+
+/* Leuchtkasten */
+.lk{position:fixed;inset:0;z-index:60;background:rgba(6,18,32,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .3s}
+.lk.offen{opacity:1;pointer-events:auto}
+.lk img{max-height:72vh;border-radius:12px;transform:scale(.9);transition:transform .45s cubic-bezier(.2,.9,.3,1.3)}
+.lk.offen img{transform:none}
+.lk p{color:#fff;font-weight:600;margin-top:12px}
+.lk button{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;font-size:26px;cursor:pointer}
+
+/* ---------- Statisch: PDF & reduzierte Bewegung ---------- */
+html.pdf .stick, html.still .stick{position:relative;height:860px}
+html.pdf .track, html.still .track{margin-top:0;padding:20px 16px 30px}
+html.pdf .karte, html.still .karte{opacity:1;transform:none;margin-bottom:18px;transition:none}
+html.pdf .karte:nth-child(even), html.still .karte:nth-child(even){margin-left:auto}
+html.pdf .scrollhint, html.still .scrollhint{display:none}
+html.pdf .lk{display:none}
+html.pdf .hud, html.still .hud{position:absolute;opacity:1;transform:none;z-index:3}
+html.pdf .hud{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}
+html.pdf .heldfoto{height:280px}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+@media (min-width:700px){
+  .karte{max-width:400px}
+}
+</style>
+</head>
+<body>
+<div class="demo">Entwurf / Demo von Max Rathsack – <b>keine offizielle Webseite von Gipfelträume, Jürg Trummer</b>. Fotos provisorisch von gipfeltraeume.ch</div>
+
+<header class="kopf">
+  <div class="marke">
+    <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="#0f2c45"/><path d="M7 30 L17 15 L22 22 L26 17 L35 30Z" fill="#fff"/><path d="M17 15 L19.5 19 L15.5 21Z" fill="#c6e2f0"/><path d="M9 32 C16 26 24 30 33 24" stroke="#d7262e" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+    <div>Gipfelträume<small>Jürg Trummer · dipl. Bergführer · Spiez</small></div>
+  </div>
+  <h1>Vom See<span>zum Gipfel.</span></h1>
+  <p class="lead">Skitouren, Schneeschuhtouren, Klettern, Hochtouren, Gletschertrekking – oder doch eine Reise ins Ausland. In kleinen Gruppen, ab Spiez.</p>
+  <div class="knoepfe">
+    <a class="btn rot" href="tel:+41793792383"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Jürg anrufen · 079 379 23 83</a>
+    <a class="btn hell" href="mailto:info@gipfeltraeume.ch"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>E-Mail schreiben</a>
+  </div>
+  <figure class="heldfoto">
+    <img src="https://www.gipfeltraeume.ch/images/content/layout/slider/slider_3.jpg" alt="Zwei Bergsteiger am Grat, unten ein türkiser Bergsee">
+    <figcaption>Foto provisorisch von gipfeltraeume.ch</figcaption>
+  </figure>
+  <div class="scrollhint"><i></i>Scrollen Sie – die Seilschaft steigt mit</div>
+</header>
+
+<!-- ================= SCROLL-SZENE ================= -->
+<section class="szene" id="szene" aria-label="Aufstieg vom Thunersee zum Gipfel">
+  <div class="stick">
+    <svg class="berg" viewBox="0 0 430 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1">
+          <stop id="h1" offset="0" stop-color="#142446"/>
+          <stop id="h2" offset=".55" stop-color="#3d4f7c"/>
+          <stop id="h3" offset="1" stop-color="#e9a58a"/>
+        </linearGradient>
+        <linearGradient id="see" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3f87b3"/><stop offset="1" stop-color="#16486c"/>
+        </linearGradient>
+        <radialGradient id="glut" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#ffd9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffd9a8" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="430" height="900" fill="url(#himmel)"/>
+      <g id="sterne" fill="#fff">
+        <circle cx="40" cy="60" r="1.3"/><circle cx="96" cy="120" r="1"/><circle cx="150" cy="40" r="1.4"/><circle cx="210" cy="96" r="1"/><circle cx="380" cy="50" r="1.3"/><circle cx="405" cy="140" r="1"/><circle cx="60" cy="210" r="1.1"/><circle cx="250" cy="30" r="1"/><circle cx="350" cy="110" r="1.2"/><circle cx="120" cy="300" r="1"/><circle cx="30" cy="380" r="1.2"/>
+      </g>
+      <ellipse id="glow" cx="380" cy="330" rx="170" ry="170" fill="url(#glut)" opacity=".2"/>
+      <!-- hinterer Kamm -->
+      <path id="kamm2" d="M0 560 L40 500 L80 520 L120 440 L150 470 L190 380 L215 420 L230 400 L250 430 L270 360 L300 420 L340 300 L380 360 L430 290 L430 900 L0 900Z" fill="#6f84a8" opacity=".75"/>
+      <path id="kamm2s" d="M120 440 L132 466 L118 474 L150 470Z M190 380 L200 410 L184 420Z M340 300 L352 330 L336 338Z M430 290 L410 325 L430 330Z" fill="#fff" opacity=".7"/>
+      <!-- Hauptberg: Schattenseite + Lichtseite -->
+      <path id="schatten" d="M0 790 L60 760 L110 700 L150 650 L175 600 L210 520 L240 450 L262 380 L280 300 L300 200 L312 100 L330 150 L360 230 L392 260 L430 330 L430 900 L0 900Z" fill="#4b5d7e"/>
+      <path id="licht" d="M312 100 L300 200 L280 300 L262 380 L240 450 L210 520 L175 600 L150 650 L110 700 L60 760 L0 790 L0 900 L150 900 L190 820 L230 760 L262 690 L292 610 L318 520 L332 420 L330 300 L322 200Z" fill="#8fa6c2"/>
+      <path id="schnee" d="M312 100 L300 200 L292 250 L304 236 L312 270 L320 230 L330 255 L338 200 L346 210 L330 150Z M282 300 L270 350 L284 340 L292 372 L300 330 L312 350 L318 300 L300 290Z M250 420 L240 450 L254 446 L262 470 L270 440 L262 418Z" fill="#fff" opacity=".9"/>
+      <g stroke="#2a3a58" stroke-width="1.4" fill="none" opacity=".35" stroke-linecap="round">
+        <path d="M330 420 L345 470 M300 540 L318 600 M270 640 L285 690 M226 730 L240 780 M360 300 L380 360"/>
+      </g>
+      <!-- Vorgelände -->
+      <path d="M0 800 C60 780 120 790 170 810 C220 830 300 800 430 815 L430 900 L0 900Z" fill="#2f5a4a"/>
+      <g fill="#1f4237">
+        <path d="M96 808 l7 -22 l7 22Z M112 812 l6 -18 l6 18Z M300 812 l8 -26 l8 26Z M318 814 l6 -18 l6 18Z M380 816 l7 -22 l7 22Z M200 820 l6 -18 l6 18Z"/>
+      </g>
+      <!-- Thunersee mit Spiez -->
+      <rect x="0" y="828" width="430" height="72" fill="url(#see)"/>
+      <g stroke="#9fd0ea" stroke-width="1.3" stroke-linecap="round" opacity=".6">
+        <path d="M30 850 h26 M90 862 h40 M180 846 h22 M250 870 h36 M340 856 h30 M60 884 h30 M300 888 h44"/>
+      </g>
+      <g id="spiez" fill="#1b2c3f">
+        <!-- Schloss Spiez (vereinfacht) und Kirche -->
+        <rect x="22" y="806" width="26" height="24"/><path d="M20 806 L35 790 L50 806Z"/><rect x="48" y="814" width="22" height="16"/>
+        <rect x="76" y="800" width="8" height="30"/><path d="M74 800 L80 786 L86 800Z"/>
+        <path d="M0 830 L110 830 L104 834 L0 834Z"/>
+      </g>
+      <g id="boot"><path d="M0 0 L22 0 L18 5 L4 5Z" fill="#fff"/><path d="M11 -1 L11 -22 L21 -2Z" fill="#fff"/><path d="M10 -1 L10 -18 L3 -2Z" fill="#e3f1f8"/></g>
+      <text x="22" y="862" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="700" fill="#fff" opacity=".9">Spiez · Thunersee 558 m</text>
+      <!-- Seil -->
+      <path id="seilspur" d="M60 832 C90 812 110 790 130 772 C160 748 205 740 200 718 C196 690 168 684 170 660 C172 632 228 630 230 610 C232 588 220 570 226 550 C232 526 282 520 280 500 C278 478 250 462 256 440 C262 416 300 410 300 390 C300 366 282 346 286 322 C290 296 322 286 320 260 C318 236 304 214 310 190 C314 166 314 130 312 106" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 6" opacity=".35"/>
+      <path id="seil" d="M60 832 C90 812 110 790 130 772 C160 748 205 740 200 718 C196 690 168 684 170 660 C172 632 228 630 230 610 C232 588 220 570 226 550 C232 526 282 520 280 500 C278 478 250 462 256 440 C262 416 300 410 300 390 C300 366 282 346 286 322 C290 296 322 286 320 260 C318 236 304 214 310 190 C314 166 314 130 312 106" fill="none" stroke="#d7262e" stroke-width="4" stroke-linecap="round"/>
+      <!-- Seilschaft: zwei Figuren -->
+      <g id="f2"><g transform="scale(1.5)">
+        <circle cx="0" cy="-21" r="4" fill="#0f2c45"/><path d="M-1 -17 L-3 -6" stroke="#2e7bb0" stroke-width="5" stroke-linecap="round"/>
+        <rect x="-8" y="-17" width="6" height="9" rx="2" fill="#f2b400"/>
+        <path d="M-3 -6 L-7 2 M-3 -6 L2 1" stroke="#0f2c45" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M-1 -14 L5 -10" stroke="#0f2c45" stroke-width="2.2" stroke-linecap="round"/>
+      </g></g>
+      <g id="f1"><g transform="scale(1.6)">
+        <circle cx="0" cy="-21" r="4" fill="#0f2c45"/><path d="M0 -25 a4 4 0 0 1 4 1" stroke="#d7262e" stroke-width="2.5" fill="none"/>
+        <path d="M-1 -17 L-3 -6" stroke="#d7262e" stroke-width="5" stroke-linecap="round"/>
+        <rect x="-8" y="-17" width="6" height="9" rx="2" fill="#0f2c45"/>
+        <path d="M-3 -6 L-7 2 M-3 -6 L2 1" stroke="#0f2c45" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M-1 -14 L6 -19 M6 -19 L6 -25 M4 -25 L9 -24" stroke="#0f2c45" stroke-width="2.2" stroke-linecap="round"/>
+      </g></g>
+      <!-- Gipfelkreuz -->
+      <g id="kreuz" transform="translate(312 104) scale(0)">
+        <circle cx="0" cy="-30" r="24" fill="#ffd9a8" opacity=".4"/>
+        <rect x="-2.5" y="-50" width="5" height="52" fill="#3a2a1c"/><rect x="-14" y="-40" width="28" height="5" fill="#3a2a1c"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="track">
+    <article class="karte">
+      <div class="foto"><img loading="lazy" src="https://www.gipfeltraeume.ch/images/content/layout/slider/slider_2.jpg" alt="Alpenglühen auf einem Berggipfel"></div>
+      <div class="inhalt">
+        <div class="nr">Etappe 1 · Aufbruch</div>
+        <h2>Start am Thunersee</h2>
+        <p>Gipfelträume ist zu Hause in Spiez. Von hier aus führt Jürg Trummer als diplomierter Bergführer Gäste in die Berge – in der Schweiz und auf Reisen in die Welt.</p>
+      </div>
+    </article>
+
+    <article class="karte">
+      <div class="inhalt">
+        <div class="nr">Etappe 2 · Angebot</div>
+        <h2>Wohin geht’s?</h2>
+        <p>«Skitouren, Schneeschuhtouren, Klettern, Hochtouren, Gletschertrekking oder doch eine Reise ins Ausland (Norwegen, Nepal, Kilimanjaro)»</p>
+        <div class="arten">
+          <figure><img loading="lazy" src="https://www.gipfeltraeume.ch/images/Gallery/DSC07358.JPG" alt=""><figcaption>Skitouren</figcaption></figure>
+          <figure><img loading="lazy" src="https://www.gipfeltraeume.ch/images/Gallery/Silvester23-2413.jpg" alt=""><figcaption>Schneeschuh&shy;touren</figcaption></figure>
+          <figure><img loading="lazy" src="https://www.gipfeltraeume.ch/images/Gallery/DSC00726.JPG" alt=""><figcaption>Klettern</figcaption></figure>
+          <figure><img loading="lazy" src="https://www.gipfeltraeume.ch/images/Gallery/IMG_20230707_134731.jpg" alt=""><figcaption>Hochtouren</figcaption></figure>
+          <figure><img loading="lazy" src="https://www.gipfeltraeume.ch/images/Gallery/DSC00909.jpg" alt=""><figcaption>Gletscher&shy;trekking</figcaption></figure>
+          <figure><img loading="lazy" src="https://www.gipfeltraeume.ch/images/Gallery/Norwegen202487.jpg" alt=""><figcaption>Ausland</figcaption></figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="karte">
+      <div class="inhalt">
+        <div class="nr">Etappe 3 · Ihr Bergführer</div>
+        <div class="portrait">
+          <img loading="lazy" src="https://www.gipfeltraeume.ch/images/content/layout/bilder/juerg_trummer.jpg" alt="Porträt Jürg Trummer">
+          <h2 style="margin:0">Jürg Trummer</h2>
+        </div>
+        <blockquote>«Ich wurde 1977 geboren und wuchs in Frutigen im Berner Oberland auf.»</blockquote>
+        <p>Nach der Berufslehre als Schreiner entschied er sich, «im Jahr 2002 meine Leidenschaft zum Beruf zu machen». Seit 2004 ist er hauptberuflich dipl. Bergführer – Mitglied IVBV/ASGM.</p>
+        <p>Er wohnt mit Frau und zwei Kindern in Spiez und taucht als Kontrast im Thunersee.</p>
+        <blockquote>«Aus diesem Grund lege ich Wert darauf in kleinen Gruppen unterwegs zu sein.»</blockquote>
+      </div>
+    </article>
+
+    <article class="karte">
+      <div class="foto"><img loading="lazy" src="https://www.gipfeltraeume.ch/images/Calendar/Aletschgletscher/PXL_20260730_172306685.jpg" alt="Aletschgletscher"></div>
+      <div class="inhalt">
+        <div class="nr">Etappe 4 · Ausgeschrieben</div>
+        <h2>Gletschertour Aletsch</h2>
+        <ul class="fakten">
+          <li>16./17. Juli 2027</li>
+          <li>Jungfraujoch (3454 m) → Konkordiahütte → Fiesch</li>
+          <li>Max. 5 Teilnehmende pro Bergführer</li>
+        </ul>
+        <div class="preis"><b>CHF 480.–</b><span>pro Person ab 4 Teilnehmern<br>CHF 460.– für SAC-Mitglieder</span></div>
+        <a class="btn rot" href="mailto:info@gipfeltraeume.ch?subject=Anmeldung%20Gletschertour%20Aletsch%2016.%2F17.07.2027">Platz anfragen</a>
+      </div>
+    </article>
+
+    <article class="karte">
+      <div class="inhalt">
+        <div class="nr">Etappe 5 · Gipfel</div>
+        <h2>Oben angekommen.</h2>
+        <p>Welche Tour wird Ihre nächste? Jürg berät Sie gerne persönlich.</p>
+        <div class="knoepfe" style="margin-top:12px">
+          <a class="btn rot" href="tel:+41793792383">079 379 23 83 anrufen</a>
+          <a class="btn hell" href="mailto:info@gipfeltraeume.ch">info@gipfeltraeume.ch</a>
+        </div>
+      </div>
+    </article>
+  </div>
+  <div class="hud" aria-live="off">
+      <div class="etappe" id="etappe">Start · Spiez</div>
+      <div class="hm"><span id="hm">558</span><small>m ü. M.</small></div>
+      <div class="balken"><i id="balken"></i></div>
+    </div>
+</section>
+
+<!-- ================= GALERIE ================= -->
+<section class="blk" id="galerie">
+  <h2>Touren&shy;<em>buch</em></h2>
+  <p class="sub">Eine Auswahl aus Jürgs Galerie – antippen zum Vergrössern.</p>
+  <div class="galerie" id="gal"></div>
+</section>
+
+<section class="blk" style="padding-top:0">
+  <div class="kili">
+    <img loading="lazy" src="https://www.gipfeltraeume.ch/images/content/veranstaltungen/Kilimanjaro.jpg" alt="Gletscher am Kilimanjaro">
+    <div class="inhalt">
+      <div class="nr" style="color:#ff8a80;font-family:var(--titel);font-weight:800;letter-spacing:.12em">AUSGESCHRIEBEN · AUSLAND</div>
+      <h3>Kilimanjaro 2027</h3>
+      <p style="margin:8px 0">23.10.–08.11.2027 · mit Safari im Ngorongoro und Tarangire. Gipfel 5895 m.</p>
+      <div class="preis"><b>CHF 5960.–</b><span>ohne Zanzibar<br>Anschlussprogramm Zanzibar CHF 630.–</span></div>
+      <a class="btn rot" href="mailto:info@gipfeltraeume.ch?subject=Kilimanjaro%202027">Mehr erfahren per E-Mail</a>
+    </div>
+  </div>
+  <div class="zwei">
+    <div class="box">
+      <h3>Gutscheine</h3>
+      <p>Eine Tour verschenken: Gutscheine sind «jeweils 10 Jahre ab Ausstellungsdatum gültig».</p>
+    </div>
+    <div class="box">
+      <h3>Videos</h3>
+      <p>«Freeriden am Schilthorn» und «Skitouren mit Blinden» – zu sehen auf gipfeltraeume.ch.</p>
+    </div>
+    <div class="box leer">
+      <h3 style="color:#4f6f86">Kundenstimmen</h3>
+      <p>Platz für Ihre Bewertungen</p>
+    </div>
+  </div>
+</section>
+
+<section class="blk kontakt" id="kontakt">
+  <h2>Seil&shy;<em>partner</em> gesucht?</h2>
+  <p class="sub">Rufen Sie Jürg an oder schreiben Sie eine E-Mail – für eine ausgeschriebene Tour oder Ihre eigene Idee.</p>
+  <div class="knoepfe">
+    <a class="btn rot" href="tel:+41793792383">Anrufen · +41 79 379 23 83</a>
+    <a class="btn hell" href="mailto:info@gipfeltraeume.ch">E-Mail · info@gipfeltraeume.ch</a>
+  </div>
+  <address class="adresse"><b>Gipfelträume</b><br>Jürg Trummer, dipl. Bergführer<br>Fischerweg 1, 3700 Spiez<br>www.gipfeltraeume.ch</address>
+</section>
+
+<footer>
+  <p>Mitglied IVBV/ASGM</p>
+  <p>Entwurf / Demo von Max Rathsack – keine offizielle Webseite von Gipfelträume, Jürg Trummer. Fotos provisorisch von gipfeltraeume.ch; die fertige Webseite wird mit Fotos und Videos von Gipfelträume gebaut.</p>
+</footer>
+
+<div class="lk" id="lk" role="dialog" aria-modal="true" aria-label="Foto gross">
+  <button type="button" aria-label="Schliessen" id="lkzu">×</button>
+  <img id="lkimg" alt="">
+  <p id="lktxt"></p>
+</div>
+
+<script>
+(function(){
+  var B='https://www.gipfeltraeume.ch/images/Gallery/';
+  var gal=[['Wildhorn10.jpg','Wildhorn 3248 m'],['DSC00855.jpg','Allalinhorn 4027 m'],['IMG_20230710_105055.jpg','Wetterhorn 3692 m'],['DSC07747.JPG','Wilde Frau / Blüemlisalphorn'],['DSC05858.JPG','Gspaltenhorn'],['DSC07429.JPG','Skitourenwoche Wipptal'],['DSC05622.JPG','Skitour Arolla'],['Everest-Komfort-Trekking_2022_097.jpg','Everest-Trekking'],['Bolivien_2013_340.webp','Bolivien']];
+  var g=document.getElementById('gal');
+  gal.forEach(function(x){
+    var b=document.createElement('button');b.type='button';
+    b.innerHTML='<img loading="lazy" src="'+B+x[0]+'" alt="'+x[1]+'"><span>'+x[1]+'</span>';
+    b.onclick=function(){lkimg.src=B+x[0];lktxt.textContent=x[1]+' · Foto provisorisch von gipfeltraeume.ch';lk.classList.add('offen');};
+    g.appendChild(b);
+  });
+  var lk=document.getElementById('lk'),lkimg=document.getElementById('lkimg'),lktxt=document.getElementById('lktxt');
+  document.getElementById('lkzu').onclick=function(){lk.classList.remove('offen')};
+  lk.onclick=function(e){if(e.target===lk)lk.classList.remove('offen')};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lk.classList.remove('offen')});
+
+  var html=document.documentElement;
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(still)html.classList.add('still');
+
+  var szene=document.getElementById('szene'),seil=document.getElementById('seil');
+  var L=seil.getTotalLength();
+  seil.style.strokeDasharray=L;
+  var f1=document.getElementById('f1'),f2=document.getElementById('f2'),kreuz=document.getElementById('kreuz');
+  var hud=document.querySelector('.hud'),hm=document.getElementById('hm'),etappe=document.getElementById('etappe'),balken=document.getElementById('balken');
+  var h1=document.getElementById('h1'),h2=document.getElementById('h2'),h3=document.getElementById('h3');
+  var licht=document.getElementById('licht'),schatten=document.getElementById('schatten'),kamm2=document.getElementById('kamm2');
+  var sterne=document.getElementById('sterne'),glow=document.getElementById('glow'),boot=document.getElementById('boot');
+  // Farben: Morgendämmerung -> Tag -> Alpenglühen
+  var K={
+    h1:['#142446','#5ea6d8','#2b376a'], h2:['#3d4f7c','#b4dcf2','#c2648a'], h3:['#e9a58a','#eef8fd','#ffb070'],
+    licht:['#8fa6c2','#f6fbff','#ffc29c'], schatten:['#4b5d7e','#a7c0d6','#8e5f86'], kamm2:['#6f84a8','#c7dbea','#c98aa0']
+  };
+  function hex(h){return [parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)]}
+  function mix(a,b,t){a=hex(a);b=hex(b);return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(',')+')'}
+  function farbe(arr,p){return p<.5?mix(arr[0],arr[1],p*2):mix(arr[1],arr[2],(p-.5)*2)}
+  var etappen=[[0,'Start · Spiez'],[.12,'Aufbruch'],[.32,'Im Steilhang'],[.55,'Am Grat'],[.8,'Gipfelaufbau'],[.97,'Gipfel erreicht!']];
+  function setze(p){
+    seil.style.strokeDashoffset=L*(1-p);
+    var a=Math.max(0.001,Math.min(L*p,L-34)), b=Math.max(0,a-42);
+    var P=seil.getPointAtLength(a),Q=seil.getPointAtLength(b),P2=seil.getPointAtLength(Math.min(L,a+2));
+    var neig=Math.atan2(P2.y-P.y,P2.x-P.x)*57.3; var r=Math.max(-14,Math.min(14,(neig+90)*.15));
+    f1.setAttribute('transform','translate('+P.x.toFixed(1)+' '+P.y.toFixed(1)+') rotate('+r.toFixed(1)+')');
+    f2.setAttribute('transform','translate('+Q.x.toFixed(1)+' '+Q.y.toFixed(1)+')');
+    f2.style.opacity=p<.02?0:1; f1.style.opacity=1;
+    var hoehe=Math.round(558+(4107-558)*p);
+    hm.textContent=hoehe;
+    balken.style.width=(p*100).toFixed(1)+'%';
+    var t=etappen[0][1];for(var i=0;i<etappen.length;i++){if(p>=etappen[i][0])t=etappen[i][1]}
+    etappe.textContent=p>=.97?'Gipfel · 4107 m wie der Mönch':t;
+    h1.setAttribute('stop-color',farbe(K.h1,p));h2.setAttribute('stop-color',farbe(K.h2,p));h3.setAttribute('stop-color',farbe(K.h3,p));
+    licht.setAttribute('fill',farbe(K.licht,p));schatten.setAttribute('fill',farbe(K.schatten,p));kamm2.setAttribute('fill',farbe(K.kamm2,p));
+    sterne.style.opacity=Math.max(0,1-p*4);
+    glow.setAttribute('opacity',(.15+Math.max(0,p-.6)*1.8).toFixed(2));
+    var k=Math.max(0,Math.min(1,(p-.94)/.06)); var s=k<1?k*1.15:1;
+    kreuz.setAttribute('transform','translate(312 104) scale('+s.toFixed(3)+')');
+    boot.setAttribute('transform','translate('+(150+p*180).toFixed(1)+' 846)');
+  }
+  function prog(){
+    var r=szene.getBoundingClientRect(),vh=window.innerHeight;
+    var p=(-r.top)/(r.height-vh);return Math.max(0,Math.min(1,p));
+  }
+  var cur=0,ziel=0,laeuft=false;
+  function tick(){
+    cur+= (ziel-cur)*.18;
+    if(Math.abs(ziel-cur)<.0005)cur=ziel;
+    setze(cur);
+    if(cur!==ziel)requestAnimationFrame(tick);else laeuft=false;
+  }
+  function onScroll(){
+    if(html.classList.contains('pdf')||html.classList.contains('still'))return;
+    var rr=szene.getBoundingClientRect();hud.classList.toggle('zeigen',rr.top<=40&&rr.bottom>=window.innerHeight*.6);
+    ziel=prog();
+    if(!laeuft){laeuft=true;requestAnimationFrame(tick)}
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  // statische Ansicht: Endzustand
+  window.statisch=function(){setze(1)};
+  if(still)setze(1);else setze(0);
+  onScroll();
+
+  // Karten fahren ein
+  var karten=document.querySelectorAll('.karte');
+  if('IntersectionObserver' in window&&!still){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.18});
+    karten.forEach(function(k){io.observe(k)});
+  }else karten.forEach(function(k){k.classList.add('in')});
+  // PDF-Klasse kann nachträglich gesetzt werden
+  new MutationObserver(function(){if(html.classList.contains('pdf'))setze(1)}).observe(html,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+</body>
+</html>

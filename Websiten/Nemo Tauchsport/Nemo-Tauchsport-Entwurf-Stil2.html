@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nemo Tauchsport – Volle Flasche (Entwurf)</title>
+<meta name="description" content="Entwurf: Nemo Tauchsport Heimberg – Kurse, Shop, Werkstatt und Aussenfüllstation 24/7.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--y:#ffd400;--y2:#fff2a8;--k:#121212;--k2:#2a2a2a;--bg:#f6f4ec;--g:#e4e1d5;--r:#e3242b;--mut:#5d5a50}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:"Instrument Sans",system-ui,sans-serif;background:var(--bg);color:var(--k);line-height:1.5;overflow-x:hidden;padding-bottom:80px}
+img{display:block;max-width:100%}
+a{color:inherit}
+.disp{font-family:"Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.demo{background:var(--k);color:#fff;font-size:12.5px;line-height:1.35;padding:8px 16px;text-align:center}
+.demo b{color:var(--y)}
+.stripe{height:12px;background:repeating-linear-gradient(-45deg,var(--k) 0 12px,var(--y) 12px 24px)}
+
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}
+header.top img{width:104px;height:auto}
+header.top a{font-weight:700;font-size:.95rem;text-decoration:none;background:var(--y);padding:8px 12px;border-radius:10px;white-space:nowrap}
+
+.hero{padding:8px 16px 0}
+.hero .kick{font-weight:600;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.hero h1{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(3.6rem,19vw,8rem);line-height:.82;margin-top:8px;letter-spacing:-.005em}
+.hero h1 .hl{display:inline-block;background:var(--y);padding:0 .08em;transform:skewX(-8deg)}
+.hero h1 .hl span{display:inline-block;transform:skewX(8deg)}
+.hero p.lead{font-size:clamp(1.05rem,4.5vw,1.22rem);margin-top:16px;max-width:34ch}
+.crewband{position:relative;margin:22px -16px 0;clip-path:polygon(0 8%,100% 0,100% 92%,0 100%);background:var(--y)}
+.crewband img{width:100%;aspect-ratio:1700/560;object-fit:cover;object-position:50% 40%}
+.crewband small,.ph small{position:absolute;right:10px;bottom:16px;font-size:10.5px;background:rgba(18,18,18,.75);color:#fff;padding:3px 7px;border-radius:5px}
+.cta{display:grid;gap:10px;margin-top:18px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;border-radius:14px;font-weight:700;font-size:1.08rem;text-decoration:none;border:3px solid var(--k);transition:transform .15s}
+.btn:active{transform:translateY(2px)}
+.btn svg{width:22px;height:22px}
+.btn.call{background:var(--y);box-shadow:5px 5px 0 var(--k)}
+.btn.mail{background:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:26px 0 0}
+.stats div{background:var(--k);color:#fff;border-radius:12px;padding:12px 10px}
+.stats b{display:block;font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:1.9rem;line-height:1;color:var(--y)}
+.stats span{font-size:.78rem;line-height:1.25;display:block;margin-top:4px}
+
+section{padding:56px 16px 0}
+h2{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(2.5rem,12.5vw,5rem);line-height:.88}
+h2 .y{color:var(--k);background:linear-gradient(transparent 58%,var(--y) 58% 92%,transparent 92%)}
+.intro{margin-top:10px;max-width:36ch;color:#33312a}
+
+/* ===== Füllstation ===== */
+.station{margin-top:20px;background:#fff;border:3px solid var(--k);border-radius:22px;overflow:hidden;box-shadow:8px 8px 0 var(--k)}
+.station .stripe{height:14px}
+.rig{position:relative;padding:8px 8px 0}
+.rig svg{display:block;width:100%;height:auto;overflow:visible}
+.readout{display:flex;align-items:baseline;justify-content:center;gap:8px;margin-top:-4px}
+.readout b{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:4rem;line-height:1;font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
+.readout span{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:1.6rem}
+.status{text-align:center;font-weight:600;min-height:1.6em;padding:0 12px;color:var(--mut)}
+.status.full{color:var(--k)}
+.hold{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 0 22px}
+.holdbtn{--p:0;position:relative;width:132px;height:132px;border-radius:50%;border:0;cursor:pointer;background:conic-gradient(var(--y) calc(var(--p)*1turn),#d9d6ca 0);display:grid;place-items:center;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;outline-offset:6px}
+.holdbtn i{width:106px;height:106px;border-radius:50%;background:var(--k);color:var(--y);display:grid;place-items:center;font:900 1.15rem/1 "Big Shoulders Display",sans-serif;text-transform:uppercase;text-align:center;letter-spacing:.04em;box-shadow:inset 0 -6px 0 rgba(255,255,255,.12);transition:transform .1s}
+.holdbtn.down i{transform:scale(.93)}
+.hold small{color:var(--mut);font-size:.85rem}
+.again{display:none;margin:0 auto 22px;min-height:46px;padding:0 18px;border-radius:10px;border:2px solid var(--k);background:#fff;font:600 .95rem "Instrument Sans",sans-serif;cursor:pointer}
+.station.isfull .again{display:block}
+.station.isfull .hold{display:none}
+/* Animationen in der Station */
+#tankg{transform-origin:105px 280px;transform-box:view-box}
+.filling #tankg{animation:shake .09s linear infinite}
+@keyframes shake{0%{transform:translate(0,0)}25%{transform:translate(.8px,-.4px)}50%{transform:translate(-.6px,.3px)}75%{transform:translate(.4px,.5px)}}
+.hiss path{opacity:0}
+.filling .hiss path{animation:hiss .5s linear infinite}
+.filling .hiss path:nth-child(2){animation-delay:.17s}
+.filling .hiss path:nth-child(3){animation-delay:.33s}
+@keyframes hiss{0%{opacity:0;transform:translate(0,0)}30%{opacity:.95}100%{opacity:0;transform:translate(26px,-14px)}}
+#wheel{transform-box:fill-box;transform-origin:50% 100%;transition:transform .7s cubic-bezier(.2,1.6,.4,1)}
+.isfull #wheel{transform:translateY(-16px) rotate(-14deg)}
+.pop{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.3)}
+.isfull .pop{animation:pop .9s ease-out forwards}
+@keyframes pop{0%{opacity:0;transform:scale(.3)}30%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
+.airbub{opacity:0}
+.filling .airbub{animation:airb 1s linear infinite}
+@keyframes airb{0%{opacity:0;transform:translateY(0)}20%{opacity:.9}100%{opacity:0;transform:translateY(-110px)}}
+#needle{transition:transform .08s linear}
+
+/* Servicekarten */
+.fanwrap{padding:0 14px 20px}
+.fan{position:relative;height:300px;margin-top:6px}
+.svc{background:var(--bg);border:3px solid var(--k);border-radius:18px;overflow:hidden;width:100%}
+.fan:not(.open) .svc{position:absolute;left:0;top:0;box-shadow:0 10px 24px -14px rgba(0,0,0,.5)}
+.fan:not(.open) .svc:nth-child(1){transform:rotate(-7deg) translate(-6px,22px)}
+.fan:not(.open) .svc:nth-child(2){transform:rotate(-2deg) translate(4px,14px)}
+.fan:not(.open) .svc:nth-child(3){transform:rotate(3deg) translate(2px,6px)}
+.fan:not(.open) .svc:nth-child(4){transform:rotate(-1deg)}
+.fan:not(.open) .svc .bd{visibility:hidden}
+.lock{position:absolute;inset:auto 0 0 0;z-index:5;text-align:center;font:800 1.15rem "Big Shoulders Display",sans-serif;text-transform:uppercase;letter-spacing:.04em;background:var(--k);color:var(--y);padding:12px;border-radius:12px}
+.fan.open{height:auto;display:grid;gap:14px}
+.fan.open .lock{display:none}
+.svc .ph{position:relative;aspect-ratio:16/9;background:var(--g);overflow:hidden;border-bottom:3px solid var(--k)}
+.svc .ph img{width:100%;height:100%;object-fit:cover}
+.svc .ph small{bottom:8px}
+.svc .ph.draw{background:var(--y);display:grid;place-items:center}
+.svc .ph.draw svg{width:70%;height:auto}
+.svc .bd{padding:14px 16px 16px}
+.svc h3{font-family:"Big Shoulders Display",sans-serif;font-weight:900;text-transform:uppercase;font-size:1.75rem;line-height:1}
+.svc p{margin-top:6px;color:#3c3a33}
+.svc .tag{display:inline-block;background:var(--k);color:var(--y);font-weight:700;font-size:.8rem;padding:3px 9px;border-radius:999px;margin-bottom:8px;letter-spacing:.06em}
+.pl{margin-top:10px;display:grid;gap:6px}
+.pl div{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-top:2px solid var(--k);padding-top:6px}
+.pl b{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:1.45rem;white-space:nowrap}
+
+/* Kurse */
+.ticker{margin:22px -16px 0;background:var(--k);color:var(--y);overflow:hidden;white-space:nowrap;border-top:3px solid var(--y);border-bottom:3px solid var(--y)}
+.ticker div{display:inline-block;padding:12px 0;font:800 1.35rem "Big Shoulders Display",sans-serif;text-transform:uppercase;letter-spacing:.04em;animation:tick 34s linear infinite}
+.ticker div span{margin:0 14px}
+.ticker div span.dot{color:#fff}
+@keyframes tick{to{transform:translateX(-50%)}}
+.kursbild{position:relative;margin-top:22px;border:3px solid var(--k);border-radius:18px;overflow:hidden}
+.kursbild img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.kursbild small{position:absolute;right:8px;bottom:8px;font-size:10.5px;background:rgba(18,18,18,.75);color:#fff;padding:3px 7px;border-radius:5px}
+.courses{display:grid;gap:12px;margin-top:16px}
+.course{position:relative;background:#fff;border:3px solid var(--k);border-radius:18px;padding:16px;overflow:hidden}
+.course::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--y);border-right:3px solid var(--k)}
+.course > *{margin-left:10px}
+.course h3{font-family:"Big Shoulders Display",sans-serif;font-weight:900;text-transform:uppercase;font-size:1.9rem;line-height:.95}
+.course p{color:#3c3a33;margin-top:4px}
+.course .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.course .row div{flex:1 1 130px;background:var(--bg);border:2px solid var(--k);border-radius:12px;padding:8px 10px}
+.course .row small{display:block;font-size:.78rem;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.course .row b{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:1.7rem;line-height:1.05}
+.course.dark{background:var(--k);color:#fff}
+.course.dark p{color:#ddd}
+.course.dark .row div{background:#232323;border-color:var(--y)}
+.course.dark .row small{color:var(--y)}
+.js .slide{opacity:0;transform:translateX(-40px)}
+.js .slide:nth-child(even){transform:translateX(40px)}
+.js .slide.in{opacity:1;transform:none;transition:opacity .6s,transform .7s cubic-bezier(.2,1.2,.3,1)}
+.more{margin-top:14px;font-size:.92rem;color:var(--mut)}
+
+/* Crew */
+.crewhero{position:relative;margin-top:20px;border:3px solid var(--k);border-radius:18px;overflow:hidden;transform:rotate(-1.2deg);box-shadow:8px 8px 0 var(--y)}
+.crewhero img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.crewhero small{position:absolute;right:8px;bottom:8px;font-size:10.5px;background:rgba(18,18,18,.75);color:#fff;padding:3px 7px;border-radius:5px}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.person{background:#fff;border:3px solid var(--k);border-radius:16px;overflow:hidden;transition:transform .3s}
+.person:nth-child(1){transform:rotate(-1.5deg)}
+.person:nth-child(2){transform:rotate(1.5deg)}
+.person:hover,.person:active{transform:rotate(0) scale(1.03)}
+.person .pi{aspect-ratio:1/1;overflow:hidden;background:var(--y)}
+.person .pi img{width:100%;height:100%;object-fit:cover}
+.person div.t{padding:10px 12px 12px}
+.person b{display:block;font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:1.35rem;line-height:1.05;text-transform:uppercase}
+.person span{font-size:.86rem;color:#3c3a33;display:block;margin-top:4px;line-height:1.3}
+.since{margin-top:18px;background:var(--y);border:3px solid var(--k);border-radius:16px;padding:16px}
+.since b{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:2.6rem;line-height:1}
+.frauen{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;margin-top:14px;background:#fff;border:3px solid var(--k);border-radius:16px;padding:10px}
+.frauen img{width:110px;height:110px;object-fit:contain;background:#fff;border-radius:10px}
+.frauen b{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:1.35rem;text-transform:uppercase;line-height:1.05;display:block}
+
+.reviews{margin-top:22px;border:3px dashed #a9a595;border-radius:16px;padding:18px;text-align:center;color:var(--mut);font-weight:600}
+
+/* Kontakt */
+.contact{margin-top:20px;background:var(--k);color:#fff;border-radius:22px;padding:20px 16px;position:relative;overflow:hidden}
+.contact h3{font-family:"Big Shoulders Display",sans-serif;font-weight:900;text-transform:uppercase;font-size:2rem;color:var(--y);line-height:1}
+.hours{margin-top:12px;display:grid;gap:6px}
+.hours div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #3a3a3a;padding:7px 0}
+.hours b{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:1.3rem;white-space:nowrap}
+.contact .addr{margin-top:16px}
+.contact .btn{border-color:var(--y)}
+.contact .btn.call{box-shadow:5px 5px 0 #fff;color:var(--k)}
+.contact .btn.mail{background:transparent;color:#fff}
+footer{padding:26px 16px 30px;font-size:.86rem;color:var(--mut)}
+footer p+p{margin-top:6px}
+
+.callbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1.4fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:3px solid var(--k)}
+.callbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:12px;font-weight:700;text-decoration:none;border:3px solid var(--k)}
+.callbar .c{background:var(--y)}
+.callbar .m{background:#fff}
+.callbar svg{width:20px;height:20px}
+
+@media (min-width:700px){
+  section,.hero{padding-left:40px;padding-right:40px}
+  .fan.open{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .slide{opacity:1;transform:none}
+}
+html.pdf body{padding-bottom:0}
+html.pdf .callbar{display:none}
+html.pdf *{animation:none!important;transition:none!important}
+html.pdf .slide{opacity:1!important;transform:none!important}
+html.pdf .ticker div{transform:none}
+</style>
+</head>
+<body>
+<div class="demo">Entwurf / Demo von Max Rathsack – <b>keine offizielle Webseite</b> von Nemo Tauchsport</div>
+<div class="stripe"></div>
+<header class="top">
+  <img src="https://nemotauchsport.ch/wp-content/uploads/2025/03/00_Logo-komplett-300x204.png" alt="Logo Nemo Tauchsport" width="104" height="71">
+  <a href="tel:0334370307">033 437 03 07</a>
+</header>
+
+<div class="hero">
+  <p class="kick">Tauchschule · Tauchshop · Heimberg · seit 1988</p>
+  <h1>Volle <span class="hl"><span>Flasche</span></span><br>Tauchsport.</h1>
+  <p class="lead">Kurse, Shop, Werkstatt und Füllstation – mit einer Crew in Gelb, die seit über 35 Jahren für den Tauchsport brennt.</p>
+  <div class="cta">
+    <a class="btn call" href="tel:0334370307"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>Anrufen: 033 437 03 07</a>
+    <a class="btn mail" href="mailto:info@nemotauchsport.ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>info@nemotauchsport.ch</a>
+  </div>
+  <div class="crewband">
+    <img src="https://nemotauchsport.ch/wp-content/uploads/2026/01/Crew-Breit.jpg" alt="Die Nemo-Crew in gelben Shirts jubelt" width="1700" height="432">
+    <small>Foto provisorisch</small>
+  </div>
+  <div class="stats">
+    <div><b>1988</b><span>eröffnet in Heimberg</span></div>
+    <div><b>24/7</b><span>Aussen&shy;füllstation</span></div>
+    <div><b>PADI</b><span>Kurse vom Schnorcheln bis Rescue</span></div>
+  </div>
+</div>
+
+<!-- FÜLLSTATION -->
+<section id="fuellen">
+  <h2>Füll&shy;station: <span class="y">Knopf halten.</span></h2>
+  <p class="intro">Probieren Sie es aus: Halten Sie den Knopf gedrückt, bis die Flasche voll ist – dann gibt’s unseren Service.</p>
+
+  <div class="station" id="station">
+    <div class="stripe"></div>
+    <div class="rig">
+      <svg viewBox="0 0 360 300" role="img" aria-label="Gezeichnete Tauchflasche mit Manometer">
+        <defs>
+          <clipPath id="win"><rect x="80" y="124" width="50" height="136" rx="12"/></clipPath>
+          <linearGradient id="air" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfeaff"/><stop offset="1" stop-color="#3ab0e6"/></linearGradient>
+          <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d949a"/><stop offset=".45" stop-color="#eef1f3"/><stop offset="1" stop-color="#7c8389"/></linearGradient>
+        </defs>
+        <!-- Boden -->
+        <rect x="10" y="282" width="340" height="8" rx="4" fill="#121212"/>
+        <!-- Schlauch -->
+        <path d="M140 43 C 205 38, 196 230, 262 186" stroke="#121212" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M140 43 C 205 38, 196 230, 262 186" stroke="#3a3a3a" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="2 6"/>
+        <g id="tankg">
+          <path d="M60 116 Q60 72 105 72 Q150 72 150 116 V268 Q150 282 136 282 H74 Q60 282 60 268Z" fill="#ffd400" stroke="#121212" stroke-width="3.5"/>
+          <path d="M70 118 Q72 86 98 80" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+          <text x="105" y="111" text-anchor="middle" font-family="Big Shoulders Display, sans-serif" font-weight="900" font-size="21" fill="#121212">NEMO</text>
+          <rect x="78" y="122" width="54" height="140" rx="14" fill="#121212"/>
+          <g clip-path="url(#win)">
+            <rect x="80" y="124" width="50" height="136" fill="#1d2a32"/>
+            <rect id="level" x="80" y="260" width="50" height="136" fill="url(#air)"/>
+            <g fill="none" stroke="#fff" stroke-width="1.5">
+              <circle class="airbub" cx="92" cy="252" r="3"/><circle class="airbub" cx="112" cy="256" r="2.4" style="animation-delay:.3s"/><circle class="airbub" cx="122" cy="250" r="3.4" style="animation-delay:.6s"/><circle class="airbub" cx="100" cy="258" r="2" style="animation-delay:.8s"/>
+            </g>
+            <g stroke="#fff" stroke-width="1" opacity=".5"><line x1="80" y1="158" x2="130" y2="158"/><line x1="80" y1="192" x2="130" y2="192"/><line x1="80" y1="226" x2="130" y2="226"/></g>
+          </g>
+          <rect x="92" y="54" width="26" height="20" fill="url(#chrome)" stroke="#121212" stroke-width="3"/>
+          <rect x="82" y="36" width="46" height="20" rx="5" fill="url(#chrome)" stroke="#121212" stroke-width="3"/>
+          <rect x="126" y="38" width="16" height="11" rx="2" fill="url(#chrome)" stroke="#121212" stroke-width="2.5"/>
+          <g id="wheel">
+            <rect x="101" y="22" width="8" height="15" fill="#555" stroke="#121212" stroke-width="2"/>
+            <ellipse cx="105" cy="22" rx="24" ry="7.5" fill="#e3242b" stroke="#121212" stroke-width="3"/>
+          </g>
+          <g class="hiss" stroke="#9aa3aa" stroke-width="3" fill="none" stroke-linecap="round">
+            <path d="M84 30 q-10 -6 -18 -2"/><path d="M80 40 q-12 -2 -20 4"/><path d="M86 22 q-6 -10 -16 -10"/>
+          </g>
+          <g class="pop" stroke="#121212" stroke-width="3.5" stroke-linecap="round">
+            <line x1="105" y1="-8" x2="105" y2="-24"/><line x1="78" y1="0" x2="66" y2="-12"/><line x1="132" y1="0" x2="144" y2="-12"/><line x1="70" y1="20" x2="54" y2="16"/><line x1="140" y1="20" x2="156" y2="16"/>
+          </g>
+        </g>
+        <!-- Manometer -->
+        <g transform="translate(270 116)">
+          <circle r="70" fill="#121212"/>
+          <circle r="62" fill="url(#chrome)"/>
+          <circle r="56" fill="#fffdf4"/>
+          <path id="redarc" fill="none" stroke="#e3242b" stroke-width="7"/>
+          <g id="ticks"></g>
+          <text y="24" text-anchor="middle" font-family="Big Shoulders Display, sans-serif" font-weight="800" font-size="13" fill="#121212">BAR</text>
+          <g id="needle"><path d="M-3 6 L0 -48 L3 6Z" fill="#e3242b" stroke="#121212" stroke-width="1"/></g>
+          <circle r="6" fill="#121212"/>
+          <rect x="-10" y="68" width="20" height="14" fill="url(#chrome)" stroke="#121212" stroke-width="2.5"/>
+        </g>
+      </svg>
+    </div>
+    <div class="readout" aria-live="polite"><b id="bar">0</b><span>bar</span></div>
+    <p class="status" id="status">Flasche leer – bitte füllen.</p>
+    <div class="hold">
+      <button class="holdbtn" id="holdbtn" type="button" aria-label="Gedrückt halten, um die Flasche zu füllen"><i>Gedrückt<br>halten</i></button>
+      <small>Finger draufhalten (oder Leertaste)</small>
+    </div>
+    <button class="again" id="again" type="button">↺ Nochmals füllen</button>
+
+    <div class="fanwrap">
+      <div class="fan" id="fan">
+        <article class="svc">
+          <div class="ph"><img loading="lazy" src="https://nemotauchsport.ch/wp-content/uploads/2026/01/Fuellanlage-1024x768.jpg" alt="Tauchflaschen an der Füllanlage"><small>Foto provisorisch</small></div>
+          <div class="bd"><span class="tag">RUND UM DIE UHR</span><h3>Aussen&shy;füllstation 24/7</h3><p>Flaschen füllen, auch wenn der Laden zu ist.</p></div>
+        </article>
+        <article class="svc">
+          <div class="ph"><img loading="lazy" src="https://nemotauchsport.ch/wp-content/uploads/2026/01/Flaschenpruefung-breit-1024x409.jpg" alt="Drei farbige Tauchflaschen"><small>Foto provisorisch</small></div>
+          <div class="bd"><span class="tag">SICHERHEIT</span><h3>Flaschen&shy;prüfung</h3><p>Ihre Tauchflasche wird geprüft – bringen Sie sie einfach vorbei.</p></div>
+        </article>
+        <article class="svc">
+          <div class="ph"><img loading="lazy" src="https://nemotauchsport.ch/wp-content/uploads/2026/01/Werkstatt-768x512.jpg" alt="Crew repariert Lungenautomaten in der Werkstatt"><small>Foto provisorisch</small></div>
+          <div class="bd"><span class="tag">WERKSTATT</span><h3>Service Lungen&shy;automat</h3>
+            <div class="pl"><div><span>1. Stufe</span><b>CHF 75.–</b></div><div><span>2. Stufe</span><b>CHF 60.–</b></div></div></div>
+        </article>
+        <article class="svc">
+          <div class="ph draw" aria-hidden="true">
+            <svg viewBox="0 0 200 110"><g stroke="#121212" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M18 30 h70 a10 10 0 0 1 10 10 v14 a14 14 0 0 1 -14 14 h-12 l-8 -10 l-8 10 h-12 a14 14 0 0 1 -14 -14 v-14 a10 10 0 0 1 10 -10z" fill="#fff"/>
+              <path d="M28 42 h22 v16 h-22z M58 42 h22 v16 h-22z" fill="#9fdcf2"/>
+              <path d="M120 18 c10 0 14 6 14 14 l6 60 c1 8 -20 12 -24 4 l-8 -64 c-1 -8 4 -14 12 -14z" fill="#121212"/>
+              <path d="M156 18 c10 0 14 6 14 14 l6 60 c1 8 -20 12 -24 4 l-8 -64 c-1 -8 4 -14 12 -14z" fill="#e3242b"/>
+            </g></svg>
+          </div>
+          <div class="bd"><span class="tag">SHOP</span><h3>Verkauf &amp; Vermietung</h3><p>Ausrüstung kaufen oder mieten – mit Beratung im Laden.</p></div>
+        </article>
+        <div class="lock" id="lock">Erst füllen – dann gibt’s Service</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KURSE -->
+<section id="kurse">
+  <h2>Kurse &amp; <span class="y">Preise</span></h2>
+  <p class="intro">Vom ersten Atemzug unter Wasser bis zum Tauchschein. Alles nach PADI.</p>
+  <div class="kursbild"><img loading="lazy" src="https://nemotauchsport.ch/wp-content/uploads/2026/01/Beginner-1024x768.jpg" alt="Taucher im blauen Becken"><small>Foto provisorisch</small></div>
+  <div class="courses">
+    <article class="course slide">
+      <h3>Schnorcheln lernen</h3>
+      <div class="row"><div><small>1 Person</small><b>CHF 110.–</b></div><div><small>ab 2 Personen</small><b>CHF 70.–</b></div></div>
+    </article>
+    <article class="course slide">
+      <h3>Schnuppertauchen</h3>
+      <p>Im Freibad oder im Thunersee.</p>
+      <div class="row"><div><small>pro Person</small><b>CHF 120.–</b></div></div>
+    </article>
+    <article class="course dark slide">
+      <h3>Beginnerkurs Open Water</h3>
+      <p>Ihr Tauchschein – Standard oder VIP.</p>
+      <div class="row"><div><small>Standard</small><b>CHF 990.–</b></div><div><small>ab 2 Pers.</small><b>CHF 890.–</b></div></div>
+      <div class="row"><div><small>VIP</small><b>CHF 1'380.–</b></div><div><small>ab 2 Pers.</small><b>CHF 1'150.–</b></div></div>
+    </article>
+    <article class="course slide">
+      <h3>Tropic (Referral)</h3>
+      <p>Hier lernen, in den Ferien abschliessen.</p>
+      <div class="row"><div><small>1 Person</small><b>CHF 600.–</b></div><div><small>ab 2 Pers.</small><b>CHF 500.–</b></div></div>
+    </article>
+  </div>
+  <p class="more">Kursdaten 2027 folgen. Fortgeschrittenenkurse auf Anfrage:</p>
+  <div class="ticker" aria-label="Weitere Angebote"><div>
+    <span>Navigation</span><span class="dot">●</span><span>Tieftauchen</span><span class="dot">●</span><span>Nitrox</span><span class="dot">●</span><span>Rescue</span><span class="dot">●</span><span>Trockentauchen</span><span class="dot">●</span><span>Emergency Oxygen Provider</span><span class="dot">●</span><span>Eistauchen Hinterstockensee 30.01.2027</span><span class="dot">●</span><span>Tauchersamstag</span><span class="dot">●</span>
+    <span aria-hidden="true">Navigation</span><span class="dot">●</span><span aria-hidden="true">Tieftauchen</span><span class="dot">●</span><span aria-hidden="true">Nitrox</span><span class="dot">●</span><span aria-hidden="true">Rescue</span><span class="dot">●</span><span aria-hidden="true">Trockentauchen</span><span class="dot">●</span><span aria-hidden="true">Emergency Oxygen Provider</span><span class="dot">●</span><span aria-hidden="true">Eistauchen Hinterstockensee 30.01.2027</span><span class="dot">●</span><span aria-hidden="true">Tauchersamstag</span><span class="dot">●</span>
+  </div></div>
+</section>
+
+<!-- CREW -->
+<section id="crew">
+  <h2>Die Crew <span class="y">in Gelb</span></h2>
+  <div class="crewhero"><img loading="lazy" src="https://nemotauchsport.ch/wp-content/uploads/2026/01/BeneMartina-1024x683.jpg" alt="Martina Hofer und Bene Keller im Tauchshop"><small>Foto provisorisch</small></div>
+  <div class="since"><b>01.01.2018</b><p>Als langjährige Crew-Mitglieder haben Martina und Bene den Nemo Tauchsport übernommen – gegründet im Februar 1988.</p></div>
+  <div class="people">
+    <div class="person"><div class="pi"><img loading="lazy" src="https://nemotauchsport.ch/wp-content/uploads/2026/01/Ho-Martina-768x514.jpg" alt="Porträt Martina Hofer" style="object-position:30% 50%"></div><div class="t"><b>Martina Hofer</b><span>Mitinhaberin · PADI IDC Staff Instruktorin</span></div></div>
+    <div class="person"><div class="pi"><img loading="lazy" src="https://nemotauchsport.ch/wp-content/uploads/2026/01/BeneMartina-768x512.jpg" alt="Bernhard «Bene» Keller" style="transform:scale(1.9);transform-origin:70% 36%"></div><div class="t"><b>Bernhard «Bene» Keller</b><span>Mitinhaber</span></div></div>
+  </div>
+  <div class="frauen">
+    <img loading="lazy" src="https://nemotauchsport.ch/wp-content/uploads/2025/12/Bild-Frauentaucherlis-Breit-1024x529.jpg" alt="Logo Nemo's Frauentaucherlis">
+    <div><b>Nemo’s Frauen&shy;taucherlis</b><span>Das Angebot für Taucherinnen – Infos und Daten bei der Crew.</span></div>
+  </div>
+  <div class="reviews">Platz für Ihre Google-Bewertungen</div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt">
+  <h2>Vorbei&shy;kommen</h2>
+  <div class="contact">
+    <h3>Öffnungszeiten</h3>
+    <div class="hours">
+      <div><span>Montag</span><b>18:30–19:30</b></div>
+      <div><span>Dienstag – Donnerstag</span><b>17:30–18:30</b></div>
+      <div><span>1. Samstag im Monat</span><b>09:00–14:00</b></div>
+      <div><span>übrige Samstage</span><b>09:00–12:00</b></div>
+    </div>
+    <p class="addr"><b>Nemo Tauchsport KLG</b><br>Stationsweg 7, Zentrum Lädeli – 1. UG (beim Aldi)<br>3627 Heimberg</p>
+    <div class="cta">
+      <a class="btn call" href="tel:0334370307"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>033 437 03 07</a>
+      <a class="btn mail" href="mailto:info@nemotauchsport.ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>E-Mail schreiben</a>
+    </div>
+    <p style="margin-top:12px;font-size:.9rem;color:#ccc">Telefon auch ausserhalb der Öffnungszeiten. Instagram: @nemotauchen</p>
+  </div>
+</section>
+<footer>
+  <p>Nemo Tauchsport KLG · Stationsweg 7 · 3627 Heimberg · UID CHE-318.062.427</p>
+  <p>Fotos provisorisch von nemotauchsport.ch. Tauchflasche, Manometer und Ausrüstung gezeichnet.</p>
+  <p>Entwurf / Demo von Max Rathsack – keine offizielle Webseite von Nemo Tauchsport.</p>
+</footer>
+
+<nav class="callbar" aria-label="Kontakt">
+  <a class="c" href="tel:0334370307"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>Anrufen</a>
+  <a class="m" href="mailto:info@nemotauchsport.ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>E-Mail</a>
+</nav>
+
+<script>
+(function(){
+  var html=document.documentElement; html.classList.add('js');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var NS='http://www.w3.org/2000/svg';
+  /* Manometer-Skala: 0–300 bar auf -135°…+135° */
+  var A=function(b){return -135+b/300*270};
+  var ticks=document.getElementById('ticks');
+  for(var b=0;b<=300;b+=10){
+    var a=A(b)*Math.PI/180, major=b%50===0, r1=major?40:45, r2=52;
+    var l=document.createElementNS(NS,'line');
+    l.setAttribute('x1',Math.sin(a)*r1);l.setAttribute('y1',-Math.cos(a)*r1);l.setAttribute('x2',Math.sin(a)*r2);l.setAttribute('y2',-Math.cos(a)*r2);
+    l.setAttribute('stroke','#121212');l.setAttribute('stroke-width',major?2.4:1.2);ticks.appendChild(l);
+    if(b%100===0){var t=document.createElementNS(NS,'text');t.setAttribute('x',Math.sin(a)*30);t.setAttribute('y',-Math.cos(a)*30+4);t.setAttribute('text-anchor','middle');t.setAttribute('font-size','11');t.setAttribute('font-weight','700');t.setAttribute('font-family','Instrument Sans, sans-serif');t.textContent=b;ticks.appendChild(t);}
+  }
+  (function(){var a1=A(230)*Math.PI/180,a2=A(300)*Math.PI/180,r=50;
+    document.getElementById('redarc').setAttribute('d','M'+Math.sin(a1)*r+' '+(-Math.cos(a1)*r)+' A'+r+' '+r+' 0 0 1 '+Math.sin(a2)*r+' '+(-Math.cos(a2)*r));})();
+
+  var station=document.getElementById('station'), needle=document.getElementById('needle'), level=document.getElementById('level'),
+      barEl=document.getElementById('bar'), status=document.getElementById('status'), btn=document.getElementById('holdbtn'), fan=document.getElementById('fan');
+  var p=0, holding=false, last=0, full=false;
+  function draw(jit){
+    var bar=p*200;
+    needle.setAttribute('transform','rotate('+(A(bar)+(jit||0))+')');
+    level.setAttribute('y',260-136*p);
+    barEl.textContent=Math.round(bar);
+    btn.style.setProperty('--p',p);
+  }
+  function loop(t){
+    if(!holding) return;
+    var dt=Math.min(.05,(t-last)/1000||0); last=t;
+    p=Math.min(1,p+dt*(0.42-0.22*p));            /* gegen Ende langsamer */
+    draw(reduce?0:(Math.random()*3-1.5));
+    var bar=Math.round(p*200);
+    status.textContent=bar<200?'Füllen … noch '+(200-bar)+' bar':'';
+    if(p>=1){ finish(); return; }
+    requestAnimationFrame(loop);
+  }
+  function start(e){
+    if(full) return; if(e) e.preventDefault();
+    holding=true; last=performance.now(); station.classList.add('filling'); btn.classList.add('down');
+    requestAnimationFrame(loop);
+  }
+  function stop(){
+    if(!holding) return; holding=false; station.classList.remove('filling'); btn.classList.remove('down'); draw(0);
+    if(!full) status.textContent=p>0?'Weiter halten – noch '+Math.round(200-p*200)+' bar bis voll':'Flasche leer – bitte füllen.';
+  }
+  function finish(){
+    holding=false; full=true; p=1; draw(0);
+    station.classList.remove('filling'); btn.classList.remove('down'); station.classList.add('isfull');
+    status.textContent='Voll! 200 bar – Ventil auf, Service frei:'; status.classList.add('full');
+    openFan(true);
+  }
+  btn.addEventListener('pointerdown',function(e){btn.setPointerCapture&&btn.setPointerCapture(e.pointerId);start(e)});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(function(ev){btn.addEventListener(ev,stop)});
+  btn.addEventListener('contextmenu',function(e){e.preventDefault()});
+  btn.addEventListener('keydown',function(e){if((e.key===' '||e.key==='Enter')&&!e.repeat){start(e)}});
+  btn.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter')stop()});
+
+  /* Servicekarten auffächern (FLIP) */
+  var rots=[-7,-2,3,-1];
+  function openFan(animate){
+    var cards=[].slice.call(fan.querySelectorAll('.svc'));
+    var first=cards.map(function(c){return c.getBoundingClientRect()});
+    fan.classList.add('open');
+    if(!animate||reduce) return;
+    cards.forEach(function(c,i){var l=c.getBoundingClientRect();
+      c.style.transition='none';c.style.transform='translate('+(first[i].left-l.left)+'px,'+(first[i].top-l.top)+'px) rotate('+rots[i]+'deg)';});
+    fan.offsetWidth;
+    requestAnimationFrame(function(){cards.forEach(function(c,i){
+      c.style.transition='transform .9s cubic-bezier(.2,1.25,.35,1) '+(i*.13)+'s';c.style.transform='';});});
+    setTimeout(function(){fan.scrollIntoView({behavior:'smooth',block:'start'})},500);
+  }
+  document.getElementById('again').addEventListener('click',function(){
+    full=false;p=0;draw(0);station.classList.remove('isfull');fan.classList.remove('open');
+    fan.querySelectorAll('.svc').forEach(function(c){c.style.transition='';c.style.transform=''});
+    status.textContent='Flasche leer – bitte füllen.';status.classList.remove('full');
+    station.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  });
+  draw(0);
+  /* PDF: Flasche voll, Karten offen */
+  window.__pdf=function(){p=1;full=true;draw(0);station.classList.add('isfull');fan.classList.add('open');status.textContent='Voll! 200 bar – Ventil auf, Service frei:';status.classList.add('full');};
+  if(html.classList.contains('pdf')) window.__pdf();
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.2});
+  document.querySelectorAll('.slide').forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
