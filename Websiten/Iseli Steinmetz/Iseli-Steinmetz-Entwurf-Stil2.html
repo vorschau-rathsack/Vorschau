@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inschrift – André Iseli Stein- &amp; Bildhauerwerkstatt (Entwurf)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#131416;--bg2:#1b1c1f;--panel:#202226;--ink:#ece6da;--mut:#a69f92;--gold:#c9a35c;--gold2:#ebd08f;--line:#33353a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"EB Garamond",Georgia,serif;font-size:1.12rem;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+.demo{background:#2a2410;color:var(--gold2);font-family:system-ui,sans-serif;font-size:.78rem;text-align:center;padding:8px 14px;line-height:1.35;border-bottom:1px solid #4a3f1c}
+.wrap{max-width:560px;margin:0 auto;padding-left:20px;padding-right:20px}
+.cz{font-family:Cinzel,serif;letter-spacing:.14em;text-transform:uppercase}
+h1,h2{font-weight:400;line-height:1.1}
+/* Kopf */
+.hero{position:relative;padding-top:40px;padding-bottom:40px;text-align:center;overflow:hidden}
+.hero .mark{font-size:.72rem;color:var(--gold)}
+.hero h1{font-family:Cinzel,serif;font-weight:400;font-size:clamp(1.7rem,8.4vw,2.5rem);letter-spacing:.06em;margin-top:22px}
+.hero h1 em{display:block;font-family:"EB Garamond",serif;font-style:italic;letter-spacing:0;font-size:.62em;color:var(--gold2);margin-top:10px;text-transform:none}
+.hero p{margin:18px auto 0;max-width:28ch;color:var(--mut)}
+.candle{width:74px;height:120px;margin:26px auto 0;position:relative}
+.glow{position:absolute;left:50%;top:-6px;width:150px;height:150px;margin-left:-75px;border-radius:50%;background:radial-gradient(circle,rgba(255,196,110,.35),rgba(255,170,80,0) 65%);animation:glow 3.2s ease-in-out infinite}
+.flame{transform-origin:37px 40px;animation:flick 1.8s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:scale(1,1) rotate(0)}25%{transform:scale(.94,1.06) rotate(-2deg)}50%{transform:scale(1.03,.95) rotate(1.5deg)}75%{transform:scale(.97,1.04) rotate(-1deg)}}
+@keyframes glow{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:2px;font-family:Cinzel,serif;font-size:.82rem;letter-spacing:.12em;text-decoration:none;border:1px solid var(--gold);color:var(--gold2);background:transparent}
+.btn.f{background:linear-gradient(135deg,#b8914b,#e3c785 50%,#b38a45);color:#1b160a;border-color:#d8b871}
+/* Gravur */
+.engrave{background:linear-gradient(#131416,#1a1b1e 30%,#17181a);padding:44px 0 46px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.lbl{font-family:Cinzel,serif;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h2{font-family:"EB Garamond",serif;font-size:clamp(1.9rem,8.6vw,2.6rem);margin-top:8px}
+.intro{margin-top:12px;color:var(--mut)}
+.tablet{position:relative;margin:24px auto 0;max-width:360px}
+.tablet svg{width:100%;height:auto;display:block;overflow:visible}
+.form{margin-top:20px;display:grid;gap:10px}
+.form label{font-family:Cinzel,serif;font-size:.68rem;letter-spacing:.18em;color:var(--mut);display:grid;gap:5px}
+.form input{font:inherit;font-family:'EB Garamond',Georgia,serif;letter-spacing:0;text-transform:none;font-size:1.1rem;color:var(--ink);background:#0e0f10;border:1px solid #3a3c41;border-radius:2px;padding:11px 12px;width:100%}
+.form input:focus{outline:none;border-color:var(--gold)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.acts button{font-family:Cinzel,serif;font-size:.86rem;letter-spacing:.12em;min-height:54px;border-radius:2px;cursor:pointer;border:1px solid var(--gold);background:transparent;color:var(--gold2)}
+.acts button.f{background:#ece6da;color:#141517;border-color:#ece6da}
+.acts button:disabled{opacity:.35;cursor:default}
+.acts button.g:not(:disabled){background:linear-gradient(135deg,#a9833f,#ecd28f 45%,#b8914b 60%,#d9bb74);color:#1d170a;border-color:#e0c37c;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(233,201,128,.45)}50%{box-shadow:0 0 0 8px rgba(233,201,128,0)}}
+.note{margin-top:14px;font-style:italic;color:var(--gold2);text-align:center;font-size:1.02rem}
+.note small{display:block;font-style:normal;color:var(--mut);font-size:.82rem;margin-top:4px}
+/* Inhalte */
+section.s{padding:50px 0 6px}
+.prose p{margin-top:14px;color:#cfc8ba}
+.prose p.big{font-size:1.25rem;color:var(--ink)}
+.goldline{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:30px 0 0;transform:scaleX(0);transition:transform 1.4s ease}
+.in .goldline,.goldline.in{transform:scaleX(1)}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+.acc{margin-top:22px}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:16px 2px;font-family:Cinzel,serif;font-size:.98rem;letter-spacing:.08em}
+summary::-webkit-details-marker{display:none}
+summary i{width:22px;height:22px;position:relative;flex:0 0 22px}
+summary i:before,summary i:after{content:"";position:absolute;left:4px;right:4px;top:10px;height:1.5px;background:var(--gold);transition:transform .35s}
+summary i:after{transform:rotate(90deg)}
+details[open] summary i:after{transform:rotate(0)}
+details .bd{padding:0 2px 18px;color:#cfc8ba;animation:op .5s}
+@keyframes op{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+figure{margin-top:22px;border:1px solid var(--line);background:var(--panel)}
+figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+figcaption{padding:10px 14px;font-size:.92rem;color:var(--mut);font-style:italic}
+.people{margin-top:20px;display:grid;gap:12px}
+.person{display:flex;gap:14px;align-items:flex-start;padding:14px;border:1px solid var(--line);background:var(--panel)}
+.person .ini{flex:0 0 46px;height:46px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Cinzel,serif;color:var(--gold2)}
+.person b{font-family:Cinzel,serif;font-weight:400;letter-spacing:.06em;display:block}
+.person span{color:var(--mut);font-size:1rem}
+.ph{margin-top:18px;padding:16px;border:1px dashed #4a4c52;color:var(--mut);text-align:center;font-size:.95rem}
+.contact{margin-top:22px;padding:22px 18px;border:1px solid #4a3f1c;background:linear-gradient(160deg,#1e1d1a,#16171a)}
+.contact h3{font-family:Cinzel,serif;font-weight:400;letter-spacing:.06em;font-size:1.05rem;color:var(--gold2)}
+.contact p{margin-top:10px;color:#cfc8ba}
+.contact .when{font-size:.98rem;color:var(--mut);border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+footer{padding:36px 20px 44px;text-align:center;color:#7d776c;font-size:.85rem;font-family:system-ui,sans-serif}
+footer p+p{margin-top:6px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s,transform .9s}
+.rv.in{opacity:1;transform:none}
+tspan{transition:fill-opacity .22s}
+.shake{animation:shk .16s}
+@keyframes shk{0%{transform:translate(0,0)}30%{transform:translate(1.6px,-1px)}60%{transform:translate(-1.4px,1px)}100%{transform:translate(0,0)}}
+#chisel{transition:transform .2s ease-out}
+#chisel .strike{animation:strike .22s ease-in}
+@keyframes strike{0%{transform:translate(10px,-14px)}70%{transform:translate(0,0)}100%{transform:translate(2px,-3px)}}
+html.pdf .rv{opacity:1;transform:none;transition:none}
+html.pdf .goldline{transform:none;transition:none}
+html.pdf .acts button.g{animation:none}
+html.pdf details .bd{animation:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.flame,.glow{animation:none}}
+</style>
+</head>
+<body>
+<div class="demo">Entwurf / Demo von Max Rathsack – keine offizielle Webseite von André Iseli Stein- &amp; Bildhauerwerkstatt</div>
+
+<header class="hero wrap">
+  <p class="mark cz">André Iseli · Wimmis</p>
+  <div class="candle" aria-hidden="true">
+    <div class="glow"></div>
+    <svg viewBox="0 0 74 120" width="74" height="120" style="position:relative">
+      <defs><radialGradient id="fl" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#fff6d8"/><stop offset=".45" stop-color="#ffd27a"/><stop offset="1" stop-color="#e8862f"/></radialGradient>
+      <linearGradient id="wax" x1="0" x2="1"><stop offset="0" stop-color="#d9d2c3"/><stop offset=".5" stop-color="#f3eee3"/><stop offset="1" stop-color="#bdb5a5"/></linearGradient></defs>
+      <path class="flame" d="M37 14 C44 26 47 33 46 39 C45 45 41 48 37 48 C33 48 29 45 28 39 C27 33 30 26 37 14 Z" fill="url(#fl)"/>
+      <path d="M37 42v10" stroke="#3a2f22" stroke-width="1.6"/>
+      <rect x="23" y="52" width="28" height="60" rx="2" fill="url(#wax)"/>
+      <ellipse cx="37" cy="52.5" rx="14" ry="3" fill="#fbf8f1"/>
+      <rect x="14" y="110" width="46" height="8" rx="1" fill="#2b2d31" stroke="#3d4045"/>
+    </svg>
+  </div>
+  <h1>Erinnerung<br>in Stein<em>Grabmale von Hand gestaltet</em></h1>
+  <p>Ein Stein, der bleibt – mit Ruhe, Sorgfalt und Zeit für das Gespräch.</p>
+  <div class="btns">
+    <a class="btn f" href="tel:+41336543732">Anrufen</a>
+    <a class="btn" href="mailto:info@iseli-steinmetz.ch">E-Mail</a>
+  </div>
+</header>
+
+<section class="engrave" id="probe">
+  <div class="wrap">
+    <p class="lbl">Probe in Stein</p>
+    <h2>Ihre Inschrift</h2>
+    <p class="intro">Tippen Sie einen Namen ein und drücken Sie «Meisseln». Buchstabe für Buchstabe entsteht die Schrift – danach können Sie sie vergolden.</p>
+    <div class="tablet" id="tablet">
+      <svg id="ts" viewBox="0 0 360 440" role="img" aria-label="Grabsteintafel mit Inschrift">
+        <defs>
+          <linearGradient id="granit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34373b"/><stop offset=".5" stop-color="#232528"/><stop offset="1" stop-color="#18191b"/></linearGradient>
+          <linearGradient id="sheen" gradientUnits="userSpaceOnUse" x1="-200" y1="0" x2="0" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="760 0" dur="7s" repeatCount="indefinite"/>
+          </linearGradient>
+          <linearGradient id="vcut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08090a"/><stop offset=".55" stop-color="#1a1c1e"/><stop offset="1" stop-color="#55595e"/></linearGradient>
+          <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="360" y2="0">
+            <stop offset="0" stop-color="#9c7633"/><stop offset=".3" stop-color="#e3c27b"/><stop offset=".45" stop-color="#fff1c4"/><stop offset=".6" stop-color="#d4ad60"/><stop offset="1" stop-color="#9c7633"/>
+            <animateTransform attributeName="gradientTransform" type="translate" values="-180 0;180 0;-180 0" dur="5s" repeatCount="indefinite"/>
+          </linearGradient>
+          <clipPath id="slab"><path d="M30 430 V110 Q30 30 180 26 Q330 30 330 110 V430 Z"/></clipPath>
+        </defs>
+        <ellipse cx="180" cy="432" rx="170" ry="9" fill="#000" opacity=".55"/>
+        <g id="stone">
+          <path d="M26 432 V108 Q26 24 180 20 Q334 24 334 108 V432 Z" fill="#0f1011"/>
+          <path d="M30 430 V110 Q30 30 180 26 Q330 30 330 110 V430 Z" fill="url(#granit)"/>
+          <g id="speck" clip-path="url(#slab)"></g>
+          <rect x="0" y="0" width="360" height="440" fill="url(#sheen)" clip-path="url(#slab)"/>
+          <path d="M30 110 Q30 30 180 26 Q330 30 330 110" fill="none" stroke="#5a5e63" stroke-width="1.2" opacity=".7"/>
+          <g id="orn" opacity="0">
+            <path d="M150 334 H210" stroke="#000" stroke-width="2"/><path class="o" d="M150 335.2 H210" stroke="#6d7277" stroke-width="1"/><circle class="o" cx="180" cy="334.6" r="2.4" fill="url(#vcut)"/>
+            <g transform="translate(180 150)">
+              <path d="M0 26 C-2 10 -4 0 0 -18" stroke="#000" stroke-width="3" fill="none" transform="translate(0 -1)"/>
+              <path class="o" d="M0 26 C-2 10 -4 0 0 -18" stroke="url(#vcut)" stroke-width="2.4" fill="none"/>
+              <path class="o" d="M-1 6 C-12 0 -22 2 -28 -6 C-18 -10 -8 -6 -1 6 Z M0 -2 C10 -10 20 -10 26 -18 C14 -20 6 -14 0 -2 Z M0 -18 C-5 -24 -3 -31 0 -34 C3 -31 5 -24 0 -18 Z" fill="url(#vcut)" stroke="#000" stroke-width=".6"/>
+            </g>
+          </g>
+          <g id="lines" font-family="Cinzel, serif" text-anchor="middle"></g>
+          <g id="dust"></g>
+          <g id="chisel" transform="translate(300 40)" opacity="0">
+            <g class="c">
+              <path d="M0 0 L5 -9 L5 -52 L-5 -52 L-5 -9 Z" fill="#a9b0b6" stroke="#3a3f44" stroke-width=".8" transform="rotate(28)"/>
+              <path d="M-6 -52 L6 -52 L7 -60 L-7 -60 Z" fill="#6e767c" transform="rotate(28)"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="form">
+      <label>NAME<input id="in1" maxlength="22" value="Ruth Muster" autocomplete="off"></label>
+      <label>ZWEITE ZEILE (Daten oder ein Wort)<input id="in2" maxlength="26" value="1938 – 2024" autocomplete="off"></label>
+      <div class="acts"><button class="f" id="bM">Meisseln</button><button class="g" id="bG" disabled>Vergolden</button></div>
+    </div>
+    <p class="note">Gestaltung bespricht André Iseli persönlich mit Ihnen.<small>Die Probe zeigt nur die Idee – Schrift, Stein und Gestaltung wählen Sie gemeinsam in der Werkstatt.</small></p>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="s prose rv">
+    <p class="lbl">Grabmale</p>
+    <h2>Mit Ruhe gestaltet</h2>
+    <p class="big">Ein Grabmal ist ein Ort für Erinnerung. Darum beginnt jede Arbeit mit einem Gespräch – über den Menschen, den Stein und die Worte.</p>
+    <p>André Iseli ist Steinmetz- und Steinbildhauermeister. In der Werkstatt in Wimmis entstehen Grabmale von Hand – vom Entwurf über die Gravur bis zum Versetzen auf dem Friedhof.</p>
+    <div class="goldline"></div>
+  </section>
+
+  <section class="s rv">
+    <p class="lbl">Grabmal-Arten</p>
+    <h2>Welcher Stein passt?</h2>
+    <div class="acc">
+      <details open><summary>Familienstein<i></i></summary><div class="bd">Ein gemeinsamer Stein für die Familie – mit Platz für spätere Inschriften.</div></details>
+      <details><summary>Findling<i></i></summary><div class="bd">Ein natürlich geformter Stein, so wie ihn die Natur hinterlassen hat – nur dort bearbeitet, wo die Schrift steht.</div></details>
+      <details><summary>Hartgestein &amp; Granit<i></i></summary><div class="bd">Dichte, robuste Gesteine – poliert, geschliffen oder bruchrau.</div></details>
+      <details><summary>Kalkstein &amp; Marmor<i></i></summary><div class="bd">Helle, feine Steine mit ruhiger Ausstrahlung.</div></details>
+      <details><summary>Sandstein<i></i></summary><div class="bd">Warm und weich in der Wirkung – der Stein, aus dem auch die Berner Altstadt gebaut ist.</div></details>
+      <details><summary>Gravur &amp; Versetzen<i></i></summary><div class="bd">Die Schrift wird von Hand gestaltet und eingraviert. Anschliessend versetzt die Werkstatt den Stein auf dem Friedhof.</div></details>
+    </div>
+    <figure><img loading="lazy" src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x10000:format=jpg/path/s6186f566628aa6a8/image/ifd2fadd6d2f73655/version/1518030438/image.jpg" alt="Grabstein aus hellem Stein"><figcaption>Ein Grabmal aus der Werkstatt Iseli</figcaption></figure>
+  </section>
+
+  <section class="s rv">
+    <p class="lbl">Aussenausstellung</p>
+    <h2>Steine ansehen, in Ruhe</h2>
+    <p class="intro">Die Aussenausstellung an der Mühligasse 8 in Wimmis ist jederzeit zu besichtigen – auch ohne Termin. Für ein Gespräch melden Sie sich am besten vorher.</p>
+    <figure><img loading="lazy" src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x10000:format=jpg/path/s6186f566628aa6a8/image/ia851cf65b409d05d/version/1517989709/image.jpg" alt="Aussenausstellung der Werkstatt in Wimmis"><figcaption>Aussenausstellung in Wimmis</figcaption></figure>
+  </section>
+
+  <section class="s rv">
+    <p class="lbl">Ihre Ansprechpersonen</p>
+    <h2>Persönlich begleitet</h2>
+    <div class="people">
+      <div class="person"><div class="ini">AI</div><div><b>André Iseli</b><span>Steinmetz- und Steinbildhauermeister. Lehre in der Münsterbauhütte Bern, Meisterschule Freiburg i. Br.</span></div></div>
+      <div class="person"><div class="ini">MI</div><div><b>Monika Iseli</b><span>Büro und Administration</span></div></div>
+      <div class="person"><div class="ini">HI</div><div><b>Hans Iseli</b><span>Steinhauer – der Vater, von dem das Handwerk kommt</span></div></div>
+    </div>
+    <div class="ph">Google-Bewertungen hier (Platzhalter)</div>
+  </section>
+
+  <section class="s rv">
+    <p class="lbl">Kontakt</p>
+    <h2>Wir sind für Sie da</h2>
+    <div class="contact">
+      <h3>André Iseli Stein- &amp; Bildhauerwerkstatt</h3>
+      <p>Mühligasse 8, 3752 Wimmis<br>Telefon 033 654 37 32<br>Natel 079 316 67 02<br>info@iseli-steinmetz.ch</p>
+      <div class="btns"><a class="btn f" href="tel:+41336543732">Anrufen</a><a class="btn" href="mailto:info@iseli-steinmetz.ch">E-Mail</a></div>
+      <p class="when">Montag bis Freitag nach Absprache – wir sind oft auswärts. Abends und samstags nach Vereinbarung. Die Aussenausstellung ist jederzeit offen.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>André Iseli Stein- &amp; Bildhauerwerkstatt · Einzelfirma · CHE-113.567.340</p>
+  <p>Fotos provisorisch von iseli-steinmetz.ch · Entwurf / Demo von Max Rathsack</p>
+</footer>
+
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg';
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+// Granit-Sprenkel (einzeln gestreut, kein Muster)
+var sp=document.getElementById('speck'),seed=11;function r(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+for(var i=0;i<150;i++)el('circle',{cx:(30+r()*300).toFixed(1),cy:(26+r()*404).toFixed(1),r:(.4+r()*1.1).toFixed(2),fill:r()<.7?'#8b9096':'#c9c2b4',opacity:(.12+r()*.25).toFixed(2)},sp);
+var lines=document.getElementById('lines'),dust=document.getElementById('dust'),chisel=document.getElementById('chisel'),stone=document.getElementById('stone'),orn=document.getElementById('orn');
+var bM=document.getElementById('bM'),bG=document.getElementById('bG'),in1=document.getElementById('in1'),in2=document.getElementById('in2');
+var letters=[],timer=null,run=0;
+function build(){
+  lines.innerHTML='';letters=[];
+  var spec=[[in1.value.trim().toUpperCase()||'NAME',236,34,600,'.08em'],[in2.value.trim(),290,20,400,'.12em']];
+  spec.forEach(function(s,li){
+    if(!s[0])return;
+    var layers=[];
+    [['#000',-.9,'1'],['#7d838a',.9,'.55'],['url(#vcut)',0,'1']].forEach(function(L){
+      var t=el('text',{x:180,y:s[1]+L[1],'font-size':s[2],'font-weight':s[3],'letter-spacing':s[4],fill:L[0],'fill-opacity':L[2]},lines);
+      Array.from(s[0]).forEach(function(ch){var ts=el('tspan',{},t);ts.textContent=ch;ts.style.fillOpacity=0;});
+      layers.push(t);
+    });
+    // Breite anpassen
+    var w=layers[2].getComputedTextLength(),max=256,fs=s[2];
+    if(w>max){fs=Math.max(12,s[2]*max/w);layers.forEach(function(t){t.setAttribute('font-size',fs.toFixed(1));});}
+    var chars=Array.from(s[0]);
+    chars.forEach(function(ch,i){if(ch===' ')return;letters.push({ts:layers.map(function(t){return t.childNodes[i];}),base:layers[2],idx:i,line:li});});
+  });
+}
+function extent(L){try{var b=L.base.getExtentOfChar(L.idx);return {x:b.x+b.width/2,y:b.y+b.height*.72,w:b.width,h:b.height};}catch(e){return {x:180,y:200,w:10,h:20};}}
+function puff(x,y,n){
+  for(var i=0;i<n;i++){(function(){var c=el('circle',{cx:x,cy:y,r:(.6+Math.random()*1.6).toFixed(2),fill:Math.random()<.5?'#d8d2c6':'#9aa0a6'},dust),vx=(Math.random()-.5)*2.6,vy=-Math.random()*2.2,px=x,py=y,o=1;
+   (function f(){px+=vx;py+=vy;vy+=.12;vx*=.97;o-=.03;c.setAttribute('cx',px);c.setAttribute('cy',py);c.setAttribute('opacity',o);if(o>0)requestAnimationFrame(f);else c.remove();})();})();}
+}
+function show(L){L.ts.forEach(function(t){t.style.fillOpacity=1;});}
+function engrave(){
+  run++;var my=run;clearTimeout(timer);bG.disabled=true;bM.disabled=true;
+  build();orn.setAttribute('opacity','0');orn.querySelectorAll('.o').forEach(function(o){if(o.getAttribute('fill')&&o.getAttribute('fill')!=='none')o.setAttribute('fill','url(#vcut)');else o.setAttribute('stroke',o.tagName==='path'&&o.getAttribute('d').indexOf('H210')>0?'#6d7277':'url(#vcut)');});
+  chisel.setAttribute('opacity','1');
+  var i=-1;
+  function next(){
+    if(my!==run)return;
+    i++;
+    if(i===0){orn.style.transition='opacity 1s';orn.setAttribute('opacity','1');}
+    if(i>=letters.length){chisel.style.transform='';chisel.setAttribute('opacity','0');bM.disabled=false;bM.textContent='Neu meisseln';bG.disabled=false;return;}
+    var L=letters[i],e=extent(L);
+    chisel.style.transform='translate('+(e.x+3)+'px,'+(e.y-e.h*.35)+'px)';
+    var c=chisel.querySelector('.c');c.classList.remove('strike');void c.getBBox();c.classList.add('strike');
+    timer=setTimeout(function(){
+      if(my!==run)return;
+      show(L);puff(e.x,e.y-e.h*.25,9);
+      stone.classList.remove('shake');void stone.getBBox();stone.classList.add('shake');
+      if(navigator.vibrate)try{navigator.vibrate(12);}catch(_){}
+      timer=setTimeout(next,L.line?120:190);
+    },170);
+  }
+  chisel.style.transform='translate(300px,40px)';
+  setTimeout(next,250);
+}
+function gild(instant){
+  bG.disabled=true;
+  var orns=orn.querySelectorAll('.o');
+  letters.forEach(function(L,i){var f=function(){L.ts[2].style.fill='url(#gold)';L.ts[1].style.fillOpacity=.25;var e=extent(L);if(!instant)spark(e.x,e.y-e.h*.4);};instant?f():setTimeout(f,i*70);});
+  var f2=function(){orns.forEach(function(o){if(o.getAttribute('fill')&&o.getAttribute('fill')!=='none')o.setAttribute('fill','url(#gold)');else o.setAttribute('stroke','url(#gold)');});};
+  instant?f2():setTimeout(f2,letters.length*70);
+}
+function spark(x,y){
+  var s=el('path',{d:'M0 -6 L1.2 -1.2 L6 0 L1.2 1.2 L0 6 L-1.2 1.2 L-6 0 L-1.2 -1.2 Z',fill:'#fff3cf',transform:'translate('+x+' '+y+') scale(0)'},dust);
+  var t0=performance.now();(function f(t){var k=(t-t0)/600;if(k>1){s.remove();return;}var sc=Math.sin(k*Math.PI)*1.2;s.setAttribute('transform','translate('+x+' '+y+') rotate('+k*90+') scale('+sc+')');requestAnimationFrame(f);})(t0);
+}
+bM.addEventListener('click',engrave);
+bG.addEventListener('click',function(){gild(false);});
+[in1,in2].forEach(function(i){i.addEventListener('keydown',function(e){if(e.key==='Enter'){i.blur();engrave();}});});
+// Einblenden
+var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1}):null;
+document.querySelectorAll('.rv').forEach(function(x){io?io.observe(x):x.classList.add('in');});
+// Automatisch meisseln, wenn die Tafel sichtbar wird
+var auto=false,tab=document.getElementById('tablet');
+function finish(){auto=true;run++;clearTimeout(timer);build();letters.forEach(show);orn.style.transition='none';orn.setAttribute('opacity','1');chisel.setAttribute('opacity','0');gild(true);bM.disabled=false;bM.textContent='Neu meisseln';bG.disabled=true;}
+window.pdfMode=function(){document.documentElement.classList.add('pdf');document.querySelectorAll('details').forEach(function(d){d.open=true;});document.querySelectorAll('.rv').forEach(function(x){x.classList.add('in');});finish();};
+(document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){
+  if(document.documentElement.classList.contains('pdf')){window.pdfMode();return;}
+  build();
+  if('IntersectionObserver' in window){var o2=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!auto){auto=true;o2.disconnect();setTimeout(engrave,400);}},{threshold:.55});o2.observe(tab);}
+});
+})();
+</script>
+</body>
+</html>

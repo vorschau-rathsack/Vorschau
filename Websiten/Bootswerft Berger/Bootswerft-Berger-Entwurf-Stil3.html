@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bootswerft Berger – Entwurf «Signalflaggen»</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Spectral:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--n0:#08111e;--n1:#0d1b2e;--n2:#14273f;--n3:#1d3554;--br:#c9a45c;--br2:#e6cc8f;--br3:#8f6f33;--cr:#efe6d2;--cr2:#b9b2a2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Spectral,Georgia,serif;background:var(--n1);color:var(--cr);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05}
+.demo{background:var(--n0);color:var(--br2);font-size:.8rem;text-align:center;padding:8px 14px;line-height:1.35;border-bottom:1px solid rgba(201,164,92,.35)}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+.ey{font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;color:var(--br);font-weight:600}
+.rule{display:flex;align-items:center;gap:10px;color:var(--br);margin:14px 0}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--br),transparent)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:30px 0 34px;text-align:center;background:radial-gradient(120% 70% at 50% 0%,#1c3556 0%,var(--n1) 60%)}
+.hero svg.sea{position:absolute;left:0;right:0;bottom:0;width:100%;height:150px}
+.hero .in{position:relative;z-index:2}
+.spell{display:flex;justify-content:center;gap:6px;margin:4px auto 0;height:96px;position:relative}
+.spell::before{content:"";position:absolute;left:4%;right:4%;top:8px;height:24px;border-top:1.5px solid var(--br3);border-radius:50%/100% 100% 0 0;transform:scaleY(-1);transform-origin:top}
+.spell .f{width:48px;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;opacity:0;transform:translateY(-40px) rotate(-14deg)}
+.spell .f.in{animation:drop 1.1s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes drop{0%{opacity:0;transform:translateY(-40px) rotate(-14deg)}50%{opacity:1}100%{opacity:1;transform:none}}
+.spell .f.sw{animation:sway 3.4s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.spell .f i{width:1px;height:12px;background:var(--br3)}
+.spell .f svg{width:46px;height:31px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
+.spell .f small{font-size:.62rem;letter-spacing:.12em;color:var(--br);margin-top:4px;text-transform:uppercase}
+.hero h1{font-size:clamp(2.6rem,13vw,4rem);margin-top:14px;color:#fff}
+.hero h1 em{display:block;font-style:italic;font-weight:500;color:var(--br2);font-size:.52em;margin-top:6px}
+.hero p.l{max-width:26em;margin:14px auto 0;color:var(--cr2)}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:2px;font-family:Spectral,serif;font-weight:600;text-decoration:none;font-size:1rem;letter-spacing:.02em}
+.btn svg{width:19px;height:19px}
+.b1{background:linear-gradient(180deg,var(--br2),var(--br));color:var(--n0);box-shadow:0 6px 20px rgba(201,164,92,.25)}
+.b2{border:1px solid var(--br);color:var(--br2)}
+
+/* Signal-Buehne */
+.sig{padding:44px 0 30px;background:var(--n0)}
+.sig h2{font-size:clamp(2rem,9.5vw,2.8rem);color:#fff;text-align:center}
+.sig .sub{text-align:center;color:var(--cr2);margin-top:8px}
+.stage{position:relative;margin-top:20px;border:1px solid rgba(201,164,92,.35);background:linear-gradient(180deg,#10223a 0%,#0b1829 70%,#0a1524 100%);overflow:hidden}
+.stage .mastsvg{position:absolute;left:0;top:0;width:100%;height:300px}
+.hoisted{position:absolute;left:0;top:0;width:96px;height:64px;transform-origin:0 50%;will-change:transform}
+.hoisted svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
+.fly{position:absolute;z-index:5;pointer-events:none}
+.fly svg{width:100%;height:100%}
+.lines{position:relative;margin-top:300px;padding:6px 8px 18px}
+.row{position:relative;display:flex;justify-content:space-around;padding-top:10px;margin-bottom:12px}
+.row svg.rope{position:absolute;left:0;top:0;width:100%;height:24px;overflow:visible}
+.slot{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;width:84px;transform-origin:50% 0;animation:sway 3s ease-in-out infinite alternate;-webkit-tap-highlight-color:transparent}
+.slot:nth-child(2n){animation-duration:3.7s;animation-direction:alternate-reverse}
+.slot i{width:1px;height:9px;background:var(--br3)}
+.slot .fw{width:60px;height:40px;transition:opacity .3s,transform .3s}
+.slot .fw svg{width:100%;height:100%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+.slot b{font-family:"Cormorant Garamond",serif;font-size:1.05rem;color:var(--br2);margin-top:3px;line-height:1}
+.slot small{font-size:.62rem;letter-spacing:.05em;white-space:nowrap;color:var(--cr2);text-transform:uppercase}
+.slot.up .fw{opacity:.12}
+.slot:focus-visible .fw{outline:2px solid var(--br2);outline-offset:3px}
+.tip{position:absolute;left:50%;top:274px;transform:translateX(-50%);font-size:.85rem;color:var(--br2);font-style:italic;white-space:nowrap;transition:opacity .4s}
+.tip.off{opacity:0}
+.story{border-top:1px solid rgba(201,164,92,.35);background:var(--n2);clip-path:inset(0 0 100% 0);max-height:0;transition:clip-path .8s cubic-bezier(.2,.8,.2,1),max-height .8s}
+.story.open{clip-path:inset(0 0 0 0);max-height:900px}
+.story img{width:100%;height:220px;object-fit:cover}
+.story .tx{padding:18px 18px 22px}
+.story .badge{display:inline-flex;align-items:center;gap:8px;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--br)}
+.story .badge svg{width:30px;height:20px}
+.story h3{font-size:1.9rem;color:#fff;margin:6px 0 8px}
+.story p{color:var(--cr)}
+.story .more{margin-top:14px;display:inline-flex;min-height:44px;align-items:center;color:var(--br2);font-weight:600;text-decoration:none;border-bottom:1px solid var(--br)}
+
+/* Wort eintippen */
+.word{padding:46px 0;background:var(--n1)}
+.word h2{font-size:clamp(1.9rem,9vw,2.6rem);color:#fff}
+.word p{color:var(--cr2);margin-top:6px}
+.inp{display:flex;margin-top:16px;border:1px solid var(--br)}
+.inp input{flex:1;min-width:0;background:transparent;border:0;color:#fff;font:500 1.2rem "Cormorant Garamond",serif;letter-spacing:.14em;text-transform:uppercase;padding:12px 14px;outline:none}
+.inp input::placeholder{color:#6f7d8f;letter-spacing:.06em;text-transform:none;font-style:italic}
+.inp button{border:0;background:var(--br);color:var(--n0);font:600 .95rem Spectral,serif;padding:0 16px;cursor:pointer}
+.out{display:flex;flex-wrap:wrap;gap:12px 8px;margin-top:20px;min-height:70px;justify-content:center}
+.out .c{display:flex;flex-direction:column;align-items:center;width:52px}
+.out .c svg{width:52px;height:35px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
+.out .c b{font-family:"Cormorant Garamond",serif;color:var(--br2);font-size:1rem;line-height:1.2;margin-top:3px}
+.out .c small{font-size:.58rem;letter-spacing:.08em;color:var(--cr2);text-transform:uppercase}
+.out .c.pop{animation:pop .55s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{0%{opacity:0;transform:translateY(-18px) scale(.6) rotate(-10deg)}100%{opacity:1;transform:none}}
+.out .gap{width:20px}
+
+/* Klaus */
+.klaus{padding:50px 0;position:relative;overflow:hidden;background:var(--n2)}
+.klaus svg.rose{position:absolute;right:-120px;top:-60px;width:360px;height:360px;opacity:.13;pointer-events:none}
+.klaus .fr{width:150px;height:190px;margin:0 auto;border-radius:50%;padding:5px;background:linear-gradient(135deg,var(--br2),var(--br3));box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.klaus .fr img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.klaus h2{text-align:center;font-size:clamp(1.9rem,8.5vw,2.5rem);margin-top:18px;color:#fff}
+.klaus .role{text-align:center;color:var(--br);font-style:italic}
+.klaus blockquote{margin-top:22px;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:clamp(1.4rem,6.4vw,1.75rem);line-height:1.25;text-align:center;color:var(--cr)}
+.klaus .bio{margin-top:18px;color:var(--cr2)}
+
+/* Leistungen */
+.svc{padding:50px 0;background:var(--n1)}
+.svc h2{font-size:clamp(1.9rem,9vw,2.6rem);color:#fff}
+.svc ol{list-style:none;margin-top:18px;counter-reset:s}
+.svc li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid rgba(201,164,92,.22)}
+.svc li::before{content:counter(s,upper-roman);font-family:"Cormorant Garamond",serif;font-weight:700;font-size:1.25rem;color:var(--br)}
+.svc li b{font-family:"Cormorant Garamond",serif;font-size:1.3rem;color:#fff;display:block;line-height:1.15}
+.svc li span{color:var(--cr2);font-size:.96rem}
+.brandl{margin-top:20px;color:var(--cr2);font-size:.95rem}
+.brandl b{color:var(--br2);font-weight:500}
+
+/* Kontakt */
+.kontakt{padding:50px 0 30px;background:var(--n0);border-top:1px solid rgba(201,164,92,.3)}
+.kontakt h2{font-size:clamp(2rem,9vw,2.6rem);color:#fff;text-align:center}
+.kt{margin-top:20px;display:grid;gap:12px}
+.kt div{border:1px solid rgba(201,164,92,.3);padding:16px}
+.kt h3{font-size:1.25rem;color:var(--br2);margin-bottom:4px}
+.kt table{border-collapse:collapse;width:100%}
+.kt td{padding:2px 0;vertical-align:top}
+.kt td:first-child{width:4.6em;color:var(--br)}
+.ph{border:1px dashed var(--br);padding:1px 6px;font-size:.88em;color:var(--br2)}
+.fine{font-size:.8rem;color:#7d8899;margin-top:22px;text-align:center}
+
+/* PDF */
+html.pdf .spell .f{opacity:1;transform:none;animation:none}
+html.pdf .slot{animation:none}
+html.pdf .tip{display:none}
+html.pdf .story{transition:none}
+html.pdf svg{filter:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="flagdefs"></defs></svg>
+<div class="demo">Entwurf / Demo von Max Rathsack – keine offizielle Webseite der Bootswerft Berger GmbH</div>
+
+<section class="hero">
+  <svg class="sea" viewBox="0 0 430 150" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70 L60 52 L110 64 L170 30 L215 8 L260 30 L320 62 L380 50 L430 66 L430 150 L0 150Z" fill="#0f2036" opacity=".9"/>
+    <rect y="84" width="430" height="66" fill="#0a1729"/>
+    <g id="glint" stroke="#e6cc8f" stroke-linecap="round"></g>
+  </svg>
+  <div class="in wrap">
+    <p class="ey">Bootswerft · Spiez am Thunersee</p>
+    <div class="spell" id="spell" aria-label="BERGER in Signalflaggen"></div>
+    <h1>Bootswerft Berger<em>Boote sind unsere Leidenschaft!</em></h1>
+    <p class="l">Seit 1997 bauen, reparieren und restaurieren wir Boote in Holz und Kunststoff – mit Handwerk, das man nicht sieht, aber spürt.</p>
+    <div class="btns">
+      <a class="btn b1" href="tel:+41336549054"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>033 654 90 54</a>
+      <a class="btn b2" href="mailto:info@bootswerftberger.ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg>E-Mail schreiben</a>
+    </div>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="wrap">
+    <p class="ey" style="text-align:center">Über die Toppen geflaggt</p>
+    <h2>Jede Flagge, ein Kapitel</h2>
+    <p class="sub">Tippen Sie eine Flagge an – sie wird am Mast gehisst und erzählt ein Stück Werftgeschichte.</p>
+  </div>
+  <div class="stage" id="stage">
+    <svg class="mastsvg" viewBox="0 0 430 300" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      <defs><linearGradient id="mg" x1="0" x2="1"><stop offset="0" stop-color="#8f6f33"/><stop offset=".5" stop-color="#e6cc8f"/><stop offset="1" stop-color="#8f6f33"/></linearGradient>
+      <radialGradient id="moon" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f6ecd2"/><stop offset=".6" stop-color="#e6cc8f" stop-opacity=".25"/><stop offset="1" stop-color="#e6cc8f" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="350" cy="62" r="46" fill="url(#moon)"/><circle cx="350" cy="62" r="13" fill="#f3e8c8"/>
+      <g fill="#e6cc8f"><circle cx="40" cy="30" r="1"/><circle cx="250" cy="20" r="1.2"/><circle cx="300" cy="120" r=".9"/><circle cx="200" cy="80" r=".8"/><circle cx="400" cy="160" r="1"/><circle cx="20" cy="120" r=".8"/></g>
+      <path d="M0 238 L70 226 L130 236 L210 200 L262 182 L320 204 L380 224 L430 218 L430 300 L0 300Z" fill="#132a45"/>
+      <rect y="246" width="430" height="54" fill="#0b1829"/>
+      <path d="M50 252 C90 262 190 262 230 252 L220 268 C180 274 100 274 62 268Z" fill="#c9a45c" opacity=".9"/>
+      <path d="M50 252 C90 262 190 262 230 252" fill="none" stroke="#e6cc8f" stroke-width="1.5"/>
+      <rect x="80" y="20" width="6" height="236" fill="url(#mg)"/>
+      <rect x="62" y="82" width="42" height="4" rx="2" fill="url(#mg)"/>
+      <circle cx="83" cy="18" r="5" fill="#e6cc8f"/>
+      <path d="M83 20 L52 252 M83 20 L226 252" stroke="#c9a45c" stroke-width=".8" opacity=".6"/>
+      <path id="halyard" d="M90 22 L90 240" stroke="#efe6d2" stroke-width="1.2" stroke-dasharray="3 3" opacity=".8"/>
+      <circle cx="90" cy="22" r="2.4" fill="none" stroke="#e6cc8f" stroke-width="1.2"/>
+      <g id="mlight"><circle cx="83" cy="10" r="3" fill="#fff6d8"/><circle cx="83" cy="10" r="10" fill="#fff6d8" opacity=".25"/></g>
+    </svg>
+    <div class="hoisted" id="hoisted" style="display:none"><svg id="hsvg" viewBox="0 0 60 40"></svg></div>
+    <p class="tip" id="tip">↓ Flagge antippen</p>
+    <div class="lines" id="lines"></div>
+    <article class="story" id="story"><img id="simg" alt="" width="600" height="450"><div class="tx"><span class="badge" id="sbadge"></span><h3 id="sh"></h3><p id="sp"></p><a class="more" href="tel:+41336549054">Darüber reden? 033 654 90 54</a></div></article>
+  </div>
+</section>
+
+<section class="word">
+  <div class="wrap">
+    <p class="ey">Ihr Bootsname</p>
+    <h2>Wie heisst Ihr Boot – in Flaggen?</h2>
+    <p>Tippen Sie einen Namen ein. Jede Flagge des internationalen Signalbuchs steht für einen Buchstaben.</p>
+    <form class="inp" id="wform" onsubmit="return false"><input id="winp" maxlength="16" placeholder="z.B. Gioja" autocomplete="off" aria-label="Wort"><button type="submit">Flaggen</button></form>
+    <div class="out" id="wout"></div>
+  </div>
+</section>
+
+<section class="klaus">
+  <svg class="rose" id="rose" viewBox="-100 -100 200 200" aria-hidden="true"><g fill="none" stroke="#c9a45c"><circle r="96" stroke-width="1"/><circle r="88" stroke-width=".6"/><circle r="40" stroke-width=".6"/></g><g fill="#c9a45c"><path d="M0 -92 L8 0 L0 92 L-8 0Z"/><path d="M-92 0 L0 8 L92 0 L0 -8Z"/><path d="M-50 -50 L4 -4 L50 50 L-4 4Z" opacity=".6"/><path d="M50 -50 L4 4 L-50 50 L-4 -4Z" opacity=".6"/></g></svg>
+  <div class="wrap" style="position:relative">
+    <div class="fr"><img src="https://www.bootswerft-berger.ch/images/bwb/team/klaus_berger.jpg" alt="Niklaus Berger" width="256" height="256"></div>
+    <h2>Niklaus «Klaus» Berger</h2>
+    <p class="role">Geschäftsführer · Bootbauer · Regattasegler</p>
+    <blockquote>«Kunst ist ein neues Boot zu bauen, noch höhere Kunst ist ein Boot zu reparieren, ohne dass jemandem dies auffällt!»</blockquote>
+    <p class="bio">Lehre bei der Müller AG, Segelschule Thunersee, Chantier Naval Lüthi am Genfersee, drei Jahre in den USA und danach Ch. Wilke &amp; Co. – 1997 gründete er in Spiez die «Bootswerft Wassersport Berger», seit 2007 eine GmbH. Heute arbeiten acht Personen in der Werft: vier Bootbauer, Administration, ein Lehrling und ein Bootfachwart.</p>
+  </div>
+</section>
+
+<section class="svc">
+  <div class="wrap">
+    <p class="ey">Leistungen</p>
+    <h2>Das Handwerk im Überblick</h2>
+    <ol>
+      <li><p><b>Unterhalt &amp; Reparaturen</b><span>In Holz und Kunststoff – Epoxi, Karbon, Osmosesanierung.</span></p></li>
+      <li><p><b>Neumalerei &amp; Restaurationen</b><span>Neumalerei mit AWL Grip, Restaurationen alter Boote, Teakdeck.</span></p></li>
+      <li><p><b>Neubauten &amp; Umbauten</b><span>Zum Beispiel ein Stehruderboot, dazu Innenausbau.</span></p></li>
+      <li><p><b>Riggingservice &amp; Tuning</b><span>Für Fahrten- und Regattasegler.</span></p></li>
+      <li><p><b>Winterlager</b><span>Rund 80 Plätze draussen und unter Dach – zum Pauschalpreis.</span></p></li>
+      <li><p><b>Transporte</b><span>Bis 2,8 t – auch ans Mittelmeer oder an den Atlantik.</span></p></li>
+      <li><p><b>Beratung &amp; Expertisen</b><span>Unabhängige Einschätzung Ihres Bootes.</span></p></li>
+      <li><p><b>Sonderanfertigungen</b><span>Aus Karbon und Holz.</span></p></li>
+      <li><p><b>Verkauf</b><span>Neu- und Gebrauchtboote, Zubehör und Motoren.</span></p></li>
+    </ol>
+    <p class="brandl">Marken u.a.: <b>ePropulsion · Honda · Harken · Garmin · Raymarine</b></p>
+  </div>
+</section>
+
+<section class="kontakt">
+  <div class="wrap">
+    <p class="ey" style="text-align:center">Kontakt</p>
+    <h2>Willkommen in der Werft</h2>
+    <div class="btns">
+      <a class="btn b1" href="tel:+41336549054">033 654 90 54 anrufen</a>
+      <a class="btn b2" href="mailto:info@bootswerftberger.ch">info@bootswerftberger.ch</a>
+    </div>
+    <div class="kt">
+      <div><h3>Adresse</h3><p>Bootswerft Berger GmbH<br>Industriestrasse 34<br>3700 Spiez</p></div>
+      <div><h3>Öffnungszeiten</h3><table><tr><td>Mo–Fr</td><td>7.30–12.00 und 13.30–17.00</td></tr><tr><td>Sa</td><td>nach telefonischer Vereinbarung</td></tr></table></div>
+      <div><h3>Stimmen unserer Kunden</h3><p><span class="ph">Platzhalter – hier folgen echte Bewertungen</span></p></div>
+    </div>
+    <p class="fine">UID CHE-113.398.971 · Fotos provisorisch von bootswerft-berger.ch<br>Entwurf / Demo von Max Rathsack – keine offizielle Webseite der Bootswerft Berger GmbH.</p>
+  </div>
+</section>
+
+<script>
+(function(){
+"use strict";
+var NS="http://www.w3.org/2000/svg";
+var R="#c8102e",Bl="#1d4fa8",Y="#f5c400",K="#111418",W="#fbfaf4";
+function r(x,y,w,h,c){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>'}
+function pg(p,c){return '<polygon points="'+p+'" fill="'+c+'"/>'}
+// Internationales Signalbuch, Feld 60 x 40
+var F={
+ A:pg("0,0 30,0 30,40 0,40",W)+pg("30,0 60,0 45,20 60,40 30,40",Bl),
+ B:pg("0,0 60,0 45,20 60,40 0,40",R),
+ C:r(0,0,60,8,Bl)+r(0,8,60,8,W)+r(0,16,60,8,R)+r(0,24,60,8,W)+r(0,32,60,8,Bl),
+ D:r(0,0,60,40,Y)+r(0,10,60,20,Bl),
+ E:r(0,0,60,20,Bl)+r(0,20,60,20,R),
+ F:r(0,0,60,40,W)+pg("30,0 60,20 30,40 0,20",R),
+ G:r(0,0,10,40,Y)+r(10,0,10,40,Bl)+r(20,0,10,40,Y)+r(30,0,10,40,Bl)+r(40,0,10,40,Y)+r(50,0,10,40,Bl),
+ H:r(0,0,30,40,W)+r(30,0,30,40,R),
+ I:r(0,0,60,40,Y)+'<circle cx="30" cy="20" r="10" fill="'+K+'"/>',
+ J:r(0,0,60,40,Bl)+r(0,13.33,60,13.34,W),
+ K:r(0,0,30,40,Y)+r(30,0,30,40,Bl),
+ L:r(0,0,30,20,Y)+r(30,0,30,20,K)+r(0,20,30,20,K)+r(30,20,30,20,Y),
+ M:r(0,0,60,40,Bl)+'<path d="M0 0L60 40M60 0L0 40" stroke="'+W+'" stroke-width="8"/>',
+ N:(function(){var s="";for(var i=0;i<4;i++)for(var j=0;j<4;j++)s+=r(j*15,i*10,15,10,(i+j)%2?W:Bl);return s})(),
+ O:pg("0,0 60,0 60,40",R)+pg("0,0 0,40 60,40",Y),
+ P:r(0,0,60,40,Bl)+r(20,13.33,20,13.34,W),
+ Q:r(0,0,60,40,Y),
+ R:r(0,0,60,40,R)+r(25,0,10,40,Y)+r(0,15,60,10,Y),
+ S:r(0,0,60,40,W)+r(20,13.33,20,13.34,Bl),
+ T:r(0,0,20,40,R)+r(20,0,20,40,W)+r(40,0,20,40,Bl),
+ U:r(0,0,30,20,R)+r(30,0,30,20,W)+r(0,20,30,20,W)+r(30,20,30,20,R),
+ V:r(0,0,60,40,W)+'<path d="M0 0L60 40M60 0L0 40" stroke="'+R+'" stroke-width="8"/>',
+ W:r(0,0,60,40,Bl)+r(10,6.67,40,26.66,W)+r(20,13.33,20,13.34,R),
+ X:r(0,0,60,40,W)+r(25,0,10,40,Bl)+r(0,15,60,10,Bl),
+ Y:r(0,0,60,40,Y)+'<path d="M-40 0L20 60M-20 0L40 60M0 0L60 60M20 0L80 60M40 0L100 60M60 0L120 60" stroke="'+R+'" stroke-width="7" transform="translate(-6 -10)"/>',
+ Z:pg("0,0 60,0 30,20",Y)+pg("60,0 60,40 30,20",Bl)+pg("0,40 60,40 30,20",R)+pg("0,0 0,40 30,20",K)
+};
+var NAME={A:"Alfa",B:"Bravo",C:"Charlie",D:"Delta",E:"Echo",F:"Foxtrot",G:"Golf",H:"Hotel",I:"India",J:"Juliett",K:"Kilo",L:"Lima",M:"Mike",N:"November",O:"Oscar",P:"Papa",Q:"Quebec",R:"Romeo",S:"Sierra",T:"Tango",U:"Uniform",V:"Victor",W:"Whiskey",X:"X-ray",Y:"Yankee",Z:"Zulu"};
+function outline(L){return (L==="A"||L==="B")?'<polygon points="0,0 60,0 45,20 60,40 0,40" fill="none" stroke="rgba(0,0,0,.35)" stroke-width=".8"/>':'<rect width="60" height="40" fill="none" stroke="rgba(0,0,0,.35)" stroke-width=".8"/>'}
+var defs="";Object.keys(F).forEach(function(L){defs+='<symbol id="fl-'+L+'" viewBox="0 0 60 40">'+F[L]+outline(L)+'</symbol>'});
+document.getElementById("flagdefs").innerHTML=defs;
+function flag(L){return '<svg viewBox="0 0 60 40" role="img" aria-label="Flagge '+NAME[L]+'"><use href="#fl-'+L+'"/></svg>'}
+
+// BERGER oben
+var spell=document.getElementById("spell");
+"BERGER".split("").forEach(function(L,i){var d=document.createElement("div");d.className="f";d.innerHTML="<i></i>"+flag(L)+"<small>"+NAME[L]+"</small>";spell.appendChild(d);
+ setTimeout(function(){d.classList.add("in");setTimeout(function(){d.classList.remove("in");d.style.opacity=1;d.style.transform="none";d.classList.add("sw");d.style.animationDelay=(-i*.6)+"s"},1150)},350+i*280)});
+
+// Geschichten
+var I="https://www.bootswerft-berger.ch/images/";
+var ST=[
+ {L:"A",t:"Alinghi",p:"Seit 2002 bildet die Werft Lehrlinge aus. Einige von ihnen halfen später beim Bau der Alinghi – der Schweizer Siegeryacht des America's Cup.",img:I+"bwb/neubauten/slideshow/stehruderboot-bwb_01.jpg"},
+ {L:"U",t:"USA",p:"Drei Jahre arbeitete Klaus Berger in den USA. Dort baute er eine 17-m-Regattayacht zur Cruisingyacht um.",img:I+"bootswerftberger_bg1.jpg"},
+ {L:"R",t:"Restaurationen",p:"«Alte Boote sind unsere Passion!» Restaurationen alter Boote und Teakdecks – wie beim Holzboot Gioja.",img:I+"bwb/neumalerei-und-restaurationen/Gioja/01_gioja_05.jpg"},
+ {L:"N",t:"Neumalerei",p:"Neumalerei mit AWL Grip in der eigenen Halle – hier eine Lüthi 850.",img:I+"bwb/neumalerei-und-restaurationen/Luethi-850/luethi-850_01.jpg"},
+ {L:"K",t:"Kunststoff & Karbon",p:"Unterhalt und Reparaturen in Kunststoff: Epoxi, Karbon, Osmosesanierung – auch nach einem Sturmschaden wie bei dieser Mumm 30.",img:I+"bwb/reparaturen/gallery/mumm30/mumm30_01.jpg"},
+ {L:"S",t:"Stehruderboot",p:"Neubauten und Umbauten, Innenausbau und Sonderanfertigungen aus Karbon und Holz – zum Beispiel ein Stehruderboot.",img:I+"bwb/neubauten/stehruderboot-im-bau/01_stehruderboot_09.jpg"},
+ {L:"W",t:"Winterlager",p:"Rund 80 Plätze draussen und unter Dach – zum Pauschalpreis.",img:I+"bwb/winterlager/gallery/01_winterlager-fuer-boote_01.jpg"},
+ {L:"T",t:"Transporte",p:"Boote bis 2,8 t – in die Werft, an einen anderen See oder ans Mittelmeer und an den Atlantik.",img:I+"bwb/transporte/transport-bwb_01.jpg"},
+ {L:"G",t:"Gründung 1997",p:"Am 1. Oktober 1997 gründete Klaus Berger die «Bootswerft Wassersport Berger» in Spiez. Seit 2007 ist sie eine GmbH.",img:I+"bwb/team/klaus_berger.jpg"},
+ {L:"E",t:"Expertisen",p:"Beratung und Expertisen – vor dem Kauf, nach einem Schaden oder vor einer Restauration.",img:I+"bwb/reparaturen/reparaturen-bwb_01.jpg"},
+ {L:"V",t:"Verkauf",p:"Neu- und Gebrauchtboote, Zubehör und Motoren – unter anderem von ePropulsion, Honda, Harken, Garmin und Raymarine.",img:I+"bwb/unterhalt/slideshow/unterhalt-bwb_02.jpg"}
+];
+var lines=document.getElementById("lines"),stage=document.getElementById("stage"),hoisted=document.getElementById("hoisted"),hsvg=document.getElementById("hsvg"),tip=document.getElementById("tip");
+var story=document.getElementById("story"),simg=document.getElementById("simg"),sbadge=document.getElementById("sbadge"),sh=document.getElementById("sh"),sp=document.getElementById("sp");
+[[0,4],[4,8],[8,11]].forEach(function(rg){
+ var row=document.createElement("div");row.className="row";
+ row.innerHTML='<svg class="rope" viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M0 2 Q50 22 100 2" fill="none" stroke="#8f6f33" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg>';
+ ST.slice(rg[0],rg[1]).forEach(function(s,k){var i=rg[0]+k;var b=document.createElement("button");b.className="slot";b.dataset.i=i;b.setAttribute("aria-label","Flagge "+NAME[s.L]+": "+s.t);
+  var n=rg[1]-rg[0],x=(k+.5)/n,sag=20*4*x*(1-x);b.style.marginTop=f1(sag*.55)+"px";
+  b.innerHTML='<i></i><span class="fw">'+flag(s.L)+'</span><b>'+s.L+'</b><small>'+s.t.split(" ")[0].replace('Gründung','Gründung')+'</small>';
+  b.addEventListener("click",function(){hoist(i)});row.appendChild(b)});
+ lines.appendChild(row);
+});
+function f1(n){return Math.round(n*10)/10}
+// Flatter-Flagge aus Streifen
+var N=16,strips=[];
+function setHoistFlag(L){
+ var s="";for(var i=0;i<N;i++){var w=60/N;s+='<svg x="'+f1(i*w)+'" y="0" width="'+f1(w+.25)+'" height="40" viewBox="'+f1(i*w)+' 0 '+f1(w+.25)+' 40" preserveAspectRatio="none" overflow="hidden"><use href="#fl-'+L+'" width="60" height="40"/><rect x="0" y="0" width="60" height="40" fill="#000" opacity="0"/></svg>'}
+ hsvg.innerHTML=s;strips=[].slice.call(hsvg.children);
+}
+var cur=-1,busy=false;
+function mastPos(){var sr=stage.getBoundingClientRect(),m=stage.querySelector(".mastsvg").getBoundingClientRect(),sc=m.width/430;
+ // Halyard bei x=90, oben y=24, unten y=236 (viewBox); preserveAspectRatio slice am oberen Rand
+ var off=(m.width-430*sc)/2;return {x:m.left-sr.left+off+90*sc,top:24*sc,bot:226*sc,sc:sc}}
+function placeHoisted(){var m=mastPos();hoisted.style.left=f1(m.x)+"px";hoisted.style.top=f1(m.top)+"px"}
+function hoist(i,instant){
+ if(busy||i===cur)return;
+ tip.classList.add("off");
+ var s=ST[i],slot=lines.querySelector('.slot[data-i="'+i+'"]'),m=mastPos();
+ var prev=cur;cur=i;
+ lines.querySelectorAll(".slot").forEach(function(e){e.classList.toggle("up",+e.dataset.i===i)});
+ if(instant){setHoistFlag(s.L);hoisted.style.display="block";placeHoisted();openStory(i,false);return}
+ busy=true;
+ var sr=stage.getBoundingClientRect(),fr=slot.querySelector(".fw").getBoundingClientRect();
+ var fly=document.createElement("div");fly.className="fly";fly.innerHTML=flag(s.L);
+ fly.style.transformOrigin="0 0";fly.style.left=(fr.left-sr.left)+"px";fly.style.top=(fr.top-sr.top)+"px";fly.style.width=fr.width+"px";fly.style.height=fr.height+"px";stage.appendChild(fly);
+ // alte Flagge niederholen
+ if(prev>=0){hoisted.animate([{transform:"translateY(0)",opacity:1},{transform:"translateY("+f1(m.bot-m.top)+"px)",opacity:0}],{duration:650,easing:"ease-in",fill:"forwards"})}
+ story.classList.remove("open");
+ var dx=m.x-(fr.left-sr.left),dyB=m.bot-(fr.top-sr.top),dyT=m.top-(fr.top-sr.top),sc=96/fr.width;
+ var hal=document.getElementById("halyard");
+ var a=fly.animate([
+  {transform:"translate(0,0) scale(1) rotate(0)",offset:0},
+  {transform:"translate("+f1(dx*.5)+"px,"+f1(dyB-60)+"px) scale(1.15) rotate(-12deg)",offset:.22},
+  {transform:"translate("+f1(dx)+"px,"+f1(dyB)+"px) scale("+f1(sc)+") rotate(0)",offset:.38},
+  {transform:"translate("+f1(dx)+"px,"+f1(dyT)+"px) scale("+f1(sc)+") rotate(0)",offset:1}
+ ],{duration:1900,easing:"cubic-bezier(.45,0,.3,1)",fill:"forwards"});
+ hal.animate([{strokeDashoffset:0},{strokeDashoffset:-60}],{duration:1900,easing:"ease-in-out"});
+ a.onfinish=function(){setHoistFlag(s.L);hoisted.getAnimations().forEach(function(x){x.cancel()});hoisted.style.display="block";placeHoisted();fly.remove();busy=false;openStory(i,true);t0=performance.now()};
+}
+function openStory(i,scroll){
+ var s=ST[i];simg.src=s.img;simg.alt=s.t;sbadge.innerHTML=flag(s.L)+s.L+" · "+NAME[s.L];sh.textContent=s.t;sp.textContent=s.p;
+ story.classList.add("open");
+ if(scroll){var r=story.getBoundingClientRect();if(r.top>innerHeight*.75)scrollBy({top:r.top-innerHeight*.45,behavior:"smooth"})}
+}
+var t0=performance.now();
+function wave(now){
+ var pdf=document.documentElement.classList.contains("pdf");
+ if(pdf&&cur<0){hoist(0,true)}
+ var t=(now-t0)/1000,amp=pdf?2.2:3.4+4*Math.exp(-t*1.2);
+ strips.forEach(function(e,i){var x=i/(N-1),ph=(pdf?1.2:t*7.5)-i*.55;var y=amp*x*Math.sin(ph);e.setAttribute("y",f1(y));var sh=e.lastChild;sh.setAttribute("opacity",(Math.max(0,Math.cos(ph))*.16*x).toFixed(2))});
+ if(cur>=0){placeHoisted()}
+ requestAnimationFrame(wave);
+}
+requestAnimationFrame(wave);
+// Mondlicht-Glitzern im Hero
+var gl=document.getElementById("glint"),gls=[];for(var k=0;k<22;k++){var l=document.createElementNS(NS,"line");var y=92+Math.random()*54,x=215+(Math.random()-.5)*(30+(y-90)*2.2),w=4+Math.random()*10;l.setAttribute("x1",f1(x-w/2));l.setAttribute("x2",f1(x+w/2));l.setAttribute("y1",f1(y));l.setAttribute("y2",f1(y));l.setAttribute("stroke-width","1.4");gl.appendChild(l);gls.push({e:l,p:Math.random()*6})}
+(function tw(n){var pdf=document.documentElement.classList.contains("pdf");gls.forEach(function(g){g.e.setAttribute("opacity",pdf?.5:(.15+.7*Math.abs(Math.sin(n/700+g.p))).toFixed(2))});requestAnimationFrame(tw)})(0);
+// Kompassrose dreht mit dem Scrollen
+var rose=document.getElementById("rose");addEventListener("scroll",function(){rose.style.transform="rotate("+f1(scrollY*.12)+"deg)"},{passive:true});
+// Wort -> Flaggen
+var winp=document.getElementById("winp"),wout=document.getElementById("wout"),wt;
+function norm(s){return s.toUpperCase().replace(/Ä/g,"AE").replace(/Ö/g,"OE").replace(/Ü/g,"UE").replace(/ß/g,"SS").replace(/[ÀÁÂ]/g,"A").replace(/[ÈÉÊ]/g,"E").replace(/[ÌÍÎ]/g,"I").replace(/[ÒÓÔ]/g,"O").replace(/[ÙÚÛ]/g,"U").replace(/Ç/g,"C")}
+function render(word,anim){
+ wout.innerHTML="";norm(word).slice(0,18).split("").forEach(function(c,i){
+  if(!F[c]){if(c===" "||c==="-"){var g=document.createElement("span");g.className="gap";wout.appendChild(g)}return}
+  var d=document.createElement("div");d.className="c"+(anim?" pop":"");d.style.animationDelay=(i*.09)+"s";d.innerHTML=flag(c)+"<b>"+c+"</b><small>"+NAME[c]+"</small>";wout.appendChild(d)});
+}
+winp.addEventListener("input",function(){clearTimeout(wt);wt=setTimeout(function(){render(winp.value||"Thunersee",true)},180)});
+document.getElementById("wform").addEventListener("submit",function(){render(winp.value||"Thunersee",true)});
+render("Thunersee",false);
+})();
+</script>
+</body>
+</html>

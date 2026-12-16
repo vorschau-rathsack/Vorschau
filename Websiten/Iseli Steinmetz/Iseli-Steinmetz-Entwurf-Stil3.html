@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Masswerk – André Iseli Stein- &amp; Bildhauerwerkstatt (Entwurf)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e4e8e1;--bg2:#d6ddd3;--ink:#1d2925;--mut:#55635d;--green:#6b7f66;--deep:#2f4339;--stone:#b4bfae;--line:#c3ccbf;--lc:#e8b04a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"IBM Plex Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}
+.demo{background:var(--deep);color:#dfe7da;font-size:.78rem;text-align:center;padding:8px 14px;line-height:1.35}
+.wrap{max-width:560px;margin:0 auto;padding-left:18px;padding-right:18px}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+h1,h2{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;text-transform:uppercase;line-height:1;letter-spacing:.01em}
+/* Kopf */
+.hd{padding-top:26px}
+.hd .row{display:flex;justify-content:space-between;align-items:baseline}
+.hd h1{font-size:clamp(3.4rem,21vw,6rem);margin-top:12px;color:var(--deep)}
+.hd p.sub{margin-top:8px;font-size:1.04rem;color:var(--mut);max-width:32ch}
+/* Fenster */
+.rose{position:relative;margin-top:16px;padding:0 0 10px}
+.beam{position:absolute;left:8%;right:8%;top:42%;height:62%;background:linear-gradient(var(--lc),transparent 80%);clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);opacity:0;transition:opacity .8s,background .6s;pointer-events:none}
+.rose.lit .beam{opacity:.22}
+.rose svg{position:relative;width:100%;height:auto;display:block;overflow:visible;-webkit-tap-highlight-color:transparent}
+#win{transform-origin:0 0;transform-box:view-box;transition:transform 1.1s cubic-bezier(.6,.05,.25,1)}
+#spin{transform-origin:0 0;animation:spinIn 2.8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes spinIn{from{transform:rotate(-60deg) scale(.82)}to{transform:none}}
+.tr{fill:none;stroke:var(--deep);stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.glass{cursor:pointer;opacity:0;animation:gin 1s ease forwards,shim 5s ease-in-out infinite;transition:fill .5s}
+@keyframes gin{to{opacity:.45}}
+@keyframes shim{0%,100%{fill-opacity:.75}50%{fill-opacity:1}}
+.glass.on{animation:gin 0s forwards;opacity:1!important;fill-opacity:1}
+.halo{opacity:0;transition:opacity .6s;pointer-events:none}
+.halo.on{opacity:.85}
+.hint{text-align:center;font-size:.9rem;color:var(--mut);margin-top:6px}
+.hint b{color:var(--deep)}
+.pool{height:22px;margin:8px auto 0;width:70%;border-radius:50%;background:radial-gradient(closest-side,var(--lc),transparent);opacity:.0;transition:opacity .8s,background .6s}
+.rose.lit .pool{opacity:.55}
+/* Referenz-Liste */
+.reflist{margin-top:18px;display:grid;gap:0;border-top:1px solid var(--line)}
+.reflist button{all:unset;cursor:pointer;display:flex;gap:12px;align-items:center;padding:13px 4px;border-bottom:1px solid var(--line);font-weight:500}
+.reflist button i{flex:0 0 14px;height:14px;border:2px solid var(--deep);border-radius:50% 50% 0 0;background:var(--c)}
+.reflist button span{flex:1}
+.reflist button small{font-family:"IBM Plex Mono",monospace;color:var(--green);font-size:.72rem}
+/* Detail-Fenster */
+.dim{position:fixed;inset:0;background:rgba(20,30,26,.45);opacity:0;pointer-events:none;transition:opacity .4s;z-index:20}
+.dim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:460px;background:#f3f5f1;border-radius:18px 18px 0 0;z-index:21;transform:translateY(105%);transition:transform .55s cubic-bezier(.2,.8,.2,1);max-height:88vh;overflow:auto;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+.sheet.on{transform:none}
+.sheet .ar{height:8px;background:var(--lc);transition:background .5s}
+.sheet .media{position:relative;aspect-ratio:3/2;background:var(--bg2);overflow:hidden}
+.sheet .media img{width:100%;height:100%;object-fit:cover;animation:kb 9s ease-out both}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+.sheet .media svg{width:100%;height:100%}
+.sheet .x{position:absolute;top:10px;right:10px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(243,245,241,.92);font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.sheet .bd{padding:16px 18px 22px}
+.sheet h3{font-family:"Big Shoulders Display",sans-serif;font-weight:800;text-transform:uppercase;font-size:2rem;line-height:.95;margin-top:4px}
+.sheet p.pl{color:var(--green);font-weight:600;margin-top:4px}
+.sheet p.tx{margin-top:10px;color:var(--mut)}
+.sheet .nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.sheet .nav button{min-height:48px;border-radius:4px;border:1.5px solid var(--deep);background:transparent;font:inherit;font-weight:600;cursor:pointer;color:var(--deep)}
+.sheet .nav button.f{background:var(--deep);color:#fff}
+.ph{display:inline-block;background:#fff3c4;color:#6b5510;padding:0 5px;border-radius:3px;font-size:.88em}
+/* Abschnitte */
+section.s{padding:56px 0 4px}
+h2{font-size:clamp(2.4rem,13vw,3.6rem);margin-top:8px;color:var(--deep)}
+.s p.t{margin-top:12px;color:var(--mut)}
+.wall{margin-top:22px;display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.blk{background:linear-gradient(160deg,#c6cfbf,#aab6a3);border:1px solid #93a08c;border-radius:2px;padding:12px 10px;min-height:76px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:600;font-size:.92rem;line-height:1.2;color:var(--ink);opacity:0;transform:translateY(-40px) rotate(-2deg);transition:transform .7s cubic-bezier(.3,1.5,.5,1),opacity .4s}
+.blk small{display:block;font-family:"IBM Plex Mono",monospace;font-size:.64rem;color:var(--deep);opacity:.75;margin-bottom:4px;font-weight:500}
+.wall.in .blk{opacity:1;transform:none}
+.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}
+.blk.dk{background:linear-gradient(160deg,#3e5449,#2b3c34);color:#eef2ea;border-color:#22312a}
+.blk.dk small{color:#b8c8b0}
+.tl{margin-top:20px;display:grid;gap:0}
+.tl div{display:grid;grid-template-columns:88px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.tl b{font-family:"Big Shoulders Display",sans-serif;font-size:1.5rem;line-height:1;color:var(--green)}
+.tl span{color:var(--ink)}
+figure{margin-top:20px;background:#f3f5f1;border:1px solid var(--line)}
+figure img{width:100%;aspect-ratio:5/4;object-fit:cover}
+figcaption{padding:10px 14px;font-size:.88rem;color:var(--mut)}
+.q{margin-top:22px;padding-left:16px;border-left:4px solid var(--green);font-size:1.15rem;font-weight:500}
+.q small{display:block;font-size:.82rem;color:var(--mut);font-weight:400;margin-top:4px}
+.box{margin-top:18px;padding:14px;border:1.5px dashed var(--stone);text-align:center;color:var(--mut);font-size:.92rem}
+.kontakt{margin-top:20px;background:var(--deep);color:#e8eee4;padding:22px 18px;border-radius:4px}
+.kontakt h3{font-family:"Big Shoulders Display",sans-serif;font-weight:800;text-transform:uppercase;font-size:1.6rem;line-height:1}
+.kontakt p{margin-top:10px;color:#c9d5c4}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:4px;font-weight:600;text-decoration:none;border:1.5px solid #e8eee4;color:#e8eee4}
+.btn.f{background:var(--lc);border-color:var(--lc);color:#1d2925;transition:background .5s}
+.hdb{margin-top:16px}
+.hdb .btn{border-color:var(--deep);color:var(--deep)}
+.hdb .btn.f{color:#1d2925}
+footer{padding:34px 18px 42px;text-align:center;font-size:.8rem;color:var(--mut)}
+footer p+p{margin-top:6px}
+/* PDF */
+html.pdf #spin{animation:none}
+html.pdf .tr{animation:none;stroke-dashoffset:0}
+html.pdf .glass{animation:none;opacity:.5}
+html.pdf .glass.on{opacity:1}
+html.pdf .halo{display:none}
+html.pdf .dim{display:none}
+html.pdf .sheet{position:relative;transform:none;max-height:none;box-shadow:none;border:1px solid var(--line);border-radius:6px;margin:16px 18px 0;max-width:none;transition:none}
+html.pdf .sheet .media img{animation:none}
+html.pdf .sheet .x,html.pdf .sheet .nav{display:none}
+html.pdf .blk{opacity:1;transform:none;transition:none}
+@media (prefers-reduced-motion:reduce){#spin,.tr,.glass{animation:none}.tr{stroke-dashoffset:0}.glass{opacity:.7}}
+</style>
+</head>
+<body>
+<div class="demo">Entwurf / Demo von Max Rathsack – keine offizielle Webseite von André Iseli Stein- &amp; Bildhauerwerkstatt</div>
+
+<header class="wrap hd">
+  <div class="row"><span class="mono">Steinmetz · Denkmalpflege</span><span class="mono">Wimmis BE</span></div>
+  <h1>Mass&shy;werk</h1>
+  <p class="sub">Natursteinarbeiten und Restaurierungen im Sinne der Denkmalpflege – von André Iseli, Steinmetz- und Steinbildhauermeister.</p>
+  <div class="btns hdb">
+    <a class="btn f" href="tel:+41336543732">Anrufen</a>
+    <a class="btn" href="mailto:info@iseli-steinmetz.ch">E-Mail</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="rose" id="rose">
+    <div class="beam"></div>
+    <svg id="rsvg" viewBox="-210 -210 420 420" role="img" aria-label="Rosettenfenster mit Referenzen – Felder antippen">
+      <defs>
+        <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+      </defs>
+      <g id="spin"><g id="win">
+        <circle r="203" fill="#c9d1c3"/>
+        <circle r="186" fill="#26332d"/>
+        <g id="halos"></g>
+        <g id="glassG"></g>
+        <g id="trace"></g>
+      </g></g>
+    </svg>
+    <p class="hint"><b>Tippen Sie auf ein Glasfeld</b> – jedes öffnet eine Referenz.</p>
+    <div class="pool"></div>
+  </div>
+  <div class="reflist" id="reflist"></div>
+</div>
+
+<div class="dim" id="dim"></div>
+<aside class="sheet" id="sheet" aria-live="polite">
+  <div class="ar"></div>
+  <div class="media" id="media"></div>
+  <button class="x" id="x" aria-label="Schliessen">×</button>
+  <div class="bd">
+    <p class="mono" id="num">Referenz 01 / 08</p>
+    <h3 id="ttl"></h3>
+    <p class="pl" id="pl"></p>
+    <p class="tx" id="tx"></p>
+    <div class="nav"><button id="prev">← Zurück</button><button class="f" id="next">Nächstes Feld →</button></div>
+  </div>
+</aside>
+
+<main class="wrap">
+  <section class="s">
+    <p class="mono">Leistungen</p>
+    <h2>Stein auf Stein</h2>
+    <p class="t">Vom Fassadenstein bis zum Grabmal – alles aus einer Werkstatt in Wimmis.</p>
+    <div class="wall" id="wall">
+      <div class="blk dk c4" style="transition-delay:.0s"><small>01</small>Fassaden­renovation &amp; Restaurierung</div>
+      <div class="blk c2" style="transition-delay:.1s"><small>02</small>Denkmal­pflege</div>
+      <div class="blk c2" style="transition-delay:.2s"><small>03</small>Natur­stein­arbeiten</div>
+      <div class="blk c2" style="transition-delay:.3s"><small>04</small>Bildhauer­arbeiten</div>
+      <div class="blk c2" style="transition-delay:.4s"><small>05</small>Grabmale</div>
+      <div class="blk c3" style="transition-delay:.5s"><small>06</small>Brunnen &amp; Vogelbecken</div>
+      <div class="blk c3" style="transition-delay:.6s"><small>07</small>Sandstrahlen &amp; Steinsägen</div>
+      <div class="blk dk c6" style="transition-delay:.7s"><small>08</small>Geschenke aus Stein – z. B. das «Steinamulett»</div>
+    </div>
+  </section>
+
+  <section class="s">
+    <p class="mono">Werdegang</p>
+    <h2>Gelernt an der Münster&shy;bauhütte</h2>
+    <div class="tl">
+      <div><b>Lehre</b><span>Steinmetz in der Münsterbauhütte Bern</span></div>
+      <div><b>Meister</b><span>Meisterschule Freiburg im Breisgau – Steinmetz- und Steinbildhauermeister</span></div>
+      <div><b>2005</b><span>Eigene Werkstatt in Wimmis, «dem Dorf am Niesen»</span></div>
+      <div><b>2007</b><span>Seither auch für den Kundenstamm der Firma Messerli &amp; Habegger, Thun</span></div>
+      <div><b>Heute</b><span>3 Berufsleute, dazu Lernende. Monika Iseli führt Büro und Administration.</span></div>
+    </div>
+    <figure><img loading="lazy" src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x10000:format=jpg/path/s6186f566628aa6a8/image/ia140a31117c006cc/version/1736240076/hans-iseli-steinhauer-wimmis.jpg" alt="Hans Iseli, Steinhauer"><figcaption>Hans Iseli, Steinhauer und Vater von André Iseli, bei der Arbeit.</figcaption></figure>
+    <p class="q">«Es kam eigentlich nie etwas anderes infrage.»<small>André Iseli in der Plattform J, 2017</small></p>
+  </section>
+
+  <section class="s">
+    <p class="mono">Kontakt</p>
+    <h2>Objekt besprechen</h2>
+    <p class="t">Montag bis Freitag nach Absprache – oft sind wir auswärts. Abends und samstags nach Vereinbarung. Die Aussenausstellung ist jederzeit zu besichtigen.</p>
+    <div class="box">Google-Bewertungen hier (Platzhalter)</div>
+    <div class="kontakt">
+      <h3>André Iseli Stein- &amp; Bildhauerwerkstatt</h3>
+      <p>Mühligasse 8, 3752 Wimmis<br>Tel. 033 654 37 32 · Natel 079 316 67 02<br>info@iseli-steinmetz.ch</p>
+      <div class="btns"><a class="btn f" href="tel:+41336543732">Anrufen</a><a class="btn" href="mailto:info@iseli-steinmetz.ch">E-Mail</a></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>André Iseli Stein- &amp; Bildhauerwerkstatt · Einzelfirma · CHE-113.567.340</p>
+  <p>Fotos provisorisch von iseli-steinmetz.ch · Entwurf / Demo von Max Rathsack</p>
+</footer>
+
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg';
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+var IMG='https://image.jimcdn.com/app/cms/image/transf/dimension=800x10000:format=jpg/path/s6186f566628aa6a8/image/';
+var R=[
+ {t:'Masswerktreppe',p:'Rathaus Bern',c:'#e8b04a',img:IMG+'i882ea4591add19d1/version/1517842060/image.jpg',x:'Die Treppe mit gotischem Masswerk am Berner Rathaus – Natursteinarbeiten im Sinne der Denkmalpflege.'},
+ {t:'Innenhof',p:'Rathaus Bern',c:'#b8473c',x:'Arbeiten im Innenhof des Berner Rathauses.',ph:1},
+ {t:'Münsterplatz 3',p:'Bern',c:'#4a77ab',img:IMG+'ied0ec64c23bd998e/version/1517842236/image.jpg',x:'Sandsteinfassade in der Berner Altstadt am Münsterplatz.'},
+ {t:'Gerechtigkeits­gasse',p:'Bern',c:'#6b9a5e',x:'Natursteinarbeiten in der Gerechtigkeitsgasse, Berner Altstadt.',ph:1},
+ {t:'Wappenblock',p:'Sustenpass · Scheiteltunnel',c:'#c9763a',img:IMG+'i0595f0991786857a/version/1639408628/image.jpg',x:'Ein Wappenblock beim Scheiteltunnel auf dem Sustenpass – Wappen in Stein gehauen.'},
+ {t:'Florapark',p:'Bern',c:'#7d5a9e',x:'Steinarbeiten im Florapark in Bern.',ph:1},
+ {t:'Kirche Hindelbank',p:'Hindelbank',c:'#3f8f8a',x:'Natursteinarbeiten an der Kirche Hindelbank.',ph:1},
+ {t:'Brunnen &amp; Vogelbecken',p:'Aus der Werkstatt',c:'#5c8fc0',img:IMG+'i60202e737d30e957/version/1517842710/image.jpg',x:'Brunnen aus einem Findling, aus Blausee-Kalkstein – oder ein Vogelbecken aus einem alten Grabstein.'},
+ {t:'Werkstatt Wimmis',p:'Mühligasse 8 · 3752 Wimmis',c:'#e3c36a',img:IMG+'icd6342e8a2c4b772/version/1517989709/image.jpg',x:'Hier entstehen die Arbeiten: Steinsägen, Sandstrahlen, Behauen. Die Aussenausstellung ist jederzeit zu besichtigen.'}
+];
+var gG=document.getElementById('glassG'),gT=document.getElementById('trace'),gH=document.getElementById('halos');
+var LANCET='M-20 -64 L-44 -118 A62 62 0 0 1 0 -177.3 A62 62 0 0 1 44 -118 L20 -64 Z';
+var glass=[],halos=[],d=0;
+function tr(dd,w,p,delay){var e=el('path',{d:dd,class:'tr','stroke-width':w,pathLength:1},p||gT);e.style.animationDelay=delay+'s';return e;}
+for(var k=0;k<8;k++){
+  var rot='rotate('+(k*45)+')';
+  var h=el('path',{d:LANCET,transform:rot,fill:R[k].c,filter:'url(#blur)',class:'halo'},gH);halos.push(h);
+  var g=el('path',{d:LANCET,transform:rot,fill:R[k].c,class:'glass','data-i':k},gG);g.style.animationDelay=(1.2+k*.12)+'s, '+(k*.6)+'s';glass.push(g);
+  var t=el('g',{transform:rot},gT);
+  tr(LANCET,7,t,k*.12);
+  tr('M0 -64 V-108',4,t,.4+k*.12);
+  tr('M-36 -100 A26 26 0 0 1 0 -122 A26 26 0 0 1 36 -100',3,t,.5+k*.12);
+  tr('M0 -146 m-17 0 a17 17 0 1 0 34 0 a17 17 0 1 0 -34 0',3.5,t,.6+k*.12);
+  // Dreipass im Kreis
+  tr('M0 -155 a6 6 0 1 1 -.1 0 M-7 -142 a6 6 0 1 1 0 .1 M7 -142 a6 6 0 1 1 0 .1',2,t,.8+k*.12);
+  // Zwickel-Kreise zwischen den Lanzetten
+  var zg=el('g',{transform:'rotate('+(k*45+22.5)+')'},gT);
+  var zc=el('circle',{cx:0,cy:-158,r:12,fill:'#a9c2c9',opacity:'.55'},gG);zc.setAttribute('transform','rotate('+(k*45+22.5)+')');
+  tr('M0 -170 a12 12 0 1 0 .1 0',3,zg,.9+k*.1);
+}
+// Mitte: Sechspass
+var cg=el('path',{d:'M0 -50 A50 50 0 1 1 -.1 -50 Z',fill:R[8].c,class:'glass','data-i':8},gG);cg.style.animationDelay='2s, 1s';glass.push(cg);
+halos.push(el('circle',{r:50,fill:R[8].c,filter:'url(#blur)',class:'halo'},gH));
+var six='';for(var j=0;j<6;j++){var a=j*Math.PI/3-Math.PI/2,cx=Math.cos(a)*24,cy=Math.sin(a)*24;six+='M'+(cx+14).toFixed(1)+' '+cy.toFixed(1)+' a14 14 0 1 0 -28 0 a14 14 0 1 0 28 0 ';}
+tr('M0 -56 a56 56 0 1 0 .1 0',8,null,.2);tr(six,3,null,1.1);
+tr('M0 -186 a186 186 0 1 0 .1 0',10,null,0);
+for(var j=0;j<24;j++){var a=j*15*Math.PI/180;tr('M'+(Math.cos(a)*194+4).toFixed(1)+' '+(Math.sin(a)*194).toFixed(1)+' a4 4 0 1 0 -8 0 a4 4 0 1 0 8 0',2,null,1.4+j*.03);}
+tr('M-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0',3,null,1.5);
+// Liste
+var list=document.getElementById('reflist');
+R.forEach(function(r,i){var b=document.createElement('button');b.style.setProperty('--c',r.c);b.innerHTML='<i></i><span>'+r.t+' <small>· '+r.p+'</small></span><small>'+('0'+(i+1)).slice(-2)+'</small>';b.onclick=function(){open(i);};list.appendChild(b);});
+// Öffnen
+var win=document.getElementById('win'),rose=document.getElementById('rose'),sheet=document.getElementById('sheet'),dim=document.getElementById('dim'),media=document.getElementById('media');
+var cur=-1,angle=0;
+function placeholder(r){return '<svg viewBox="0 0 300 200" role="img" aria-label="Platzhalter"><rect width="300" height="200" fill="'+r.c+'" opacity=".18"/><g fill="none" stroke="#2f4339" stroke-width="2.5"><path d="M40 180V90l40-40 40 40v90M120 180V70l30-40 30 40v110M180 180V95l40-35 40 35v85"/><path d="M68 180v-44a12 12 0 0 1 24 0v44M138 180v-60a12 12 0 0 1 24 0v60M208 180v-46a12 12 0 0 1 24 0v46M20 180h260"/><circle cx="150" cy="78" r="10"/></g><text x="150" y="30" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="#2f4339">FOTO FOLGT</text></svg>';}
+function open(i,instant){
+  var r=R[i];cur=i;
+  glass.forEach(function(g,j){g.classList.toggle('on',j===i);});halos.forEach(function(h,j){h.classList.toggle('on',j===i);});
+  if(i<8){var target=-i*45,diff=((target-angle)%360+540)%360-180;angle+=diff;win.style.transform='rotate('+angle+'deg)';}
+  document.documentElement.style.setProperty('--lc',r.c);
+  rose.classList.add('lit');
+  media.innerHTML=r.img?'<img src="'+r.img+'" alt="'+r.t.replace(/&shy;|­/g,'')+'">':placeholder(r);
+  document.getElementById('num').textContent=i<8?'Referenz '+('0'+(i+1)).slice(-2)+' / 08':'Mitte · Werkstatt';
+  document.getElementById('ttl').innerHTML=r.t;
+  document.getElementById('pl').textContent=r.p;
+  document.getElementById('tx').innerHTML=r.x+(r.ph?' <span class="ph">Beschreibung &amp; Foto folgen</span>':'');
+  var show=function(){sheet.classList.add('on');if(!document.documentElement.classList.contains('pdf'))dim.classList.add('on');};
+  instant?show():setTimeout(show,i<8?650:200);
+}
+function close(){sheet.classList.remove('on');dim.classList.remove('on');}
+gG.addEventListener('click',function(e){var t=e.target.closest('.glass');if(t)open(+t.getAttribute('data-i'));});
+document.getElementById('x').onclick=close;dim.onclick=close;
+document.getElementById('next').onclick=function(){close();setTimeout(function(){open((cur+1)%9);},250);};
+document.getElementById('prev').onclick=function(){close();setTimeout(function(){open((cur+8)%9);},250);};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+// Mauer
+var wall=document.getElementById('wall');
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){wall.classList.add('in');io.disconnect();}},{threshold:.25});io.observe(wall);}else wall.classList.add('in');
+window.pdfMode=function(){document.documentElement.classList.add('pdf');wall.classList.add('in');
+  // Detail-Fenster direkt unter das Rosettenfenster setzen
+  var w=rose.parentNode;w.parentNode.insertBefore(sheet,w.nextSibling);open(0,true);};
+if(document.documentElement.classList.contains('pdf'))window.pdfMode();
+})();
+</script>
+</body>
+</html>

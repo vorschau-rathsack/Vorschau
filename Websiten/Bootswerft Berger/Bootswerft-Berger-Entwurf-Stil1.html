@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<script src="../../assets/geraet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bootswerft Berger – Entwurf «Stapellauf»</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,500&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--holz:#f5ecdc;--holz2:#eadbc0;--holz3:#d9c29c;--mah:#7b2d16;--mah2:#561d0c;--lack:#c8872e;--see:#1d5f88;--see2:#123f5e;--ink:#2b1a10;--mut:#6c5747}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Karla,system-ui,sans-serif;background:var(--holz);color:var(--ink);line-height:1.55;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.demo{background:var(--ink);color:#f5ecdc;font-size:.8rem;text-align:center;padding:8px 14px;line-height:1.35}
+.demo b{color:#f0c27a}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;letter-spacing:-.01em}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+
+/* Kopf */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;background:var(--holz)}
+.top img{height:42px;width:auto}
+.top a.mini{font-weight:700;font-size:.9rem;text-decoration:none;background:var(--mah);color:#fff;border-radius:999px;padding:9px 15px;white-space:nowrap}
+
+/* Hero */
+.hero{position:relative;color:#fff;overflow:hidden;min-height:560px;display:flex;align-items:flex-end}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform:scale(1.08);animation:heroZoom 14s ease-out forwards}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,26,16,.25) 0%,rgba(43,26,16,.6) 35%,rgba(43,26,16,.92) 100%)}
+.hero .in{position:relative;z-index:2;padding:0 20px 30px;width:100%;text-shadow:0 1px 10px rgba(30,15,5,.55)}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#f0c27a}
+.hero h1{font-size:clamp(2.3rem,11.5vw,3.6rem);font-weight:900;margin:8px 0 12px}
+.hero h1 em{font-style:italic;font-weight:500;color:#f0c27a}
+.hero p{font-size:1.05rem;max-width:30em;opacity:.95}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 20px;border-radius:12px;font-weight:700;text-decoration:none;font-size:1rem}
+.btn svg{width:20px;height:20px}
+.b1{background:var(--lack);color:#2b1a10}
+.b2{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.foto{font-size:.72rem;opacity:.75;margin-top:14px}
+
+/* Stapellauf */
+.intro{padding:46px 0 26px}
+.intro h2{font-size:clamp(1.9rem,8.4vw,2.6rem);font-weight:900;color:var(--mah)}
+.intro p{margin-top:10px;font-size:1.05rem;color:#4a3526}
+.scrollcue{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-weight:700;color:var(--see)}
+.scrollcue i{display:inline-block;width:22px;height:34px;border:2px solid var(--see);border-radius:12px;position:relative}
+.scrollcue i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--see);animation:cue 1.6s infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+.track{position:relative;height:820vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#cfe3ee}
+.stage>svg.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.chip{position:absolute;left:14px;top:14px;right:14px;z-index:3;display:flex;flex-direction:column;gap:7px}
+.chip .lbl{align-self:flex-start;background:rgba(245,236,220,.94);color:var(--mah2);border-radius:999px;padding:6px 13px;font-weight:700;font-size:.85rem;box-shadow:0 2px 10px rgba(43,26,16,.15)}
+.chip .lbl span{color:var(--see)}
+.bar{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.bar i{height:5px;border-radius:3px;background:rgba(43,26,16,.18);overflow:hidden;position:relative}
+.bar i b{position:absolute;inset:0;background:var(--mah);transform-origin:left;transform:scaleX(0)}
+.pcard{position:absolute;left:12px;right:12px;bottom:14px;z-index:3;background:var(--holz);border-radius:16px;padding:12px;display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(18,40,60,.28);border:1px solid var(--holz3);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.pcard.swap{transform:translateY(16px) scale(.97);opacity:0}
+.pcard img{width:92px;height:92px;object-fit:cover;border-radius:10px;background:var(--holz2)}
+.pcard .k{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--see)}
+.pcard h3{font-size:1.18rem;font-weight:700;color:var(--mah2);margin:2px 0 4px}
+.pcard p{font-size:.9rem;line-height:1.4;color:#4a3526}
+.tapnote{position:absolute;right:14px;top:62px;z-index:3;font-size:.78rem;font-weight:700;color:var(--see2);background:rgba(255,255,255,.8);border-radius:999px;padding:5px 11px;opacity:0;transition:opacity .4s}
+.tapnote.on{opacity:1}
+.phases{display:none}
+.landg{}
+
+/* Zitat */
+.quote{background:var(--mah);color:#f8eee0;padding:50px 0;position:relative;overflow:hidden}
+.quote svg.grain{position:absolute;right:-40px;top:-10px;width:260px;opacity:.13}
+.quote blockquote{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(1.45rem,6.4vw,1.9rem);line-height:1.25;position:relative}
+.quote blockquote::before{content:"«";font-size:3.6rem;line-height:0;position:relative;top:.42em;margin-right:4px;color:#f0c27a}
+.who{display:flex;align-items:center;gap:14px;margin-top:22px}
+.who img{width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid #f0c27a}
+.who b{display:block;font-size:1.05rem}
+.who span{font-size:.9rem;opacity:.85}
+
+/* Leistungen */
+.sec{padding:52px 0}
+.sec h2{font-size:clamp(1.8rem,8vw,2.4rem);font-weight:900;color:var(--mah)}
+.sec>.wrap>p.lead{margin-top:8px;color:#4a3526}
+.svc{margin-top:22px;display:grid;gap:12px}
+.svc div{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:start;background:#fffaf1;border:1px solid var(--holz3);border-radius:14px;padding:14px;transition:transform .3s}
+.svc div:active{transform:scale(.98)}
+.svc svg{width:46px;height:46px}
+.svc h3{font-size:1.08rem;font-weight:700;color:var(--ink)}
+.svc p{font-size:.93rem;color:#55402f;margin-top:2px}
+
+/* Zollstock-Werdegang */
+.ruler{margin-top:24px;position:relative;padding-left:58px}
+.ruler::before{content:"";position:absolute;left:0;top:0;bottom:0;width:40px;border-radius:4px;background:repeating-linear-gradient(180deg,#e9c05f 0 118px,#d9ab43 118px 120px);box-shadow:inset -2px 0 0 rgba(0,0,0,.08)}
+.ruler::after{content:"";position:absolute;left:0;top:0;bottom:0;width:40px;background:repeating-linear-gradient(180deg,transparent 0 11px,rgba(43,26,16,.55) 11px 12px);-webkit-mask:linear-gradient(90deg,#000 0 12px,transparent 12px);mask:linear-gradient(90deg,#000 0 12px,transparent 12px)}
+.ruler li{list-style:none;position:relative;padding:4px 0 20px}
+.ruler li::before{content:"";position:absolute;left:-26px;top:12px;width:12px;height:12px;border-radius:50%;background:var(--mah);box-shadow:0 0 0 3px var(--holz)}
+.ruler .y{font-family:Fraunces,Georgia,serif;font-weight:900;color:var(--see);font-size:1.15rem}
+.ruler p{font-size:.95rem;color:#4a3526}
+
+/* Team */
+.team{background:var(--see2);color:#eaf3f8;padding:52px 0;overflow:hidden}
+.team h2{color:#fff;font-size:clamp(1.8rem,8vw,2.4rem);font-weight:900}
+.team p{margin-top:10px;color:#cfe0ea}
+.crew{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.crew span{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 11px;font-size:.9rem}
+.crew span svg{width:18px;height:18px}
+.big8{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(4.5rem,24vw,7rem);line-height:.9;color:#f0c27a;float:right;margin:0 0 0 12px}
+.alinghi{margin-top:22px;padding:16px;border-radius:14px;background:rgba(240,194,122,.12);border-left:4px solid #f0c27a;font-size:.98rem}
+
+/* Verkauf */
+.brands{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.brands span{font-weight:700;font-size:.95rem;padding:8px 14px;border-radius:8px;background:var(--holz2);color:var(--mah2)}
+
+/* Kontakt */
+.kontakt{background:var(--ink);color:#f5ecdc;padding:52px 0 30px}
+.kontakt h2{color:#f0c27a;font-size:clamp(1.8rem,8vw,2.4rem);font-weight:900}
+.kgrid{display:grid;gap:14px;margin-top:20px}
+.kbox{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px}
+.kbox h3{font-size:1.05rem;color:#f0c27a;margin-bottom:6px}
+.kbox table{border-collapse:collapse;width:100%;font-size:.95rem}
+.kbox td{padding:3px 0;vertical-align:top}
+.kbox td:first-child{width:5.2em;opacity:.8}
+.kontakt .btns .b2{border-color:rgba(245,236,220,.5)}
+.small{font-size:.8rem;opacity:.7;margin-top:22px;line-height:1.5}
+.ph{background:rgba(240,194,122,.18);border:1px dashed #f0c27a;border-radius:6px;padding:1px 6px;font-size:.85em}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.on{opacity:1;transform:none}
+
+/* PDF */
+html.pdf .reveal{opacity:1;transform:none}
+html.pdf .hero>img{animation:none;transform:none}
+html.pdf .scrollcue,html.pdf .tapnote{display:none}
+html.pdf .track{height:auto}
+html.pdf .stage{position:relative;height:640px}
+html.pdf .pcard img{display:none}
+html.pdf .pcard{grid-template-columns:1fr}
+html.pdf .phases{display:block;padding:26px 18px 8px}
+.phases h3{font-size:1.3rem;color:var(--mah);font-weight:700}
+.phases .g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.phases figure{background:#fffaf1;border:1px solid var(--holz3);border-radius:12px;overflow:hidden}
+.phases svg{display:block;width:100%;height:auto}
+.phases figcaption{font-size:.82rem;font-weight:700;padding:6px 9px;color:var(--mah2)}
+</style>
+</head>
+<body>
+<div class="demo"><b>Entwurf / Demo von Max Rathsack</b> – keine offizielle Webseite der Bootswerft Berger GmbH</div>
+
+<header class="top">
+  <img src="https://www.bootswerft-berger.ch/images/bootswerft-wassersport-berger.png" alt="Logo Bootswerft Berger" width="320" height="150">
+  <a class="mini" href="tel:+41336549054">033 654 90 54</a>
+</header>
+
+<section class="hero">
+  <img src="https://www.bootswerft-berger.ch/images/bootswerftberger_bg1.jpg" alt="Winsch und Tauwerk auf einem Segelboot" width="1524" height="1014">
+  <div class="in">
+    <p class="eyebrow">Bootswerft · Spiez am Thunersee · seit 1997</p>
+    <h1>Boote sind unsere <em>Leidenschaft!</em></h1>
+    <p>Unterhalt, Reparaturen, Restaurationen und Neubauten in Holz und Kunststoff – von Bootbauern, die selber segeln.</p>
+    <div class="btns">
+      <a class="btn b1" href="tel:+41336549054"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>Anrufen</a>
+      <a class="btn b2" href="mailto:info@bootswerftberger.ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>E-Mail</a>
+    </div>
+    <p class="foto">Fotos provisorisch von bootswerft-berger.ch</p>
+  </div>
+</section>
+
+<section class="wrap intro">
+  <p class="eyebrow" style="color:var(--see)">Vom Kiel bis zum Stapellauf</p>
+  <h2>Scrollen Sie – auf der Helling entsteht ein Boot.</h2>
+  <p>Kiel, Spanten, Planke um Planke, Lack, Name, Mast – und dann hinunter in den Thunersee. Unterwegs zeigt jede Bauphase, was die Werft für Ihr Boot tut.</p>
+  <span class="scrollcue"><i></i>weiter scrollen</span>
+</section>
+
+<div class="track" id="track">
+  <div class="stage" id="stage">
+    <svg class="scene" id="scene" viewBox="0 40 360 560" preserveAspectRatio="xMidYMid slice" aria-label="Animation: ein Holzboot wird gebaut und läuft vom Stapel"></svg>
+    <div class="chip"><span class="lbl" id="plbl">Bauphase <span>1 / 8</span> · Kiel</span><div class="bar" id="pbar"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div></div>
+    <span class="tapnote" id="tapnote">Tippen Sie aufs Boot</span>
+    <article class="pcard" id="pcard"><img id="pimg" alt="" width="92" height="92"><div><p class="k" id="pk"></p><h3 id="ph"></h3><p id="pp"></p></div></article>
+  </div>
+</div>
+
+<section class="wrap phases" id="phases">
+  <h3>Die Bauphasen im Überblick</h3>
+  <div class="g" id="phgrid"></div>
+</section>
+
+<section class="quote">
+  <svg class="grain" viewBox="0 0 200 200" fill="none" stroke="#f0c27a" stroke-width="2"><path d="M10 20c60 10 120-10 180 5M10 50c50 12 110-14 180 4M10 80c70 6 120-12 180 6M10 110c55 14 115-10 180 3M10 140c65 8 120-14 180 5M10 170c50 10 120-8 180 4"/><ellipse cx="120" cy="95" rx="22" ry="9"/><ellipse cx="120" cy="95" rx="12" ry="4"/></svg>
+  <div class="wrap">
+    <blockquote class="reveal">Kunst ist ein neues Boot zu bauen, noch höhere Kunst ist ein Boot zu reparieren, ohne dass jemandem dies auffällt!</blockquote>
+    <div class="who reveal"><img src="https://www.bootswerft-berger.ch/images/bwb/team/klaus_berger.jpg" alt="Niklaus Berger" width="256" height="256"><div><b>Niklaus (Klaus) Berger</b><span>Geschäftsführer, Bootbauer und Regattasegler</span></div></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--see)">Leistungen</p>
+    <h2>Alles rund ums Boot – unter einem Dach</h2>
+    <p class="lead">In Holz und in Kunststoff, für Segel- und Motorboote.</p>
+    <div class="svc">
+      <div class="reveal"><svg viewBox="0 0 48 48" fill="none" stroke="#7b2d16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 30h30l6-8H14z"/><path d="M20 22l4-10h6l-2 10"/><path d="M8 38c4-3 8 3 12 0s8 3 12 0 8 3 12 0"/></svg><section><h3>Unterhalt &amp; Reparaturen</h3><p>In Holz und Kunststoff – Epoxi, Karbon – inklusive Osmosesanierung.</p></section></div>
+      <div class="reveal"><svg viewBox="0 0 48 48" fill="none" stroke="#7b2d16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 6l10 10-16 16-10-10z"/><path d="M14 22l-6 14 6 6 14-6"/><path d="M8 36l-2 6 6-2"/></svg><section><h3>Neumalerei &amp; Restaurationen</h3><p>Neumalerei mit AWL Grip, Restaurationen alter Boote, Teakdeck. «Alte Boote sind unsere Passion!»</p></section></div>
+      <div class="reveal"><svg viewBox="0 0 48 48" fill="none" stroke="#7b2d16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 30c8 6 32 6 40 0"/><path d="M10 30V18M18 32V16M26 32V16M34 31V18"/><path d="M6 18h36"/></svg><section><h3>Neubauten &amp; Umbauten</h3><p>Zum Beispiel ein Stehruderboot – dazu Innenausbau nach Mass.</p></section></div>
+      <div class="reveal"><svg viewBox="0 0 48 48" fill="none" stroke="#7b2d16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4v36"/><path d="M24 8L38 36H24"/><path d="M24 12L12 34h12"/><path d="M8 42h32"/></svg><section><h3>Riggingservice &amp; Tuning</h3><p>Damit das Boot schnell und sicher segelt – auch an der Regatta.</p></section></div>
+      <div class="reveal"><svg viewBox="0 0 48 48" fill="none" stroke="#7b2d16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22L24 8l18 14"/><path d="M10 20v20h28V20"/><path d="M16 34c4-4 12-4 16 0"/><path d="M24 26v-6"/></svg><section><h3>Winterlager</h3><p>Rund 80 Plätze draussen und unter Dach – zum Pauschalpreis.</p></section></div>
+      <div class="reveal"><svg viewBox="0 0 48 48" fill="none" stroke="#7b2d16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="22" width="14" height="12" rx="2"/><path d="M18 30h24"/><path d="M22 26c6-8 14-8 18 0z"/><circle cx="10" cy="36" r="3"/><circle cx="34" cy="36" r="3"/></svg><section><h3>Transporte</h3><p>Boote bis 2,8 t – auch ans Mittelmeer oder an den Atlantik.</p></section></div>
+      <div class="reveal"><svg viewBox="0 0 48 48" fill="none" stroke="#7b2d16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="12"/><path d="M29 29l12 12"/><path d="M14 20h12M20 14v12"/></svg><section><h3>Beratung &amp; Expertisen</h3><p>Ehrliche Einschätzung vor dem Kauf, nach einem Schaden oder vor der Restauration.</p></section></div>
+      <div class="reveal"><svg viewBox="0 0 48 48" fill="none" stroke="#7b2d16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40L40 8"/><path d="M14 40l26-26"/><path d="M8 34L34 8"/><circle cx="38" cy="38" r="4"/></svg><section><h3>Sonderanfertigungen</h3><p>Einzelstücke aus Karbon und Holz.</p></section></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="background:var(--holz2)">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--see)">Werdegang</p>
+    <h2>Gelernt an vielen Ufern</h2>
+    <ol class="ruler">
+      <li class="reveal"><span class="y">Lehre</span><p>Bootbauer-Lehre bei der Müller AG, danach Segelschule Thunersee.</p></li>
+      <li class="reveal"><span class="y">Genfersee</span><p>Chantier Naval Lüthi am Genfersee.</p></li>
+      <li class="reveal"><span class="y">3 Jahre USA</span><p>Umbau einer 17-m-Regattayacht zur Cruisingyacht.</p></li>
+      <li class="reveal"><span class="y">Ch. Wilke &amp; Co.</span><p>Weitere Jahre Erfahrung im Bootsbau.</p></li>
+      <li class="reveal"><span class="y">1.10.1997</span><p>Gründung als «Bootswerft Wassersport Berger» in Spiez.</p></li>
+      <li class="reveal"><span class="y">seit 2002</span><p>Die Werft bildet Lehrlinge aus.</p></li>
+      <li class="reveal"><span class="y">2007</span><p>Umwandlung in die Bootswerft Berger GmbH.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="team">
+  <div class="wrap">
+    <span class="big8">8</span>
+    <p class="eyebrow">Das Team</p>
+    <h2>Acht Leute, ein Ziel: Ihr Boot</h2>
+    <p>Vier Bootbauer, Administration, ein Lehrling und ein Bootfachwart – unter der Leitung von Klaus Berger.</p>
+    <div class="crew" style="clear:both">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="#f0c27a" stroke-width="2"><path d="M3 20l9-16 9 16z"/></svg>4 Bootbauer</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="#f0c27a" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>Administration</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="#f0c27a" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg>1 Lehrling</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="#f0c27a" stroke-width="2"><path d="M4 12h16M12 4v16"/></svg>1 Bootfachwart</span>
+    </div>
+    <p class="alinghi">Lehrlinge bildet die Werft seit 2002 aus – einige von ihnen halfen später beim Bau der <b>Alinghi</b>, der Siegeryacht des America's Cup.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--see)">Verkauf</p>
+    <h2>Boote, Motoren, Zubehör</h2>
+    <p class="lead">Neue und gebrauchte Boote, Zubehör und Motoren – unter anderem von:</p>
+    <div class="brands"><span>ePropulsion</span><span>Honda</span><span>Harken</span><span>Garmin</span><span>Raymarine</span></div>
+  </div>
+</section>
+
+<section class="kontakt" id="kontakt">
+  <div class="wrap">
+    <h2>Kommen Sie in die Werft</h2>
+    <div class="btns">
+      <a class="btn b1" href="tel:+41336549054">033 654 90 54 anrufen</a>
+      <a class="btn b2" href="mailto:info@bootswerftberger.ch">info@bootswerftberger.ch</a>
+    </div>
+    <div class="kgrid">
+      <div class="kbox"><h3>Adresse</h3><p>Bootswerft Berger GmbH<br>Industriestrasse 34<br>3700 Spiez</p></div>
+      <div class="kbox"><h3>Öffnungszeiten</h3><table><tr><td>Mo–Fr</td><td>7.30–12.00 und 13.30–17.00</td></tr><tr><td>Sa</td><td>nach telefonischer Vereinbarung</td></tr></table></div>
+      <div class="kbox"><h3>Kundenstimmen</h3><p><span class="ph">Platzhalter – hier kommen echte Bewertungen hin</span></p></div>
+    </div>
+    <p class="small">UID CHE-113.398.971 · Fotos provisorisch von bootswerft-berger.ch<br>Entwurf / Demo von Max Rathsack – keine offizielle Webseite der Bootswerft Berger GmbH.</p>
+  </div>
+</section>
+
+<script>
+(function(){
+"use strict";
+var IMG="https://www.bootswerft-berger.ch/images/bwb/";
+var PH=[
+ {at:0,  n:"Kiel",       k:"Neubauten & Umbauten", h:"Alles beginnt mit dem Kiel", p:"Neubauten wie das Stehruderboot – und Umbauten nach Ihren Wünschen.", img:IMG+"neubauten/slideshow/stehruderboot-bwb_01.jpg"},
+ {at:.14,n:"Spanten",    k:"Holzbau",              h:"Spant für Spant",            p:"Bootbau in Holz mit viel Handarbeit – hier das Stehruderboot im Bau.", img:IMG+"neubauten/stehruderboot-im-bau/01_stehruderboot_09.jpg"},
+ {at:.28,n:"Planken",    k:"Restaurationen",       h:"Alte Boote sind unsere Passion!", p:"Restaurationen alter Holzboote und Teakdecks – wie beim Holzboot Gioja.", img:IMG+"neumalerei-und-restaurationen/Gioja/01_gioja_05.jpg"},
+ {at:.46,n:"Lack",       k:"Neumalerei",           h:"Glanz mit AWL Grip",          p:"Neumalerei in der eigenen Halle – zum Beispiel an einer Lüthi 850.", img:IMG+"neumalerei-und-restaurationen/Luethi-850/luethi-850_01.jpg"},
+ {at:.56,n:"Name",       k:"Holz & Kunststoff",    h:"Reparieren, ohne dass man es sieht", p:"Reparaturen in Epoxi und Karbon, Osmosesanierung, auch nach Sturmschäden.", img:IMG+"reparaturen/reparaturen-bwb_01.jpg"},
+ {at:.63,n:"Mast",       k:"Rigging",              h:"Riggingservice & Tuning",     p:"Vom Wanten-Check bis zum Regatta-Trimm – Klaus Berger segelt selbst Regatten.", img:IMG+"unterhalt/slideshow/unterhalt-bwb_02.jpg"},
+ {at:.74,n:"Stapellauf", k:"Transporte",           h:"Ab ins Wasser – oder ans Meer", p:"Transporte bis 2,8 t, auch ans Mittelmeer oder an den Atlantik.", img:IMG+"transporte/transport-bwb_01.jpg"},
+ {at:.92,n:"Im Wasser",  k:"Winterlager",          h:"Und im Herbst wieder an Land", p:"Rund 80 Winterlager-Plätze draussen und unter Dach, zum Pauschalpreis.", img:IMG+"winterlager/gallery/01_winterlager-fuer-boote_01.jpg"}
+];
+var NS="http://www.w3.org/2000/svg", uid=0;
+function cl(v){return v<0?0:v>1?1:v}
+function seg(p,a,b){return cl((p-a)/(b-a))}
+function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+function S(x){var u=x/110;return -47-4*u-6*u*u}
+function B(x){if(x>56){var t=(x-56)/54;return -14-43*Math.pow(t,1.6)}if(x<-60){var t2=(-60-x)/44;return -14-34.6*Math.pow(t2,1.5)}var u=(x+2)/58;return -14+4*(1-u*u)}
+function f1(n){return Math.round(n*10)/10}
+var XS=[];for(var x=-104;x<=110;x+=2)XS.push(x);
+function rail(x){return 330+.15*x}
+var ANG=Math.atan(.15)*180/Math.PI, BX=170, BY=rail(170)-10, WL=390;
+
+function build(svg,mini){
+ var id="s"+(uid++);
+ var hull="M"+XS.map(function(x){return x+","+f1(S(x))}).join(" L")+" L"+XS.slice().reverse().map(function(x){return x+","+f1(B(x))}).join(" L")+"Z";
+ var backbone="M"+XS.slice().reverse().map(function(x){return x+","+f1(B(x))}).join(" L");
+ var ribs="";for(var i=0;i<13;i++){var rx=-92+i*15.5;ribs+='<path class="rib" d="M'+f1(rx)+","+f1(B(rx))+" L"+f1(rx)+","+f1(S(rx)+1)+'"/>'}
+ var planks="";for(var k=0;k<8;k++){var a=k/8,b=(k+1)/8;var top=XS.map(function(x){return x+","+f1(B(x)+(S(x)-B(x))*b)});var bot=XS.slice().reverse().map(function(x){return x+","+f1(B(x)+(S(x)-B(x))*a)});planks+='<path class="pl" fill="'+(k%2?"#9a4526":"#86391d")+'" d="M'+top.join(" L")+" L"+bot.join(" L")+'Z"/>'}
+ var name="";"BERGER".split("").forEach(function(c,i){name+='<tspan class="nl">'+c+'</tspan>'});
+ var sleepers="";for(var sx=10;sx<560;sx+=26){sleepers+='<line x1="'+sx+'" y1="'+f1(rail(sx)+1)+'" x2="'+(sx+4)+'" y2="'+f1(rail(sx+4)+7)+'"/>'}
+ var pebbles="";
+ svg.innerHTML=
+ '<defs>'+
+  '<linearGradient id="'+id+'sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc6e0"/><stop offset=".7" stop-color="#d9eaf2"/><stop offset="1" stop-color="#f3ecdd"/></linearGradient>'+
+  '<linearGradient id="'+id+'lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b9cc2"/><stop offset="1" stop-color="#2f78a6"/></linearGradient>'+
+  '<linearGradient id="'+id+'deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a6f9c" stop-opacity=".88"/><stop offset="1" stop-color="#123f5e" stop-opacity=".97"/></linearGradient>'+
+  '<linearGradient id="'+id+'nie" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6f8fa3"/><stop offset=".5" stop-color="#5d7e93"/><stop offset=".5" stop-color="#4c6c80"/><stop offset="1" stop-color="#58778b"/></linearGradient>'+
+  '<linearGradient id="'+id+'gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
+  '<linearGradient id="'+id+'var" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8a24a" stop-opacity=".55"/><stop offset=".45" stop-color="#7b2d16" stop-opacity=".1"/><stop offset="1" stop-color="#3d1407" stop-opacity=".45"/></linearGradient>'+
+  '<linearGradient id="'+id+'ld" gradientUnits="userSpaceOnUse" x1="380" y1="0" x2="470" y2="0"><stop offset="0" stop-color="#cdb48c"/><stop offset="1" stop-color="#3b5d6e"/></linearGradient>'+
+  '<clipPath id="'+id+'hc"><path d="'+hull+'"/></clipPath>'+
+ '</defs>'+
+ '<rect width="360" height="640" fill="url(#'+id+'sky)"/>'+
+ '<g class="cam">'+
+  '<g class="par">'+
+   '<path d="M-60 300 L40 236 L78 250 L120 214 L150 236 L190 300Z" fill="#8aa6b6"/>'+
+   '<path d="M150 302 C220 220 262 132 300 86 C338 132 380 220 450 302Z" fill="url(#'+id+'nie)"/>'+
+   '<path d="M286 104 L300 86 L314 104 L306 100 L300 106 L294 99Z" fill="#e8eef2" opacity=".75"/>'+
+   '<path d="M420 302 L500 250 L560 268 L640 230 L760 302Z" fill="#8aa6b6"/>'+
+   '<g class="clouds" fill="#fff" opacity=".85"><ellipse cx="80" cy="120" rx="34" ry="9"/><ellipse cx="100" cy="114" rx="20" ry="9"/><ellipse cx="470" cy="70" rx="40" ry="10"/><ellipse cx="490" cy="62" rx="22" ry="10"/></g>'+
+  '</g>'+
+  '<path d="M-20 300 C60 294 140 296 220 298 S420 292 760 300 L760 312 L-20 312Z" fill="#5f8a5a"/>'+
+  '<rect x="-20" y="306" width="780" height="90" fill="url(#'+id+'lake)"/>'+
+  '<g stroke="#fff" stroke-opacity=".35" stroke-width="1"><path d="M420 330h30M520 350h40M610 322h22M470 372h26M660 360h30"/></g>'+
+  // Werfthalle
+  '<g><path d="M-30 236 L60 200 L150 236 L150 338 L-30 338Z" fill="#e3cfa9"/><path d="M-30 236 L60 200 L150 236" fill="none" stroke="#7b2d16" stroke-width="6" stroke-linejoin="round"/>'+
+  '<rect x="18" y="252" width="104" height="86" fill="#5a4636"/><g stroke="#4a382b" stroke-width="1.5"><line x1="18" y1="268" x2="122" y2="268"/><line x1="18" y1="284" x2="122" y2="284"/></g>'+
+  '<rect x="28" y="214" width="66" height="16" rx="2" fill="#7b2d16"/><text x="61" y="226" font-family="Karla,sans-serif" font-weight="700" font-size="8.5" fill="#f5ecdc" text-anchor="middle" letter-spacing="1.2">WERFT</text></g>'+
+  // Land + Slip
+  '<path d="M-30 333 L400 393 L560 417 L612 640 L-30 640Z" fill="url(#'+id+'ld)"/>'+
+  '<path d="M-30 333 L400 393 L560 417 L566 428 L400 404 L-30 344Z" fill="#a98f66"/>'+
+  '<g stroke="#6a5038" stroke-width="3" stroke-linecap="round">'+sleepers+'</g>'+
+  '<path d="M-30 329.5 L560 418" stroke="#4b3a2b" stroke-width="2.4"/><path d="M-30 335 L560 423.5" stroke="#4b3a2b" stroke-width="2.4" opacity=".7"/>'+
+  '<g fill="#b9a07a"><circle cx="40" cy="420" r="5"/><circle cx="160" cy="470" r="7"/><circle cx="90" cy="520" r="4"/><circle cx="250" cy="455" r="5"/><circle cx="300" cy="540" r="6"/></g>'+
+  '<g fill="#3c2a1d" font-family="Karla,sans-serif" font-size="8.5" font-weight="700"><text x="30" y="372" transform="rotate('+f1(ANG)+' 30 372)">HELLING</text></g>'+
+  // Bock / Stuetzen (statisch)
+  '<g class="cradle" transform="translate('+BX+' '+f1(BY)+') rotate('+f1(ANG)+')"><g fill="#6a4a2c" stroke="#3c2a1d" stroke-width="1"><rect x="-38" y="0" width="16" height="10"/><rect x="2" y="0" width="16" height="10"/></g>'+
+  '<g stroke="#6a4a2c" stroke-width="4" stroke-linecap="round"><line x1="-78" y1="'+f1(B(-78)+2)+'" x2="-90" y2="10"/><line x1="78" y1="'+f1(B(78)+2)+'" x2="92" y2="10"/></g></g>'+
+  // Boot
+  '<g class="boat" transform="translate('+BX+' '+f1(BY)+') rotate('+f1(ANG)+')">'+
+   '<g class="mastg" stroke-linecap="round">'+
+    '<path class="stay fs" d="M8 -250 L108 -57" stroke="#5c5c5c" stroke-width=".9" fill="none"/>'+
+    '<path class="stay bs" d="M8 -250 L-102 -49" stroke="#5c5c5c" stroke-width=".9" fill="none"/>'+
+    '<path class="mast" d="M8 -60 L8 -252" stroke="#c48a3c" stroke-width="4.2" fill="none"/>'+
+    '<path class="boom" d="M8 -78 L-86 -74" stroke="#c48a3c" stroke-width="3.2" fill="none"/>'+
+    '<path class="sailc" d="M6 -82 C-20 -86 -60 -84 -82 -80 L-82 -73 C-60 -75 -20 -74 6 -72Z" fill="#1d5f88"/>'+
+    '<path class="pen" d="M9 -251 L34 -246 L9 -242Z" fill="#c8332b"/>'+
+   '</g>'+
+   '<path class="fin" d="M40 '+f1(B(40))+' L24 0 L-46 0 L-58 '+f1(B(-58))+'Z" fill="#6e3a1c"/>'+
+   '<path class="bb" d="'+backbone+'" fill="none" stroke="#a8682c" stroke-width="5" stroke-linecap="round"/>'+
+   '<g class="ribs" stroke="#d9a35c" stroke-width="4" stroke-linecap="round" fill="none">'+ribs+'</g>'+
+   '<g class="planks" stroke="#4a1a08" stroke-width=".7">'+planks+'</g>'+
+   '<g clip-path="url(#'+id+'hc)"><rect class="uw" x="-120" y="-22" width="240" height="40" fill="#1d5f88"/><rect class="bt" x="-120" y="-24.5" width="240" height="2.6" fill="#f5ecdc"/><rect class="var" x="-120" y="-70" width="240" height="70" fill="url(#'+id+'var)"/><rect class="gl" x="-30" y="-80" width="34" height="90" fill="url(#'+id+'gl)" transform="skewX(-25)"/></g>'+
+   '<path class="outl" d="'+hull+'" fill="none" stroke="#3d1407" stroke-width="1.4"/>'+
+   '<path class="rub" d="M'+XS.map(function(x){return x+","+f1(S(x)+1.2)}).join(" L")+'" fill="none" stroke="#f0c27a" stroke-width="2.2"/>'+
+   '<text class="nm" x="74" y="-35" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="11" letter-spacing="1.6" fill="#f0c27a" text-anchor="middle">'+name+'</text>'+
+   '<g class="cab"><path d="M-42 -46 L-37 -61 L28 -61 L36 -48Z" fill="#a14a24" stroke="#3d1407" stroke-width="1"/><g fill="#d9eaf2" stroke="#3d1407" stroke-width=".8"><circle cx="-24" cy="-53.5" r="2.6"/><circle cx="-10" cy="-53.5" r="2.6"/><circle cx="4" cy="-53.5" r="2.6"/><circle cx="18" cy="-53.5" r="2.6"/></g></g>'+
+  '</g>'+
+  '<g class="spray" fill="#fff"></g>'+
+  '<g class="rings" fill="none" stroke="#fff" stroke-width="1.4"><ellipse class="r1" rx="0" ry="0" opacity="0"/><ellipse class="r2" rx="0" ry="0" opacity="0"/></g>'+
+  '<path class="water" fill="url(#'+id+'deep)"/>'+
+  '<path class="foam" fill="none" stroke="#e8f4fa" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>'+
+ '</g>';
+ function q(s){return svg.querySelector(s)}
+ function qa(s){return Array.prototype.slice.call(svg.querySelectorAll(s))}
+ var o={svg:svg,cam:q(".cam"),par:q(".par"),boat:q(".boat"),bb:q(".bb"),fin:q(".fin"),ribs:qa(".rib"),pls:qa(".pl"),uw:q(".uw"),bt:q(".bt"),vr:q(".var"),gl:q(".gl"),outl:q(".outl"),rub:q(".rub"),nls:qa(".nl"),cab:q(".cab"),mast:q(".mast"),boom:q(".boom"),fs:q(".fs"),bs:q(".bs"),sailc:q(".sailc"),pen:q(".pen"),water:q(".water"),foam:q(".foam"),spray:q(".spray"),r1:q(".r1"),r2:q(".r2"),clouds:q(".clouds")};
+ o.bbL=o.bb.getTotalLength();
+ o.ribL=o.ribs.map(function(r){var L=r.getTotalLength();r.style.strokeDasharray=L;return L});
+ [o.mast,o.boom,o.fs,o.bs].forEach(function(e){e.L=e.getTotalLength();e.style.strokeDasharray=e.L});
+ o.bb.style.strokeDasharray=o.bbL;
+ return o;
+}
+
+function draw(o,p,t,fx){
+ // fx: {splash, bob, gloss}
+ fx=fx||{splash:0,bob:0,tap:0};
+ var k=seg(p,.03,.14);
+ o.bb.style.strokeDashoffset=o.bbL*(1-k);
+ o.fin.style.opacity=seg(p,.08,.14);
+ var rp=seg(p,.14,.28)*13;
+ o.ribs.forEach(function(r,i){r.style.strokeDashoffset=o.ribL[i]*(1-cl(rp-i))});
+ var pp=seg(p,.28,.46)*8;
+ o.pls.forEach(function(pl,i){var f=cl(pp-i);pl.style.opacity=f;pl.setAttribute("transform","translate(0 "+f1((1-f)*-16)+")")});
+ o.outl.style.opacity=seg(p,.43,.46);
+ o.rub.style.opacity=seg(p,.44,.47);
+ var l=seg(p,.46,.56);
+ o.uw.style.opacity=seg(p,.46,.51);o.bt.style.opacity=seg(p,.49,.52);
+ o.vr.style.opacity=l;
+ var g=fx.tap>0?1-fx.tap:l;
+ o.gl.setAttribute("x",f1(-150+300*g));o.gl.style.opacity=(fx.tap>0?Math.sin(Math.PI*(1-fx.tap)):Math.sin(Math.PI*l))*.95;
+ var nl=seg(p,.56,.63)*6;
+ o.nls.forEach(function(e,i){e.style.opacity=cl(nl-i)});
+ var c=seg(p,.62,.655);o.cab.style.opacity=c;o.cab.setAttribute("transform","translate(0 "+f1((1-c)*-14)+")");
+ var m=seg(p,.645,.7);o.mast.style.strokeDashoffset=o.mast.L*(1-m);
+ var s2=seg(p,.68,.73);
+ o.fs.style.strokeDashoffset=o.fs.L*(1-s2);o.bs.style.strokeDashoffset=o.bs.L*(1-s2);o.boom.style.strokeDashoffset=o.boom.L*(1-seg(p,.67,.7));
+ o.sailc.style.opacity=seg(p,.7,.73);
+ o.pen.style.opacity=seg(p,.71,.74);
+ o.pen.setAttribute("transform","translate(9 -246) scale(1 "+f1(1+.18*Math.sin(t*9))+") skewY("+f1(6*Math.sin(t*7))+") translate(-9 246)");
+ // Stapellauf
+ var L=ease(seg(p,.74,.94));
+ var X=BX+340*L, Y, A;
+ if(X<=400){Y=rail(X)-10;A=ANG}else{var s=seg(X,400,480);s=s*s*(3-2*s);Y=(rail(X)-10)*(1-s)+(WL+20)*s;A=ANG*(1-s)}
+ var fl=seg(X,440,500);
+ Y+=Math.sin(t*1.7)*1.3*fl - fx.splash*5*fl;A+=Math.sin(t*1.25)*1.4*fl+fx.bob*Math.sin(t*10)*3;
+ o.boat.setAttribute("transform","translate("+f1(X)+" "+f1(Y)+") rotate("+f1(A)+")");
+ o.X=X;
+ var cam=Math.max(0,Math.min(340,X-180));
+ o.cam.setAttribute("transform","translate("+f1(-cam)+" 0)");
+ o.par.setAttribute("transform","translate("+f1(cam*.62)+" 0)");
+ o.clouds.setAttribute("transform","translate("+f1((t*3)%60-30)+" 0)");
+ // Wasser
+ var A0=1.2+fx.splash*5, d="M400 393", fm="";
+ for(var x=396;x<=740;x+=8){
+  var y=WL+A0*Math.sin(x*.05-t*2.1)+A0*.45*Math.sin(x*.12+t*1.4)+fx.splash*7*Math.exp(-Math.pow(x-X,2)/1800)*Math.sin(x*.18-t*7);
+  d+=" L"+x+","+f1(y);fm+=(x===396?"M":" L")+x+","+f1(y);
+ }
+ o.water.setAttribute("d",d+" L740 640 L612 640 L560 417 L400 393Z");o.foam.setAttribute("d",fm);
+}
+
+/* Hauptbuehne */
+var track=document.getElementById("track"), scene=build(document.getElementById("scene")), stage=document.getElementById("stage");
+var lbl=document.getElementById("plbl"), bars=[].slice.call(document.querySelectorAll("#pbar b"));
+var pcard=document.getElementById("pcard"), pimg=document.getElementById("pimg"), pk=document.getElementById("pk"), ph=document.getElementById("ph"), pp=document.getElementById("pp"), tapnote=document.getElementById("tapnote");
+var cur=-1, P=0, tgt=0, splash=0, bob=0, tap=0, lastX=BX, drops=[];
+function setPhase(i,instant){
+ if(i===cur)return;cur=i;var d=PH[i];
+ lbl.innerHTML="Bauphase <span>"+(i+1)+" / 8</span> · "+d.n;
+ function fill(){pimg.src=d.img;pimg.alt=d.h;pk.textContent=d.k;ph.textContent=d.h;pp.textContent=d.p}
+ if(instant){fill();return}
+ pcard.classList.add("swap");setTimeout(function(){fill();pcard.classList.remove("swap")},260);
+}
+function phaseOf(p){var i=0;PH.forEach(function(d,j){if(p>=d.at)i=j});return i}
+function readScroll(){
+ var r=track.getBoundingClientRect(), h=r.height-innerHeight;
+ tgt=h>0?cl(-r.top/h):0;
+}
+addEventListener("scroll",readScroll,{passive:true});addEventListener("resize",readScroll);
+// Spritzer
+var spray=scene.spray;
+function burst(x){
+ for(var i=0;i<22;i++){var c=document.createElementNS(NS,"circle");c.setAttribute("r",(1+Math.random()*2.2).toFixed(1));spray.appendChild(c);
+  drops.push({e:c,x:x+(Math.random()*90-30),y:WL-2,vx:(Math.random()*2-.6)*40,vy:-(50+Math.random()*80),life:1})}
+ splash=1;ringT=0;
+}
+var ringT=9, ringX=0;
+scene.boat.addEventListener("click",function(){if(P>.47){tap=1;bob=1}});
+scene.boat.style.cursor="pointer";
+setPhase(0,true);
+var lt=performance.now();
+function loop(now){
+ var dt=Math.min(.05,(now-lt)/1000);lt=now;var t=now/1000;
+ var pdf=document.documentElement.classList.contains("pdf");
+ if(pdf){tgt=1;P=1}else{P+=(tgt-P)*Math.min(1,dt*7)}
+ splash=Math.max(0,splash-dt*.55);bob=Math.max(0,bob-dt*1.2);tap=Math.max(0,tap-dt*1.1);
+ draw(scene,P,pdf?0:t,{splash:pdf?0:splash,bob:bob,tap:tap});
+ if(!pdf&&lastX<=400&&scene.X>400){burst(scene.X+40);ringX=scene.X+40}
+ lastX=scene.X;
+ // Tropfen
+ for(var i=drops.length-1;i>=0;i--){var d=drops[i];d.vy+=180*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.life-=dt*.9;
+  if(d.life<=0||d.y>WL+4){d.e.remove();drops.splice(i,1);continue}
+  d.e.setAttribute("cx",f1(d.x));d.e.setAttribute("cy",f1(d.y));d.e.setAttribute("opacity",d.life.toFixed(2))}
+ ringT+=dt;
+ [scene.r1,scene.r2].forEach(function(r,j){var a=ringT-j*.35;if(a<0||a>2.2){r.setAttribute("opacity",0);return}
+  r.setAttribute("cx",f1(ringX));r.setAttribute("cy",WL+1);r.setAttribute("rx",f1(10+a*55));r.setAttribute("ry",f1(2+a*6));r.setAttribute("opacity",(1-a/2.2).toFixed(2))});
+ setPhase(phaseOf(P));
+ bars.forEach(function(b,j){var a=PH[j].at,e=j<7?PH[j+1].at:1;b.style.transform="scaleX("+cl((P-a)/(e-a)).toFixed(3)+")"});
+ tapnote.classList.toggle("on",P>.97&&!pdf);
+ requestAnimationFrame(loop);
+}
+readScroll();requestAnimationFrame(loop);
+
+/* Mini-Sequenz fuer PDF */
+var grid=document.getElementById("phgrid");
+[[.13,"1 · Kiel"],[.27,"2 · Spanten"],[.45,"3 · Planken"],[.73,"4 · Lack, Name, Mast"]].forEach(function(a){
+ var f=document.createElement("figure");f.innerHTML='<svg viewBox="40 80 290 300" preserveAspectRatio="xMidYMid slice"></svg><figcaption>'+a[1]+'</figcaption>';grid.appendChild(f);
+ var o=build(f.querySelector("svg"),true);draw(o,a[0],0,{splash:0,bob:0,tap:0});
+});
+
+/* Einblenden */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll(".reveal").forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
